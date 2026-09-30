@@ -5,19 +5,22 @@
   const input = document.querySelector('#site-search-input');
   const clear = document.querySelector('[data-search-clear]');
   const entries = [...document.querySelectorAll('#search-results li')];
-  const normalize = text => text.normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g, '').trim().toLocaleLowerCase();
-  const filter = () => {
-    const query = normalize(input.value);
-    entries.forEach(item => { item.hidden = !normalize(item.textContent).includes(query); });
-    clear.hidden = !input.value;
-    document.querySelector('[data-search-status]').textContent = entries.some(item => !item.hidden) ? `${entries.filter(item => !item.hidden).length} خدمات متاحة` : 'لا توجد خدمات مطابقة. جرّب كلمة أخرى.';
-  };
-  openSearch.hidden = false;
-  openSearch.addEventListener('click', () => { search.showModal(); openSearch.setAttribute('aria-expanded', 'true'); openSearch.dataset.selected = 'true'; filter(); input.focus(); });
-  document.querySelector('[data-search-close]').addEventListener('click', () => search.close());
-  search.addEventListener('close', () => { openSearch.setAttribute('aria-expanded', 'false'); openSearch.dataset.selected = 'false'; openSearch.focus(); });
-  input.addEventListener('input', filter);
-  clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
+  // Products with a dedicated search page (search_route) render no dialog; only enhance it when present.
+  if (search && openSearch && input && clear) {
+    const normalize = text => text.normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g, '').trim().toLocaleLowerCase();
+    const filter = () => {
+      const query = normalize(input.value);
+      entries.forEach(item => { item.hidden = !normalize(item.textContent).includes(query); });
+      clear.hidden = !input.value;
+      document.querySelector('[data-search-status]').textContent = entries.some(item => !item.hidden) ? `${entries.filter(item => !item.hidden).length} خدمات متاحة` : 'لا توجد خدمات مطابقة. جرّب كلمة أخرى.';
+    };
+    openSearch.hidden = false;
+    openSearch.addEventListener('click', () => { search.showModal(); openSearch.setAttribute('aria-expanded', 'true'); openSearch.dataset.selected = 'true'; filter(); input.focus(); });
+    document.querySelector('[data-search-close]').addEventListener('click', () => search.close());
+    search.addEventListener('close', () => { openSearch.setAttribute('aria-expanded', 'false'); openSearch.dataset.selected = 'false'; openSearch.focus(); });
+    input.addEventListener('input', filter);
+    clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
+  }
 
   document.querySelectorAll('.home-hero__dots').forEach(group => {
     group.hidden = false;

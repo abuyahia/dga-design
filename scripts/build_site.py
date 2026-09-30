@@ -76,6 +76,7 @@ PRODUCT_SERVICE_RECORD_FIELDS = {
     'requirements', 'documents', 'faq', 'updated', 'category',
     'related_service_ids', 'program_ids', 'regulation_ids', 'resource_ids',
 }
+PRODUCT_SERVICE_OPTIONAL_FIELDS = {'task', 'handoff_platform', 'channel_cards', 'proactive'}
 REGISTERED_PAGE_RENDERERS = {
     'page-intro': ('page-intro', 'feedback'),
     'heavy-content': ('heavy-content', 'feedback'),
@@ -104,8 +105,8 @@ PRODUCT_RENDERER_REGISTRY = {
     'authority': {
         'executive-profile': {
             'sections': ('executive-profile', 'feedback'),
-            'module': 'executive-profile/renderer.py',
-            'styles': ('executive-profile/executive-profile.css',),
+            'shared_module': 'sections/executive-profile/renderer.py',
+            'shared_styles': ('sections/executive-profile/executive-profile.css',),
         },
         'regulatory-listing': {
             'sections': ('regulatory-listing', 'feedback'),
@@ -124,10 +125,29 @@ PRODUCT_RENDERER_REGISTRY = {
         },
     },
 }
+MUNICIPALITY_STYLES = ('municipality.css',)
+MUNICIPALITY_SHARED_STYLES = ('styles/composites/content-collections.css',)
+COLLECTION_SCRIPTS = ('styles/composites/content-collections.js',)
+PRODUCT_RENDERER_REGISTRY['municipality'] = {
+    'executive-profile': {
+        'sections': ('executive-profile', 'feedback'),
+        'shared_module': 'sections/executive-profile/renderer.py',
+        'shared_styles': ('sections/executive-profile/executive-profile.css',),
+    },
+    'municipality-home': {'sections': ('municipality-home', 'feedback'), 'module': 'home.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES + ('templates/service/service.css',)},
+    'municipality-hub': {'sections': ('municipality-hub', 'feedback'), 'module': 'municipalities.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES, 'scripts': COLLECTION_SCRIPTS},
+    'notices': {'sections': ('notices', 'feedback'), 'module': 'notices.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES, 'scripts': COLLECTION_SCRIPTS},
+    'projects': {'sections': ('projects', 'feedback'), 'module': 'projects.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES, 'scripts': COLLECTION_SCRIPTS},
+    'consultations': {'sections': ('consultations', 'feedback'), 'module': 'consultations.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES, 'scripts': COLLECTION_SCRIPTS},
+    'report-issue': {'sections': ('report-issue', 'feedback'), 'module': 'report.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES},
+    'transparency': {'sections': ('transparency', 'feedback'), 'module': 'transparency.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES + ('components/table/table.css',)},
+    'participation-hub': {'sections': ('participation-hub', 'feedback'), 'module': 'participation.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES},
+}
 PRODUCT_DATA_ADAPTER_REGISTRY = {
+    'municipality': ('adapter.py', 'search.py'),
     'authority': ('editorial/adapter.py', 'portfolio/adapter.py', 'resources/adapter.py', 'regulatory/adapter.py', 'home/adapter.py', 'search/adapter.py'),
 }
-PRODUCT_EXCLUSIVE_PAGE_REGISTRY = {'authority'}
+PRODUCT_EXCLUSIVE_PAGE_REGISTRY = {'authority', 'municipality'}
 ASSETS = ['components/accordion-new/accordion-new.css', 'components/select/select.css', 'components/textarea/textarea.css', 'components/file-upload/file-upload.css', 'templates/contact/contact.css', 'components/radio/radio.css', 'components/checkbox/checkbox-2.css', 'styles/composites/feedback.css', 'components/page-feedback/page-feedback.css', 'components/service-rating/service-rating.css', 'components/rating/rating.css', 'token.css', 'styles/base/global.css', 'styles/base/layout.css',
           'styles/base/accessibility.css', 'components/card/card.css',
           'components/navigation-header/navigation-header.css', 'components/footer/footer.css', 'components/digital-stamp/digital-stamp.css', 'components/service-card/service-card.css', 'components/avatar/avatar.css', 'components/tab/tab.css', 'components/breadcrumb/breadcrumb.css', 'components/divider/divider.css', 'components/list/list.css', 'components/table-of-contents/table-of-contents.css', 'templates/service/service.css', 'components/link/link.css', 'components/button/button.css', 'components/tag/tag.css',
@@ -259,12 +279,36 @@ def load_product_overlay(path):
     return overlay
 
 
+SERVICE_TASKS = {'pay': 'ادفع', 'request': 'اطلب', 'report': 'بلّغ', 'inquire': 'استعلم'}
+SERVICE_CHANNEL_TYPES = {'online', 'phone', 'in-person', 'email'}
+
+
+def _validate_optional_service_fields(service):
+    if 'task' in service and service['task'] not in SERVICE_TASKS:
+        raise ValueError('Service task must be one of: ' + ', '.join(SERVICE_TASKS))
+    if 'handoff_platform' in service:
+        _require_nonempty_text(service['handoff_platform'], 'Service handoff_platform')
+    if 'proactive' in service and not isinstance(service['proactive'], bool):
+        raise ValueError('Service proactive must be a boolean')
+    for card in service.get('channel_cards', []):
+        if not isinstance(card, dict) or set(card) != {'type', 'title', 'description'} or card['type'] not in SERVICE_CHANNEL_TYPES:
+            raise ValueError('Service channel cards require type, title and description')
+        _require_nonempty_text(card['title'], 'Service channel title')
+        _require_nonempty_text(card['description'], 'Service channel description')
+
+
 def _validate_product_service_records(records):
     if not isinstance(records, list) or not records:
         raise ValueError('Product overlay services.records must be a nonempty list')
     service_ids = set()
     for service in records:
-        _require_exact_fields(service, PRODUCT_SERVICE_RECORD_FIELDS, 'Product overlay service record')
+        if not isinstance(service, dict):
+            raise ValueError('Product overlay service record must be an object')
+        extra = set(service) - PRODUCT_SERVICE_RECORD_FIELDS
+        if extra - PRODUCT_SERVICE_OPTIONAL_FIELDS:
+            raise ValueError('Product overlay service record contains unsupported fields')
+        _require_exact_fields({key: value for key, value in service.items() if key not in PRODUCT_SERVICE_OPTIONAL_FIELDS}, PRODUCT_SERVICE_RECORD_FIELDS, 'Product overlay service record')
+        _validate_optional_service_fields(service)
         for field in PRODUCT_SERVICE_RECORD_FIELDS - {
             'audiences', 'steps', 'requirements', 'documents', 'faq',
             'related_service_ids', 'program_ids', 'regulation_ids', 'resource_ids',
@@ -546,9 +590,15 @@ def _load_product_renderer_handlers(product_id, paths):
     handlers = {}
     template_root = paths['templates'].resolve()
     for renderer_id, specification in PRODUCT_RENDERER_REGISTRY.get(product_id, {}).items():
-        module_path = (template_root / specification['module']).resolve()
-        if template_root not in module_path.parents or not module_path.is_file():
-            raise ValueError(f'Product renderer module is missing or unsafe: {renderer_id}')
+        shared_root = (ROOT / 'sections').resolve()
+        if 'shared_module' in specification:
+            module_path = (ROOT / specification['shared_module']).resolve()
+            if shared_root not in module_path.parents or not module_path.is_file():
+                raise ValueError(f'Shared renderer module is missing or unsafe: {renderer_id}')
+        else:
+            module_path = (template_root / specification['module']).resolve()
+            if template_root not in module_path.parents or not module_path.is_file():
+                raise ValueError(f'Product renderer module is missing or unsafe: {renderer_id}')
         module_spec = importlib.util.spec_from_file_location(
             f'{product_id}_{renderer_id.replace("-", "_")}_renderer',
             module_path,
@@ -570,6 +620,16 @@ def _load_product_renderer_handlers(product_id, paths):
             style_sources.append((source, destination))
             style_hrefs.append(destination.as_posix())
 
+        for relative in specification.get('shared_styles', ()):
+            source = (ROOT / relative).resolve()
+            if ROOT not in source.parents or not source.is_file() or source.suffix != '.css':
+                raise ValueError(f'Shared renderer stylesheet is missing or unsafe: {renderer_id}')
+            style_sources.append((source, Path(relative)))
+            style_hrefs.append(relative)
+        scripts = tuple(specification.get('scripts', ()))
+        if any(script not in SUPPORT_ASSETS for script in scripts):
+            raise ValueError(f'Product renderer scripts must be shared support assets: {renderer_id}')
+
         asset_root = paths['assets']
         asset_prefix = f'assets/products/{product_id}/'
         handlers[renderer_id] = {
@@ -579,6 +639,7 @@ def _load_product_renderer_handlers(product_id, paths):
             ),
             'styles': tuple(style_hrefs),
             'style_sources': tuple(style_sources),
+            'scripts': scripts,
         }
     return handlers
 
@@ -592,9 +653,12 @@ def page_styles(page, product_renderers=None):
     return styles
 
 
-def page_scripts(page):
+def page_scripts(page, product_renderers=None):
     sections = set(page['sections'])
     scripts = []
+    for section in page['sections']:
+        if product_renderers and section in product_renderers:
+            scripts.extend(x for x in product_renderers[section].get('scripts', ()) if x not in scripts)
     if 'contact' in sections:
         scripts += ['components/file-upload/file-upload.js', 'templates/contact/contact.js']
     if 'form-template' in sections:
@@ -735,7 +799,7 @@ def build(config, output, product_renderers=None):
     service_pages = [dict(path=detail_url(service), title=service['title'], description=service['description'], sections=['service-overview','feedback'], service_id=service['id'], feedback_statistics=service.get('feedback_statistics')) for service in data['services']]
     for page in data['pages'] + service_pages:
         section_routes = {'editorial-detail':'news.html','portfolio-detail':'programs.html','resource-detail':'knowledge.html','regulatory-detail':'regulations.html'}
-        current_path = 'services.html' if page.get('service_id') else next((route for section,route in section_routes.items() if section in page['sections']), page['path'])
+        current_path = page.get('nav_current') or 'services.html' if page.get('service_id') else page.get('nav_current') or next((route for section,route in section_routes.items() if section in page['sections']), page['path'])
         navigation_items = []
         for index, item in enumerate(data['navigation']):
             if item.get('children'):
@@ -841,7 +905,7 @@ def build(config, output, product_renderers=None):
                   'footer': render('partials/site-footer/template.html', common, ('footer_component',)),
                   'content': '\n'.join(sections),
                   'styles': '\n'.join(f'  <link rel="stylesheet" href="{asset}">' for asset in page_styles(page, product_renderers)),
-                  'scripts': '\n'.join(f'<script src="{asset}" defer></script>' for asset in page_scripts(page))}
+                  'scripts': '\n'.join(f'<script src="{asset}" defer></script>' for asset in page_scripts(page, product_renderers))}
         pages[page['path']] = render('templates/government/page.html', values, ('head_metadata', 'digital_stamp', 'header', 'footer', 'content', 'styles', 'scripts'))
     output.mkdir(parents=True, exist_ok=True)
     for asset in dict.fromkeys(ASSETS + SUPPORT_ASSETS + [str(p.relative_to(ROOT)) for component in ('navigation-header', 'footer', 'digital-stamp', 'service-card', 'service-rating', 'page-feedback', 'select') for p in (ROOT / 'components' / component / 'assets').glob('*.svg')] + [str(p.relative_to(ROOT)) for folder in ('service', 'contact', 'error') for p in (ROOT / 'templates' / folder / 'assets').glob('*') if p.suffix in ('.svg', '.png')]):

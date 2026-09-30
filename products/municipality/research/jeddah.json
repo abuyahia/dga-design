@@ -1,0 +1,407 @@
+{
+  "site": {
+    "key": "jeddah",
+    "name": "بوابة أمانة محافظة جدة الإلكترونية",
+    "url": "https://www.jeddah.gov.sa/index.php",
+    "organization_type": "أمانة محافظة (governorate-level Amanah) under وزارة البلديات والإسكان, overseeing sub-municipalities (بلديات فرعية) and governorate municipalities (بلديات المحافظات، e.g. الليث، القوز، غميقة)",
+    "platform_notes": "Two-part platform: custom PHP informational portal (www.jeddah.gov.sa, /Section/index.php URL scheme) plus an ASP.NET WebForms e-services portal (services.jeddah.gov.sa: ServicesList.aspx, ServiceInfo.aspx, OpenData) that reuses the same header/footer. Server-rendered Arabic RTL; English via ?lang=en / hreflang and a Google Translate widget. Bootstrap + utility classes (partial DGA platform-code look: Digital Stamp bar 'موقع حكومي مسجل لدى هيئة الحكومة الرقمية' with registration number, page-header with breadcrumb + h1, 'هل كانت هذه الصفحة مفيدة؟' rating, 'التعليقات والاقتراحات' comment form with captcha, 'تاريخ آخر تعديل' stamp on every page). Share bar (X, WhatsApp, Facebook, LinkedIn, copy link) on content/detail pages.",
+    "fetched_at": "2026-09-30"
+  },
+  "evidence": {
+    "method": "curl",
+    "pages_visited": [
+      { "url": "https://www.jeddah.gov.sa/index.php", "page_type": "homepage" },
+      { "url": "https://www.jeddah.gov.sa/SiteMap/index.php", "page_type": "sitemap" },
+      { "url": "https://www.jeddah.gov.sa/Amanah/index.php", "page_type": "section landing (link list)" },
+      { "url": "https://www.jeddah.gov.sa/Amanah/AboutMunicipality/index.php", "page_type": "section landing (cards)" },
+      { "url": "https://www.jeddah.gov.sa/Amanah/AboutMunicipality/About/index.php", "page_type": "about / overview" },
+      { "url": "https://www.jeddah.gov.sa/Amanah/AboutMunicipality/Structure/index.php", "page_type": "organizational structure" },
+      { "url": "https://www.jeddah.gov.sa/Amanah/Mayor/index.php", "page_type": "leader profile (mayor)" },
+      { "url": "https://www.jeddah.gov.sa/Amanah/Vision2030/index.php", "page_type": "vision 2030 alignment" },
+      { "url": "https://www.jeddah.gov.sa/Jeddah/Landmarks/index.php", "page_type": "city landmarks gallery" },
+      { "url": "https://www.jeddah.gov.sa/Business/index.php", "page_type": "business section landing" },
+      { "url": "https://www.jeddah.gov.sa/Business/LocalPlanning/Document/index.php", "page_type": "building regulations document page" },
+      { "url": "https://www.jeddah.gov.sa/Business/EngOffices/view/index.php", "page_type": "directory (approved engineering offices)" },
+      { "url": "https://www.jeddah.gov.sa/Business/EngOffices/Announcements/index.php", "page_type": "circulars list (PDF)" },
+      { "url": "https://www.jeddah.gov.sa/Business/PortablesAnn/index.php", "page_type": "surplus assets announcements list" },
+      { "url": "https://www.jeddah.gov.sa/MediaCenter/index.php", "page_type": "media center landing" },
+      { "url": "https://www.jeddah.gov.sa/MediaCenter/News/index.php", "page_type": "news listing" },
+      { "url": "https://www.jeddah.gov.sa/MediaCenter/News/News.php?id=8670", "page_type": "news detail" },
+      { "url": "https://www.jeddah.gov.sa/MediaCenter/News/Archive/index.php", "page_type": "news archive (hijri month/year filter)" },
+      { "url": "https://www.jeddah.gov.sa/MediaCenter/Announcements/index.php", "page_type": "announcements listing" },
+      { "url": "https://www.jeddah.gov.sa/MediaCenter/Announcements/Announcements.php?id=454", "page_type": "announcement detail (auction)" },
+      { "url": "https://www.jeddah.gov.sa/MediaCenter/Events/index.php", "page_type": "events landing" },
+      { "url": "https://www.jeddah.gov.sa/Eparticipation/index.php", "page_type": "e-participation hub" },
+      { "url": "https://www.jeddah.gov.sa/Eparticipation/CustomerVoice/index.php", "page_type": "voice of beneficiary report" },
+      { "url": "https://www.jeddah.gov.sa/Eparticipation/PortalPerformance/index.php", "page_type": "portal performance statistics" },
+      { "url": "https://www.jeddah.gov.sa/Eparticipation/EConsulting/index.php", "page_type": "e-consultation (external hand-off)" },
+      { "url": "https://www.jeddah.gov.sa/ContactUs/index.php", "page_type": "contact hub (channel cards)" },
+      { "url": "https://www.jeddah.gov.sa/ContactUs/ContactInfo/index.php", "page_type": "contact info" },
+      { "url": "https://www.jeddah.gov.sa/FAQ/index.php", "page_type": "FAQ (tabs + accordion)" },
+      { "url": "https://www.jeddah.gov.sa/940Service/index.php", "page_type": "940 reports & complaints" },
+      { "url": "https://www.jeddah.gov.sa/RelatedLinks/index.php", "page_type": "related sites" },
+      { "url": "https://www.jeddah.gov.sa/JeddahVolunteers/index.php", "page_type": "volunteering sub-portal home" },
+      { "url": "https://www.jeddah.gov.sa/CreativityCenter/index.php", "page_type": "innovation sub-portal home" },
+      { "url": "https://www.jeddah.gov.sa/search/index.php?Key_Sev=رخصة", "page_type": "search results" },
+      { "url": "https://services.jeddah.gov.sa/Pages/ServicesList.aspx", "page_type": "e-services catalogue" },
+      { "url": "https://services.jeddah.gov.sa/Pages/Serviceslist.aspx?Cat=1", "page_type": "e-services catalogue (individuals)" },
+      { "url": "https://services.jeddah.gov.sa/Pages/Serviceslist.aspx?Cat=2", "page_type": "e-services catalogue (business)" },
+      { "url": "https://services.jeddah.gov.sa/Pages/ServiceInfo.aspx?id=209", "page_type": "service detail (inquiry)" },
+      { "url": "https://services.jeddah.gov.sa/Pages/ServiceInfo.aspx?id=346", "page_type": "service detail (sewage withdrawal)" },
+      { "url": "https://services.jeddah.gov.sa/Pages/ServiceInfo.aspx?id=293", "page_type": "service detail (engineering offices) — empty" },
+      { "url": "https://services.jeddah.gov.sa/OpenData/Default.aspx", "page_type": "open data library" }
+    ],
+    "limits": [
+      "/sitemap.xml returns the homepage HTML, not XML; the on-site خريطة الموقع page (SiteMap/index.php) was used instead.",
+      "Search results page loads results via JS/AJAX; curl returned only the empty search box, so result item structure was not observed.",
+      "ServiceInfo.aspx?id=293 (engineering offices services) rendered with empty title/fields — appears broken or data-less on the live site.",
+      "Services catalogue pagination, filters, and sort are ASP.NET postbacks (javascript:__doPostBack); only page 1 was observed.",
+      "Homepage slider images and icons were not inspected visually; section presentation inferred from markup/classes.",
+      "Chrome DevTools was not needed; no pages were blocked. Investment (فرص), Balady and Madinati are external platforms and were not crawled.",
+      "No dedicated sub-municipalities directory, projects listing, or investment page exists on the portal; these were searched for in nav/sitemap and not found (sub-municipalities only appear in the org structure and open-data categories)."
+    ]
+  },
+  "information_architecture": {
+    "top_bar": [
+      "موقع حكومي مسجل لدى هيئة الحكومة الرقمية — كيف تتحقق (Digital Stamp, expandable: .gov.sa / HTTPS / رقم التسجيل)",
+      "تسجيل الدخول (→ services.jeddah.gov.sa/Portal_Selection.aspx)",
+      "Google Translate / language switch",
+      "بحث (popup search with suggestions: الخدمات الإلكترونية، تعميم، خبر)"
+    ],
+    "main_navigation": [
+      {
+        "label": "أمانة جدة",
+        "url": "Amanah/index.php",
+        "children": [
+          { "label": "أمانة جدة", "children": [
+            { "label": "عن أمانة جدة", "url": "Amanah/AboutMunicipality/index.php" },
+            { "label": "أمين محافظة جدة", "url": "Amanah/Mayor/index.php" },
+            { "label": "أمانة جدة ورؤية المملكة 2030", "url": "Amanah/Vision2030/index.php" },
+            { "label": "السياسات والأطر التنظيمية", "url": "Amanah/JeddahPolicies/index.php" }
+          ] },
+          { "label": "مركز المعرفة", "children": [
+            { "label": "البيانات المفتوحة", "url": "https://services.jeddah.gov.sa/OpenData/Default.aspx" }
+          ] },
+          { "label": "الخدمة المجتمعية", "children": [
+            { "label": "أصدقاء أمانة جدة", "url": "JeddahVolunteers/index.php" }
+          ] }
+        ]
+      },
+      {
+        "label": "عن جدة",
+        "url": "Jeddah/index.php",
+        "children": [
+          { "label": "جدة تاريخياً", "url": "Jeddah/HistoricalPlaces/index.php" },
+          { "label": "أبرز معالم جدة", "url": "Jeddah/Landmarks/index.php" },
+          { "label": "الهوية المسائية لمدينة جدة", "url": "Jeddah/EveningIdentity/index.php" }
+        ]
+      },
+      {
+        "label": "الأعمال والمشاريع",
+        "url": "Business/index.php",
+        "children": [
+          { "label": "التخطيط والبناء", "children": [
+            { "label": "أنظمة وضوابط البناء", "url": "Business/LocalPlanning/Document/index.php" },
+            { "label": "دليل اشتراطات المباني العالية", "url": "Business/LocalPlanning/HighBuildings/index.php" },
+            { "label": "دليل اشتراطات جدة التاريخية", "url": "Business/LocalPlanning/HistoricalJeddah/index.php" },
+            { "label": "مواصفات الجسور والأنفاق", "url": "Business/LocalPlanning/BridgesRegulations/index.php" },
+            { "label": "أدلة كود البناء السعودي", "url": "Business/LocalPlanning/BuildingCode/index.php" },
+            { "label": "أدلة العمارة السعودية", "url": "Business/LocalPlanning/SaudiArchitectureGuide/index.php" },
+            { "label": "المشهد العمراني والمعماري لمدينة جدة", "url": "Business/LocalPlanning/ArchitectureGuide/index.php" }
+          ] },
+          { "label": "المكاتب الهندسية", "children": [
+            { "label": "المكاتب الهندسية المعتمدة", "url": "Business/EngOffices/view/index.php" },
+            { "label": "تعاميم المكاتب الهندسية", "url": "Business/EngOffices/Announcements/index.php" },
+            { "label": "خدمات المكاتب الهندسية", "url": "https://services.jeddah.gov.sa/Pages/ServiceInfo.aspx?id=293" }
+          ] },
+          { "label": "المشاريع و التنمية", "children": [
+            { "label": "المنقولات", "url": "Business/PortablesAnn/index.php" }
+          ] }
+        ]
+      },
+      {
+        "label": "الخدمات",
+        "url": "https://services.jeddah.gov.sa/Pages/ServicesList.aspx",
+        "children": [
+          { "label": "الخدمات الإلكترونية", "children": [
+            { "label": "خدمات الأفراد", "url": "https://services.jeddah.gov.sa/Pages/Serviceslist.aspx?Cat=1" },
+            { "label": "خدمات الأعمال", "url": "https://services.jeddah.gov.sa/Pages/Serviceslist.aspx?Cat=2" },
+            { "label": "خدمات الحكومة", "url": "https://services.jeddah.gov.sa/Pages/Serviceslist.aspx?Cat=3" }
+          ] },
+          { "label": "منصات هامة", "children": [
+            { "label": "بلدي", "url": "https://www.balady.gov.sa/ar" },
+            { "label": "مدينتي", "url": "https://madinati.jeddah.gov.sa/" },
+            { "label": "فرص", "url": "https://furas.momah.gov.sa/ar" }
+          ] }
+        ]
+      },
+      {
+        "label": "المركز الإعلامي",
+        "url": "MediaCenter/index.php",
+        "children": [
+          { "label": "أخبار أمانة جدة", "url": "MediaCenter/News/index.php" },
+          { "label": "إعلانات أمانة جدة", "url": "MediaCenter/Announcements/index.php" },
+          { "label": "فعاليات جدة", "url": "MediaCenter/Events/index.php" },
+          { "label": "مجلة جدة", "url": "MediaCenter/JeddahMagazine/index.php" }
+        ]
+      },
+      { "label": "الإبداع والابتكار", "url": "CreativityCenter/index.php" }
+    ],
+    "footer": {
+      "columns": [
+        { "title": "نظرة عامة", "links": ["عن أمانة جدة", "خريطة الموقع", "مواقع ذات صلة", "المشاركة الإلكترونية"] },
+        { "title": "روابط مهمة", "links": ["وزارة البلديات والإسكان", "بلدي", "مدينتي", "فرص"] },
+        { "title": "الاتصال والدعم", "links": ["تواصل معنا", "البلاغات والشكاوى", "الأسئلة الشائعة"] },
+        { "title": "تابعنا على", "links": ["Facebook", "X (Twitter)", "YouTube", "Instagram", "Snapchat", "LinkedIn"] }
+      ],
+      "other": [
+        "Legal bar: الهوية البصرية، خصائص البوابة، سياسة الخصوصية، شروط الاستخدام، اتفاقية مستوى الخدمة",
+        "جميع حقوق الطبع والنشر محفوظة لدى أمانة محافظة جدة © 2026 م",
+        "الموقع الجغرافي (Google Maps link) + العنوان الوطني JABA2929",
+        "Logos: AI logo, Amanah logo, Vision 2030 logo",
+        "Pre-footer on every page: تاريخ آخر تعديل stamp, 'هل كانت هذه الصفحة مفيدة؟' rating with reason checkboxes + gender, 'التعليقات والاقتراحات' comment form (name, email, comment, captcha)"
+      ]
+    },
+    "taxonomies": {
+      "service_audience_categories": ["الأفراد", "الأعمال", "الحكومة"],
+      "service_subcategories": ["خدمات إدارة المدينة", "الخدمات المجتمعية", "خدمات الرخص الانشائية", "خدمات تطوير المناطق العشوائية", "خدمات العملاء", "الخدمات الاستعلامية", "خدمات الرخص التجارية", "خدمات الفرص الاستثمارية"],
+      "service_classification": ["خدمات رئيسية", "خدمات مساندة"],
+      "service_maturity_levels": ["خدمة معلوماتية", "خدمة تفاعلية", "خدمة إجرائية أو عملياتية", "خدمة تكاملية"],
+      "service_flags": ["خدمة استباقية"],
+      "media_types": ["أخبار", "إعلانات", "فعاليات", "مجلة جدة", "تعاميم المكاتب الهندسية", "المنقولات"],
+      "faq_tabs": ["عام", "خدمات إلكترونية", "فرص استثمارية", "الإبداع والابتكار", "الأراضي"],
+      "engineering_office_activities": ["هندسة معمارية", "هندسة إنشائية", "هندسة ميكانيكية", "هندسة كهربائية", "هندسة النقل و المرور", "هندسة إدارة المشاريع", "هندسة التربة و المواد", "الهندسة المساحية", "هندسة التخطيط الحضري والاقليمي", "هندسة ادارة وتصميم مشاريع البنية التحتية"],
+      "open_data_categories_observed": ["الموارد البشرية", "وكالة الخدمات", "المالية والميزانية", "وكالة التحول الرقمي", "البلديات الفرعية", "الاستثمار"],
+      "open_data_formats": ["XLSX", "CSV"],
+      "e_participation_topics": ["سياسة المشاركة الإلكترونية", "الاستشارات الإلكترونية", "التطوير المشترك والأفكار", "البيانات المفتوحة", "الاقتراحات والاستفسارات", "صوت المستفيد", "إحصائيات أداء البوابة والخدمات", "وسائل التواصل الاجتماعي"],
+      "policies": ["سياسة الخصوصية", "شروط الاستخدام", "اتفاقية مستوى الخدمة", "سياسة حقوق الملكية والنشر", "سياسة المشاركة الإلكترونية والوصول للخدمات الرقمية"],
+      "about_subpages": ["لمحة عامة", "ميثاق أمانة جدة", "استراتيجية تشغيل أمانة جدة", "الهيكل الإداري"],
+      "leadership_roles_examples": ["نائب الأمين و وكيل المشاريع", "وكيل الأمين لبرنامج تصريف مياه الأمطار", "وكيل الأمين للتعمير", "وكيل الأمين للخدمات", "وكيل الأمين لبلديات المحافظات", "وكيل الأمين للبلديات الفرعية", "وكيل الأمين للأراضي وتطوير مخططات المنح", "وكيل الأمين لمراقبة وحماية السواحل البحرية", "مدير عام الاستثمار"],
+      "governorate_municipalities_seen": ["بلدية محافظة الليث", "بلدية غميقة", "بلدية القوز", "بلدية طيبة الفرعية"]
+    }
+  },
+  "homepage": {
+    "sections": [
+      { "order": 1, "name": "Digital Stamp (موقع حكومي مسجل لدى هيئة الحكومة الرقمية)", "purpose": "Government authenticity verification", "presentation": "thin expandable bar above header", "ctas": ["كيف تتحقق"] },
+      { "order": 2, "name": "Header + mega menu", "purpose": "Global navigation, login, search, language", "presentation": "logo + 6 top items with grouped mega-menu columns, login button, search popup with suggestion chips", "ctas": ["تسجيل الدخول", "بحث"] },
+      { "order": 3, "name": "Hero slider", "purpose": "Promote announcements, campaigns, surveys and digital service launches", "presentation": "full-width image slider, each slide = image + h2 title + short text + CTA", "items_count": "10 slides", "ctas": ["للمزيد", "شارك معنا", "احجز موعدك", "قدم معاملتك"] },
+      { "order": 4, "name": "آخر الأخبار", "purpose": "Latest municipal news", "presentation": "card grid (title, excerpt, Hijri date, المزيد) with 'عرض الكل'", "items_count": "4", "ctas": ["عرض الكل", "المزيد"] },
+      { "order": 5, "name": "أبرز مشاريع أمانة جدة", "purpose": "Showcase flagship urban projects (waterfronts, parks)", "presentation": "image cards with long description on brand-colored background (no project detail pages)", "items_count": "3" },
+      { "order": 6, "name": "الخدمات الإلكترونية", "purpose": "Route users to e-services by audience", "presentation": "3 audience cards (الأفراد / الأعمال / الحكومة) with icon, subtitle and arrow link", "items_count": "3", "ctas": ["خدمات الأفراد", "خدمات الأعمال", "خدمات الحكومة"] },
+      { "order": 7, "name": "أرقام و انجازات", "purpose": "Performance KPIs", "presentation": "stats row on neutral background", "items_count": "3 (عدد الخدمات الالكترونية +50، عدد الرخص الإنشائية، بلاغات خدمة العملاء المنجزة)" },
+      { "order": 8, "name": "روابط تهمك", "purpose": "Quick access to the most-used transactional services", "presentation": "quick-link tiles with icon and arrow", "items_count": "5", "ctas": ["الاستعلام عن مطالبة سداد", "استعلام عن معاملة", "خدمة المواعيد", "عملاء الأمانة", "الاستعلام عن المخالفات"] },
+      { "order": 9, "name": "تاريخ آخر تعديل", "purpose": "Content freshness stamp", "presentation": "single line" },
+      { "order": 10, "name": "Footer", "purpose": "Secondary navigation, social, legal, address", "presentation": "4 columns + legal bar + logos" }
+    ],
+    "priority_actions": [
+      "تسجيل الدخول إلى بوابة العملاء",
+      "حجز موعد قبل المراجعة",
+      "تقديم ومتابعة معاملة إلكترونياً (معاملتك من مكانك)",
+      "الاستعلام عن معاملة / مطالبة سداد / مخالفات",
+      "تصفح الخدمات حسب الفئة (أفراد، أعمال، حكومة)",
+      "المشاركة في الاستطلاعات"
+    ],
+    "audience_segmentation": ["الأفراد", "الأعمال (التجار والمستثمرون)", "الحكومة", "المكاتب الهندسية", "المتطوعون", "المبدعون والمبتكرون"]
+  },
+  "page_inventory": [
+    { "page_type": "Section landing — link list", "family": "institutional", "example_url": "https://www.jeddah.gov.sa/Amanah/index.php", "notes": "Heading + bulleted link list of child pages; also used for Business and MediaCenter landings" },
+    { "page_type": "Section landing — cards", "family": "institutional", "example_url": "https://www.jeddah.gov.sa/Amanah/AboutMunicipality/index.php", "notes": "4 cards each with title and 'للاطلاع'" },
+    { "page_type": "About / overview", "family": "institutional", "example_url": "https://www.jeddah.gov.sa/Amanah/AboutMunicipality/About/index.php", "notes": "Alternating background sections: intro, المرجعية الإدارية, لمحة تاريخية (list of past mayors), الدور والمهام والمسؤوليات" },
+    { "page_type": "Charter / strategy", "family": "institutional", "example_url": "https://www.jeddah.gov.sa/Amanah/AboutMunicipality/Covenant/index.php", "notes": "Seen in sitemap (ميثاق، استراتيجية التشغيل); not fetched" },
+    { "page_type": "Organizational structure", "family": "leadership", "example_url": "https://www.jeddah.gov.sa/Amanah/AboutMunicipality/Structure/index.php", "notes": "Mayor at top linking to profile, then ~22 role cards (role title + person name)" },
+    { "page_type": "Leader profile (Mayor)", "family": "leadership", "example_url": "https://www.jeddah.gov.sa/Amanah/Mayor/index.php", "notes": "Photo, name/title, bio, المسؤوليات والخبرات المهنية list, عضويات المجالس واللجان list" },
+    { "page_type": "Vision 2030 alignment", "family": "institutional", "example_url": "https://www.jeddah.gov.sa/Amanah/Vision2030/index.php", "notes": "Intro + image/text blocks per VRP (برنامج التحول الوطني، برنامج جودة الحياة...)" },
+    { "page_type": "Policies hub + policy detail", "family": "utility", "example_url": "https://www.jeddah.gov.sa/Amanah/JeddahPolicies/index.php", "notes": "Privacy, terms, SLA, copyright, e-participation policy" },
+    { "page_type": "City landmarks / heritage gallery", "family": "other", "example_url": "https://www.jeddah.gov.sa/Jeddah/Landmarks/index.php", "notes": "Image (lightbox) + title + short description cards; siblings: جدة تاريخياً، الهوية المسائية" },
+    { "page_type": "Building regulations document page", "family": "urban-planning", "example_url": "https://www.jeddah.gov.sa/Business/LocalPlanning/Document/index.php", "notes": "Share bar, intro paragraphs, document download cards (الوثيقة، اللائحة التنفيذية) as PDF" },
+    { "page_type": "Building codes & guides (series)", "family": "urban-planning", "example_url": "https://www.jeddah.gov.sa/Business/LocalPlanning/HighBuildings/index.php", "notes": "7 pages under التخطيط والبناء: high buildings, historic Jeddah, bridges/tunnels specs, Saudi building code, Saudi architecture guides, urban/architectural scene" },
+    { "page_type": "Approved engineering offices directory", "family": "urban-planning", "example_url": "https://www.jeddah.gov.sa/Business/EngOffices/view/index.php", "notes": "Filter by activity type (select) + search by office name; cards with address(map link), phones, email, 'نشاط المكتب' modal" },
+    { "page_type": "Circulars list (تعاميم)", "family": "resources", "example_url": "https://www.jeddah.gov.sa/Business/EngOffices/Announcements/index.php", "notes": "Title + PDF download rows, numbered pdf/NNN.pdf" },
+    { "page_type": "Surplus assets announcements (المنقولات)", "family": "investment", "example_url": "https://www.jeddah.gov.sa/Business/PortablesAnn/index.php", "notes": "Cards: title, جهة الإعلان, تاريخ الانتهاء, حالة الإعلان (منتهي), publish date, المزيد" },
+    { "page_type": "E-services catalogue", "family": "e-services", "example_url": "https://services.jeddah.gov.sa/Pages/ServicesList.aspx", "notes": "Search + filter dropdown (main category/sub category) + sort by newest + 'خدمات استباقية' toggle; result count; service cards; pagination; then open data promo + 'اللوائح والرسوم البلدية' cards" },
+    { "page_type": "Service detail (service card)", "family": "services", "example_url": "https://services.jeddah.gov.sa/Pages/ServiceInfo.aspx?id=346", "notes": "DGA-style service card: title, بدء الخدمة, tags, description, SLA link, tabs (الخطوات/شروط الاستخدام/المستندات المطلوبة), sidebar metadata, support contacts, user manual, related services" },
+    { "page_type": "Open data library", "family": "open-data", "example_url": "https://services.jeddah.gov.sa/OpenData/Default.aspx", "notes": "Tabs: مكتبة البيانات المفتوحة، بيانات الوقت الفعلي، سياسة الاستخدام، طلب بيانات مفتوحة، الاستفادة من البيانات المفتوحة; dataset cards with date, category, format badges XLSX/CSV" },
+    { "page_type": "Media center landing", "family": "media", "example_url": "https://www.jeddah.gov.sa/MediaCenter/index.php", "notes": "Link list" },
+    { "page_type": "News listing", "family": "media", "example_url": "https://www.jeddah.gov.sa/MediaCenter/News/index.php", "notes": "Link to أرشيف الأخبار; card grid (title, excerpt, Hijri date, المزيد); pagination" },
+    { "page_type": "News archive", "family": "media", "example_url": "https://www.jeddah.gov.sa/MediaCenter/News/Archive/index.php", "notes": "Hijri month + year selects filter" },
+    { "page_type": "News detail", "family": "media", "example_url": "https://www.jeddah.gov.sa/MediaCenter/News/News.php?id=8670", "notes": "Share bar, h2 title, dual date (Hijri + Gregorian with weekday), captioned image, body" },
+    { "page_type": "Announcements listing", "family": "media", "example_url": "https://www.jeddah.gov.sa/MediaCenter/Announcements/index.php", "notes": "Rows: title + Hijri date + arrow link; covers auctions, tenders pre-planning, grant land lottery, profession-guild elections, abandoned vehicles" },
+    { "page_type": "Announcement detail (auction)", "family": "investment", "example_url": "https://www.jeddah.gov.sa/MediaCenter/Announcements/Announcements.php?id=454", "notes": "Publish date, body, deadline for bids, submission location (map link), note on 5% bank guarantee, envelope-opening date" },
+    { "page_type": "Events landing + calendar", "family": "media", "example_url": "https://www.jeddah.gov.sa/MediaCenter/Events/index.php", "notes": "Hero + cards to تقويم الفعاليات (Calendar) and صور من الفعاليات (Gallery — قريباً)" },
+    { "page_type": "Magazine (مجلة جدة)", "family": "media", "example_url": "https://www.jeddah.gov.sa/MediaCenter/JeddahMagazine/index.php", "notes": "From nav; not fetched" },
+    { "page_type": "E-participation hub", "family": "participation", "example_url": "https://www.jeddah.gov.sa/Eparticipation/index.php", "notes": "Intro + 8 topic cards" },
+    { "page_type": "Voice of beneficiary (صوت المستفيد)", "family": "participation", "example_url": "https://www.jeddah.gov.sa/Eparticipation/CustomerVoice/index.php", "notes": "Quarterly table by channel (بلاغات 940، الشكاوى عبر نموذج الاتصال، الاتصال المباشر), previous-year PDF reports, links to channels" },
+    { "page_type": "Portal performance statistics", "family": "open-data", "example_url": "https://www.jeddah.gov.sa/Eparticipation/PortalPerformance/index.php", "notes": "KPI tiles (users, visits, page views, bounce rate), most visited pages, users by city, charts for sessions/devices/OS" },
+    { "page_type": "E-consultation", "family": "participation", "example_url": "https://www.jeddah.gov.sa/Eparticipation/EConsulting/index.php", "notes": "Hand-off cards to استطلاع (istitlaa.ncc.gov.sa) and منصة تفاعل" },
+    { "page_type": "Contact hub", "family": "contact", "example_url": "https://www.jeddah.gov.sa/ContactUs/index.php", "notes": "5 channel cards each with description, وقت الاستجابة, توفر الخدمة, المزيد" },
+    { "page_type": "Contact info", "family": "contact", "example_url": "https://www.jeddah.gov.sa/ContactUs/ContactInfo/index.php", "notes": "Location (map), national address, phone, email" },
+    { "page_type": "940 reports & complaints", "family": "contact", "example_url": "https://www.jeddah.gov.sa/940Service/index.php", "notes": "Cards: call 940, Balady web, iOS app, Android app" },
+    { "page_type": "FAQ", "family": "utility", "example_url": "https://www.jeddah.gov.sa/FAQ/index.php", "notes": "Horizontal tabs by topic, accordion per tab (~53 Q&As)" },
+    { "page_type": "Related sites", "family": "utility", "example_url": "https://www.jeddah.gov.sa/RelatedLinks/index.php", "notes": "Logo cards for ministry, emirate, DGA, Balady, Vision 2030, SBC, my.gov.sa, business.sa" },
+    { "page_type": "Sitemap", "family": "utility", "example_url": "https://www.jeddah.gov.sa/SiteMap/index.php", "notes": "Nested bullet tree" },
+    { "page_type": "Search results", "family": "utility", "example_url": "https://www.jeddah.gov.sa/search/index.php", "notes": "Search box; results AJAX-loaded" },
+    { "page_type": "Volunteering sub-portal (أصدقاء أمانة جدة)", "family": "participation", "example_url": "https://www.jeddah.gov.sa/JeddahVolunteers/index.php", "notes": "Own hero, KPIs (متطوع، ساعة، فرصة تطوعية، شريك، برامج), opportunities, programs, volunteer heroes, partners, gallery, user profile" },
+    { "page_type": "Innovation sub-portal (الإبداع والابتكار)", "family": "participation", "example_url": "https://www.jeddah.gov.sa/CreativityCenter/index.php", "notes": "Persona entry cards (أنا مبدع / أنا مبتكر / أنا شريك) with idea submission forms, vision/mission/goals, events & exhibitions, own contact page" }
+  ],
+  "page_analyses": [
+    {
+      "page_type": "Homepage",
+      "url": "https://www.jeddah.gov.sa/index.php",
+      "purpose": "Entry point combining campaign promotion, news, flagship projects, audience-based service routing and quick transactional links",
+      "primary_user_need": "Reach a transactional e-service (inquiry, appointment, submit transaction) fast",
+      "sections": ["Digital Stamp — bar", "Header — mega menu + login + search", "Hero — 10-slide image slider with CTA", "آخر الأخبار — 4 news cards + عرض الكل", "أبرز مشاريع أمانة جدة — 3 image cards on brand bg", "الخدمات الإلكترونية — 3 audience cards", "أرقام و انجازات — 3 stats", "روابط تهمك — 5 quick-link tiles", "تاريخ آخر تعديل — stamp", "Footer — 4 columns + legal"],
+      "fields": ["news: title, excerpt, Hijri date", "stat: value, label", "slide: title, text, CTA"],
+      "ctas": ["تسجيل الدخول", "احجز موعدك", "قدم معاملتك", "شارك معنا", "عرض الكل"],
+      "related_content": ["Balady / Madinati / Furas platforms"]
+    },
+    {
+      "page_type": "E-services catalogue",
+      "url": "https://services.jeddah.gov.sa/Pages/ServicesList.aspx",
+      "purpose": "Browse and filter all municipal e-services",
+      "primary_user_need": "Find the right service for my audience/need",
+      "sections": ["Breadcrumb + h1 — page header", "Toolbar — search input, بحث, تصفية dropdown (الفئة الرئيسية/الفئة الفرعية, تطبيق الخيارات, إزالة التصفية), ترتيب حسب الأحدث, خدمات استباقية checkbox", "نتيجة البحث — result count + service cards", "Pagination — numbered", "مكتبة البيانات المفتوحة — promo banner with 2 CTAs", "اللوائح والرسوم البلدية — 3 resource cards", "Comments + page rating + footer"],
+      "fields": ["service title", "short description", "sub-category tag", "خدمة استباقية badge", "التفاصيل link"],
+      "filters_search": ["keyword search", "الفئة الرئيسية: الأفراد/الأعمال/الحكومة", "الفئة الفرعية (8 values)", "sort by newest", "proactive services only"],
+      "ctas": ["التفاصيل", "نموذج طلب البيانات", "سياسة الاستخدام"],
+      "related_content": ["اللوائح والاشتراطات (MoMAH)", "دليل الرسوم البلدية (PDF)", "لائحة الغرامات البلدية"]
+    },
+    {
+      "page_type": "Service detail",
+      "url": "https://services.jeddah.gov.sa/Pages/ServiceInfo.aspx?id=346",
+      "purpose": "Explain a single e-service and launch it",
+      "primary_user_need": "Know requirements/steps and start the service",
+      "sections": ["Breadcrumb + h1 — header", "Title + بدء الخدمة button", "Tags — audience / classification / sub-category chips", "Description paragraph + اتفاقية مستوى الخدمة link", "Tabs — الخطوات / شروط الاستخدام / المستندات المطلوبة (bulleted lists)", "Metadata panel — الفئة المستهدفة, تصنيف الخدمة, مستوى نضج الخدمة, مدة الخدمة, قنوات الخدمة, تكلفة الخدمة (with info modals)", "Support — الأسئلة الشائعة, الهاتف (آمر 199099), البريد الالكتروني, تحميل دليل المستخدم", "خدمات ذات صلة — 4 service cards + عرض الكل", "Comments + rating"],
+      "fields": ["الفئة المستهدفة", "تصنيف الخدمة", "مستوى نضج الخدمة", "مدة الخدمة", "قنوات الخدمة", "تكلفة الخدمة", "الخطوات", "شروط الاستخدام", "المستندات المطلوبة"],
+      "ctas": ["بدء الخدمة", "اتفاقية مستوى الخدمة", "تحميل دليل المستخدم"],
+      "related_content": ["خدمات ذات صلة (same sub-category)"],
+      "downloads_media": ["دليل المستخدم PDF"]
+    },
+    {
+      "page_type": "Approved engineering offices directory",
+      "url": "https://www.jeddah.gov.sa/Business/EngOffices/view/index.php",
+      "purpose": "Let owners find a licensed engineering consultant for permits",
+      "primary_user_need": "Find an approved office by specialty",
+      "sections": ["Page header — breadcrumb + h1", "Share bar", "Important notice — complaint route to engineering offices relations dept", "Filters — activity type select (auto-submit) + name search", "Office cards — name, address (map), phones, email, نشاط المكتب modal"],
+      "fields": ["اسم المكتب", "العنوان (map link)", "الهاتف", "البريد الإلكتروني", "نشاط المكتب (list of disciplines)"],
+      "filters_search": ["نوع النشاط (10 engineering disciplines)", "البحث باسم المكتب"],
+      "ctas": ["نشاط المكتب"]
+    },
+    {
+      "page_type": "Building regulations document page",
+      "url": "https://www.jeddah.gov.sa/Business/LocalPlanning/Document/index.php",
+      "purpose": "Publish the approved local-plan building regulations",
+      "primary_user_need": "Download the official regulation",
+      "sections": ["Page header", "Share bar", "Intro paragraphs + disclaimer", "Document cards — الوثيقة / اللائحة التنفيذية (title, description, download)"],
+      "downloads_media": ["Document_LocalPlan_1447.pdf", "ExecutiveRegulations-1447-2025.pdf"]
+    },
+    {
+      "page_type": "News detail",
+      "url": "https://www.jeddah.gov.sa/MediaCenter/News/News.php?id=8670",
+      "purpose": "Full news article",
+      "sections": ["Page header — breadcrumb + h1", "Share bar", "Title h2", "Date — weekday + Hijri + Gregorian", "Captioned image", "Body paragraphs", "Comments + rating"],
+      "fields": ["title", "date (Hijri + Gregorian)", "image caption", "body"],
+      "ctas": ["مشاركة الصفحة (X, واتساب, فيس بوك, LinkedIn, نسخ الرابط)"]
+    },
+    {
+      "page_type": "Announcement detail (auction)",
+      "url": "https://www.jeddah.gov.sa/MediaCenter/Announcements/Announcements.php?id=454",
+      "purpose": "Public notice of sealed-bid auction",
+      "primary_user_need": "Know deadlines, location and conditions to bid",
+      "sections": ["Page header", "Share bar", "Title", "تاريخ نشر الإعلان", "Body", "Key facts — آخر موعد لتقديم العطاءات، موقع تقديم العروض (map), ملاحظة (5% bank guarantee), موعد فتح المظاريف, الموقع", "Contact department link"],
+      "fields": ["تاريخ نشر الإعلان", "آخر موعد لتقديم العطاءات", "موقع تقديم العروض", "موعد فتح مظاريف المزايدة", "الضمان البنكي"]
+    },
+    {
+      "page_type": "Contact hub",
+      "url": "https://www.jeddah.gov.sa/ContactUs/index.php",
+      "purpose": "Route to the right communication channel",
+      "sections": ["Page header", "Channel cards ×5 — معلومات التواصل, اتصل بنا, حجز موعد, البلاغات والشكاوى, الأسئلة الشائعة"],
+      "fields": ["وصف القناة", "وقت الاستجابة", "توفر الخدمة"],
+      "ctas": ["المزيد"]
+    },
+    {
+      "page_type": "Voice of beneficiary report",
+      "url": "https://www.jeddah.gov.sa/Eparticipation/CustomerVoice/index.php",
+      "purpose": "Transparency on complaints volume per channel",
+      "sections": ["Intro", "تقرير السنة الحالية — quarterly table", "تقارير السنوات السابقة — PDF cards", "كما يمكننا سماع صوتكم من خلال — channel cards"],
+      "fields": ["القناة", "الربع الأول..الرابع", "عدد بلاغات 940", "عدد الشكاوى من خلال نموذج الاتصال", "الشكاوى من خلال الاتصال المباشر"],
+      "downloads_media": ["تقرير صوت المستفيد لعام 2025 PDF"]
+    },
+    {
+      "page_type": "Open data library",
+      "url": "https://services.jeddah.gov.sa/OpenData/Default.aspx",
+      "purpose": "Publish municipal datasets",
+      "sections": ["Page header", "Intro", "Tabs — مكتبة البيانات المفتوحة / بيانات الوقت الفعلي / سياسة الاستخدام / طلب بيانات مفتوحة / الاستفادة من البيانات المفتوحة", "Search + filter + sort toolbar", "Dataset cards"],
+      "fields": ["dataset title (with quarter/year)", "date", "category (department)", "formats XLSX/CSV"],
+      "filters_search": ["keyword", "الفئة الرئيسية", "الفئة الفرعية", "ترتيب حسب"]
+    }
+  ],
+  "journeys": [
+    { "name": "Inquire about a violation / payment claim", "steps": ["Homepage → روابط تهمك: الاستعلام عن المخالفات", "ServiceInfo page (steps, requirements, cost مجانية)", "بدء الخدمة → customer portal login", "View result; optionally الاعتراض على المخالفات service"] },
+    { "name": "Book an appointment before visiting", "steps": ["Homepage slider 'تأكد من حجز موعدك' or روابط تهمك: خدمة المواعيد", "services.jeddah.gov.sa/Customers", "Login (Portal_Selection)", "Choose date/time"] },
+    { "name": "Building permit preparation (owner)", "steps": ["الأعمال والمشاريع → التخطيط والبناء → أنظمة وضوابط البناء (download PDF)", "Check guides (المباني العالية، جدة التاريخية، العمارة السعودية)", "المكاتب الهندسية المعتمدة → filter by discipline → contact office", "Office applies via Balady / خدمات المكاتب الهندسية"] },
+    { "name": "Report a municipal issue", "steps": ["Footer → البلاغات والشكاوى (940Service)", "Choose channel: call 940, Balady web, Balady app (iOS/Android)", "Hand-off to balady.gov.sa"] },
+    { "name": "Browse services by audience", "steps": ["Homepage → الخدمات الإلكترونية → الأعمال", "ServicesList filtered Cat=2 with sub-category filter / proactive toggle", "Service detail → بدء الخدمة"] },
+    { "name": "Bid on a municipal auction / surplus goods", "steps": ["Homepage slider or المركز الإعلامي → إعلانات", "Announcement detail (deadline, location, guarantee)", "Submit sealed envelope at HQ; or المنقولات list for government entities"] },
+    { "name": "Volunteer", "steps": ["أمانة جدة → الخدمة المجتمعية → أصدقاء أمانة جدة", "الفرص التطوعية → opportunity detail", "Register/login; attendance QR and certificate services"] },
+    { "name": "Give feedback", "steps": ["Footer → المشاركة الإلكترونية", "Choose topic (استشارات، اقتراحات، صوت المستفيد)", "Hand-off to istitlaa / تفاعل or contact form; or per-page 'هل كانت هذه الصفحة مفيدة؟'"] }
+  ],
+  "patterns": {
+    "sector_specific": [
+      "Audience-first e-services split (الأفراد / الأعمال / الحكومة) with municipal sub-categories: الرخص الانشائية، الرخص التجارية، تطوير المناطق العشوائية، إدارة المدينة، الفرص الاستثمارية، الخدمات الاستعلامية",
+      "Transactional quick links as a homepage band: استعلام عن معاملة، مطالبة سداد، المخالفات، المواعيد، بوابة العملاء",
+      "Heavy hand-off to national municipal platforms: بلدي (permits, 940 reports), فرص (investment), مدينتي (city contractors)",
+      "940 unified reporting number page with Balady app store links",
+      "Urban planning resource hub: building regulations document + executive regulations, high-rise, historic district, bridges/tunnels, Saudi Building Code, Saudi Architecture guides",
+      "Approved engineering offices directory filtered by discipline + engineering office circulars (تعاميم) as PDF list",
+      "Public notices: sealed-bid auctions, surplus movables (المنقولات) with status/expiry, grant-land lottery (منح المليساء), profession-guild elections, abandoned-vehicle notices",
+      "Service card metadata per DGA: الفئة المستهدفة، تصنيف الخدمة، مستوى نضج الخدمة، مدة الخدمة، قنوات الخدمة، تكلفة الخدمة + SLA link + خدمة استباقية flag",
+      "Municipal fees guide + fines regulation (دليل الرسوم البلدية، لائحة الغرامات البلدية) linked from services catalogue",
+      "Homepage KPIs are municipal: number of construction permits, completed customer reports, number of e-services",
+      "Leadership structure with deputies for rainwater drainage, reconstruction (التعمير), sub-municipalities, governorate municipalities, grant lands, coastal protection",
+      "Flagship urban projects showcase (waterfronts, parks) on homepage; city identity pages (معالم، تاريخ، الهوية المسائية)",
+      "Voice-of-beneficiary quarterly complaints table by channel (940, contact form, direct call)"
+    ],
+    "shared_archetypes": [
+      "Section landing (link list / cards)",
+      "Standard content detail with share bar",
+      "Leader profile",
+      "Org structure (role cards)",
+      "News listing + archive filter + detail",
+      "Announcement listing + detail",
+      "Filtered listing (services catalogue, open data)",
+      "Service detail (DGA service card with tabs + metadata sidebar)",
+      "Directory with filter + modal detail (engineering offices)",
+      "Document / regulation download page",
+      "Contact hub with channel cards (response time + availability)",
+      "FAQ with topic tabs + accordion",
+      "Statistics dashboard (portal performance)",
+      "E-participation hub",
+      "Related links (logo cards)",
+      "Sitemap",
+      "Global per-page feedback (rating + comment) and last-modified stamp"
+    ],
+    "outliers": [
+      "Full sub-portals embedded in the site (أصدقاء أمانة جدة volunteering, بوابة الإبداع والابتكار) with their own heroes, KPIs, galleries and forms — city-specific, not a default",
+      "مجلة جدة (city magazine) and الهوية المسائية لمدينة جدة (evening identity) pages",
+      "Mega-menu groups with a single child (مركز المعرفة → البيانات المفتوحة only; الخدمة المجتمعية → أصدقاء أمانة جدة only)",
+      "Historical list of all past mayors on the About page",
+      "Services catalogue section contains leftover placeholder copy ('هنا يمكنك إضافة وصف مختصر...') — template text not replaced",
+      "Split platform (PHP portal + ASP.NET services subdomain) with postback pagination",
+      "No dedicated projects listing/detail, investment page, or sub-municipalities directory despite being a large Amanah"
+    ],
+    "external_platforms": [
+      "بلدي — balady.gov.sa (reports/complaints SSO, permits)",
+      "فرص — furas.momah.gov.sa (investment opportunities)",
+      "مدينتي — madinati.jeddah.gov.sa",
+      "وزارة البلديات والإسكان — momah.gov.sa (regulations)",
+      "استطلاع — istitlaa.ncc.gov.sa (e-consultation)",
+      "منصة تفاعل — eparticipation.my.gov.sa",
+      "publicsurvey.momah.gov.sa (visual pollution survey)",
+      "المركز السعودي للأعمال — business.sa (e-delegation)",
+      "توكلنا (Tawakkalna services)",
+      "services.jeddah.gov.sa customer portal (Portal_Selection, Customers, jeddahdev, waterWithdrawal)",
+      "raqmi.dga.gov.sa (Digital Stamp certificate)",
+      "Balady apps on Apple App Store / Google Play"
+    ]
+  }
+}

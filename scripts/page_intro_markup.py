@@ -1,5 +1,6 @@
 """Compose the shared Page Intro with the existing Breadcrumb component."""
 import html
+import re
 try:
     from scripts.breadcrumb_markup import render_breadcrumb
 except ImportError:
@@ -13,6 +14,25 @@ PAGE_INTRO_SUFFIXES = {
     'featured': ' page-intro--featured',
     'decorative': ' page-intro--decorative',
 }
+
+
+ROUTE = re.compile(r'[a-z][a-z0-9-]*\.html')
+
+
+def detail_breadcrumb_items(page, title, default_parent):
+    """Home → parent listing → current record; products may override the parent via page['breadcrumb_parent']."""
+    parent = page.get('breadcrumb_parent', default_parent)
+    if (
+        not isinstance(parent, dict) or set(parent) != {'label', 'href'}
+        or not isinstance(parent['label'], str) or not parent['label'].strip()
+        or not isinstance(parent['href'], str) or not ROUTE.fullmatch(parent['href'])
+    ):
+        raise ValueError('Breadcrumb parent requires a label and a safe flat HTML route')
+    return [
+        {'label': 'الرئيسية', 'href': 'index.html'},
+        {'label': parent['label'], 'href': parent['href']},
+        {'label': title, 'current': True},
+    ]
 
 
 def validate_page_intro(page):

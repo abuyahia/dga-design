@@ -1,0 +1,68 @@
+/* =============================================================
+   Table  ·  Figma: Platforms Code Components Library, node 5698-36892
+   Default variant (RTL-aware via logical properties). Native table
+   semantics; the wrapper scrolls horizontally instead of the page.
+   Compact / Alternating rows / Contained: pending full Figma export.
+   ============================================================= */
+
+.table-wrapper {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.table-wrapper:focus-visible {
+  outline: var(--space-2) solid var(--black);
+  outline-offset: var(--space-2);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  color: var(--table-cell-text);
+}
+
+.table__caption {
+  padding-block-end: var(--space-12);
+  text-align: start;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--fs-text-md);
+  line-height: var(--lh-text-md);
+  color: var(--color-text);
+}
+
+.table__head {
+  background: var(--table-header-bg);
+}
+
+.table__header-cell,
+.table__cell {
+  padding: var(--table-cell-padding-block) var(--table-cell-padding-inline);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table__header-cell {
+  block-size: var(--table-header-height);
+  border-block-end: var(--table-divider-width) solid var(--table-divider);
+  font-size: var(--table-header-font-size);
+  line-height: var(--table-header-line-height);
+  font-weight: var(--font-weight-body);
+  color: var(--table-header-text);
+  white-space: nowrap;
+}
+
+.table__header-cell:not(:last-child) {
+  border-inline-end: var(--table-divider-width) solid var(--table-divider);
+}
+
+.table__cell {
+  block-size: var(--table-row-height);
+  border-block-end: var(--table-divider-width) solid var(--table-divider);
+  font-size: var(--table-cell-font-size);
+  line-height: var(--table-cell-line-height);
+}
+
+/* Row header cells (th scope="row") keep body typography. */
+.table__cell--row-header {
+  font-weight: var(--font-weight-body);
+}

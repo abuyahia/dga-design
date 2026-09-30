@@ -1,0 +1,905 @@
+{
+  "site": {
+    "key": "westminster",
+    "name": "Westminster City Council",
+    "url": "https://www.westminster.gov.uk/",
+    "organization_type": "London borough / city council (international benchmark; equivalent in scope to a city amana: waste, streets, parking, planning, licensing, housing, local tax)",
+    "platform_notes": "LocalGov Drupal (classes localgov-top-tasks, lgd-guides, localgov_base). English only, 'Translate' widget in header. Google CSE search. Heavy handoff to external platforms: MyWestminster (reporting/tracking), Idox Public Access (planning + licensing registers), Commonplace (consultations), Jaggaer (e-sourcing), Power BI (dashboards), ModernGov (councillors/meetings).",
+    "fetched_at": "2026-09-30"
+  },
+  "evidence": {
+    "method": "curl",
+    "pages_visited": [
+      {
+        "url": "https://www.westminster.gov.uk/",
+        "page_type": "homepage"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/sitemap.xml",
+        "page_type": "sitemap index (Drupal simple_sitemap, 3686 URLs)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/all-services",
+        "page_type": "service catalogue A-Z by category"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/residents",
+        "page_type": "audience landing"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/report-it",
+        "page_type": "report-it hub"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/council-tax",
+        "page_type": "service landing (top task)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/parking/pay-parking-ticket",
+        "page_type": "service task page (pay)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/portals",
+        "page_type": "account portals"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/housing-renewal",
+        "page_type": "projects listing (regeneration)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/housing-renewal/lanark-road",
+        "page_type": "project detail (completed)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/north-paddington-programme",
+        "page_type": "area-based programme hub"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/north-paddington-programme/projects/maida-hill-market-improvement-works",
+        "page_type": "project detail (public realm, timeline)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/place-shaping",
+        "page_type": "programmes listing"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/housing/major-works",
+        "page_type": "major works search by neighbourhood"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/housing/major-works/south/millbank-estate",
+        "page_type": "neighbourhood project list by year"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/millbank-estate-major-works-project-s159",
+        "page_type": "project detail with status stepper"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/millbank-estate-major-works-project-s159/details",
+        "page_type": "project sub-page: details"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/millbank-estate-major-works-project-s159/project-update",
+        "page_type": "project sub-page: update"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/millbank-estate-major-works-project-s159/documents",
+        "page_type": "project sub-page: documents by stage"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/democracy/ward-profiles",
+        "page_type": "ward profiles guide"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/democracy/ward-profiles/2026-ward-profiles",
+        "page_type": "ward profile PDFs"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/neighbourhood-areas-forums-and-plans",
+        "page_type": "neighbourhood plans directory"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/planning-building-control-and-environmental-regulations/planning-policy/neighbourhood-areas-forums-and-plans/neighbourhood-areas",
+        "page_type": "neighbourhood areas guide"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/democracy/apply-ward-budget-funding",
+        "page_type": "ward budget funding"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/licensing/view-licence-applications-and-temporary-event-notices",
+        "page_type": "licensing register gateway"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/planning-building-control-and-environmental-regulations/planning-applications/search-and-comment-planning-applications-and-register-email-notifications",
+        "page_type": "planning register gateway (guide)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/roads-and-travel/roads-and-highways/temporary-structure-crane-and-road-closure-licences/apply-temporary-structure-road-closure-or-crane-licence/cranes-and-temporary-traffic-orders-tto",
+        "page_type": "licence/TTO service page with fee table"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/procurement",
+        "page_type": "procurement hub"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/procurement/procurement-pipeline-and-annual-summary",
+        "page_type": "procurement pipeline (Power BI)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/budget-choices",
+        "page_type": "open consultation landing"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/connaught-village-green-public-space-consultation",
+        "page_type": "closed consultation with outcome"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/roads-and-travel/walking-and-cycling/cycling-consultations",
+        "page_type": "consultation updates / results"
+      },
+      {
+        "url": "https://westminster.commonplace.is/",
+        "page_type": "consultation hub (Commonplace, external)"
+      },
+      {
+        "url": "https://westminster.commonplace.is/en-GB/proposals/you-said-we-did-updates",
+        "page_type": "you said, we did"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/transparency-hub",
+        "page_type": "transparency hub"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/transparency-hub/how-were-performing",
+        "page_type": "performance dashboard (Power BI)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/transparency/how-were-performing/performance-reports",
+        "page_type": "quarterly performance reports"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/housing/our-performance",
+        "page_type": "service performance (housing)"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/transparency-hub/data-and-insight-about-westminster/facts-and-figures-about-westminster",
+        "page_type": "facts and figures"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/transparency-hub/data-and-insight-about-westminster/state-city",
+        "page_type": "state of the city evidence"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/transparency-hub/our-spending-and-finances/spending-procurement-and-data-transparency",
+        "page_type": "spending transparency guide"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/planning-building-control-and-environmental-regulations-menu/digital-planning-data",
+        "page_type": "open planning datasets"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/news",
+        "page_type": "news listing"
+      },
+      {
+        "url": "https://www.westminster.gov.uk/about-council/contact-us",
+        "page_type": "contact"
+      }
+    ],
+    "limits": [
+      "curl only (Chrome reserved for another agent); no screenshots, so visual layout inferred from markup classes.",
+      "westminster.moderngov.co.uk (councillors / find my councillor) returned 403 to curl.",
+      "idoxpa.westminster.gov.uk (planning and licensing registers, weekly list, advanced search, map view) connection failed from curl; register fields described from the council's gateway page text, not observed on the register itself.",
+      "Commonplace hub is a Next.js app; content read from embedded __NEXT_DATA__ JSON (project names, stages, categories), not the rendered layout.",
+      "Power BI dashboards (performance KPIs, procurement pipeline) are iframes; KPI names/values inside them not observable.",
+      "Sitemap page URLs listed but only ~45 pages fetched; news detail and event detail not analysed."
+    ]
+  },
+  "information_architecture": {
+    "top_bar": [
+      "Translate",
+      "Residents",
+      "Businesses",
+      "MyWestminster accounts"
+    ],
+    "main_navigation": [
+      {
+        "label": "Residents",
+        "url": "/residents"
+      },
+      {
+        "label": "Businesses",
+        "url": "/businesses"
+      },
+      {
+        "label": "MyWestminster accounts",
+        "url": "/portals"
+      }
+    ],
+    "footer": {
+      "columns": [
+        {
+          "title": "(utility links)",
+          "links": [
+            "All council services",
+            "Events",
+            "News",
+            "Newsletters",
+            "Jobs"
+          ]
+        },
+        {
+          "title": "(legal)",
+          "links": [
+            "Accessibility",
+            "Cookies",
+            "Data protection",
+            "Freedom of information",
+            "Pay gap report",
+            "Modern slavery",
+            "Terms and conditions",
+            "Contact us"
+          ]
+        }
+      ],
+      "other": [
+        "Social: Facebook, Instagram, Twitter, LinkedIn, NextDoor, TikTok, YouTube",
+        "Page feedback link on every page: 'Is there anything wrong with this page?' + GovMetric survey",
+        "'Published' and 'Last updated' dates on every content page"
+      ]
+    },
+    "taxonomies": {
+      "service_categories (all-services, 27 groups)": [
+        "About the council",
+        "Activities for residents",
+        "Benefits",
+        "Birth and death certificates, marriages and citizenship",
+        "Businesses",
+        "Children and education",
+        "Council Tax",
+        "Health and social care",
+        "Housing",
+        "Jobs and volunteering",
+        "Leisure, libraries, and the community",
+        "Licensing",
+        "Parking",
+        "Planning, building and environmental regulations",
+        "Recycling and rubbish",
+        "Roads and travel",
+        "..."
+      ],
+      "report_it_categories": [
+        "Waste and street cleaning",
+        "Noise",
+        "Roads and streets",
+        "Vehicles, bikes and e-scooters",
+        "Animals",
+        "Housing",
+        "Air and light pollution",
+        "Planning breach",
+        "Businesses and street entertainment",
+        "Trees and public spaces",
+        "Property flooding"
+      ],
+      "project_status_stages (major works)": [
+        "1 Initial planning",
+        "2 Project design and approval",
+        "3 Onsite",
+        "4 Completion (defects period)"
+      ],
+      "major_works_areas": [
+        "Central",
+        "South",
+        "North",
+        "West (each with neighbourhoods/estates)"
+      ],
+      "consultation_hub_topics": [
+        "Policing and Public Safety",
+        "Transport & Streets",
+        "Business & Local Economy",
+        "Social Care & Health"
+      ],
+      "consultation_stage": [
+        "active",
+        "completed"
+      ],
+      "wards (18)": [
+        "Abbey Road",
+        "Bayswater",
+        "Church Street",
+        "Harrow Road",
+        "Hyde Park",
+        "Knightsbridge and Belgravia",
+        "Lancaster Gate",
+        "Little Venice",
+        "Maida Vale",
+        "Marylebone",
+        "Pimlico North",
+        "Pimlico South",
+        "Queen's Park",
+        "Regent's Park",
+        "St James's",
+        "Vincent Square",
+        "West End",
+        "Westbourne"
+      ]
+    }
+  },
+  "homepage": {
+    "sections": [
+      {
+        "order": 1,
+        "name": "Hero with search",
+        "purpose": "Welcome + site search as primary entry",
+        "presentation": "image hero, H1 'Westminster City Council', keyword search field",
+        "ctas": [
+          "Search"
+        ]
+      },
+      {
+        "order": 2,
+        "name": "Campaign promo",
+        "purpose": "Time-bound civic call to action (budget consultation)",
+        "presentation": "single promo line inside hero",
+        "ctas": [
+          "Tell us your budget priorities — Take the survey"
+        ]
+      },
+      {
+        "order": 3,
+        "name": "Top tasks bar",
+        "purpose": "Highest-volume tasks one click away",
+        "presentation": "horizontal nav of 8 links (localgov-top-tasks)",
+        "items_count": "8",
+        "ctas": [
+          "Report it",
+          "Council Tax",
+          "Parking",
+          "Planning and building control",
+          "Recycling and rubbish",
+          "Councillors and meetings",
+          "Licensing",
+          "Housing"
+        ]
+      },
+      {
+        "order": 4,
+        "name": "Latest from the council (campaigns)",
+        "purpose": "Featured campaigns/news",
+        "presentation": "3 cards with image + date",
+        "items_count": "3"
+      },
+      {
+        "order": 5,
+        "name": "Council services — How can we help you?",
+        "purpose": "Service catalogue preview",
+        "presentation": "grid of 15 category tiles, each: category heading link + 3 top task links; 'Show more services' / 'All services'",
+        "items_count": "15 categories x 3 links",
+        "ctas": [
+          "All services"
+        ]
+      },
+      {
+        "order": 6,
+        "name": "News",
+        "purpose": "Latest news",
+        "presentation": "3 cards with image + date",
+        "items_count": "3",
+        "ctas": [
+          "More news"
+        ]
+      },
+      {
+        "order": 7,
+        "name": "Events",
+        "purpose": "What's on",
+        "presentation": "3 cards with image + date",
+        "items_count": "3",
+        "ctas": [
+          "More events"
+        ]
+      },
+      {
+        "order": 8,
+        "name": "Page feedback",
+        "purpose": "Content quality loop",
+        "presentation": "inline link",
+        "ctas": [
+          "Is there anything wrong with this page?"
+        ]
+      }
+    ],
+    "priority_actions": [
+      "Report it",
+      "Pay Council Tax",
+      "Pay a parking ticket",
+      "Search and comment on planning applications",
+      "Rubbish and recycling collections"
+    ],
+    "audience_segmentation": [
+      "Residents",
+      "Businesses"
+    ]
+  },
+  "page_inventory": [
+    {
+      "page_type": "Service catalogue (all services)",
+      "family": "services",
+      "example_url": "https://www.westminster.gov.uk/all-services",
+      "notes": "27 category groups, each a heading + full list of task links"
+    },
+    {
+      "page_type": "Service category landing",
+      "family": "services",
+      "example_url": "https://www.westminster.gov.uk/council-tax",
+      "notes": "Primary action buttons in 'Section Navigation' + card grid of sub-topics with one-line descriptions"
+    },
+    {
+      "page_type": "Service task page",
+      "family": "services",
+      "example_url": "https://www.westminster.gov.uk/parking/pay-parking-ticket",
+      "notes": "Action button first, page contents, what you need, when you cannot, other ways"
+    },
+    {
+      "page_type": "Multi-page guide",
+      "family": "services",
+      "example_url": "https://www.westminster.gov.uk/planning-building-control-and-environmental-regulations/planning-applications/search-and-comment-planning-applications-and-register-email-notifications",
+      "notes": "LocalGov guide with previous/next pager"
+    },
+    {
+      "page_type": "Report it hub",
+      "family": "e-services",
+      "example_url": "https://www.westminster.gov.uk/report-it",
+      "notes": "11 categories, ~45 report types, each deep-linked to a typed form on MyWestminster"
+    },
+    {
+      "page_type": "Account portals",
+      "family": "e-services",
+      "example_url": "https://www.westminster.gov.uk/portals"
+    },
+    {
+      "page_type": "Projects listing (current/completed)",
+      "family": "projects",
+      "example_url": "https://www.westminster.gov.uk/housing-renewal"
+    },
+    {
+      "page_type": "Project detail (tabbed sub-pages with status stepper)",
+      "family": "projects",
+      "example_url": "https://www.westminster.gov.uk/millbank-estate-major-works-project-s159"
+    },
+    {
+      "page_type": "Project detail (single page with milestones)",
+      "family": "projects",
+      "example_url": "https://www.westminster.gov.uk/north-paddington-programme/projects/maida-hill-market-improvement-works"
+    },
+    {
+      "page_type": "Area programme hub",
+      "family": "projects",
+      "example_url": "https://www.westminster.gov.uk/north-paddington-programme"
+    },
+    {
+      "page_type": "Projects by area and year",
+      "family": "projects",
+      "example_url": "https://www.westminster.gov.uk/housing/major-works/south/millbank-estate"
+    },
+    {
+      "page_type": "Ward profiles",
+      "family": "open-data",
+      "example_url": "https://www.westminster.gov.uk/about-council/democracy/ward-profiles/2026-ward-profiles"
+    },
+    {
+      "page_type": "Neighbourhood plans directory",
+      "family": "urban-planning",
+      "example_url": "https://www.westminster.gov.uk/neighbourhood-areas-forums-and-plans"
+    },
+    {
+      "page_type": "Register gateway (planning/licensing)",
+      "family": "urban-planning",
+      "example_url": "https://www.westminster.gov.uk/licensing/view-licence-applications-and-temporary-event-notices"
+    },
+    {
+      "page_type": "Procurement hub + pipeline",
+      "family": "investment",
+      "example_url": "https://www.westminster.gov.uk/about-council/procurement/procurement-pipeline-and-annual-summary"
+    },
+    {
+      "page_type": "Consultation page (open)",
+      "family": "participation",
+      "example_url": "https://www.westminster.gov.uk/budget-choices"
+    },
+    {
+      "page_type": "Consultation page (closed, outcome)",
+      "family": "participation",
+      "example_url": "https://www.westminster.gov.uk/connaught-village-green-public-space-consultation"
+    },
+    {
+      "page_type": "Transparency hub",
+      "family": "open-data",
+      "example_url": "https://www.westminster.gov.uk/about-council/transparency-hub"
+    },
+    {
+      "page_type": "Performance dashboard",
+      "family": "open-data",
+      "example_url": "https://www.westminster.gov.uk/about-council/transparency-hub/how-were-performing"
+    },
+    {
+      "page_type": "Facts and figures",
+      "family": "open-data",
+      "example_url": "https://www.westminster.gov.uk/about-council/transparency-hub/data-and-insight-about-westminster/facts-and-figures-about-westminster"
+    },
+    {
+      "page_type": "Open datasets page",
+      "family": "open-data",
+      "example_url": "https://www.westminster.gov.uk/planning-building-control-and-environmental-regulations-menu/digital-planning-data"
+    },
+    {
+      "page_type": "News listing",
+      "family": "media",
+      "example_url": "https://www.westminster.gov.uk/news",
+      "notes": "Paged list (21 pages), cards with date, newsletter sign-up block"
+    },
+    {
+      "page_type": "Contact",
+      "family": "contact",
+      "example_url": "https://www.westminster.gov.uk/about-council/contact-us",
+      "notes": "Channels ordered online-first: WhatsApp assistant, phone with hours, write, social, complaints"
+    }
+  ],
+  "page_analyses": [
+    {
+      "page_type": "Project detail (major works)",
+      "url": "https://www.westminster.gov.uk/millbank-estate-major-works-project-s159",
+      "purpose": "Keep affected residents informed of a capital works project across its lifecycle",
+      "primary_user_need": "What stage is it at, when does it start/end, what is being done to my block, where are the letters",
+      "sections": [
+        "Current status — 4-step stepper (Initial planning / Project design and approval / Onsite / Completion) with the active step carrying 'Work starts' and 'Work ends' dates",
+        "Project contents — sub-page nav (Outline, Details, Project update, Documents, Latest pictures)",
+        "Sub-page body",
+        "Pager — previous/next sub-page",
+        "Published / Last updated"
+      ],
+      "fields": [
+        "Project code (e.g. S159)",
+        "Estate / blocks",
+        "Contractor (in outline text)",
+        "Work starts date",
+        "Work ends date",
+        "Status stage",
+        "Work elements per block (element → description of works)",
+        "Update entries",
+        "Documents grouped by stage with date, format, size"
+      ],
+      "downloads_media": [
+        "Stage letters (introduction, start onsite, defects)",
+        "Project execution plan",
+        "Latest pictures gallery"
+      ]
+    },
+    {
+      "page_type": "Project detail (public realm)",
+      "url": "https://www.westminster.gov.uk/north-paddington-programme/projects/maida-hill-market-improvement-works",
+      "purpose": "Explain a place improvement scheme and its phases",
+      "sections": [
+        "H1 + summary",
+        "Page contents (anchor list)",
+        "Intro + parent programme link + aerial image",
+        "Improvement works — feature blocks with images",
+        "Project timeline — year-by-year milestone lists (completed vs future)",
+        "Get involved — drop-in session, register for construction updates",
+        "Funding partners",
+        "Published date"
+      ],
+      "fields": [
+        "Programme (parent)",
+        "Phase/year milestones",
+        "Funding sources",
+        "Contact for updates"
+      ]
+    },
+    {
+      "page_type": "Report it hub",
+      "url": "https://www.westminster.gov.uk/report-it",
+      "purpose": "Route any street/environment issue to a typed report form",
+      "sections": [
+        "H1 + notice (no longer take Fix My Street)",
+        "11 category headings each with bullet list of report types → deep link to form with ?type= parameter"
+      ],
+      "ctas": [
+        "~45 typed report links"
+      ],
+      "related_content": [
+        "MyWestminster account to track reports"
+      ]
+    },
+    {
+      "page_type": "Service task page",
+      "url": "https://www.westminster.gov.uk/parking/pay-parking-ticket",
+      "purpose": "Complete a payment task, handing off to payment platform",
+      "sections": [
+        "H1 + one-line summary",
+        "Primary action button (Pay a parking ticket now) in section nav",
+        "Page contents",
+        "Scam warnings",
+        "What you will need to pay online (list)",
+        "You cannot pay online if (list)",
+        "Other ways to pay — phone / post office / post",
+        "Published date"
+      ],
+      "ctas": [
+        "Pay a parking ticket now",
+        "Pay online now"
+      ]
+    },
+    {
+      "page_type": "Closed consultation with outcome",
+      "url": "https://www.westminster.gov.uk/connaught-village-green-public-space-consultation",
+      "purpose": "Record what was consulted, and what happens next",
+      "sections": [
+        "Status label 'Consultation outcome' above H1",
+        "Action link to consultation on Commonplace",
+        "Page contents",
+        "'This consultation has closed.' notice",
+        "What we consulted on",
+        "Consultation description",
+        "Summary of the proposals",
+        "Latest plan and proposed scheme layout (PDF)",
+        "What happens next",
+        "Proposed timeline",
+        "FAQ link"
+      ],
+      "fields": [
+        "Status (open/closed/outcome)",
+        "Close date",
+        "Proposals",
+        "Plans",
+        "Next steps",
+        "Timeline"
+      ]
+    },
+    {
+      "page_type": "Performance dashboard",
+      "url": "https://www.westminster.gov.uk/about-council/transparency-hub/how-were-performing",
+      "purpose": "Show priority KPIs vs year-end targets",
+      "sections": [
+        "Intro",
+        "Performance indicators we track — embedded Power BI dashboard",
+        "Guide pager → Performance reports (quarterly PDFs) → City Survey"
+      ],
+      "fields": [
+        "KPI",
+        "Target (by March of financial year)",
+        "Latest position"
+      ],
+      "downloads_media": [
+        "Quarterly Audit and Performance Committee reports (PDF)"
+      ]
+    },
+    {
+      "page_type": "Homepage",
+      "url": "https://www.westminster.gov.uk/",
+      "purpose": "Search and top tasks first, then catalogue, then news/events",
+      "sections": [
+        "Hero + search — image",
+        "Campaign promo line",
+        "Top tasks — 8 links",
+        "Campaigns — 3 cards",
+        "Services — 15 category tiles x 3 links",
+        "News — 3 cards",
+        "Events — 3 cards",
+        "Page feedback"
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "name": "Report an issue",
+      "steps": [
+        "Homepage top task 'Report it'",
+        "Choose category (e.g. Roads and streets)",
+        "Choose type (Potholes and road damage)",
+        "Typed form on MyWestminster (?type=road)",
+        "Track status in MyWestminster account"
+      ]
+    },
+    {
+      "name": "Follow a works project affecting my home",
+      "steps": [
+        "Housing > Major works",
+        "Pick area (Central/South/North/West) and neighbourhood",
+        "Filter by year (2025/2026/2027)",
+        "Open project → see stage stepper + start/end dates",
+        "Read updates, download stage letters"
+      ]
+    },
+    {
+      "name": "Comment on a planning application",
+      "steps": [
+        "Top task 'Planning and building control'",
+        "Search and comment on planning applications (guide)",
+        "Choose search type (simple / property / map / advanced / weekly list)",
+        "Handoff to Idox register to view documents and comment; register email alerts"
+      ]
+    },
+    {
+      "name": "Take part in a consultation",
+      "steps": [
+        "Homepage promo or consultations hub",
+        "Council landing page explains context (accordion FAQ)",
+        "Handoff to Commonplace survey",
+        "After close: page relabelled 'Consultation outcome' with what happens next; hub 'You said, we did'"
+      ]
+    }
+  ],
+  "patterns": {
+    "sector_specific": [
+      "Report-it hub with ~45 typed issue types grouped in 11 categories, each deep-linked to a pre-typed form",
+      "Major works project lifecycle: 4 fixed stages + start/end dates + documents grouped by stage",
+      "Area-based programmes (North Paddington: 3 wards) with projects, get involved, newsletters",
+      "Ward profiles: one data PDF per ward (18) + city profile",
+      "Public registers (planning, licensing incl. temporary event notices) with consultation-phase commenting and email alerts",
+      "Procurement pipeline (>=£100k) and statutory pipeline notices (>£2m) with estimated value and timeline",
+      "Digital planning datasets (conservation areas, listed buildings, TPOs, Article 4) as CSV/GeoJSON under open licence",
+      "Top tasks strip of 8 on homepage"
+    ],
+    "shared_archetypes": [
+      "Service catalogue",
+      "Service landing with card grid",
+      "Task page with action button",
+      "Multi-page guide with pager",
+      "Listing + detail (projects, news, events)",
+      "Hub page (transparency, procurement) = card grid of child sections",
+      "Consultation detail",
+      "Dashboard embed page"
+    ],
+    "outliers": [
+      "Power BI iframes as the only KPI presentation (not accessible/indexable)",
+      "Some flagship regeneration projects on separate microsites (churchstreet.org, eburybridge.org, strandaldwych.org)",
+      "Main nav reduced to Residents / Businesses / Accounts — relies on search and homepage tiles"
+    ],
+    "external_platforms": [
+      "MyWestminster (reporting + tracking)",
+      "MyWestminsterHousing",
+      "Idox Public Access (planning + licensing registers)",
+      "Commonplace (consultations, you said we did)",
+      "Jaggaer (e-sourcing / tenders)",
+      "Find a Tender (central digital platform)",
+      "Power BI (dashboards)",
+      "ModernGov (councillors, meetings)",
+      "payments.westminster.gov.uk / pcnpayment (payments)",
+      "Liberator (highways licences)",
+      "WhatsApp assistant (contact)"
+    ]
+  },
+  "benchmark_findings": [
+    {
+      "topic": "projects",
+      "observation": "Two project templates coexist. (a) Housing major works: every project has a fixed 4-stage status stepper (1 التخطيط الأولي Initial planning → 2 التصميم والاعتماد Project design and approval → 3 قيد التنفيذ Onsite → 4 الإنجاز وفترة الضمان Completion/defects) with 'Work starts' / 'Work ends' dates on the active stage, a project code, and tabbed sub-pages (Outline, Details, Project update, Documents, Latest pictures). Documents are grouped by stage with date/format/size. Discovery is by area (Central/South/North/West) → neighbourhood → year filter (2025/2026/2027). (b) Regeneration/public realm: listing split 'Current projects' vs 'Completed projects' as image cards; detail has summary, feature blocks, year-by-year milestone timeline (completed vs future), 'Get involved' (drop-in, register for updates), funding partners, planning-portal link, news strip. Budget is NOT shown per project; contractor appears only in prose; no map on detail pages; flagship schemes live on microsites.",
+      "fields_or_structure": [
+        "code",
+        "title",
+        "area/ward",
+        "status stage (4 fixed)",
+        "start date",
+        "end date",
+        "contractor",
+        "summary",
+        "scope elements",
+        "timeline milestones by year",
+        "updates (dated)",
+        "documents grouped by stage",
+        "gallery",
+        "funding sources",
+        "related consultation / planning application link",
+        "get involved / subscribe",
+        "published / last updated"
+      ],
+      "evidence_url": "https://www.westminster.gov.uk/millbank-estate-major-works-project-s159",
+      "recommendation": "Build one Project Detail on the shared Portfolio contract with a structured header: status stepper with a fixed 4-5 stage vocabulary (دراسة وتخطيط، تصميم وترسية، قيد التنفيذ، مكتمل، (متعثر/موقوف optional)), planned start/end dates, البلدية الفرعية/الحي, المقاول, and القيمة التقديرية (add budget — Westminster's gap). Body sections: نبذة، نطاق الأعمال، الجدول الزمني (milestones)، التحديثات (dated), المستندات grouped by stage, معرض صور, الاستشارة المرتبطة. Listing: filters for status, district, year, and type (طرق، حدائق، تصريف، مبانٍ) with 'current/completed' tabs. Keep single-page (anchors) instead of Westminster's sub-page tabs to reduce navigation.",
+      "strength": "strong"
+    },
+    {
+      "topic": "districts",
+      "observation": "No interactive ward map or per-ward web page. Wards (18) appear as: a guide page linking one PDF 'ward profile' per ward plus a City Profile (demographics, housing stock, service locations, needs); area-based programme hubs covering specific wards (North Paddington: Harrow Road, Queen's Park, Westbourne) with projects, get involved, newsletters; neighbourhood planning directory (card list of 12 neighbourhood plans + areas/forums guides); housing works organised by 4 areas → neighbourhoods; ward budget funding scheme; Commonplace lets users subscribe to updates by ward. Councillor lookup is on ModernGov (blocked).",
+      "fields_or_structure": [
+        "ward name",
+        "profile PDF (size, pages)",
+        "city profile",
+        "area programme hub: intro, get involved, current projects, reports/newsletters, contact",
+        "neighbourhood plan cards (title + one-line)",
+        "ward-level subscription"
+      ],
+      "evidence_url": "https://www.westminster.gov.uk/about-council/democracy/ward-profiles/2026-ward-profiles",
+      "recommendation": "Confirms local finding 5.4: model البلديات الفرعية/الأحياء as data records with an HTML page each (not PDF-only as Westminster does). Per-district page should aggregate: بطاقة تعريف + مؤشرات (population, area), المشاريع الجارية في النطاق, الإعلانات/الاستشارات المفتوحة في النطاق, الخدمات والمراكز, التواصل. Use district as a shared filter facet across projects, notices and consultations — that is the transferable value. Map remains a later enhancement.",
+      "strength": "moderate"
+    },
+    {
+      "topic": "notices",
+      "observation": "Westminster does not publish notices as native website records. Planning applications, licence applications and temporary event notices live in the Idox public register; the site provides gateway/guide pages explaining search modes (reference/postcode/address, property history, map view, advanced by type/status/date received, weekly list of received and decided) and capabilities (view documents incl. decision notice, comment during consultation phase, email alerts for an area). Tenders: procurement hub (cards) → pipeline page with embedded Power BI of opportunities >= £100k, explanation of statutory pipeline notice fields (scope, estimated value, anticipated timeline incl. market engagement, tender publication, contract award), and handoff to Jaggaer and Find a Tender. Traffic orders handled as licence application pages with fee tables.",
+      "fields_or_structure": [
+        "register: reference, address/postcode, application type, status, date received, decision, documents, comment window, email alerts",
+        "weekly list (received / decided)",
+        "pipeline: project scope, estimated value, procurement timeline (engagement / publication / award), additional info",
+        "disclaimer: indicative, subject to change"
+      ],
+      "evidence_url": "https://www.westminster.gov.uk/about-council/procurement/procurement-pipeline-and-annual-summary",
+      "recommendation": "Keep the local model (5.3) of a native إعلانات بلدية record family, but borrow: (1) a shared status + deadline vocabulary (قيد الاستقبال/فترة التعليق مفتوحة، مغلق، تمت الترسية/صدر القرار); (2) a 'weekly list' style view (صدر حديثًا / صدرت قرارات) for high-volume notices; (3) خطة المشتريات المستقبلية as a notice subtype with القيمة التقديرية والجدول الزمني المتوقع; (4) email/area alert CTA; (5) every notice links to the executing platform (فرص/اعتماد/بلدي) as the action. Filters: type, status, district, date. Avoid dashboard iframes as the only listing.",
+      "strength": "moderate"
+    },
+    {
+      "topic": "services",
+      "observation": "Three-level service IA: (1) all-services catalogue of 27 categories each listing all tasks; homepage shows 15 of them as tiles with 3 top links each; (2) category landing (e.g. Council Tax) with primary action buttons first ('Section Navigation': Log in, Pay by Direct Debit) then a card grid of sub-topics with one-line descriptions; (3) task page GOV.UK-style: verb-first title (Pay a parking ticket), action button at top, page contents, 'What you will need', 'You cannot pay online if', 'Other ways to pay' (phone, in person, post), Published date, page feedback. Report it is a dedicated hub: 11 categories → ~45 issue types, each deep-linked into a pre-typed form (?type=road) on MyWestminster where reports are tracked. Most transactions hand off to external platforms (payments, Idox, Liberator, MyWestminster). Multi-page guides with previous/next pager for longer processes.",
+      "fields_or_structure": [
+        "verb-first task title",
+        "one-line summary",
+        "primary action button (external platform)",
+        "page contents",
+        "what you need",
+        "eligibility / when you cannot use online",
+        "other channels",
+        "fees table",
+        "scam/alert notice",
+        "published / last updated",
+        "page feedback"
+      ],
+      "evidence_url": "https://www.westminster.gov.uk/parking/pay-parking-ticket",
+      "recommendation": "Adopt verb-first service titles (ادفع، قدّم، أبلغ، جدّد) and put the handoff button (ابدأ الخدمة على بلدي) above the fold, followed by fixed sections: ما تحتاجه، متى لا يمكنك التقديم إلكترونيًا، قنوات أخرى، الرسوم، المدة. Add a dedicated 'أبلغ عن ملاحظة' hub (categories × issue types, each deep-linking to 940/بلدي with a pre-selected type) — the single strongest pattern here. Homepage catalogue tiles = category + 3 top tasks. Show تاريخ آخر تحديث and 'هل هذه الصفحة مفيدة؟' on every service page.",
+      "strength": "strong"
+    },
+    {
+      "topic": "participation",
+      "observation": "Council page per consultation + external Commonplace hub. Open: landing page explains context, close date/time, 'Complete the survey' CTA, extensive show/hide FAQ, paper copies on request, and states what happens after close. Closed: same page relabelled with a status label 'Consultation outcome' above the H1, 'This consultation has closed.' notice, what we consulted on, proposals, latest plans (PDF), what happens next, proposed timeline, FAQ. Cycling consultations page reports results (≈1,500 responses, >71% residents in support), the decision taken (Cabinet Member agreed), and next steps. Commonplace hub: projects in stages active/completed, topic categories (Policing and Public Safety, Transport & Streets, Business & Local Economy, Social Care & Health), a 'You said, we did' page with per-consultation summaries, sign-up to updates by ward, optional demographics. No open idea-submission channel observed; petitions exist under Democracy.",
+      "fields_or_structure": [
+        "status (open / closed / outcome published)",
+        "topic",
+        "ward/area",
+        "open date / close date",
+        "what we are consulting on",
+        "proposals + plans",
+        "how to take part (online, paper, events)",
+        "what happens next",
+        "timeline",
+        "results summary (responses, % support)",
+        "decision + decision maker",
+        "you said / we did",
+        "subscribe to updates"
+      ],
+      "evidence_url": "https://www.westminster.gov.uk/connaught-village-green-public-space-consultation",
+      "recommendation": "Model استشارة as a record with a 3-state lifecycle (مفتوحة → مغلقة قيد التحليل → نُشرت النتائج) and a visible status label above the title. The outcome state adds: عدد المشاركات، ملخص النتائج، القرار المتخذ، ماذا بعد. Add a 'قلتم… وفعلنا' listing page fed by outcome records. Filters: status, topic, district. Keep idea submission (منصة الأفكار) from local references as a separate CTA — Westminster offers no benchmark for it.",
+      "strength": "strong"
+    },
+    {
+      "topic": "transparency",
+      "observation": "Transparency hub = card grid of 6 sections: Our spending and finances (payments >£500, contracts >£5k, tenders, procurement cards, 5 years, annual accounts), Contracts and suppliers, How we're performing, Data and insight, Freedom of information, Our workforce. Performance: embedded Power BI dashboard of priority KPIs with year-end targets, then quarterly Audit and Performance Committee report PDFs, then City Survey (guide pager). Service-level performance (Housing: annual report, tenant satisfaction measures, complaints report, 'at a glance' themed blocks). Facts and figures: anchor list of 13 themes with plain HTML stat lists + Canva infographic. State of the City: evidence reports list. Open data: digital planning datasets (CSV/GeoJSON, open licence, dated).",
+      "fields_or_structure": [
+        "KPI name",
+        "target + target date",
+        "latest value",
+        "reporting period",
+        "quarterly report PDFs",
+        "themed facts (population, economy, housing, planning, environment, crime...)",
+        "dataset: name, date, format, size, licence"
+      ],
+      "evidence_url": "https://www.westminster.gov.uk/about-council/transparency-hub/how-were-performing",
+      "recommendation": "Build الشفافية as a hub page (card grid) with: المؤشرات والأداء، الميزانية والإنفاق، العقود والمشتريات، البيانات المفتوحة، التقارير، حق الوصول للمعلومات. Render KPIs as native accessible stat tiles (مؤشر، المستهدف، القيمة الحالية، الفترة، الاتجاه) rather than a BI iframe; link each to its report. Add a 'حقائق وأرقام' page with themed anchor sections of plain-HTML numbers. Dataset records need تاريخ، صيغة، حجم، ترخيص.",
+      "strength": "moderate"
+    },
+    {
+      "topic": "homepage",
+      "observation": "Order: hero with H1 + search → one campaign promo line (budget survey) → top-tasks bar of 8 (Report it, Council Tax, Parking, Planning and building control, Recycling and rubbish, Councillors and meetings, Licensing, Housing) → 3 campaign cards → 'How can we help you?' 15 category tiles × 3 task links + 'All services' → 3 news → 3 events → page feedback. Main nav only Residents / Businesses / MyWestminster accounts. No stats, no leadership, no slider; tasks precede news.",
+      "fields_or_structure": [
+        "hero + search",
+        "campaign promo",
+        "top tasks (8)",
+        "featured campaigns (3)",
+        "service category tiles (15×3)",
+        "news (3)",
+        "events (3)",
+        "page feedback"
+      ],
+      "evidence_url": "https://www.westminster.gov.uk/",
+      "recommendation": "For both regional and city profiles: search + ≤8 top tasks immediately under the hero (أبلغ عن ملاحظة، رخص البناء، الرخص التجارية، الإعلانات والمنافسات، المشاريع، الاستشارات…), then service category tiles with 3 top tasks each, then one campaign/open-consultation promo, then news and events limited to 3 each. Push leadership and stats below the fold or to About. Replace sliders with a single promo.",
+      "strength": "strong"
+    }
+  ]
+}

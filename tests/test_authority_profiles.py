@@ -46,7 +46,7 @@ class AuthorityProfileTests(unittest.TestCase):
         self.assertTrue(portrait.get('alt'))
         self.assertIn('د. ريم بنت خالد السَّنامي', markup)
         self.assertIn('الرئيس التنفيذي لهيئة نماء التجريبية', markup)
-        self.assertIn('assets/products/authority/executive-profile/executive-profile.css', markup)
+        self.assertIn('sections/executive-profile/executive-profile.css', markup)
         self.assertNotIn('minister-profile', markup)
 
     def test_a06_organization_is_semantic_and_rejects_invalid_graphs(self):
@@ -89,8 +89,8 @@ class AuthorityProfileTests(unittest.TestCase):
 
     def test_profiles_do_not_import_ministry_assets_or_templates(self):
         files = [
-            PRODUCT / 'templates/executive-profile/renderer.py',
-            PRODUCT / 'templates/executive-profile/template.html',
+            PRODUCT.parents[1] / 'sections/executive-profile/renderer.py',
+            PRODUCT.parents[1] / 'sections/executive-profile/template.html',
             PRODUCT / 'content/demo/leadership.json',
             PRODUCT / 'content/demo/organization.json',
         ]

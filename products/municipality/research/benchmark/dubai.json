@@ -1,0 +1,964 @@
+{
+  "site": {
+    "key": "dubai",
+    "name": "بلدية دبي (Dubai Municipality)",
+    "url": "https://www.dm.gov.ae/ar/",
+    "organization_type": "city/emirate municipality (بلدية إمارة/مدينة كبرى) — benchmark reference",
+    "platform_notes": "WordPress (wp-content, Contact Form 7 / Gravity Forms, WPBakery accordions/tabs). Arabic via ?lang=ar (/ar/ redirects to English root); many Arabic pages show 'لا تتوفر حاليا ترجمة'. Transactions live on hub.dm.gov.ae (service catalogue + details), investmentopportunities.dm.gov.ae (AngularJS), portal.dm.gov.ae (payments), appointmentsystem.dm.gov.ae. Open data published on Dubai Pulse. Persistent floating action bar: Services, New Customer Consultant, Locations, Media Center, Get in Touch, chatbot (Fares), Happiness Meter, 04 complaints platform.",
+    "fetched_at": "2026-09-30"
+  },
+  "evidence": {
+    "method": "curl",
+    "pages_visited": [
+      {
+        "url": "https://www.dm.gov.ae/?lang=ar",
+        "page_type": "homepage (ar)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/",
+        "page_type": "homepage (en)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/sitemap_index.xml",
+        "page_type": "sitemap index (page/project/service_centers/dubai_more sitemaps read)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/media-center/projects/",
+        "page_type": "projects listing"
+      },
+      {
+        "url": "https://www.dm.gov.ae/projects/",
+        "page_type": "projects archive"
+      },
+      {
+        "url": "https://www.dm.gov.ae/projects/al-khazzan-park/",
+        "page_type": "project detail (completed)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/projects/community-center-in-al-barsha/",
+        "page_type": "project detail (completed)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/projects/public-prosecution-dubai-2/",
+        "page_type": "project detail (in-progress)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/projects-and-programmes/",
+        "page_type": "programme page (COP28)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/contact/service-centers/",
+        "page_type": "locations / service centres directory"
+      },
+      {
+        "url": "https://www.dm.gov.ae/service_centers/hatta-centre/",
+        "page_type": "service centre detail (empty)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/hatta/",
+        "page_type": "area page"
+      },
+      {
+        "url": "https://www.dm.gov.ae/municipality-business/tenders-biddings/",
+        "page_type": "tenders & biddings"
+      },
+      {
+        "url": "https://www.dm.gov.ae/investment-leasing/",
+        "page_type": "investment & leasing hub"
+      },
+      {
+        "url": "https://investmentopportunities.dm.gov.ae/external/OpenOpportunity",
+        "page_type": "investment opportunities listing (external app)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/dubai-municipality-services/",
+        "page_type": "service catalogue (169 cards)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/services/",
+        "page_type": "department service list (Central Laboratory)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/public-utility-services-2/",
+        "page_type": "public utility services register"
+      },
+      {
+        "url": "https://www.dm.gov.ae/easy-payments/",
+        "page_type": "easy payment (pay/check fines)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/open-data2/",
+        "page_type": "open data hub"
+      },
+      {
+        "url": "https://www.dm.gov.ae/open-data2/open-datasets/",
+        "page_type": "open datasets"
+      },
+      {
+        "url": "https://www.dm.gov.ae/open-data2/survey-results/",
+        "page_type": "survey results"
+      },
+      {
+        "url": "https://www.dm.gov.ae/report-and-statistics/",
+        "page_type": "reports library"
+      },
+      {
+        "url": "https://www.dm.gov.ae/strategic-plan-of-dm/",
+        "page_type": "strategic plan"
+      },
+      {
+        "url": "https://www.dm.gov.ae/governance-report/",
+        "page_type": "governance reports"
+      },
+      {
+        "url": "https://www.dm.gov.ae/governance-questionnaire/",
+        "page_type": "governance questionnaire results"
+      },
+      {
+        "url": "https://www.dm.gov.ae/help-and-support/",
+        "page_type": "help & support"
+      },
+      {
+        "url": "https://www.dm.gov.ae/feedback/",
+        "page_type": "feedback form"
+      },
+      {
+        "url": "https://www.dm.gov.ae/about-dubai-municipality/contact-feedback/",
+        "page_type": "feedback form (legacy)"
+      },
+      {
+        "url": "https://www.dm.gov.ae/faq/",
+        "page_type": "FAQ"
+      },
+      {
+        "url": "https://www.dm.gov.ae/survey-360/?lang=ar",
+        "page_type": "event feedback survey"
+      },
+      {
+        "url": "https://www.dm.gov.ae/media-center/rumours/",
+        "page_type": "verified news / rumour rebuttal"
+      },
+      {
+        "url": "https://www.dm.gov.ae/workers-areas-enhanced-through-new-projects-and-initiatives/",
+        "page_type": "news detail"
+      },
+      {
+        "url": "https://www.dm.gov.ae/municipality-business/planning-and-construction/dubai-2040-urban-master-plan/",
+        "page_type": "urban master plan"
+      },
+      {
+        "url": "https://www.dm.gov.ae/municipality-business/planning-and-construction/",
+        "page_type": "planning & construction legislation"
+      },
+      {
+        "url": "https://www.dm.gov.ae/municipality-business/planning-and-construction/geographic-information-systems/gis-services/",
+        "page_type": "GIS services"
+      },
+      {
+        "url": "https://www.dm.gov.ae/dubai_more_category/liveable/",
+        "page_type": "impact pillar stories"
+      }
+    ],
+    "limits": [
+      "hub.dm.gov.ae (service catalogue categories, service detail pages, main-service pages) failed DNS resolution (SERVFAIL) from this environment; service-detail fields could not be observed — service findings rely on www catalogue cards and department service pages.",
+      "Investment opportunities portal is AngularJS; card fields were read from the template bindings, not from live data (no records rendered via curl).",
+      "Tenders table showed 'NOT AVAILABLE' (no live tenders at fetch time); actual tendering happens on the Dubai eSupply portal (not fetched).",
+      "Service centre detail pages (/service_centers/*) rendered only a title; details live inline on the Locations page.",
+      "/ar/ redirects to the English root; Arabic content fetched via ?lang=ar. Only the homepage and a survey page were analysed in Arabic; inner pages analysed in English.",
+      "No consultation/e-participation page exists on the site; participation findings are based on feedback forms, FAQ references to external platforms (04, MBR Smart Majlis) and questionnaire results.",
+      "Chrome DevTools not used (reserved for another agent); JS-only widgets (counters, chatbot) observed from markup only."
+    ]
+  },
+  "information_architecture": {
+    "top_bar": [
+      "تخطي إلى القائمة/المحتوى (skip links)",
+      "شعار دبي الرقمية",
+      "English / عربي",
+      "دخول (UAE Pass/hub login)",
+      "بحث + بحث صوتي"
+    ],
+    "main_navigation": [
+      {
+        "label": "الصفحة الرئيسية (Home)",
+        "url": "https://www.dm.gov.ae/?lang=ar"
+      },
+      {
+        "label": "عن بلدية دبي (About Us)",
+        "url": "https://www.dm.gov.ae/about-dubai-municipality/",
+        "children": [
+          {
+            "label": "Responsibilities (المسؤوليات)"
+          },
+          {
+            "label": "Vision, Mission, and Values"
+          },
+          {
+            "label": "Impact Pillars (أعمدة الأثر)"
+          },
+          {
+            "label": "Leadership",
+            "children": [
+              "Director General",
+              "Organizational Structure",
+              "Strategic Plan",
+              "History"
+            ]
+          },
+          {
+            "label": "Sustainability",
+            "children": [
+              "Single-use products",
+              "Projects and Programmes",
+              "Race to Zero",
+              "Sustainability Reports"
+            ]
+          },
+          {
+            "label": "Awards and Certifications"
+          },
+          {
+            "label": "People of determination"
+          },
+          {
+            "label": "Public Utility Services"
+          },
+          {
+            "label": "Governance and Policy",
+            "children": [
+              "Governance Questionnaire",
+              "Governance Report",
+              "Policies",
+              "Report and Statistics"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "الخدمات (Services) → hub.dm.gov.ae",
+        "url": "https://hub.dm.gov.ae/link/service_ar"
+      },
+      {
+        "label": "الدفع السهل (Easy Payment)",
+        "url": "https://www.dm.gov.ae/easy-payments/"
+      },
+      {
+        "label": "البيانات المفتوحة (Open Data)",
+        "url": "https://www.dm.gov.ae/open-data2/"
+      },
+      {
+        "label": "اتصل بنا (Contact / Help and Support)",
+        "url": "https://www.dm.gov.ae/help-and-support/"
+      },
+      {
+        "label": "المزيد عن بلدية دبي (More)",
+        "children": [
+          {
+            "label": "التشريعات والمعلومات (Legislation & Information)"
+          },
+          {
+            "label": "اكتشف دبي (Discover Dubai)"
+          },
+          {
+            "label": "المركز الإعلامي (Media Center)"
+          },
+          {
+            "label": "المشاريع والمبادرات (Projects & Initiatives)"
+          },
+          {
+            "label": "أكاديمية بلدية دبي"
+          }
+        ]
+      },
+      {
+        "label": "الاستثمار والتأجير (Investment & Leasing)",
+        "children": [
+          {
+            "label": "الفرص الاستثمارية"
+          },
+          {
+            "label": "تأجير الأعين وتجديد عقود الإيجار"
+          }
+        ]
+      },
+      {
+        "label": "التطبيقات والمنصات (Apps & Platforms)",
+        "children": [
+          {
+            "label": "التطبيق الذكي"
+          },
+          {
+            "label": "مكاني (Makani)"
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "columns": [
+        {
+          "title": "خريطة الموقع / Quick Links",
+          "links": [
+            "الأسئلة الشائعة",
+            "وظائف",
+            "خريطة الموقع",
+            "اتصل بنا"
+          ]
+        },
+        {
+          "title": "سياسة أحكام وشروط الموقع",
+          "links": [
+            "معلومات الوصول للموقع",
+            "الشروط والأحكام",
+            "سياسة الحماية والخصوصية",
+            "التوعية بأمن المعلومات"
+          ]
+        },
+        {
+          "title": "حمل التطبيق",
+          "links": [
+            "Google Play",
+            "App Store"
+          ]
+        },
+        {
+          "title": "وسائل التواصل الاجتماعي",
+          "links": [
+            "Facebook",
+            "X",
+            "YouTube",
+            "Instagram",
+            "LinkedIn"
+          ]
+        }
+      ],
+      "other": [
+        "آخر تحديث للصفحة (page last modified date)",
+        "Happiness Meter",
+        "04 complaints platform",
+        "floating bar: الخدمات، مستشار لكل متعامل، المواقع، المركز الإعلامي، ابقى على تواصل، Chat"
+      ]
+    },
+    "taxonomies": {
+      "service_segments_home": [
+        "البناء والتشييد",
+        "الأغذية والاستهلاك",
+        "تدريب",
+        "النفايات والآفات",
+        "عرض جميع الفئات"
+      ],
+      "public_utility_service_types": [
+        "Social Services (خدمات مجتمعية)",
+        "Control Services (خدمات رقابية)",
+        "Informational Services (خدمات توعوية)",
+        "Commercial Services (خدمات تجارية)"
+      ],
+      "legislation_menu": [
+        "Information",
+        "Laws and Legislations",
+        "Circulars",
+        "Guidelines & Publications",
+        "Contracts & Purchasing",
+        "Accreditation and Product Conformity Info",
+        "Standards & Procedures"
+      ],
+      "location_types": [
+        "Service Centers",
+        "Veterinary Clinics",
+        "Abattoirs",
+        "Recycles Centres"
+      ],
+      "open_data_domains": [
+        "Food",
+        "Environment & Public Health",
+        "Consumer Products & Safety",
+        "Construction & Development",
+        "Business Services & Compliance",
+        "Geographic & Location Services",
+        "Architectural Heritage and Antiquities",
+        "Open Data for Makani"
+      ],
+      "impact_pillars": [
+        "جاذبية (Beautiful)",
+        "جودة للحياة (Liveable)",
+        "ريادة (Pioneering)",
+        "استدامة (Sustainable)"
+      ],
+      "project_status": [
+        "In-Progress",
+        "Completed in <year>"
+      ]
+    }
+  },
+  "homepage": {
+    "sections": [
+      {
+        "order": 1,
+        "name": "Header + search-first hero (ابدأ الكتابة للبحث…)",
+        "purpose": "find a service/news/info by typing or voice",
+        "presentation": "large search box with assistant prompt 'تبحث عن خدمة أو معلومة؟'",
+        "ctas": [
+          "Search",
+          "Search by Voice"
+        ]
+      },
+      {
+        "order": 2,
+        "name": "Service categories",
+        "purpose": "route to service catalogue by domain",
+        "presentation": "4 category cards with one-line description + 'عرض جميع الفئات'",
+        "items_count": "5",
+        "ctas": [
+          "البناء والتشييد",
+          "الأغذية والاستهلاك",
+          "تدريب",
+          "النفايات والآفات",
+          "عرض جميع الفئات"
+        ]
+      },
+      {
+        "order": 3,
+        "name": "التحقق والدفع (Check & Pay)",
+        "purpose": "top transactional tasks without login",
+        "presentation": "3 tabs, each with a type select + reference-number inputs",
+        "items_count": "3 tabs",
+        "ctas": [
+          "الدفع السريع (voucher / fines by building, company, vehicle)",
+          "متابعة حالة الطلب (service request / building project by parcel)",
+          "التحقق من الوثيقة (document / bank guarantee)"
+        ]
+      },
+      {
+        "order": 4,
+        "name": "أعمدة بلدية دبي (Dubai More stories)",
+        "purpose": "impact storytelling",
+        "presentation": "feature story carousel + 4 pillar tiles",
+        "items_count": "4 stories + 4 pillars",
+        "ctas": [
+          "تعلم المزيد",
+          "عرض المزيد"
+        ]
+      },
+      {
+        "order": 5,
+        "name": "دبي بالأرقام (Dubai in numbers)",
+        "purpose": "headline KPIs",
+        "presentation": "6 animated counters (cleanest city rank, renewable units, parks, green area, monthly food inspections, trees planted)",
+        "items_count": "6"
+      },
+      {
+        "order": 6,
+        "name": "الأخبار (News)",
+        "purpose": "latest news",
+        "presentation": "3 cards with title + summary",
+        "items_count": "3",
+        "ctas": [
+          "عرض المزيد",
+          "اقرأ المزيد"
+        ]
+      },
+      {
+        "order": 7,
+        "name": "حمِّل تطبيق بلدية دبي",
+        "purpose": "app download",
+        "presentation": "banner with store badges"
+      },
+      {
+        "order": 8,
+        "name": "Footer + floating action bar",
+        "purpose": "utility, support, feedback",
+        "presentation": "link columns; sticky bar with Services, Consultant booking, Locations, Media Center, Get in touch, chat"
+      }
+    ],
+    "priority_actions": [
+      "Search (text/voice)",
+      "Browse service categories",
+      "Pay voucher / fines",
+      "Track request / building project status",
+      "Verify document / bank guarantee",
+      "Book a customer consultant",
+      "Find locations"
+    ],
+    "audience_segmentation": [
+      "Service catalogue segments via SegmentID (G2B observed in category links); homepage categories are domain-based rather than audience-based",
+      "Open data domains list target audiences per domain"
+    ]
+  },
+  "page_inventory": [
+    {
+      "page_type": "Projects listing",
+      "family": "projects",
+      "example_url": "https://www.dm.gov.ae/media-center/projects/",
+      "notes": "card list, 6/page, 14 pages; card: status/year, title, excerpt; no filters"
+    },
+    {
+      "page_type": "Project detail",
+      "family": "projects",
+      "example_url": "https://www.dm.gov.ae/projects/al-khazzan-park/",
+      "notes": "Location, Objective, Elements, End User, Built-up area, Completion Date/In-Progress, related projects"
+    },
+    {
+      "page_type": "Programme page",
+      "family": "projects",
+      "example_url": "https://www.dm.gov.ae/projects-and-programmes/",
+      "notes": "narrative + PDF"
+    },
+    {
+      "page_type": "Locations directory",
+      "family": "contact",
+      "example_url": "https://www.dm.gov.ae/contact/service-centers/",
+      "notes": "channel cards + tabbed locations by type, each with map embed, address, hours"
+    },
+    {
+      "page_type": "Area page",
+      "family": "other",
+      "example_url": "https://www.dm.gov.ae/hatta/",
+      "notes": "intro + map; stories attached via Dubai More"
+    },
+    {
+      "page_type": "Tenders & biddings",
+      "family": "investment",
+      "example_url": "https://www.dm.gov.ae/municipality-business/tenders-biddings/",
+      "notes": "legal basis, external portals, table (SN, No., Subject, Last day)"
+    },
+    {
+      "page_type": "Investment opportunities",
+      "family": "investment",
+      "example_url": "https://investmentopportunities.dm.gov.ae/external/OpenOpportunity",
+      "notes": "external app with filters and countdown cards"
+    },
+    {
+      "page_type": "Service catalogue",
+      "family": "services",
+      "example_url": "https://www.dm.gov.ae/dubai-municipality-services/",
+      "notes": "169 cards: title, audience+SLA sentence, task-phrased subtitle, 'View More' to hub"
+    },
+    {
+      "page_type": "Easy payment",
+      "family": "e-services",
+      "example_url": "https://www.dm.gov.ae/easy-payments/",
+      "notes": "task switcher, reference-field help, related services, FAQ"
+    },
+    {
+      "page_type": "Open data hub",
+      "family": "open-data",
+      "example_url": "https://www.dm.gov.ae/open-data2/",
+      "notes": "domain cards with audiences, dataset links to Dubai Pulse, terms"
+    },
+    {
+      "page_type": "Reports library",
+      "family": "resources",
+      "example_url": "https://www.dm.gov.ae/report-and-statistics/",
+      "notes": "table Title/Release date/Download with language note"
+    },
+    {
+      "page_type": "Governance reports & questionnaire results",
+      "family": "open-data",
+      "example_url": "https://www.dm.gov.ae/governance-questionnaire/",
+      "notes": "yearly PDF list"
+    },
+    {
+      "page_type": "Help & support",
+      "family": "contact",
+      "example_url": "https://www.dm.gov.ae/help-and-support/",
+      "notes": "channel cards + locations"
+    },
+    {
+      "page_type": "Feedback form",
+      "family": "participation",
+      "example_url": "https://www.dm.gov.ae/feedback/",
+      "notes": "name, email, mobile, best time to call, subject, message"
+    },
+    {
+      "page_type": "Verified news (rumours)",
+      "family": "media",
+      "example_url": "https://www.dm.gov.ae/media-center/rumours/",
+      "notes": "rebuttal list + WhatsApp verification channel"
+    },
+    {
+      "page_type": "Urban master plan",
+      "family": "urban-planning",
+      "example_url": "https://www.dm.gov.ae/municipality-business/planning-and-construction/dubai-2040-urban-master-plan/",
+      "notes": "goals list + executive summary PDF"
+    },
+    {
+      "page_type": "FAQ",
+      "family": "utility",
+      "example_url": "https://www.dm.gov.ae/faq/",
+      "notes": "accordion grouped (General…)"
+    }
+  ],
+  "page_analyses": [
+    {
+      "page_type": "Project detail",
+      "url": "https://www.dm.gov.ae/projects/public-prosecution-dubai-2/",
+      "purpose": "describe a municipal capital project",
+      "primary_user_need": "what/where/when is this project",
+      "sections": [
+        "Breadcrumb + media-center sub-tabs (News / Projects/Initiatives / Verified News) — tabs",
+        "Title — h4",
+        "Project Location — label/value",
+        "Project Objective — paragraph",
+        "Project Elements — paragraph/list",
+        "End User — label/value",
+        "Built-up area — label/value",
+        "Project Completion Date — year or 'In-Progress'",
+        "Related Project — 3 cards (status, title, excerpt)"
+      ],
+      "fields": [
+        "Project Location (district name)",
+        "Project Objective",
+        "Project Elements",
+        "End User (beneficiary entity)",
+        "Built-up area",
+        "Project Completion Date / In-Progress"
+      ],
+      "filters_search": [],
+      "related_content": [
+        "Related Project cards"
+      ]
+    },
+    {
+      "page_type": "Investment opportunities listing",
+      "url": "https://investmentopportunities.dm.gov.ae/external/OpenOpportunity",
+      "purpose": "list open investment/lease opportunities and accept bids",
+      "primary_user_need": "find an open opportunity and bid before deadline",
+      "sections": [
+        "Search panel — Title, Request Number, From date, To date",
+        "Sort — Date new/old, Price low/high",
+        "Categories — checkbox facet",
+        "Opportunity cards — countdown timer (red <24h, green otherwise)",
+        "Empty state — No result found"
+      ],
+      "fields": [
+        "OpportunityReferenceNumber",
+        "Title",
+        "Location",
+        "HighestBidAmount (auction) / TenderAmount (tender) in AED",
+        "BidStartDate",
+        "BidEndDate",
+        "PublishingRemarks",
+        "Countdown timer",
+        "Tender method (auction vs tender)"
+      ],
+      "filters_search": [
+        "Title",
+        "Request Number",
+        "Date range",
+        "Categories",
+        "Sort by date/price"
+      ],
+      "ctas": [
+        "Add Bid / Submit Offer",
+        "View Details (modal)"
+      ]
+    },
+    {
+      "page_type": "Tenders & biddings",
+      "url": "https://www.dm.gov.ae/municipality-business/tenders-biddings/",
+      "purpose": "explain procurement and list tender announcements",
+      "sections": [
+        "Legal basis (Law No. 12 of 2020)",
+        "Where to participate — eSupply (tenders), Emirates Auctions (auctions)",
+        "Supplier registration links + user manuals",
+        "Documents — purchasing law, contract conditions",
+        "Announcements of Tender Offers — table",
+        "File size / reader notice"
+      ],
+      "fields": [
+        "SN",
+        "Tender's No.",
+        "Tender's Subject",
+        "Last day of submission"
+      ],
+      "ctas": [
+        "eSupply portal",
+        "Emirates Auctions",
+        "Register as supplier"
+      ],
+      "downloads_media": [
+        "Supplier Registration user manual",
+        "Supplier Evaluation Certificate guide",
+        "Purchasing law 12/2020",
+        "Conditions of Contracts 1999"
+      ]
+    },
+    {
+      "page_type": "Locations directory",
+      "url": "https://www.dm.gov.ae/contact/service-centers/",
+      "purpose": "all contact channels and physical locations",
+      "sections": [
+        "Channel cards — FAQs, Chat (Fares), WhatsApp, Contact Center 800900, International, Email, Phone, Makani number",
+        "Our Locations — tabs by type (Service Centers, Veterinary Clinics, Abattoirs, Recycles Centres)",
+        "Per location — map embed, name, address with landmark, operating hours per day group, View Details"
+      ],
+      "fields": [
+        "Name",
+        "Address + landmark",
+        "Operating hours (per weekday group, per audience e.g. farm vs pet animals)",
+        "Map",
+        "Makani number (HQ)"
+      ]
+    },
+    {
+      "page_type": "Service catalogue",
+      "url": "https://www.dm.gov.ae/dubai-municipality-services/",
+      "purpose": "browse all services before handing off to hub",
+      "sections": [
+        "Title",
+        "Service cards (169) — heading, audience+outcome+SLA sentence, task-phrased label, View More"
+      ],
+      "fields": [
+        "Service name",
+        "Who + outcome + duration sentence (e.g. 'Citizens can dispose of bulky waste… for free within 3 working days')",
+        "Plain-language task title",
+        "Service code in hand-off URL"
+      ],
+      "ctas": [
+        "View More → hub.dm.gov.ae/link/servicedetails?ServiceCode=…"
+      ]
+    },
+    {
+      "page_type": "Easy payment",
+      "url": "https://www.dm.gov.ae/easy-payments/",
+      "purpose": "pay or check fines without login",
+      "sections": [
+        "Task selector — Pay A Voucher / Check Fines",
+        "Form — reference fields with inline (i) help explaining where to find each number",
+        "Related Services — Tax invoice, Voucher copy, Refund",
+        "FAQ — installments, bounced cheque, channels"
+      ],
+      "fields": [
+        "Voucher Number",
+        "Fine Type (Building/Company/Vehicle)",
+        "Parcel ID",
+        "Project Number",
+        "Trade License Number",
+        "Plate No/Source/Type/Code"
+      ]
+    },
+    {
+      "page_type": "Open data hub",
+      "url": "https://www.dm.gov.ae/open-data2/",
+      "purpose": "publish datasets by domain",
+      "sections": [
+        "Intro + Dubai Pulse link",
+        "Usage notes (liability, attribution)",
+        "Domain cards — description + target audiences + dataset links",
+        "Makani open data"
+      ],
+      "fields": [
+        "Domain",
+        "Domain description",
+        "Target audiences",
+        "Dataset name",
+        "Dataset description",
+        "Link to Dubai Pulse"
+      ]
+    },
+    {
+      "page_type": "Reports library",
+      "url": "https://www.dm.gov.ae/report-and-statistics/",
+      "purpose": "annual and performance reports",
+      "sections": [
+        "Intro",
+        "DM Annual Reports — table"
+      ],
+      "fields": [
+        "Title",
+        "Release Date",
+        "Download",
+        "Language availability"
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "name": "Pay a fine",
+      "steps": [
+        "Homepage 'التحقق والدفع' tab or Easy Payment",
+        "Select fine type (building/company/vehicle)",
+        "Enter reference (parcel+project / trade licence / plate)",
+        "Check and pay on portal"
+      ]
+    },
+    {
+      "name": "Apply for a service",
+      "steps": [
+        "Search or pick category on homepage",
+        "Service catalogue card (who/outcome/SLA)",
+        "View More → hub service detail",
+        "Login and apply"
+      ]
+    },
+    {
+      "name": "Bid on an investment opportunity",
+      "steps": [
+        "Menu Investment & Leasing",
+        "Investment opportunities portal",
+        "Filter by category/date, sort by price",
+        "View details modal",
+        "Add Bid / Submit Offer (login)"
+      ]
+    },
+    {
+      "name": "Visit a service centre",
+      "steps": [
+        "Floating bar 'Locations' or Contact",
+        "Choose location type tab",
+        "Read address, hours, map"
+      ]
+    },
+    {
+      "name": "Complain or suggest",
+      "steps": [
+        "FAQ or Help & Support",
+        "Hand-off to 04 platform / WhatsApp / chatbot, or Feedback form"
+      ]
+    }
+  ],
+  "patterns": {
+    "sector_specific": [
+      "Check & Pay tab block on homepage (fines by building/company/vehicle, request status by parcel, document verification)",
+      "Location directory typed by facility (service centres, veterinary clinics, abattoirs, recycling centres) with hours per audience",
+      "Verified News / rumour rebuttal channel for food and product safety",
+      "Public utility services register grouped Social/Control/Informational/Commercial",
+      "Legislation library split by agency plus circulars by department",
+      "Project records with district, beneficiary entity, built-up area, completion year or In-Progress",
+      "Investment opportunity cards with countdown and highest bid",
+      "Urban master plan page (goals + executive summary)",
+      "Makani geocode number as location identifier"
+    ],
+    "shared_archetypes": [
+      "Listing + detail (projects, news)",
+      "Channel cards + tabbed locations",
+      "Document library table (title, date, download)",
+      "Accordion FAQ",
+      "Search-first homepage"
+    ],
+    "outliers": [
+      "Heavy impact storytelling ('Dubai More' pillars) — brand-level content",
+      "Voice search",
+      "Protected areas / museums micro-sites inside the municipality site",
+      "Employee-only event survey published publicly (survey-360)"
+    ],
+    "external_platforms": [
+      "hub.dm.gov.ae (services)",
+      "investmentopportunities.dm.gov.ae",
+      "investmentservices.dm.gov.ae",
+      "portal.dm.gov.ae (ePay, Happiness Meter)",
+      "appointmentsystem.dm.gov.ae",
+      "refundfees.dm.gov.ae",
+      "Dubai eSupply",
+      "Emirates Auctions",
+      "iSupplier",
+      "Dubai Pulse (open data)",
+      "04.gov.ae (complaints)",
+      "MBR Smart Majlis (ideas)",
+      "Makani",
+      "chat.dubai.ae",
+      "Dubai Careers"
+    ]
+  },
+  "benchmark_findings": [
+    {
+      "topic": "projects",
+      "strength": "moderate",
+      "evidence_url": "https://www.dm.gov.ae/projects/public-prosecution-dubai-2/",
+      "observation": "Projects sit under Media Center as 'Projects/Initiatives' (المشاريع والمبادرات), sharing sub-tabs with News and Verified News. Listing is a paged card list (6 per page, 14 pages) with no filters or search; each card shows a status line ('Completed in: 2018' or 'In-Progress'), title and excerpt. Detail pages use a fixed label/value set: Project Location (district), Project Objective, Project Elements, End User (beneficiary entity), Built-up area, Project Completion Date (year or 'In-Progress'), then 3 Related Project cards. No budget, phase, timeline, contractor, map, progress updates or linked consultation. Large strategic programmes (COP28, Dubai 2040) are narrative pages with PDFs, separate from the project record type.",
+      "fields_or_structure": [
+        "Listing card: status/completion year, title, excerpt, Read More",
+        "Detail: الموقع (Project Location — district)",
+        "الهدف (Project Objective)",
+        "مكونات المشروع (Project Elements)",
+        "الجهة المستفيدة (End User)",
+        "المساحة المبنية (Built-up area)",
+        "تاريخ الإنجاز / قيد التنفيذ (Completion Date / In-Progress)",
+        "مشاريع ذات صلة (Related Project)"
+      ],
+      "recommendation": "Adopt Dubai's consistent label/value fact block as the baseline of the Portfolio/project detail (district, objective, components, beneficiary, area, status/completion) and add what Dubai lacks: status filter (قيد التنفيذ/منجز/مخطط) + district filter on the listing, a phase/timeline strip, budget and contractor fields (optional), a location map link, dated progress updates, and a 'related consultation' slot. Keep strategic plans (master plan) as a separate document/programme page, not a project record."
+    },
+    {
+      "topic": "districts",
+      "strength": "moderate",
+      "evidence_url": "https://www.dm.gov.ae/contact/service-centers/",
+      "observation": "Dubai has no sub-municipalities; geography is presented through facilities. The Locations page opens with contact-channel cards (FAQ, chatbot, WhatsApp, call centre 800900, email, phone, Makani number), then 'Our Locations' tabs by facility type (Service Centers, Veterinary Clinics, Abattoirs, Recycles Centres). Each location shows an embedded map, name, address with landmark ('facing … metro station'), and operating hours grouped by weekdays, sometimes split by audience (farm vs pet animals). Per-centre detail pages exist in the sitemap but are empty. Area-level content (Hatta) is an intro + map page, with area stories in 'Dubai More'. District/community data is delegated to open data (Community, Sectors datasets) and Makani.",
+      "fields_or_structure": [
+        "Channel cards (8)",
+        "Tabs by facility type",
+        "Location: name, address+landmark, hours by day group, hours by audience, map, View Details",
+        "HQ Makani number"
+      ],
+      "recommendation": "For the sub-municipality directory, reuse this proven structure: channel cards on top, then a directory tabbed/filtered by type (بلدية فرعية / مركز خدمة / مختبر / مسلخ …) where each record carries address+landmark, hours by day group, map link and phone. Make per-record detail pages real (services available at that office, coverage area, head, contact) rather than empty like Dubai. Keep the interactive map as optional enhancement; a map link per card is sufficient for V1."
+    },
+    {
+      "topic": "notices",
+      "strength": "strong",
+      "evidence_url": "https://investmentopportunities.dm.gov.ae/external/OpenOpportunity",
+      "observation": "Three separate notice types, each on its own channel: (1) Tenders & Biddings page states the legal basis (Law 12/2020), points to eSupply for tenders and Emirates Auctions for auctions, supplier registration and manuals, and a table 'Announcements of Tender Offers' (SN, Tender's No., Tender's Subject, Last day of submission; empty state 'NOT AVAILABLE'). (2) Investment Opportunities app: search by Title, Request Number, date range; category checkbox facet; sort by date or price; cards with reference number, title, location, highest bid (auction) or tender amount (AED), start/end time, publishing remarks, a live countdown turning red under 24h; CTAs 'Add Bid'/'Submit Offer' and 'View Details' modal. (3) Leasing: four request links (rent, renew, terminate, update contract). Rumour rebuttals ('Verified News') are a separate dated list with a WhatsApp verification channel.",
+      "fields_or_structure": [
+        "Tender table: م، رقم المناقصة، موضوع المناقصة، آخر موعد للتقديم",
+        "Opportunity card: الرقم المرجعي، العنوان، الموقع، أعلى مزايدة/قيمة العطاء، بداية ونهاية المزايدة، ملاحظات النشر، عداد تنازلي",
+        "Filters: العنوان، رقم الطلب، من/إلى تاريخ، الفئة، ترتيب حسب التاريخ/السعر",
+        "Method flag: مزايدة vs منافسة",
+        "Page header: legal basis + where to apply + supplier registration + documents"
+      ],
+      "recommendation": "Confirms the local decision that municipal notices are a structured family, not news. Adopt for the notices register: reference number, type, location, opening and closing dates, value/price field shown by type (starting price, highest bid, tender amount), remarks, status computed from dates with a 'closing soon' badge (<24–72h), and a primary hand-off CTA to the executing platform (فرص/اعتماد). Listing filters: type, status, date range, keyword/reference; sort by closing date. Precede each type listing with a short 'how to participate' block (legal basis, platform, registration, documents) and an explicit empty state."
+    },
+    {
+      "topic": "services",
+      "strength": "strong",
+      "evidence_url": "https://www.dm.gov.ae/dubai-municipality-services/",
+      "observation": "Services are a hand-off model: the site shows categories and cards, while details and execution live on hub.dm.gov.ae (addressed by ServiceCode). Homepage shows 4 domain categories (Construction, Food & Consumption, Training, Waste & Pests) + 'view all'. The www catalogue lists 169 service cards whose summary sentence consistently encodes audience + outcome + SLA/cost ('Citizens can dispose of bulky waste… for free within 3 working days'), plus a plain-language task title ('Dispose of Bulky Waste in Dubai'). Top transactional tasks are pulled out as no-login widgets: pay voucher/fines, track request or building project by parcel, verify document or bank guarantee — each with inline help explaining where to find the reference number, plus related services (tax invoice, voucher copy, refund) and FAQ. A separate 'Public Utility Services' register lists non-transactional services by type (Social, Control, Informational, Commercial) with the responsible department. Customer consultant booking is a persistent floating CTA.",
+      "fields_or_structure": [
+        "Card: service name, audience+outcome+SLA sentence, task title, View More (service code)",
+        "Categories by domain (+ segment ID for audience)",
+        "Check & Pay tabs with reference-number help tooltips",
+        "Related services + FAQ on task pages",
+        "Non-transactional service register: name, description, responsible department, type"
+      ],
+      "recommendation": "Write every service summary in the pattern 'من؟ + ماذا يحصل؟ + خلال كم/بكم' and show SLA/cost as card metadata. Keep the Service Detail contract with a stable service code and a clear hand-off CTA to بلدي. Add a 'Quick tasks' homepage block (سداد مخالفة، متابعة طلب، التحقق من رخصة/وثيقة) that deep-links to national platforms, with field help about where to find each number. Consider a register of non-transactional municipal duties (cleaning, parks, pest control, inspections) grouped by type, since citizens look for them but they are not e-services."
+    },
+    {
+      "topic": "participation",
+      "strength": "weak",
+      "evidence_url": "https://www.dm.gov.ae/faq/",
+      "observation": "No consultation or e-participation section exists. Participation is reduced to: a Feedback form (name, email, mobile, best time to call, subject, message), channel cards (chatbot, WhatsApp, call centre), a Happiness Meter and 04 complaints platform in the floating bar, and FAQ pointers to external platforms — 04.gov.ae for complaints/suggestions and MBR Smart Majlis for ideas. There is no open/closed consultation list and no 'you said, we did' outcome reporting. The only published results are yearly Governance Questionnaire PDFs and a 'Survey Results' page (studies in Arabic only, no content).",
+      "fields_or_structure": [
+        "Feedback form: الاسم، البريد، الجوال، أفضل وقت للاتصال، الموضوع، الرسالة",
+        "External hand-offs: complaints platform, ideas platform",
+        "Yearly questionnaire result PDFs"
+      ],
+      "recommendation": "Dubai is not a model here — use local references (عسير/جازان) for consultations. Borrow only two details: 'best time to call' on the contact form and a persistent feedback entry point. Our product should still add open/closed consultation states and an outcome summary per closed consultation ('ما قلتموه / ما فعلناه'), since the benchmark confirms the gap exists even at best-in-class municipalities."
+    },
+    {
+      "topic": "transparency",
+      "strength": "moderate",
+      "evidence_url": "https://www.dm.gov.ae/open-data2/",
+      "observation": "Open Data hub groups datasets into 8 domain cards (Food, Environment & Public Health, Consumer Products, Construction & Development, Business Services, Geographic & Location, Heritage, Makani), each with a description, the target audiences (e.g. 'Real Estate Investors, Urban Planners, Developers'), and dataset links to the national Dubai Pulse portal; usage notes state liability and attribution. Reports & Statistics is a table (Title, Release Date, Download) with language availability; Strategic Plan, Governance Reports and Governance Questionnaire are yearly PDF lists. Headline KPIs appear only as 6 homepage counters ('دبي بالأرقام': parks, trees planted, monthly food inspections…); there is no live performance dashboard.",
+      "fields_or_structure": [
+        "Dataset domain card: domain, description, audience chips, dataset links",
+        "Dataset: name, one-line description, external link",
+        "Usage terms",
+        "Report table: title, release date, download, language note",
+        "Homepage KPI counters (6)"
+      ],
+      "recommendation": "Structure the open data page by municipal domain with audience chips and one-line dataset descriptions, linking to the national open data platform, and include usage/attribution terms. Use a single document-library table (title, year, type, language, download) for annual, strategic and governance reports. Place 4–6 labelled operational indicators on the homepage (marked demo data) and give each a 'source/last updated' line — Dubai omits this, which weakens trust."
+    },
+    {
+      "topic": "homepage",
+      "strength": "strong",
+      "evidence_url": "https://www.dm.gov.ae/?lang=ar",
+      "observation": "Task-first composition: (1) search-first hero with conversational prompt and voice search; (2) service categories (4 + view all); (3) 'التحقق والدفع' tabbed widget — quick pay, request status, document verification; (4) impact stories and 4 pillars; (5) 'دبي بالأرقام' 6 KPI counters; (6) 3 latest news; (7) app download; persistent floating bar (Services, book a consultant, Locations, Media Center, Get in touch, chatbot). Main menu is only 6 items (Home, About, Services, Easy Payment, Open Data, Contact) with a mega 'More' for Legislation, Discover, Media, Projects, Investment, Apps. Projects, notices and open data are not on the homepage body.",
+      "fields_or_structure": [
+        "Search hero",
+        "Service categories",
+        "Quick tasks tabs (pay / track / verify)",
+        "Stories + pillars",
+        "KPI counters",
+        "News (3)",
+        "App banner",
+        "Floating utility bar"
+      ],
+      "recommendation": "For the `city` profile: search-first hero → service categories → quick tasks tabs (سداد/متابعة/تحقق handing off to national platforms) → notices (open opportunities with deadlines — add, Dubai omits) → projects → indicators → news. Keep the main nav short (6–7 items) with a secondary 'more' group. A persistent support bar (خدمات، المواقع، تواصل) is worth reusing if the locked shell allows; otherwise place it as a homepage section."
+    }
+  ]
+}

@@ -4,8 +4,8 @@
 .record-collection__controls label{display:grid;gap:var(--space-8);font-weight:var(--font-weight-semibold)}
 .record-collection__controls input,.record-collection__controls select{min-block-size:var(--space-40);padding-inline:var(--space-12);border:var(--border-width-thin) solid var(--gray-400);border-radius:var(--radius-sm);font:inherit;background:var(--white)}
 .record-collection__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-24)}
-.record-collection__list{display:grid;gap:var(--space-16)}
-.record-card{display:grid;gap:var(--space-12)}
+.record-collection__list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
+.record-card{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-12)}
 .record-card__meta{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:0}
 .record-detail>.ds-container{max-inline-size:var(--content-container-width)}
 .record-detail__meta{display:flex;flex-wrap:wrap;gap:var(--space-16);margin-block-end:var(--space-32);color:var(--gray-700)}
@@ -15,3 +15,8 @@
 .record-detail__metadata dd{margin:var(--space-4) 0 0}.record-detail__metadata small{display:block;margin-block-start:var(--space-4)}
 .record-detail__body{display:grid;gap:var(--space-16);max-inline-size:72ch}.record-detail section{margin-block:var(--space-32)}
 @media(max-width:767px){.record-collection__grid,.record-detail__metadata{grid-template-columns:minmax(0,1fr)}.record-collection__controls>*{inline-size:100%}}
+/* Cards fill narrow viewports instead of their 360px default width (prevents horizontal page scroll). */
+@media(max-width:767px){.record-collection,.record-detail{--card-width:100%}}
+/* Optional record images (editorial and product cards). */
+.record-card__media,.record-detail__media{display:block;inline-size:100%;block-size:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);background:var(--gray-50)}
+.record-detail__media{margin-block-end:var(--space-24)}

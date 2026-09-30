@@ -4,10 +4,10 @@ import re
 from datetime import date
 try:
     from scripts.content_markup import validate_content_blocks, render_content_blocks
-    from scripts.page_intro_markup import render_page_intro
+    from scripts.page_intro_markup import render_page_intro, detail_breadcrumb_items
 except ImportError:
     from content_markup import validate_content_blocks, render_content_blocks
-    from page_intro_markup import render_page_intro
+    from page_intro_markup import render_page_intro, detail_breadcrumb_items
 
 SLUG=re.compile(r'[a-z][a-z0-9-]*')
 KINDS={'program':'برنامج','initiative':'مبادرة'}
@@ -53,7 +53,7 @@ def render_portfolio_listing(page,render):
     return render('sections/portfolio-listing/template.html',{'page_intro':intro,'controls':controls,'count':len(page['records']),'cards':cards},('page_intro','controls','cards'))
 
 def render_portfolio_detail(page,render):
-    item=page['record']; intro=render_page_intro(page,render,breadcrumb_items=[{'label':'الرئيسية','href':'index.html'},{'label':'البرامج والمبادرات','href':'programs.html'},{'label':item['title'],'current':True}])
+    item=page['record']; intro=render_page_intro(page,render,breadcrumb_items=detail_breadcrumb_items(page,item['title'],{'label':'البرامج والمبادرات','href':'programs.html'}))
     listing=lambda xs,ordered=False:'<{} class="list">{}</{}>'.format('ol' if ordered else 'ul',''.join('<li>{}</li>'.format(html.escape(x)) for x in xs),'ol' if ordered else 'ul')
     metrics=''.join('<div><dt>{}</dt><dd><bdi>{}</bdi><small>المصدر: {} — {}</small></dd></div>'.format(html.escape(m['label']),html.escape(m['value']),html.escape(m['source']),m['date']) for m in item['metrics'])
     metrics_section='<section><h2>نتائج موثقة في العرض</h2><dl class="record-detail__metadata">{}</dl></section>'.format(metrics) if metrics else ''

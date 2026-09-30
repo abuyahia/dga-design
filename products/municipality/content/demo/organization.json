@@ -1,0 +1,118 @@
+{
+  "title": "الهيكل التنظيمي",
+  "description": "تسلسل تنظيمي نصي خيالي يوضح وكالات أمانة منطقة الأفق التجريبية وإداراتها.",
+  "updated": "2026-10-01",
+  "organization": {
+    "summary": "يعرض الهيكل الوكالات والإدارات التجريبية في قوائم متداخلة قابلة للقراءة دون صورة، وتصف كل وحدة مسؤوليتها في نموذج العرض.",
+    "nodes": [
+      {
+        "id": "mayor",
+        "parent_id": null,
+        "label": "أمين المنطقة",
+        "description": "يقود الأمانة ويعتمد أولوياتها في نموذج العرض."
+      },
+      {
+        "id": "office",
+        "parent_id": "mayor",
+        "label": "مكتب الأمين",
+        "description": "يدعم الأمين في المتابعة والتنسيق."
+      },
+      {
+        "id": "strategy",
+        "parent_id": "mayor",
+        "label": "إدارة الاستراتيجية والأداء",
+        "description": "تتابع المؤشرات والتقارير الدورية."
+      },
+      {
+        "id": "services",
+        "parent_id": "mayor",
+        "label": "وكالة الخدمات",
+        "description": "تشرف على الرخص والنظافة وتجربة المستفيد."
+      },
+      {
+        "id": "licensing",
+        "parent_id": "services",
+        "label": "إدارة الرخص والامتثال",
+        "description": "تتابع الرخص التجارية والإنشائية وشهادات الامتثال."
+      },
+      {
+        "id": "cleanliness",
+        "parent_id": "services",
+        "label": "إدارة النظافة والإصحاح البيئي",
+        "description": "تدير أعمال النظافة ومكافحة التشوه البصري."
+      },
+      {
+        "id": "experience",
+        "parent_id": "services",
+        "label": "إدارة تجربة المستفيد ومركز 940",
+        "description": "تستقبل البلاغات وتتابع إغلاقها."
+      },
+      {
+        "id": "works",
+        "parent_id": "mayor",
+        "label": "وكالة التعمير والمشاريع",
+        "description": "تخطط المشاريع وتنفذها وتتابعها."
+      },
+      {
+        "id": "planning",
+        "parent_id": "works",
+        "label": "إدارة التخطيط العمراني",
+        "description": "تعد المخططات واشتراطات البناء."
+      },
+      {
+        "id": "projects",
+        "parent_id": "works",
+        "label": "إدارة المشاريع",
+        "description": "تدير تنفيذ المشاريع ومتابعة المقاولين."
+      },
+      {
+        "id": "drainage",
+        "parent_id": "works",
+        "label": "إدارة تصريف الأمطار",
+        "description": "تنفذ شبكات تصريف الأمطار ودرء السيول."
+      },
+      {
+        "id": "investment",
+        "parent_id": "mayor",
+        "label": "وكالة الاستثمار",
+        "description": "تطرح الفرص وتدير الأصول البلدية."
+      },
+      {
+        "id": "opportunities",
+        "parent_id": "investment",
+        "label": "إدارة الفرص الاستثمارية",
+        "description": "تعد الفرص وتطرحها عبر المنصة الوطنية."
+      },
+      {
+        "id": "assets",
+        "parent_id": "investment",
+        "label": "إدارة الأصول والمنقولات",
+        "description": "تدير العقارات والمنقولات البلدية."
+      },
+      {
+        "id": "municipalities",
+        "parent_id": "mayor",
+        "label": "وكالة البلديات التابعة",
+        "description": "تشرف على أداء البلديات الخمس التابعة."
+      },
+      {
+        "id": "support",
+        "parent_id": "mayor",
+        "label": "وكالة الخدمات المساندة",
+        "description": "تدعم التقنية والاتصال المؤسسي."
+      },
+      {
+        "id": "digital",
+        "parent_id": "support",
+        "label": "إدارة التحول الرقمي والبيانات",
+        "description": "تدير المنصات والبيانات المفتوحة."
+      },
+      {
+        "id": "communication",
+        "parent_id": "support",
+        "label": "إدارة الاتصال المؤسسي",
+        "description": "تدير المحتوى والإعلام والتواصل."
+      }
+    ]
+  }
+}

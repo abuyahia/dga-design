@@ -26,3 +26,12 @@ The component is useful without JavaScript. A form assembly may update classes, 
 ## Responsive use
 
 The parent controls placement. Use the vertical form in a side column on larger screens and place the compact form before the form content below 768px.
+
+## Status variant
+
+`status.html` renders a read-only phase display for records such as projects
+and consultations: `div.progress-indicator.progress-indicator--status[role=group]`
+with an `aria-label`, the same `item.html` steps, `.is-complete` / `.is-current`
+and exactly one `aria-current="step"`. It has no JavaScript and no compact
+radial summary; the full vertical list is visible on every viewport. Use the
+default `nav` variant only for navigable form steps.

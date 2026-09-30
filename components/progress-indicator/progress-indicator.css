@@ -112,3 +112,16 @@
   .progress-indicator__compact-copy strong { font-size: var(--fs-text-md); font-weight: var(--font-weight-body); line-height: var(--lh-text-md); }
   .progress-indicator__compact-copy span { color: var(--gray-700); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
 }
+
+/* Status variant: a read-only phase display (projects, consultations).
+   Not navigation: rendered as div[role=group]; the full list stays visible on
+   every viewport and the compact radial summary is not used. */
+.progress-indicator--status { padding: var(--space-24); }
+.progress-indicator--status .progress-indicator__item { min-block-size: var(--space-64); }
+.progress-indicator--status .progress-indicator__item:last-child { min-block-size: 0; }
+
+@media (max-width: 767px) {
+  .progress-indicator--status { padding: var(--space-16); }
+  .progress-indicator--status .progress-indicator__steps { display: grid; }
+  .progress-indicator--status .progress-indicator__compact { display: none; }
+}

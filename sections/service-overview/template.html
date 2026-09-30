@@ -2,7 +2,7 @@
  <div class="ds-container service-page__layout">
   <div class="service-page__main">
    <div class="service-page__description">
-    <div class="service-page__title-row">{{page_intro}}<a class="btn btn--primary" href="{{start_url}}">بدء الخدمة</a></div>
+    <div class="service-page__title-row">{{page_intro}}<a class="btn btn--primary" href="{{start_url}}">{{start_label}}</a></div>
     <div class="service-card__tags">{{tags}}</div><p class="service-page__lead">{{description}}</p>
     <div class="ds-cluster"><a class="link link--md" href="#service-agreement">اتفاقية مستوى الخدمة<span class="service-page__link-icon" aria-hidden="true"><img src="templates/service/assets/main-imgElements1.svg" alt=""></span></a></div>
    </div>
@@ -10,7 +10,7 @@
     <div class="tab-list tab-list--h" aria-label="تفاصيل الخدمة" hidden>{{tab_buttons}}</div>
     {{panels}}
    </div>
-   <section class="service-page__agreement" id="service-agreement" tabindex="-1"><h2>اتفاقية مستوى الخدمة</h2><p>{{agreement}}</p></section>
+{{channels}}   <section class="service-page__agreement" id="service-agreement" tabindex="-1"><h2>اتفاقية مستوى الخدمة</h2><p>{{agreement}}</p></section>
    {{launch}}
   </div>
   <aside class="card service-page__sidebar" aria-label="معلومات الخدمة">

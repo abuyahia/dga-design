@@ -796,14 +796,22 @@
       "id": "table",
       "semantic_id": "table",
       "layer": "core",
-      "path": "",
-      "status": "planned",
-      "selection": "planned",
+      "path": "components/table",
+      "status": "needs_improvement",
+      "selection": "canonical",
       "replacement": null,
       "production_ready": false,
       "dependencies": [],
-      "files": {},
-      "notes": ""
+      "files": {
+        "css": "components/table/table.css",
+        "reference": null,
+        "template": "components/table/template.html",
+        "contract": "components/table/table.contract.md",
+        "audit": null,
+        "compliance": null,
+        "showcase": null
+      },
+      "notes": "Default variant from Figma node 5698-36892 (spec in components/table/_figma/default-spec.md); rendered by scripts/table_markup.py. Compact/Alternating/Contained, selection, sorting and row actions pending a complete export."
     },
     {
       "id": "definition-list",

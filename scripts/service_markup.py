@@ -7,6 +7,8 @@ except ImportError:
     from page_intro_markup import render_page_intro
 
 
+TASK_LABELS={'pay':'ادفع','request':'اطلب','report':'بلّغ','inquire':'استعلم'}
+CHANNEL_LABELS={'online':'إلكترونيًا','phone':'عبر الهاتف','in-person':'حضوريًا','email':'بالبريد الإلكتروني'}
 def detail_url(service): return 'service-'+service['id']+'.html'
 def start_url(service): return service.get('start_url') or detail_url(service)+'#start'
 
@@ -46,7 +48,8 @@ def tags(service):
 
 
 def service_card(service,render,prefix=''):
-    return render('components/service-card/template.html',{**service,'card_id':prefix+service['id'],'category':service.get('category',''),'audience_keys':'|'.join(service['audiences']),'search_text':service['title']+' '+service['description'],'tags':tags(service),'detail_url':detail_url(service),'start_url':start_url(service)},('tags',))
+    task_attribute=' data-task="'+service['task']+'"' if service.get('task') in TASK_LABELS else ''
+    return render('components/service-card/template.html',{**service,'task_attribute':task_attribute,'card_id':prefix+service['id'],'category':service.get('category',''),'audience_keys':'|'.join(service['audiences']),'search_text':service['title']+' '+service['description'],'tags':tags(service),'detail_url':detail_url(service),'start_url':start_url(service)},('tags','task_attribute'))
 
 
 def catalogue(services,render):
@@ -54,7 +57,9 @@ def catalogue(services,render):
     categories=list(dict.fromkeys(s['category'] for s in services if s.get('category')))
     filters=''.join('<button class="tab tab--h" type="button" data-audience="'+html.escape(a,quote=True)+'" aria-pressed="'+str(i==0).lower()+'">'+html.escape('الكل' if not a else a)+'</button>' for i,a in enumerate(['']+audiences))
     category_options=''.join('<option value="'+html.escape(value,quote=True)+'">'+html.escape(value)+'</option>' for value in categories)
-    return render('sections/service-catalog/template.html',{'filters':filters,'category_options':category_options,'cards':''.join(service_card(s,render) for s in services)},('filters','category_options','cards'))
+    tasks=[t for t in TASK_LABELS if any(s.get('task')==t for s in services)]
+    task_filters=('<div class="service-catalog__tasks" role="group" aria-label="ماذا تريد أن تفعل؟" hidden>'+''.join('<button class="tab tab--h" type="button" data-task-filter="'+t+'" aria-pressed="false">'+TASK_LABELS[t]+'</button>' for t in tasks)+'</div>') if tasks else ''
+    return render('sections/service-catalog/template.html',{'filters':filters,'task_filters':task_filters,'category_options':category_options,'cards':''.join(service_card(s,render) for s in services)},('filters','task_filters','category_options','cards'))
 
 
 def overview(service,services,render,default_contact_url=None,relations=None):
@@ -79,7 +84,12 @@ def overview(service,services,render,default_contact_url=None,relations=None):
         if service.get(field):support+='<a class="link link--md" dir="ltr" href="'+scheme+html.escape(service[field],quote=True)+'">'+html.escape(service[field])+'</a>'
     guide='<a class="btn btn--secondary-solid" href="'+html.escape(service['guide_url'],quote=True)+'">تحميل دليل المستخدم</a>' if service.get('guide_url') else ''
     apps='<div class="service-page__apps"><h2>تطبيقات الجوال</h2>'+''.join('<a class="link" href="'+html.escape(a['href'],quote=True)+'">'+html.escape(a['label'])+'</a>' for a in service.get('apps',[]))+'</div>' if service.get('apps') else ''
-    launch='' if service.get('start_url') else '<section class="service-page__launch" id="start" tabindex="-1"><h2>بدء '+html.escape(service['title'])+'</h2><p>هذه معاينة لمسار بدء الخدمة. يضاف رابط منصة التنفيذ عند تخصيص القالب للجهة، ولا تُرسل طلبات من هذه الصفحة.</p><a class="link link--md" href="#panel-steps" data-open-steps>مراجعة خطوات الخدمة</a></section>'
+    handoff=service.get('handoff_platform')
+    launch_copy=('تُنفَّذ هذه الخدمة عبر '+html.escape(handoff)+' (منصة خارجية). رابط الانتقال غير نشط في هذه المعاينة ولا تُرسل طلبات من هذه الصفحة.') if handoff else 'هذه معاينة لمسار بدء الخدمة. يضاف رابط منصة التنفيذ عند تخصيص القالب للجهة، ولا تُرسل طلبات من هذه الصفحة.'
+    launch='' if service.get('start_url') else '<section class="service-page__launch" id="start" tabindex="-1"><h2>بدء '+html.escape(service['title'])+'</h2><p>'+launch_copy+'</p><a class="link link--md" href="#panel-steps" data-open-steps>مراجعة خطوات الخدمة</a></section>'
+    channels=''
+    if service.get('channel_cards'):
+        channels='<section class="service-page__channels" aria-labelledby="service-channels"><h2 id="service-channels">قنوات تقديم الخدمة</h2><ul class="service-page__channel-list" role="list">'+''.join('<li class="card service-page__channel"><p class="service-page__channel-type">'+CHANNEL_LABELS[c['type']]+'</p><h3 class="card__title">'+html.escape(c['title'])+'</h3><p class="card__body">'+html.escape(c['description'])+'</p></li>' for c in service['channel_cards'])+'</ul></section>'
     faq=''.join('<details><summary>'+html.escape(x['question'])+'</summary><p>'+html.escape(x['answer'])+'</p></details>' for x in service['faq'])
     related_ids=service.get('related_service_ids', [])
     related=[s for service_id in related_ids for s in services if s['id']==service_id]
@@ -94,4 +104,4 @@ def overview(service,services,render,default_contact_url=None,relations=None):
                 target=mapping.get(identifier)
                 if target: relationship_links.append('<li><a class="link link--inline" href="{}">{}</a></li>'.format(html.escape(target['route'],quote=True),html.escape(target['title'])))
     relationships='<section class="service-page__relations"><div class="ds-container"><h2>محتوى مرتبط بالخدمة</h2><ul class="list">{}</ul></div></section>'.format(''.join(relationship_links)) if relationship_links else ''
-    return render('sections/service-overview/template.html',{**service,'contact_url':contact_url,'start_url':start_url(service),'page_intro':page_intro,'tags':tags(service),'tab_buttons':buttons,'panels':''.join(panels),'facts':facts,'support':support,'guide':guide,'apps':apps,'launch':launch,'related':''.join(service_card(s,render,'related-') for s in related[:3]),'faq':faq,'relationships':relationships},('page_intro','tags','tab_buttons','panels','facts','support','guide','apps','launch','related','faq','relationships'))
+    return render('sections/service-overview/template.html',{**service,'contact_url':contact_url,'start_url':start_url(service),'page_intro':page_intro,'tags':tags(service),'tab_buttons':buttons,'panels':''.join(panels),'facts':facts,'support':support,'guide':guide,'apps':apps,'launch':launch,'related':''.join(service_card(s,render,'related-') for s in related[:3]),'faq':faq,'relationships':relationships,'channels':channels,'start_label':('ابدأ الخدمة على '+handoff) if handoff else 'بدء الخدمة'},('page_intro','tags','tab_buttons','panels','facts','support','guide','apps','launch','related','faq','relationships','channels'))

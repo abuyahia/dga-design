@@ -75,6 +75,10 @@ try {
  const {runAuthority}=await import('./browser-authority-v1.mjs');
   results.push(...await runAuthority({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='municipality') {
+ const {runMunicipality}=await import('./browser-municipality-v1.mjs');
+  results.push(...await runMunicipality({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='digital-stamp') {
   const {runDigitalStamp}=await import('./browser-digital-stamp-cases.mjs');
   results.push(...await runDigitalStamp({send,evaluate,wait,root}));

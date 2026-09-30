@@ -1,4 +1,4 @@
-"""Validate and render the Authority-owned Executive Profile."""
+"""Validate and render the shared Executive Profile (authority executive, municipality mayor, ...)."""
 from datetime import date
 import html
 from pathlib import Path, PurePosixPath
@@ -11,12 +11,12 @@ except ImportError:
     from page_intro_markup import render_page_intro
 
 
-TEMPLATE = 'products/authority/templates/executive-profile/template.html'
+TEMPLATE = 'sections/executive-profile/template.html'
 REQUIRED = {
     'title', 'description', 'name', 'role_label', 'portrait', 'portrait_alt',
     'biography', 'updated',
 }
-OPTIONAL = {'qualifications', 'experience', 'related_links'}
+OPTIONAL = {'qualifications', 'experience', 'related_links', 'message', 'message_heading'}
 INFRASTRUCTURE = {'path', 'sections'}
 SEGMENT = re.compile(r'[a-z0-9][a-z0-9._-]*')
 INTERNAL_LINK = re.compile(r'[a-z][a-z0-9-]*\.html(?:#[a-z][a-z0-9-]*)?')
@@ -65,6 +65,9 @@ def validate(page, asset_root):
     except (TypeError, ValueError) as error:
         raise ValueError('Executive Profile updated must use YYYY-MM-DD') from error
     _asset(asset_root, page['portrait'])
+    for field in ('message', 'message_heading'):
+        if field in page and not _text(page[field]):
+            raise ValueError(f'Executive Profile {field} must be nonempty text')
     for field in ('qualifications', 'experience'):
         if field in page and (
             not isinstance(page[field], list) or not page[field]
@@ -99,6 +102,13 @@ def _links(values):
     return '<section aria-labelledby="executive-links"><h2 id="executive-links">محتوى مؤسسي مرتبط</h2><ul class="list list--unordered list--primary" role="list">{}</ul></section>'.format(items)
 
 
+def _message(page):
+    if 'message' not in page:
+        return ''
+    return '<section aria-labelledby="executive-message"><h2 id="executive-message">{}</h2><p>{}</p></section>'.format(
+        html.escape(page.get('message_heading', 'كلمة المسؤول')), html.escape(page['message']))
+
+
 def render(page, render_markup, asset_root, asset_prefix):
     validate(page, asset_root)
     return render_markup(TEMPLATE, {
@@ -108,4 +118,5 @@ def render(page, render_markup, asset_root, asset_prefix):
         'qualifications_markup': _list_section('executive-qualifications', 'المؤهلات التجريبية', page.get('qualifications')),
         'experience_markup': _list_section('executive-experience', 'الخبرة التجريبية', page.get('experience')),
         'links_markup': _links(page.get('related_links')),
-    }, ('page_intro', 'qualifications_markup', 'experience_markup', 'links_markup'))
+        'message_markup': _message(page),
+    }, ('page_intro', 'qualifications_markup', 'experience_markup', 'links_markup', 'message_markup'))
