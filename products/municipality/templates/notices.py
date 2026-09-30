@@ -44,10 +44,17 @@ def _card(item, hijri, names):
         mc.media(item.get('image')), meta, mc.card_title(item['title'], 'notice-' + item['id'] + '.html', 'h2'), body)
 
 
-def _how_to(block, page, open_by_default=False):
+def _how_to_body(block, page):
     handoff = mc.handoff_button(block['handoff']['label'], block['handoff']['platform'], mc.platform_url(page, block['handoff']['platform']), page) if block.get('handoff') else ''
-    return '<details class="municipality-how-to"{}><summary>{}</summary>{}<p class="municipality-legal">السند النظامي: {}</p>{}</details>'.format(
-        ' open' if open_by_default else '', mc.esc(block['title']), mc.list_items(block['steps'], ordered=True), mc.esc(block['legal_basis']), handoff)
+    return '{}<p class="municipality-legal">السند النظامي: {}</p>{}'.format(mc.list_items(block['steps'], ordered=True), mc.esc(block['legal_basis']), handoff)
+
+
+def _how_to_accordion(types, page, render):
+    """One Accordion item (components/accordion-new) per notice type; enhanced by the shared FAQ runtime."""
+    items = ''.join(render('components/accordion-new/item.html', {
+        'id': 'how-to-' + key, 'question': page['how_to'][key]['title'], 'answer': _how_to_body(page['how_to'][key], page),
+    }, ('answer',)) for key, _ in types if key in page['how_to'])
+    return '<div class="municipality-accordion" data-faq>{}</div><script src="sections/faq/faq.runtime.js" defer></script>'.format(items)
 
 
 def _listing(page, render):
@@ -58,7 +65,7 @@ def _listing(page, render):
         'الحالة', 'data-filter-status', list(STATUS.items())) + mc.filter_select('البلدية', 'data-filter-municipality', areas)
     grid = '<div class="record-collection__list">{}</div>'.format(''.join(_card(x, page['hijri'], page['names']) for x in records))
     how = '<section class="municipality-section" aria-labelledby="how-to-participate"><h2 id="how-to-participate">كيف تشارك</h2>{}</section>'.format(
-        ''.join(_how_to(page['how_to'][k], page) for k, _ in types if k in page['how_to']))
+        _how_to_accordion(types, page, render))
     return mc.collection(mc.intro(page, render), controls, '{} إعلانات'.format(len(records)), grid,
                          'لا توجد إعلانات مطابقة للبحث أو التصفية.', how)
 
@@ -83,7 +90,7 @@ def _detail(page, render):
         (item.get('value_label', ''), mc.esc(item['value']) if item.get('value') else ''),
         ('للتواصل', mc.esc(item.get('contact', ''))),
     ])
-    how = mc.section('notice-how-to', 'طريقة التقديم', _how_to(page['how_to'], page, open_by_default=True)) if page['how_to'] and item['status'] != 'closed' else ''
+    how = mc.section('notice-how-to', 'طريقة التقديم', _how_to_body(page['how_to'], page)) if page['how_to'] and item['status'] != 'closed' else ''
     service = mc.section('notice-service', 'خدمة مرتبطة', '<p><a class="link link--inline" href="service-{}.html">{}</a></p>'.format(page['service']['id'], mc.esc(page['service']['title']))) if page.get('service') else ''
     files = mc.section('notice-files', 'المرفقات', mc.attachments(item.get('attachments', []), page))
     related = mc.section('notice-related', 'إعلانات من النوع نفسه', mc.cards_grid([

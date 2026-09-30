@@ -47,8 +47,8 @@
 .municipality-key-dates h2 { margin: 0; font-size: var(--fs-text-lg); line-height: var(--lh-text-lg); }
 
 /* How to participate, attachments, timelines */
-.municipality-how-to { padding-block: var(--space-12); border-block-end: var(--border-width-thin) solid var(--gray-200); }
-.municipality-how-to summary { cursor: pointer; font-weight: var(--font-weight-semibold); }
+/* Accordion (components/accordion-new) owns its styles; the product only spaces the list. */
+.municipality-accordion { display: grid; gap: var(--space-8); }
 .municipality-legal { color: var(--gray-700); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
 .municipality-attachments { display: grid; gap: var(--space-12); margin: 0; padding-inline-start: var(--space-20); }
 .municipality-attachment__meta, .municipality-attachment__note { color: var(--gray-600); font-size: var(--fs-text-sm); }

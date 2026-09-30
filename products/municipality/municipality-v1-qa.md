@@ -20,14 +20,16 @@ Fixes after the self-review (see chat review): imagery, navigation, footer, card
 | Cards | whole-card link, `text-lg` titles, thumbnails; notices as row cards |
 | Production mode | `settings.mode = production` hides demo notes; `platforms.*.url` activates every hand-off (services, notices, consultations, report links incl. `{type}` template); `reference_date = build` computes statuses at build time; Hijri map regenerated automatically when Node is present |
 | Delivery guide | `CUSTOMIZATION.md` (identity, stamp, images, content, production switch, validation, CMS) |
-| Browser gate | `tests/browser-municipality-v1.mjs` (`node tests/browser-foundation.mjs municipality`): **160/160** — 24 pages × RTL/LTR × 320/768/1280 (fit, one h1, styles, images loaded, alt present) plus filters, URL presets, task facet, tabs, whole-card focus, mobile menu + Escape, search, reduced motion, no-JS completeness |
+| Browser gate | `tests/browser-municipality-v1.mjs` (`node tests/browser-foundation.mjs municipality`): **162/162** — 24 pages × RTL/LTR × 320/768/1280 (fit, one h1, styles, images loaded, alt present) plus filters, URL presets, task facet, tabs, whole-card focus, mobile menu + Escape, search, reduced motion, no-JS completeness |
 | Authority regression gate | `node tests/browser-foundation.mjs authority`: **68/68** after the shared fixes |
+
+Reuse correction: the notices "how to participate" blocks used hand-rolled `<details>`; they now render `components/accordion-new/item.html` (collapsed after enhancement, fully visible without JS); the notice detail shows its single procedure inline. `check_locked_contract.py` now rejects hand-rolled `<details>`/`<table>` in product templates. Browser gate: 162/162.
 
 Shared fixes in this revision: contact channel list overflowed at 768px (`minmax(0,1fr)` + shrinkable text; Authority/Ministry contact pages benefit), optional images in the shared Editorial contract (records without images render exactly as before), `.record-card__media`/`.record-detail__media` styles.
 
 ## Final validation
 
-- `python3 -B -m unittest discover -s tests -q`: 137 passed (22 in `test_municipality_v1.py`, 7 in `test_municipality_data.py`, plus shared-extension tests).
+- `python3 -B -m unittest discover -s tests -q`: 138 passed (23 in `test_municipality_v1.py`, 7 in `test_municipality_data.py`, plus shared-extension tests).
 - `python3 scripts/audit.py --strict`: 0 errors, 0 warnings (309 inherited component rules NOT RUN, as before).
 - `python3 scripts/check_locked_contract.py municipality --git`: PASS — no locked selectors, no raw colors/px, no Foundation copies, shell files unchanged.
 - Browser (Chrome DevTools, local static server):

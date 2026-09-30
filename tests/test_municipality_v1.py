@@ -108,6 +108,12 @@ class MunicipalityV1Tests(unittest.TestCase):
         self.assertIn('منصة خارجية', main)
         self.assertNotRegex(main, r'<a [^>]*href="https?://')
 
+    def test_notices_reuse_accordion_component(self):
+        listing = self.html['notices.html']
+        self.assertEqual(listing.count('class="accordion"'), 5)
+        self.assertIn('sections/faq/faq.runtime.js', listing)
+        self.assertNotIn('<details', listing[listing.index('<main'):listing.index('</main>')])
+
     def test_service_task_facet(self):
         catalogue = self.html['services.html']
         self.assertIn('data-task-filter="pay"', catalogue)
@@ -155,6 +161,10 @@ class LockedContractCheckerTests(unittest.TestCase):
             css.write_text('.product .card__title{margin:0}.product-box{color:#fff;padding:12px}.ok{--card-width:100%}@media (max-width: 767px){.x{gap:var(--space-8)}}')
             problems = module.check_css(css)
         self.assertEqual(len(problems), 3, problems)
+        with tempfile.TemporaryDirectory() as directory:
+            product = Path(directory)
+            (product / 'renderer.py').write_text("html = '<details><summary>x</summary></details><table></table>'")
+            self.assertEqual(len(module.check_markup(product)), 2)
 
 
 class SharedExtensionTests(unittest.TestCase):

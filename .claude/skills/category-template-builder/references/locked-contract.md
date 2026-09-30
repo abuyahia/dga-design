@@ -18,11 +18,16 @@ A category product composes the Foundation; it never forks it.
    `.page-intro`, `.breadcrumb`, `.button`, `.card`…).
 2. No raw color / spacing / font values in product CSS when a token exists.
 3. No copy of a Foundation component's HTML/CSS/JS inside a product.
-4. A needed change to a locked element is a Foundation change: stop, report,
+4. No hand-rolled markup for something a component owns: render the component
+   template instead (`<details>` → `components/accordion-new/item.html` inside a
+   `data-faq` wrapper + `sections/faq/faq.runtime.js`; `<table>` →
+   `scripts/table_markup.render_table`). Before writing any interactive or
+   structured markup, look it up in `docs/component-registry.md`.
+5. A needed change to a locked element is a Foundation change: stop, report,
    and follow AGENTS.md §32 (Shared Component Safety).
 
 Automated: `python3 scripts/check_locked_contract.py <product-id> --git`
-(rules 1–3 plus unchanged shell files). Redefining a component **token** on the
+(rules 1–4 plus unchanged shell files). Redefining a component **token** on the
 product's own containers is allowed and is the right way to adapt a component
 to a layout — e.g. `.product-collection { --card-width: 100%; }` instead of
 `.product-collection .card { width: 100% }`.

@@ -6,7 +6,9 @@ Rules (see .claude/skills/category-template-builder/references/locked-contract.m
      Redefining a component *token* (custom property) on the product's own containers is allowed.
   2. Product CSS declarations use tokens: no raw hex/rgb colors and no px lengths (media queries excepted).
   3. No product file is a byte copy of a Foundation file.
-  4. Locked shell files are unchanged against git HEAD (reported with --git).
+  4. Product templates do not hand-roll markup a Foundation component owns
+     (<details>/<summary> → Accordion, <table> → Table).
+  5. Locked shell files are unchanged against git HEAD (reported with --git).
 
 Usage: python3 scripts/check_locked_contract.py <product-id> [--git]
 """
@@ -84,6 +86,24 @@ def check_copies(product_root):
     return problems
 
 
+RAW_COMPONENT_MARKUP = {
+    re.compile(r'<details\b|<summary\b'): 'components/accordion-new (render components/accordion-new/item.html)',
+    re.compile(r'<table\b'): 'components/table (scripts/table_markup.render_table)',
+}
+
+
+def check_markup(product_root):
+    problems = []
+    for file in sorted(product_root.rglob('*')):
+        if file.suffix not in ('.py', '.html') or not file.is_file() or 'assets' in file.relative_to(product_root).parts:
+            continue
+        text = file.read_text()
+        for pattern, component in RAW_COMPONENT_MARKUP.items():
+            if pattern.search(text):
+                problems.append(f'{file.relative_to(product_root)}: hand-rolled markup "{pattern.pattern}" — reuse {component}')
+    return problems
+
+
 def check_shell_git():
     result = subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', *LOCKED_SHELL], cwd=ROOT, capture_output=True, text=True)
     return [f'locked shell file changed: {line}' for line in result.stdout.split() if line]
@@ -101,6 +121,7 @@ def main(argv):
     for css in sorted(product_root.rglob('*.css')):
         problems += check_css(css)
     problems += check_copies(product_root)
+    problems += check_markup(product_root)
     if '--git' in argv:
         problems += check_shell_git()
     for problem in problems:
