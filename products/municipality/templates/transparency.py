@@ -38,7 +38,7 @@ def render(page, render_markup, asset_root, asset_prefix):
     for pillar_id, pillar in data['pillars'].items():
         cards = [_indicator(x, data['source'], data['updated'], mc.is_demo(page)) for x in data['indicators'] if x['goal'] == pillar_id]
         if cards:
-            groups.append('<section class="municipality-indicator-group" aria-labelledby="pillar-{0}"><h3 id="pillar-{0}">{1}</h3><div class="municipality-indicator-grid">{2}</div></section>'.format(
+            groups.append('<section class="municipality-indicator-group" aria-labelledby="pillar-{0}"><h3 id="pillar-{0}">{1}</h3><div class="municipality-indicator-grid ds-grid">{2}</div></section>'.format(
                 pillar_id, mc.esc(pillar), ''.join(cards)))
     indicators = mc.section('indicators', 'مؤشرات الأداء', '<p class="municipality-source">المصدر: {} · آخر تحديث {}</p>{}<p><a class="btn btn--secondary-outline" href="{}{}" download>تنزيل المؤشرات (CSV)</a></p>'.format(
         mc.esc(data['source']), mc.date_markup(data['updated'], hijri), ''.join(groups), asset_prefix, CSV_PATH))

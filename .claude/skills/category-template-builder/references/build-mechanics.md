@@ -97,3 +97,10 @@ resources, portfolio, contact), not only product renderers: they are what the
 client sees and shared defaults may be wrong (e.g. fixed 360px cards in a
 single-column list). The browser gate checks `cardsFill` — every `.record-card`
 in a grid is at least as wide as its track — so this regression cannot return.
+
+**Page grids use the grid system, never local columns.** Card and tile grids
+are `.ds-grid` (1/2/3 on the 4/8/12-column tokens), `.ds-grid--quarters`
+(1/2/4) or `.ds-grid--halves` (1/2/2) from `styles/base/layout.css`; gutters come
+from `--grid-*-gutter`. Product CSS may only lay out the *inside* of a component
+(e.g. a row card's 1:3 thumbnail/body split). If a layout is missing, add a
+variant to `layout.css` with its spans in `token.css`, not a product grid.

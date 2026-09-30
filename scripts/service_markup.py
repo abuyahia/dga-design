@@ -89,7 +89,7 @@ def overview(service,services,render,default_contact_url=None,relations=None):
     launch='' if service.get('start_url') else '<section class="service-page__launch" id="start" tabindex="-1"><h2>بدء '+html.escape(service['title'])+'</h2><p>'+launch_copy+'</p><a class="link link--md" href="#panel-steps" data-open-steps>مراجعة خطوات الخدمة</a></section>'
     channels=''
     if service.get('channel_cards'):
-        channels='<section class="service-page__channels" aria-labelledby="service-channels"><h2 id="service-channels">قنوات تقديم الخدمة</h2><ul class="service-page__channel-list" role="list">'+''.join('<li class="card service-page__channel"><p class="service-page__channel-type">'+CHANNEL_LABELS[c['type']]+'</p><h3 class="card__title">'+html.escape(c['title'])+'</h3><p class="card__body">'+html.escape(c['description'])+'</p></li>' for c in service['channel_cards'])+'</ul></section>'
+        channels='<section class="service-page__channels" aria-labelledby="service-channels"><h2 id="service-channels">قنوات تقديم الخدمة</h2><ul class="service-page__channel-list ds-grid" role="list">'+''.join('<li class="card service-page__channel"><p class="service-page__channel-type">'+CHANNEL_LABELS[c['type']]+'</p><h3 class="card__title">'+html.escape(c['title'])+'</h3><p class="card__body">'+html.escape(c['description'])+'</p></li>' for c in service['channel_cards'])+'</ul></section>'
     faq=''.join('<details><summary>'+html.escape(x['question'])+'</summary><p>'+html.escape(x['answer'])+'</p></details>' for x in service['faq'])
     related_ids=service.get('related_service_ids', [])
     related=[s for service_id in related_ids for s in services if s['id']==service_id]

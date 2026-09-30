@@ -52,12 +52,12 @@ def render(page, render_markup, asset_root, asset_prefix):
     c, hijri, names = page['collections'], page['hijri'], page['names']
     services = {s['id']: s for s in c['services']}
     pieces = {}
-    pieces['tasks'] = _band('tasks', 'الأكثر طلبًا', '<ul class="municipality-task-grid" role="list">{}</ul>'.format(''.join(
+    pieces['tasks'] = _band('tasks', 'الأكثر طلبًا', '<ul class="municipality-task-grid ds-grid ds-grid--quarters" role="list">{}</ul>'.format(''.join(
         '<li><a class="card municipality-task" href="{}">{}</a></li>'.format(mc.esc(t['href']), mc.esc(t['label'])) for t in page['tasks'])), ('services.html', 'جميع الخدمات'))
     pieces['municipalities'] = _band('municipalities', 'البلديات التابعة', mc.cards_grid([
         mc.record_card(m['name'], 'municipality-' + m['id'].removeprefix('m-') + '.html', '، '.join(m['districts'][:3]), mc.tag({'headquarters': 'مقر الأمانة', 'governorate': 'بلدية محافظة', 'sub': 'بلدية فرعية'}[m['kind']]), image=m.get('image'))
         for m in c['municipalities']]), ('municipalities.html', 'دليل البلديات'), muted=True)
-    pieces['services'] = _band('services', 'خدمات مميزة', '<div class="service-catalog__grid">{}</div>'.format(''.join(
+    pieces['services'] = _band('services', 'خدمات مميزة', '<div class="ds-grid">{}</div>'.format(''.join(
         service_card(services[x], render_markup, 'home-') for x in page['featured_service_ids'])), ('services.html', 'جميع الخدمات'))
     pieces['audiences'] = _band('audiences', 'الخدمات حسب الفئة', mc.cards_grid([
         mc.record_card(title, 'services.html?audience=' + key, hint) for key, title, hint in AUDIENCES]), ('services.html', 'جميع الخدمات'))
@@ -76,5 +76,5 @@ def render(page, render_markup, asset_root, asset_prefix):
     pieces['news'] = _band('news', 'أخبار الأمانة', mc.cards_grid([
         mc.record_card(x['title'], 'news-' + x['id'] + '.html', x['summary'], mc.date_markup(x['published'], hijri), image=x.get('image')) for x in c['news'][:3]]), ('news.html', 'كل الأخبار'), muted=True)
     indicators = ''.join('<div class="municipality-home-stat"><dt>{}</dt><dd><bdi>{}</bdi> {}</dd></div>'.format(mc.esc(i['label']), mc.esc(i['value']), mc.esc(i['unit'])) for i in c['indicators'][:4])
-    pieces['indicators'] = _band('indicators', 'الأمانة في أرقام', '<dl class="municipality-home-stats">{}</dl><p class="municipality-source">{}التفاصيل والمصادر في <a class="link link--inline" href="transparency.html">الشفافية والأداء</a></p>'.format(indicators, 'بيانات تجريبية — ' if mc.is_demo(page) else ''))
+    pieces['indicators'] = _band('indicators', 'الأمانة في أرقام', '<dl class="municipality-home-stats ds-grid ds-grid--quarters">{}</dl><p class="municipality-source">{}التفاصيل والمصادر في <a class="link link--inline" href="transparency.html">الشفافية والأداء</a></p>'.format(indicators, 'بيانات تجريبية — ' if mc.is_demo(page) else ''))
     return _hero(page) + '\n'.join(pieces[x] for x in section_order(page['profile']))

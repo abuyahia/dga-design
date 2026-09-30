@@ -34,6 +34,15 @@
 
 .ds-grid > *, .ds-stack > * { min-inline-size: 0; }
 
+/* Column-span variants on the DGA 4 / 8 / 12 column grid (--grid-*-cols, --grid-*-gutter,
+   --grid-*-span-* in token.css). Plain .ds-grid keeps its 1 / 2 / 3 behaviour.
+     .ds-grid--halves    1 / 2 / 2 per row
+     .ds-grid--quarters  1 / 2 / 4 per row */
+.ds-grid--halves,
+.ds-grid--quarters { grid-template-columns: repeat(var(--grid-mobile-cols), minmax(0, 1fr)); }
+.ds-grid--halves > *,
+.ds-grid--quarters > * { grid-column: span var(--grid-mobile-span-full); }
+
 /* --bp-tablet */
 @media (min-width: 768px) {
   .ds-container { padding-inline: var(--container-padding-desktop); }
@@ -41,9 +50,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--grid-tablet-gutter);
   }
+  .ds-grid--halves,
+  .ds-grid--quarters { grid-template-columns: repeat(var(--grid-tablet-cols), minmax(0, 1fr)); }
+  .ds-grid--halves > *,
+  .ds-grid--quarters > * { grid-column: span var(--grid-tablet-span-half); }
 }
 
 /* --bp-desktop */
 @media (min-width: 1280px) {
-  .ds-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ds-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-desktop-gutter); }
+  .ds-grid--halves,
+  .ds-grid--quarters { grid-template-columns: repeat(var(--grid-desktop-cols), minmax(0, 1fr)); }
+  .ds-grid--halves > * { grid-column: span var(--grid-desktop-span-half); }
+  .ds-grid--quarters > * { grid-column: span var(--grid-desktop-span-quarter); }
 }

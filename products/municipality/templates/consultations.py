@@ -48,7 +48,7 @@ def _listing(page, render):
 def _outcome(item, hijri, page):
     outcome = item['outcome']
     report = outcome['report']
-    return '<section class="municipality-section municipality-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">ماذا سمعنا وماذا فعلنا</h2>{}<dl class="record-detail__metadata"><div><dt>المشاركون</dt><dd>{}</dd></div><div><dt>تاريخ نشر النتائج</dt><dd>{}</dd></div></dl><h3>أبرز ما سمعناه</h3>{}<div class="municipality-said-did"><div class="card"><h3>قلتم</h3><p>{}</p></div><div class="card"><h3>فعلنا</h3><p>{}</p></div></div><h3>القرار</h3><p>{}</p><h3>الخطوات التالية</h3>{}<h3>التقرير</h3>{}</section>'.format(
+    return '<section class="municipality-section municipality-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">ماذا سمعنا وماذا فعلنا</h2>{}<dl class="record-detail__metadata"><div><dt>المشاركون</dt><dd>{}</dd></div><div><dt>تاريخ نشر النتائج</dt><dd>{}</dd></div></dl><h3>أبرز ما سمعناه</h3>{}<div class="municipality-said-did ds-grid ds-grid--halves"><div class="card"><h3>قلتم</h3><p>{}</p></div><div class="card"><h3>فعلنا</h3><p>{}</p></div></div><h3>القرار</h3><p>{}</p><h3>الخطوات التالية</h3>{}<h3>التقرير</h3>{}</section>'.format(
         '', mc.esc(outcome['participants']), mc.date_markup(outcome['published'], hijri), mc.list_items(outcome['highlights']),
         mc.esc(outcome['said']), mc.esc(outcome['did']), mc.esc(outcome['decision']), mc.list_items(outcome['next_steps']), mc.attachments([report], page))
 
@@ -86,7 +86,7 @@ def _detail(page, render):
 
 
 def _outcomes(page, render):
-    items = ''.join('<article class="card municipality-outcome-card municipality-card"><h2 class="card__title municipality-card__title"><a class="municipality-card__link" href="consultation-{}.html">{}</a></h2><div class="municipality-said-did"><div><h3>قلتم</h3><p>{}</p></div><div><h3>فعلنا</h3><p>{}</p></div></div><p class="record-card__meta">نُشرت النتائج {}</p></article>'.format(
+    items = ''.join('<article class="card municipality-outcome-card municipality-card"><h2 class="card__title municipality-card__title"><a class="municipality-card__link" href="consultation-{}.html">{}</a></h2><div class="municipality-said-did ds-grid ds-grid--halves"><div><h3>قلتم</h3><p>{}</p></div><div><h3>فعلنا</h3><p>{}</p></div></div><p class="record-card__meta">نُشرت النتائج {}</p></article>'.format(
         x['id'], mc.esc(x['title']), mc.esc(x['outcome']['said']), mc.esc(x['outcome']['did']), mc.date_markup(x['outcome']['published'], page['hijri'])) for x in page['records'])
     empty = '' if page['records'] else mc.inline_alert('لا توجد نتائج منشورة بعد', 'تظهر هنا نتائج كل استشارة بعد إغلاقها وتحليلها.')
     return '<section class="record-collection municipality-collection"><div class="ds-container">{}{}<div class="record-collection__list">{}</div><p class="municipality-more"><a class="link" href="consultations.html">كل الاستشارات</a></p></div></section>'.format(

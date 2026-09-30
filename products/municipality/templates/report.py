@@ -34,5 +34,5 @@ def render(page, render_markup, asset_root, asset_prefix):
         mc.esc(platform), mc.handoff_button('تابع بلاغًا سابقًا', platform, config.get('url'), page)))
     after = mc.section('report-after', 'ماذا يحدث بعد البلاغ', mc.list_items(issues['after_report'], ordered=True))
     note = '<p class="municipality-source">روابط الإبلاغ تنقل في الموقع الحقيقي إلى {} بنوع الملاحظة محددًا مسبقًا؛ وهي غير نشطة في هذه المعاينة.</p>'.format(mc.esc(platform)) if mc.is_demo(page) and not template else ''
-    body = emergency + '<div class="municipality-issue-grid">{}</div>'.format(categories) + note + track + after
+    body = emergency + '<div class="municipality-issue-grid ds-grid">{}</div>'.format(categories) + note + track + after
     return '<section class="record-collection municipality-collection"><div class="ds-container">{}{}</div></section>'.format(mc.intro(page, render_markup), body)

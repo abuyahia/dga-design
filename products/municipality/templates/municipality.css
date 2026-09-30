@@ -25,7 +25,8 @@
 .municipality-card:focus-within { outline: var(--space-2) solid var(--black); outline-offset: var(--space-2); }
 .municipality-card__link:focus-visible { outline: none; }
 .municipality-card a:not(.municipality-card__link) { position: relative; z-index: 1; }
-.municipality-card.municipality-card--row { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: start; column-gap: var(--space-24); }
+/* Row card: thumbnail takes 3 of 12 columns (1 : 3), gaps follow the grid gutter. */
+.municipality-card.municipality-card--row { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: start; column-gap: var(--grid-mobile-gutter); }
 .municipality-card__body { display: grid; gap: var(--space-8); min-inline-size: 0; }
 .municipality-detail__media { display: block; inline-size: 100%; max-block-size: 22rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); margin-block-end: var(--space-24); background: var(--gray-50); }
 .municipality-demo-note { color: var(--gray-600); font-size: var(--fs-text-sm); }
@@ -56,18 +57,17 @@
 .municipality-timeline time { display: block; color: var(--gray-600); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
 
 /* Consultation outcome */
-.municipality-said-did { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); margin-block: var(--space-16); }
+.municipality-said-did { margin-block: var(--space-16); }
 .municipality-said-did h3 { margin-block: 0 var(--space-8); color: var(--sa-700); }
 .municipality-outcome-card { display: grid; gap: var(--space-12); }
 
 /* Report an issue */
-.municipality-issue-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); margin-block: var(--space-24); }
+.municipality-issue-grid { margin-block: var(--space-24); }
 .municipality-issue-category { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-12); }
 .municipality-issue-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); margin: 0; padding-inline-start: var(--space-20); }
 
 /* Indicators */
 .municipality-indicator-group { margin-block: var(--space-24); }
-.municipality-indicator-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-16); }
 .municipality-indicator { display: grid; align-content: start; gap: var(--space-4); }
 .municipality-indicator p { margin: 0; }
 .municipality-indicator__label { font-weight: var(--font-weight-semibold); }
@@ -80,19 +80,15 @@
 .municipality-home-hero__eyebrow { margin: 0 0 var(--space-8); }
 .municipality-home-search { display: flex; flex-wrap: wrap; gap: var(--space-8); inline-size: min(100%, 40rem); }
 .municipality-home-search__field { flex: 1 1 16rem; }
-.municipality-task-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+.municipality-task-grid { margin: 0; padding: 0; list-style: none; }
 .municipality-task { display: flex; align-items: center; min-block-size: var(--space-64); font-weight: var(--font-weight-semibold); text-decoration: none; color: var(--gray-900); }
 .municipality-task:hover { color: var(--sa-700); }
 .municipality-task:focus-visible { outline: var(--space-2) solid var(--black); outline-offset: var(--space-2); }
-.municipality-home-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); margin: 0; }
+.municipality-home-stats { margin: 0; }
 .municipality-home-stat { padding: var(--space-16); background: var(--gray-50); border-radius: var(--radius-md); }
 .municipality-home-stat dd { margin: var(--space-4) 0 0; font-size: var(--fs-display-xs); line-height: var(--lh-display-xs); font-weight: var(--font-weight-semibold); color: var(--sa-700); }
 
-@media (max-width: 1279px) {
-  .municipality-issue-grid, .municipality-task-grid, .municipality-home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 @media (max-width: 767px) {
   .municipality-card.municipality-card--row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-12); }
-  .municipality-issue-grid, .municipality-task-grid, .municipality-home-stats, .municipality-said-did { grid-template-columns: minmax(0, 1fr); }
 }

@@ -109,7 +109,7 @@ def record_card(title, href, body='', meta='', attrs='', image=None, level='h3')
 
 
 def cards_grid(cards):
-    return '<div class="record-collection__grid">{}</div>'.format(''.join(cards)) if cards else ''
+    return '<div class="record-collection__grid ds-grid">{}</div>'.format(''.join(cards)) if cards else ''
 
 
 def list_items(values, ordered=False):
