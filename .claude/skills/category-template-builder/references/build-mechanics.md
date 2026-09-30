@@ -91,3 +91,9 @@ A product is not client-ready until all of these exist:
 Grid/flex overflow rule of thumb: any grid whose items contain long text needs
 `grid-template-columns: minmax(0,1fr)`; any flex child holding text needs
 `min-inline-size: 0`.
+
+**Self-review must cover pages rendered by shared renderers too** (news,
+resources, portfolio, contact), not only product renderers: they are what the
+client sees and shared defaults may be wrong (e.g. fixed 360px cards in a
+single-column list). The browser gate checks `cardsFill` — every `.record-card`
+in a grid is at least as wide as its track — so this regression cannot return.

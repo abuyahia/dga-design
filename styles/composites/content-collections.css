@@ -15,8 +15,13 @@
 .record-detail__metadata dd{margin:var(--space-4) 0 0}.record-detail__metadata small{display:block;margin-block-start:var(--space-4)}
 .record-detail__body{display:grid;gap:var(--space-16);max-inline-size:72ch}.record-detail section{margin-block:var(--space-32)}
 @media(max-width:767px){.record-collection__grid,.record-detail__metadata{grid-template-columns:minmax(0,1fr)}.record-collection__controls>*{inline-size:100%}}
-/* Cards fill narrow viewports instead of their 360px default width (prevents horizontal page scroll). */
-@media(max-width:767px){.record-collection,.record-detail{--card-width:100%}}
+/* Cards fill their grid cells at every width (the Card token defaults to a fixed 360px). */
+.record-collection,.record-detail{--card-width:100%}
+/* Resource libraries: responsive card grid (3 / 2 / 1 columns) instead of a single narrow column. */
+.resource-listing .record-collection__list{grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:var(--space-24)}
+/* Card titles keep heading typography; the link only adds colour and a hover underline. */
+.record-card .card__title .link{inline-size:auto;font-size:inherit;line-height:inherit;font-weight:inherit;text-decoration:none}
+.record-card .card__title .link:hover{text-decoration:underline;text-underline-offset:var(--space-4)}
 /* Optional record images (editorial and product cards). */
 .record-card__media,.record-detail__media{display:block;inline-size:100%;block-size:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);background:var(--gray-50)}
 .record-detail__media{margin-block-end:var(--space-24)}

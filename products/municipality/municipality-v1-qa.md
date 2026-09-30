@@ -25,6 +25,8 @@ Fixes after the self-review (see chat review): imagery, navigation, footer, card
 
 Reuse correction: the notices "how to participate" blocks used hand-rolled `<details>`; they now render `components/accordion-new/item.html` (collapsed after enhancement, fully visible without JS); the notice detail shows its single procedure inline. `check_locked_contract.py` now rejects hand-rolled `<details>`/`<table>` in product templates. Browser gate: 162/162.
 
+Shared listing fix: resource libraries (regulations, open data; also Authority knowledge) showed fixed 360px cards in one narrow column; cards now fill their cells at every width, libraries use a 3/2/1-column grid, and card titles keep heading typography. Browser gate adds a `cardsFill` check.
+
 Shared fixes in this revision: contact channel list overflowed at 768px (`minmax(0,1fr)` + shrinkable text; Authority/Ministry contact pages benefit), optional images in the shared Editorial contract (records without images render exactly as before), `.record-card__media`/`.record-detail__media` styles.
 
 ## Final validation
