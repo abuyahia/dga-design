@@ -250,45 +250,7 @@
 }
 
 
-/* ── RTL ──────────────────────────────────────────────────────────────────── */
-
-[dir="rtl"] .slider {
-  align-items: flex-end;
-}
-
-[dir="rtl"] .slider__label-text {
-  text-align: start;
-  direction: rtl;
-}
-
-[dir="rtl"] .slider__track-row {
-  direction: rtl;
-}
-
-[dir="rtl"] .slider__helper {
-  flex-direction: row-reverse;
-  justify-content: flex-start;
-}
-
-[dir="rtl"] .slider__helper-text {
-  text-align: start;
-}
-
-/* RTL fill grows from the right */
-[dir="rtl"] .slider__fill {
-  border-radius: var(--slider-track-radius);
-}
-
-/* RTL native input direction */
-[dir="rtl"] .slider__input {
-  direction: rtl;
-}
-
-/* RTL value text on the right (start side in RTL) */
-[dir="rtl"] .slider__value:not(.slider__value--end) {
-  order: 2;
-}
-
-[dir="rtl"] .slider__control-wrap {
-  order: 1;
-}
+/* ── Direction ────────────────────────────────────────────────────────────────
+   No [dir="rtl"] rules: the flex rows, the logical insets and the native range
+   input already follow the inherited direction. Reversing them again flips the
+   layout back. */

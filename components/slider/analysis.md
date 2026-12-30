@@ -38,7 +38,7 @@ Figma COMPONENT_SET exported via Platform Code plugin. Contains 30+ component va
 |------|--------|-------------|
 | Size | Small, Medium | `.slider--sm` (default) / `.slider--md` modifier |
 | Range | No, Yes | `.slider--range` modifier |
-| RTL | No, Yes | `[dir="rtl"]` selector — meaningful CSS differences confirmed |
+| RTL | No, Yes | Inherited direction — no selector needed |
 
 ---
 
@@ -48,7 +48,7 @@ Figma COMPONENT_SET exported via Platform Code plugin. Contains 30+ component va
 |---|---|---|
 | Size | Structural | Modifier class |
 | Range | Structural | Modifier class |
-| RTL | Layout | `[dir="rtl"]` selector |
+| RTL | Layout | None — inherited direction |
 | Persentage | **Data / runtime** | Discarded as structural variant — see §Discarded Axes |
 
 Meaningful variant matrix: 2 sizes × 2 range modes × 2 directions = 8 structural variants.
@@ -85,7 +85,7 @@ No explicit Hover / Pressed / Focused / Disabled Figma frames were present in th
 
 3. **Range slider uses two thumbs.** The Range=Yes variants show two Control ellipses inside one Progress fill. Implementation uses two `<input type="range">` elements overlaid on the same track, with z-index management.
 
-4. **RTL produces meaningful CSS differences.** The component root alignment, label alignment, value text position (order), fill direction, and text-align all change for RTL. Confirmed as a real implementation axis (not discarded).
+4. **RTL is a mirror of LTR.** Root alignment, label, value positions, fill direction and helper icon all mirror in Figma. Flex rows, logical insets and the native input do this from the inherited direction, so no RTL-specific CSS is needed.
 
 5. **Track width is 320px in Figma static frames.** In implementation, the track uses `width: 100%` on `.slider__control-wrap` to be responsive. The 320px is a Figma canvas constraint, not a design intent.
 
@@ -155,7 +155,7 @@ All `--slider-*` tokens are declared as CSS custom properties with fallback valu
 | Use `<input type="range">` | Semantic HTML; keyboard + screen reader support built-in |
 | Use CSS custom property `--slider-fill-pct` for fill width | Decoupled from JS update mechanism; single source |
 | Two overlaid `<input type="range">` for Range mode | Standard dual-handle pattern; avoids custom ARIA complexity |
-| `[dir="rtl"]` selector for RTL | Respects platform convention; consistent with other components |
+| Inherited direction for RTL, no `[dir="rtl"]` rules | Flex and logical properties already mirror; a second reversal cancels it |
 | `input[type="range"]` transparent with styled `::thumb` | Matches Figma visual without duplicating semantic elements |
 | Track width 100% (not 320px) | Figma 320px is canvas artifact; responsive is correct |
 | Focus ring via `input:focus-visible` outline | No Focus Layer in Figma; platform standard used |
@@ -177,7 +177,7 @@ All `--slider-*` tokens are declared as CSS custom properties with fallback valu
 ## Risks
 
 - Range slider thumb z-index management — when thumbs overlap, the top thumb must receive pointer events. Requires JS to swap z-index.
-- RTL fill direction for range slider — both fill start and end positions must update.
+- RTL fill direction for range slider — handled by `inset-inline-start`; the JavaScript percentages are the same in both directions.
 - `input[type="range"]` thumb styling is cross-browser inconsistent (`::-webkit-slider-thumb`, `::-moz-range-thumb`). Both selectors are included.
 
 ---

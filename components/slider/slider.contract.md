@@ -160,7 +160,7 @@ A Slider lets the user select a numeric value (or range of values) by dragging o
 | Thumb hovered | `.slider__input:hover` | Thumb scale 1.1 |
 | Thumb focused | `.slider__input:focus-visible` | Focus outline ring |
 | Disabled | `.slider[aria-disabled="true"]` | Opacity 0.4, not-allowed cursor |
-| RTL | `[dir="rtl"] .slider` | Fill and layout mirrored |
+| RTL | Inherited `dir="rtl"` (no selector) | Fill and layout mirrored |
 
 ---
 
@@ -247,7 +247,7 @@ function updateRangeFill() {
   const s    = ((startInput.value - min) / (max - min)) * 100;
   const e    = ((endInput.value   - min) / (max - min)) * 100;
   fill.style.setProperty('--fill-start', Math.min(s, e) + '%');
-  fill.style.setProperty('--fill-end',   (100 - Math.max(s, e)) + '%');
+  fill.style.setProperty('--fill-end',   Math.max(s, e) + '%');
   /* z-index swap when thumbs are close */
   endInput.style.zIndex = (s > e) ? '3' : '';
 }
@@ -255,7 +255,7 @@ function updateRangeFill() {
 updateRangeFill();
 ```
 
-For RTL: multiply fill percentage by `-1` and use `right` instead of `left` — or apply `transform: scaleX(-1)` to the track wrapper and `scaleX(-1)` to the input.
+RTL needs no change in this JavaScript: the percentages are the same, and `inset-inline-start` places the fill from the right.
 
 ---
 
@@ -265,9 +265,10 @@ When `dir="rtl"` is set on the slider root or any ancestor:
 
 - Fill grows from right to left.
 - Thumb starts at the right end (value = min).
-- Value text position is reversed (start value on right, end value on left in Range mode).
-- Label and helper text align to the right.
-- `input[type="range"]` direction is set to `rtl` via CSS.
+- Value text follows the row: single value on the left of the track; in Range mode the start value is on the right and the end value on the left.
+- Label and helper text align to the right, with the helper icon on the right of its text.
+- `input[type="range"]` inherits the direction, so its thumb and arrow keys are mirrored natively.
+- Keep the same markup order as LTR. Do not add `row-reverse`, `order` or `flex-end` under `[dir="rtl"]`: they flip the layout a second time.
 
 ---
 

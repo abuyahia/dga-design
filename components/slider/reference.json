@@ -112,7 +112,7 @@
     "The Figma fill frame wraps the Control (ELLIPSE). In HTML the fill (.slider__fill) is a sibling of the input, not a wrapper. Both are children of .slider__control-wrap.",
     "Fill width is set via CSS custom property: style='--fill: 20%' on .slider__fill, updated by JavaScript as the input changes.",
     "For Range mode, use two <input type='range'> elements. The fill position spans from start-thumb to end-thumb (left + width calculated by JS).",
-    "RTL: set dir='rtl' on the slider root or a parent element. The fill grows from right to left in RTL. JS must account for inverted fill calculation in RTL.",
+    "RTL: set dir='rtl' on the slider root or a parent element. The fill grows from right to left through inset-inline-start; markup order and JS percentages are the same as LTR.",
     "Track width in Figma is 320px (canvas constraint). Use width: 100% on .slider__control-wrap for responsive behavior.",
     "The negative gap (-46px) in the Figma Progress Bar is a Figma layout artifact for visual overlap. Not reproduced in HTML — absolute positioning handles this.",
     "Helper text icon uses a generic SVG placeholder. Integrate the actual icon component (help-circle) when available.",
