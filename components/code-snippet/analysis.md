@@ -115,12 +115,15 @@ No size axis detected. Code Snippet does not vary by size in the manifest.
 | `--colors-text-text-quarterary-500` | `--code-snippet-line-numbers-color` | `#667085` |
 | `--Text-text-secondary` | `--code-snippet-prompt-color` | `#DBA102` |
 | `--Text-text-primary` | `--code-snippet-inline-code-color` | `#1B8354` |
-| `--spacing-3xl` | `--code-snippet-padding` | `24px` |
-| `--spacing-4xl` | `--code-snippet-content-pb` | `32px` |
+| `--spacing-3xl` | `--code-snippet-padding` → `--space-24` | `24px` |
+| `--spacing-4xl` | `--code-snippet-content-pb` → `--space-32` | `32px` |
+| none (`gap: 24px`, Single-Line root) | `--code-snippet-single-gap` → `--space-24` | `24px` |
 | `--Tab-horizontal-tab-md-button-h-padding` | `--code-snippet-tab-button-padding` | `16px` |
 | `--Tab-tab-button-gap` | `--code-snippet-tab-button-gap` | `4px` |
 | `--radius-radius-full` | `--code-snippet-tab-indicator-radius` | `9999px` |
 | `--Radius-radius-sm` | `--code-snippet-tab-button-radius` | `4px` |
+
+The project `--spacing-3xl` / `--spacing-4xl` aliases resolve to 32px / 40px, not the Figma 24px / 32px, so these tokens reference the `--space-*` scale directly.
 
 ---
 
@@ -329,14 +332,15 @@ Proposed additions to `token.css`:
 --code-snippet-line-numbers-color: var(--colors-text-text-quarterary-500, #667085);
 --code-snippet-prompt-color: var(--Text-text-secondary, #DBA102);
 --code-snippet-inline-code-color: var(--Text-text-primary, #1B8354);
---code-snippet-padding: var(--spacing-3xl, 24px);
---code-snippet-content-pb: var(--spacing-4xl, 32px);
+--code-snippet-padding: var(--space-24);
+--code-snippet-content-pb: var(--space-32);
 --code-snippet-tab-button-padding: var(--Tab-horizontal-tab-md-button-h-padding, 16px);
 --code-snippet-tab-button-gap: var(--Tab-tab-button-gap, 4px);
 --code-snippet-tab-indicator-radius: var(--radius-radius-full, 9999px);
 --code-snippet-tab-button-radius: var(--Radius-radius-sm, 4px);
 --code-snippet-gutter-border-color: var(--Border-border-neutral-secondary, #E5E7EB);
 --code-snippet-inline-gap: 12px;
+--code-snippet-single-gap: var(--space-24);
 --code-snippet-font-family-mono: "Roboto Mono", monospace;
 --code-snippet-font-size-code: 16px;
 --code-snippet-font-size-tab: var(--Size-Text-typo-size-text-sm, 14px);

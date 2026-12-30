@@ -109,6 +109,7 @@ All tokens are component-level semantic tokens. All are currently proposed (not 
 --code-snippet-tab-indicator-radius
 --code-snippet-tab-button-radius
 --code-snippet-inline-gap
+--code-snippet-single-gap
 --code-snippet-font-family-mono
 --code-snippet-font-size-code
 --code-snippet-font-size-tab
