@@ -47,6 +47,7 @@ class AuthorityProfileTests(unittest.TestCase):
         self.assertIn('د. ريم بنت خالد السَّنامي', markup)
         self.assertIn('الرئيس التنفيذي لهيئة نماء التجريبية', markup)
         self.assertIn('sections/executive-profile/executive-profile.css', markup)
+        self.assertIn('href="components/avatar/avatar.css"', markup)
         self.assertNotIn('minister-profile', markup)
 
     def test_a06_organization_is_semantic_and_rejects_invalid_graphs(self):

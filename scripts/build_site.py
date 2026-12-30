@@ -160,7 +160,7 @@ ASSETS.append('components/inline-alert/inline-alert.css')
 # Keep the established ordered asset list; select only relevant owned sections/pages.
 # Section-specific styles are selected without cross-template presentation dependencies.
 STYLE_SECTIONS = {
-    'components/avatar/avatar.css': {'minister-profile'},
+    'components/avatar/avatar.css': {'minister-profile', 'executive-profile'},
     'sections/page-intro/page-intro.css': {'page-intro', 'contact', 'heavy-content', 'form-template', 'service-overview'},
     'sections/faq/faq.css': {'faq'},
     'sections/contact-cta/contact-cta.css': {'contact-cta', 'authority-home'},

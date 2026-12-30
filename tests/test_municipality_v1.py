@@ -68,6 +68,10 @@ class MunicipalityV1Tests(unittest.TestCase):
         for name in shown:
             self.assertIn(f'href="{stylesheet}"', self.html[name], name)
 
+    def test_mayor_portrait_loads_the_avatar_stylesheet(self):
+        self.assertIn('class="avatar ', self.html['mayor.html'])
+        self.assertIn('href="components/avatar/avatar.css"', self.html['mayor.html'])
+
     def test_single_h1_and_closed_link_graph(self):
         outlines = {}
         for name, markup in self.html.items():
