@@ -14,7 +14,7 @@
   "discarded_axes": [
     {
       "axis": "RTL",
-      "reason": "CSS logical properties (padding-inline-start, padding-inline-end) produce identical output for LTR and RTL. RTL is triggered by dir='rtl' on an ancestor element. No separate CSS class or modifier needed."
+      "reason": "RTL is triggered by dir='rtl' on an ancestor element, with no CSS class or modifier. Figma keeps 8px left and 16px right in both directions, so .text-input__inner:dir(rtl) swaps the inline padding."
     },
     {
       "axis": "Filled",
@@ -379,7 +379,7 @@
     }
   ],
   "implementation_notes": [
-    "RTL: Use dir='rtl' on the <html> or wrapper element. Logical CSS properties handle mirror automatically.",
+    "RTL: Use dir='rtl' on the <html> or wrapper element. The inner padding swaps under :dir(rtl): 16px at the right, 8px at the left, as in Figma.",
     "Filled state: The browser manages filled vs placeholder text display natively via <input> and ::placeholder.",
     "Focused state: Implemented via :focus-within on .text-input__field. Border becomes transparent; ::after shows 2px underline.",
     "Pressed underline width: Figma uses fixed 112px on a 320px component (35%). Responsive implementation uses 50% approximation.",

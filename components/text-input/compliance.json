@@ -132,7 +132,7 @@
           "id": "PLATFORM-CODE-A11Y-001",
           "title": "RTL support via dir attribute",
           "status": "mapped",
-          "evidence": "CSS uses padding-inline-start/end logical properties throughout. No hardcoded padding-left/right. RTL triggered by dir='rtl' on ancestor.",
+          "evidence": "CSS uses padding-inline-start/end logical properties throughout, swapped under :dir(rtl) to match the RTL=True variants. No hardcoded padding-left/right. RTL triggered by dir='rtl' on ancestor.",
           "audit_rule_ids": ["PLATFORM-CODE-TEXT-INPUT-006"]
         }
       ]

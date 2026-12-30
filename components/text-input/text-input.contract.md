@@ -293,7 +293,7 @@ AI rule: input is always <input class="text-input__input"> inside .text-input__i
 AI rule: error state uses .text-input--error on root + aria-invalid="true" + aria-describedby on input.
 AI rule: disabled uses .text-input--disabled on root + disabled attribute on input.
 AI rule: read-only uses .text-input--readonly on root + readonly attribute on input.
-AI rule: RTL uses dir="rtl" on root or ancestor. Never override padding-left/right in component CSS for RTL.
+AI rule: RTL uses dir="rtl" on root or ancestor. text-input.css already swaps the inner padding (16px at the right, 8px at the left, as in Figma); do not override it.
 AI rule: Do not add inline styles to any .text-input* element.
 AI rule: The .text-input__field::after underline must not be removed or overridden to display:none.
 ```

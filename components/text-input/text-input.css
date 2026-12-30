@@ -76,8 +76,20 @@
   padding-inline-end: var(--text-input-padding-inline-end);
 }
 
+/* Figma keeps 8px on the left and 16px on the right in both directions, so the
+   two values swap sides here instead of mirroring. */
+.text-input__inner:dir(rtl) {
+  padding-inline-start: var(--text-input-padding-inline-end);
+  padding-inline-end: var(--text-input-padding-inline-start);
+}
+
 
 /* ── Native input element ──────────────────────────────────────────────────── */
+
+/* The inner container owns the padding; drop the browser's own. */
+:where(.text-input__inner > .text-input__input) {
+  padding: 0;
+}
 
 .text-input__input {
   flex: 1 0 0;

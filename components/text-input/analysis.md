@@ -43,7 +43,7 @@ Figma child elements mapped to HTML:
 
 | Axis    | Values                                        | Notes |
 |---------|-----------------------------------------------|-------|
-| RTL     | True, False                                   | **Discarded** — see Intentional Deviations |
+| RTL     | True, False                                   | No class — `:dir(rtl)` swaps the inner padding |
 | State   | Default, Hovered, Focused, Pressed, Disabled, Read-only | 6 states |
 | Filled  | True, False                                   | **Partially discarded** — absorbed into `::placeholder` |
 | Error   | True, False                                   | CSS modifier `.text-input--error` |
@@ -101,7 +101,7 @@ Pressed state overrides error border (uses `--text-input-border-default`).
 
 4. **Filled axis** — Figma's `Filled=True/False` represents a runtime state (user has or has not entered text). Both states use the same CSS for the field. The only difference is text color (`--text-input-text-filled` vs `::placeholder` color `--text-input-text-placeholder`). This is handled natively by the `<input>::placeholder` CSS. No JS class toggle needed for basic implementation.
 
-5. **RTL axis** — All RTL=True and RTL=False variants produce identical CSS when `padding-inline-start`/`padding-inline-end` logical properties are used. RTL is handled via `dir="rtl"` attribute on an ancestor element.
+5. **RTL axis** — All 288 variants use the same physical padding, `0 16px 0 8px`: 8px on the left and 16px on the right in both directions. It is not mirrored, so the inline values swap under `:dir(rtl)`. Everything else follows `dir="rtl"` on an ancestor element.
 
 6. **Style axis as modifier class** — The three background styles (Default=white, Filled darker=#F3F4F6, Filled lighter=#FCFCFD) are implemented as CSS modifier classes. `Filled darker` and `Filled lighter` drop the border in the default state (Figma shows no border for these filled-background styles in the no-error state).
 
@@ -188,7 +188,7 @@ Currently used as inline `var()` fallbacks in `text-input.css`.
 
 ## Implementation Decisions
 
-1. **RTL discarded** — Using CSS logical properties throughout. `padding-inline-start: 8px; padding-inline-end: 16px`. RTL axis produces no diff.
+1. **RTL has no modifier class** — LTR uses `padding-inline-start: 8px; padding-inline-end: 16px`; `.text-input__inner:dir(rtl)` swaps the two values to match Figma.
 2. **Filled axis as ::placeholder** — `Filled=True/False` is a JS runtime state mapped to CSS `::placeholder`. No class modifier.
 3. **Thin underline as ::after** — `position: absolute; bottom: 0; left: 0; right: 0; height: 2px`. No DOM element added.
 4. **Type Cursor not implemented** — Browser native cursor. No implementation.
@@ -202,7 +202,7 @@ Currently used as inline `var()` fallbacks in `text-input.css`.
 
 | Deviation | Reason |
 |-----------|--------|
-| RTL axis discarded | CSS logical properties achieve RTL automatically. Separate RTL CSS would be identical. |
+| RTL axis has no modifier class | Direction comes from `dir`. Only the inner padding needs a `:dir(rtl)` rule. |
 | Type Cursor element removed | Browser renders native text cursor. Not implementable in CSS without suppressing native behavior. |
 | Thin underline as `::after` instead of DOM element | Avoids non-semantic `<span>` or `<div>` in markup. Equivalent visual output. |
 | Pressed underline width set to 50% instead of 112px | Figma uses fixed 112px on a 320px-wide component. Responsive implementation needs relative width. 35% approximation; 50% used for visual clarity. |
