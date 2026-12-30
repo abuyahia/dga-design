@@ -129,7 +129,7 @@
       "severity": "warning",
       "validation_status": "not_run",
       "title": "Rating must not use physical CSS properties that break RTL",
-      "description": "Physical directional properties on .rating or its children cause visual defects under dir='rtl'. The gap property is direction-agnostic. The half-star clip-path has a [dir='rtl'] override. Physical margin/padding must not be introduced.",
+      "description": "Physical directional properties on .rating or its children cause visual defects under dir='rtl'. The gap property is direction-agnostic. The half-star clip-path has a :dir(rtl) override. Physical margin/padding must not be introduced.",
       "target": ".rating, .rating__star, .rating__star-icon, .rating__star-base, .rating__star-fill",
       "expected": "padding-left, padding-right, margin-left, margin-right are absent on rating elements",
       "check": {

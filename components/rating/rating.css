@@ -189,10 +189,10 @@
  * Half-star clip-path direction is reversed for RTL.
  *
  * TODO: RTL half-star fill direction pending design team confirmation.
- * Current implementation: [dir='rtl'] clips right 50% (shows left half = end side in RTL).
- * If Figma intent is to always fill from the writing-mode start side, this is correct.
+ * Current implementation: RTL fills the right half, the start side of the text.
+ * :dir() follows the star's own direction, so dir="ltr" ratings in RTL pages stay LTR.
  */
 
-[dir="rtl"] .rating__star--half .rating__star-fill {
+.rating__star--half:dir(rtl) .rating__star-fill {
   clip-path: inset(0 0 0 50%);
 }

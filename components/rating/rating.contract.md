@@ -60,31 +60,31 @@ One size modifier is required. Default is large if none applied.
 ```html
 <div class="rating rating--lg" role="img" aria-label="4 out of 5 stars">
   <span class="rating__star rating__star--filled" aria-hidden="true">
-    <svg class="rating__star-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26Z"/>
+    <svg class="rating__star-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M15.0919 1.96866C15.4494 1.19379 16.5506 1.19379 16.9081 1.96866L20.2797 9.27846C20.4254 9.59426 20.7247 9.81171 21.0701 9.85266L29.064 10.8005C29.9114 10.9009 30.2517 11.9483 29.6252 12.5277L23.7151 17.9932C23.4597 18.2293 23.3454 18.5812 23.4132 18.9223L24.982 26.8178C25.1483 27.6548 24.2574 28.3021 23.5128 27.8853L16.4884 23.9534C16.185 23.7835 15.815 23.7835 15.5116 23.9534L8.48722 27.8853C7.74261 28.3021 6.85165 27.6548 7.01795 26.8178L8.5868 18.9223C8.65458 18.5812 8.54026 18.2293 8.28492 17.9932L2.3748 12.5277C1.7483 11.9483 2.08862 10.9009 2.93601 10.8005L10.9299 9.85266C11.2753 9.81171 11.5746 9.59426 11.7203 9.27846L15.0919 1.96866Z"/>
     </svg>
   </span>
   <span class="rating__star rating__star--filled" aria-hidden="true">
-    <svg class="rating__star-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26Z"/>
+    <svg class="rating__star-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M15.0919 1.96866C15.4494 1.19379 16.5506 1.19379 16.9081 1.96866L20.2797 9.27846C20.4254 9.59426 20.7247 9.81171 21.0701 9.85266L29.064 10.8005C29.9114 10.9009 30.2517 11.9483 29.6252 12.5277L23.7151 17.9932C23.4597 18.2293 23.3454 18.5812 23.4132 18.9223L24.982 26.8178C25.1483 27.6548 24.2574 28.3021 23.5128 27.8853L16.4884 23.9534C16.185 23.7835 15.815 23.7835 15.5116 23.9534L8.48722 27.8853C7.74261 28.3021 6.85165 27.6548 7.01795 26.8178L8.5868 18.9223C8.65458 18.5812 8.54026 18.2293 8.28492 17.9932L2.3748 12.5277C1.7483 11.9483 2.08862 10.9009 2.93601 10.8005L10.9299 9.85266C11.2753 9.81171 11.5746 9.59426 11.7203 9.27846L15.0919 1.96866Z"/>
     </svg>
   </span>
   <span class="rating__star rating__star--filled" aria-hidden="true">
-    <svg class="rating__star-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26Z"/>
+    <svg class="rating__star-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M15.0919 1.96866C15.4494 1.19379 16.5506 1.19379 16.9081 1.96866L20.2797 9.27846C20.4254 9.59426 20.7247 9.81171 21.0701 9.85266L29.064 10.8005C29.9114 10.9009 30.2517 11.9483 29.6252 12.5277L23.7151 17.9932C23.4597 18.2293 23.3454 18.5812 23.4132 18.9223L24.982 26.8178C25.1483 27.6548 24.2574 28.3021 23.5128 27.8853L16.4884 23.9534C16.185 23.7835 15.815 23.7835 15.5116 23.9534L8.48722 27.8853C7.74261 28.3021 6.85165 27.6548 7.01795 26.8178L8.5868 18.9223C8.65458 18.5812 8.54026 18.2293 8.28492 17.9932L2.3748 12.5277C1.7483 11.9483 2.08862 10.9009 2.93601 10.8005L10.9299 9.85266C11.2753 9.81171 11.5746 9.59426 11.7203 9.27846L15.0919 1.96866Z"/>
     </svg>
   </span>
   <span class="rating__star rating__star--half" aria-hidden="true">
-    <svg class="rating__star-icon rating__star-base" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26Z"/>
+    <svg class="rating__star-icon rating__star-base" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M15.0919 1.96866C15.4494 1.19379 16.5506 1.19379 16.9081 1.96866L20.2797 9.27846C20.4254 9.59426 20.7247 9.81171 21.0701 9.85266L29.064 10.8005C29.9114 10.9009 30.2517 11.9483 29.6252 12.5277L23.7151 17.9932C23.4597 18.2293 23.3454 18.5812 23.4132 18.9223L24.982 26.8178C25.1483 27.6548 24.2574 28.3021 23.5128 27.8853L16.4884 23.9534C16.185 23.7835 15.815 23.7835 15.5116 23.9534L8.48722 27.8853C7.74261 28.3021 6.85165 27.6548 7.01795 26.8178L8.5868 18.9223C8.65458 18.5812 8.54026 18.2293 8.28492 17.9932L2.3748 12.5277C1.7483 11.9483 2.08862 10.9009 2.93601 10.8005L10.9299 9.85266C11.2753 9.81171 11.5746 9.59426 11.7203 9.27846L15.0919 1.96866Z"/>
     </svg>
-    <svg class="rating__star-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26Z"/>
+    <svg class="rating__star-fill" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M15.0919 1.96866C15.4494 1.19379 16.5506 1.19379 16.9081 1.96866L20.2797 9.27846C20.4254 9.59426 20.7247 9.81171 21.0701 9.85266L29.064 10.8005C29.9114 10.9009 30.2517 11.9483 29.6252 12.5277L23.7151 17.9932C23.4597 18.2293 23.3454 18.5812 23.4132 18.9223L24.982 26.8178C25.1483 27.6548 24.2574 28.3021 23.5128 27.8853L16.4884 23.9534C16.185 23.7835 15.815 23.7835 15.5116 23.9534L8.48722 27.8853C7.74261 28.3021 6.85165 27.6548 7.01795 26.8178L8.5868 18.9223C8.65458 18.5812 8.54026 18.2293 8.28492 17.9932L2.3748 12.5277C1.7483 11.9483 2.08862 10.9009 2.93601 10.8005L10.9299 9.85266C11.2753 9.81171 11.5746 9.59426 11.7203 9.27846L15.0919 1.96866Z"/>
     </svg>
   </span>
   <span class="rating__star rating__star--empty" aria-hidden="true">
-    <svg class="rating__star-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26Z"/>
+    <svg class="rating__star-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M15.0919 1.96866C15.4494 1.19379 16.5506 1.19379 16.9081 1.96866L20.2797 9.27846C20.4254 9.59426 20.7247 9.81171 21.0701 9.85266L29.064 10.8005C29.9114 10.9009 30.2517 11.9483 29.6252 12.5277L23.7151 17.9932C23.4597 18.2293 23.3454 18.5812 23.4132 18.9223L24.982 26.8178C25.1483 27.6548 24.2574 28.3021 23.5128 27.8853L16.4884 23.9534C16.185 23.7835 15.815 23.7835 15.5116 23.9534L8.48722 27.8853C7.74261 28.3021 6.85165 27.6548 7.01795 26.8178L8.5868 18.9223C8.65458 18.5812 8.54026 18.2293 8.28492 17.9932L2.3748 12.5277C1.7483 11.9483 2.08862 10.9009 2.93601 10.8005L10.9299 9.85266C11.2753 9.81171 11.5746 9.59426 11.7203 9.27846L15.0919 1.96866Z"/>
     </svg>
   </span>
 </div>
@@ -142,7 +142,7 @@ All visual values must reference these tokens. Do not use primitive Figma variab
 | `--rating-star-fill-default`       | Filled star, default      | `#DBA102`         |
 | `--rating-star-fill-brand`         | Filled star, brand        | `#1B8354`         |
 | `--rating-star-empty-fill`         | Empty star                | `#E5E7EB`         |
-| `--rating-star-half-base-fill`     | Half star base (gray)     | `#D2D6DB`         |
+| `--rating-star-half-base-fill`     | Half star base (gray)     | `#E5E7EB`         |
 | `--rating-star-pressed-ring-bg`    | Pressed ring background   | `#F3F4F6`         |
 | `--rating-gap`                     | Gap between stars         | `4px`             |
 | `--rating-star-size-lg`            | Large star size           | `48px`            |
@@ -200,7 +200,7 @@ Apply `.rating--disabled` to the root `.rating` element.
 
 The component gap uses `gap` (direction-agnostic in flex). The half-star `clip-path` currently fills the left 50% (LTR behavior).
 
-**RTL note**: Under `[dir="rtl"]`, the half-star fill direction is reversed to `clip-path: inset(0 0 0 50%)`. Pending design team confirmation. See TODO in `analysis.md`.
+**RTL note**: When the star direction is RTL (`:dir(rtl)`), the half-star fill direction is reversed to `clip-path: inset(0 0 0 50%)`. A rating with `dir="ltr"` inside an RTL page keeps the LTR fill. Pending design team confirmation. See TODO in `analysis.md`.
 
 ---
 

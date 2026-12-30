@@ -25,7 +25,7 @@ Two manifest files exported from Figma:
 └── .rating__star × 5           Individual star wrapper
     ├── .rating__star-icon      SVG star element (filled or empty state)
     └── (half state only)
-        ├── .rating__star-base  SVG base star (gray D2D6DB)
+        ├── .rating__star-base  SVG base star (gray E5E7EB)
         └── .rating__star-fill  SVG fill star (clipped to 50% via clip-path)
 ```
 
@@ -111,7 +111,7 @@ Gap between stars: `var(--Global-spacing-xs, 4px)` = `--spacing-globalspacing-xs
 
 4. **No Focus layer in manifest.** The _RatingStar manifest does not show a focus/keyboard state. Focus behavior is determined by platform standards and documented as missing in this manifest.
 
-5. **Star corner radius.** The manifest shows `cornerRadius-variable: --radius-radius-xs` on STAR shapes. Figma star corner radius controls the concave inner points. SVG polygon-based paths do not support this natively. Deviation documented. A future enhancement could use rounded SVG bezier paths.
+5. **Star corner radius.** The manifest shows `cornerRadius-variable: --radius-radius-xs` on STAR shapes. Figma star corner radius controls the concave inner points. The exported SVG path already includes the rounded points.
 
 6. **Normal vs Selected state ambiguity.** In mainifest-items.json, both Normal and Selected states show the same SVG structure without explicit fill values. The fill distinction comes from the composite manifest (mainifest.json) which shows: filled stars = secondary/primary color, empty star = neutral-200.
 
@@ -125,7 +125,7 @@ Gap between stars: `var(--Global-spacing-xs, 4px)` = `--spacing-globalspacing-xs
 | `--Background-background-secondary`     | `#DBA102`    | `--rating-star-fill-default`              |
 | `--Background-background-primary`       | `#1B8354`    | `--rating-star-fill-brand`                |
 | `--Background-background-neutral-200`   | `#E5E7EB`    | `--rating-star-empty-fill`                |
-| `--Colors-Gray-neutral-300`             | `#D2D6DB`    | `--rating-star-half-base-fill`            |
+| `--Colors-Gray-neutral-300`             | `#D2D6DB`    | none — the base star is fully covered by the two rectangles |
 | `--Background-background-neutral-100`   | `#F3F4F6`    | `--rating-star-pressed-ring-bg`           |
 | `--spacing-globalspacing-xs`            | `4px`        | `--rating-gap`                            |
 | `--radius-radius-xs`                    | —            | `--rating-star-radius` (star corner)      |
@@ -178,7 +178,7 @@ Gap between stars: `var(--Global-spacing-xs, 4px)` = `--spacing-globalspacing-xs
 
 2. **Pressed ring as `::before`** on `.rating__star`. Ring RECTANGLE in Figma maps to `::before` pseudo-element with `border-radius: 50%` and neutral-100 background. Triggered by `:active`.
 
-3. **SVG star path.** Using `M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26Z` as 24×24 viewBox path. Scaled via CSS width/height.
+3. **SVG star path.** Uses the star exported from Figma (32×32 viewBox, rounded points), the same drawing as `components/service-rating/assets/`. Figma scales one star for the three sizes, so CSS width/height scales it too.
 
 4. **fill: currentColor on SVG.** Star SVGs use `fill="currentColor"`. Color is set via CSS `color` property on the SVG element, enabling clean state overrides.
 
@@ -256,11 +256,9 @@ z-index 2: .rating__star-fill (half fill overlay — only in half state)
 
 1. **Half-star rectangle system replaced with clip-path.** Figma uses 3-layer (star base + 2 rectangles). HTML/CSS uses 2-layer (base SVG + fill SVG with clip-path). Visual output is equivalent.
 
-2. **Star 3 (right-half neutral rectangle) eliminated.** In CSS, `clip-path: inset(0 50% 0 0)` limits the fill SVG to left 50% automatically. The empty base star (Star 1) shows through the right side without needing a masking rectangle.
+2. **Star 3 (right-half neutral rectangle) eliminated.** In CSS, `clip-path: inset(0 50% 0 0)` limits the fill SVG to left 50% automatically. The base star shows through the right side, so it takes the Star 3 color (`#E5E7EB`), the one visible in Figma.
 
-3. **Star corner radius not reproduced.** Figma `cornerRadius-variable: --radius-radius-xs` on STAR shapes (rounded inner concave points) is not reproduced in SVG path. SVG polygon path has sharp inner corners. Deviation noted as low-severity visual difference.
-
-4. **Pressed state ring uses opacity transition.** Figma shows a static pressed state. HTML/CSS adds `opacity: 0 → 1` transition for smooth interaction feedback. No negative visual impact.
+3. **Pressed state ring uses opacity transition.** Figma shows a static pressed state. HTML/CSS adds `opacity: 0 → 1` transition for smooth interaction feedback. No negative visual impact.
 
 ---
 
@@ -300,7 +298,7 @@ z-index 2: .rating__star-fill (half fill overlay — only in half state)
 | `--rating-star-fill-default`       | `--Background-background-secondary`   |
 | `--rating-star-fill-brand`         | `--Background-background-primary`     |
 | `--rating-star-empty-fill`         | `--Background-background-neutral-200` |
-| `--rating-star-half-base-fill`     | `--Colors-Gray-neutral-300`           |
+| `--rating-star-half-base-fill`     | `--Background-background-neutral-200` |
 | `--rating-star-pressed-ring-bg`    | `--Background-background-neutral-100` |
 | `--rating-gap`                     | `--spacing-globalspacing-xs`          |
 | `--rating-star-size-lg`            | 48px                                  |
@@ -331,5 +329,4 @@ z-index 2: .rating__star-fill (half fill overlay — only in half state)
 - [ ] Confirm RTL half-star fill direction with design team.
 - [ ] Define and add focus state for interactive rating usage.
 - [ ] Verify whether `Normal` and `Selected` _RatingStar states have visual differences (fill colors not explicit in items manifest).
-- [ ] Consider rounded star SVG path to match Figma corner radius on star inner points.
 - [ ] Add disabled state variant to Figma manifest.

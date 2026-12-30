@@ -80,7 +80,7 @@
           "id": "PLATFORM-CODE-RATING-002",
           "title": "RTL layout support",
           "status": "needs_review",
-          "evidence": "Container uses gap (direction-agnostic). Half-star clip direction pending RTL design confirmation. [dir='rtl'] override added in rating.css with a TODO. Physical directional properties are not used. Enforced by RATING-RTL-001.",
+          "evidence": "Container uses gap (direction-agnostic). Half-star clip direction pending RTL design confirmation. :dir(rtl) override added in rating.css with a TODO. Physical directional properties are not used. Enforced by RATING-RTL-001.",
           "audit_rule_ids": ["RATING-RTL-001"]
         },
         {
