@@ -139,8 +139,8 @@ Or set `dir="rtl"` on a parent element.
 |---|---|
 | Default | `--Link-link-primary` (#1B8354) |
 | Visited | `--Link-link-primary-visited` (#14573A) |
-| Hovered | `--Link-link-primary-hovered` (#54C08A) |
-| Pressed | `--Link-link-primary-pressed` (#88D8AD) |
+| Hovered | `--sa-700` (#166A45) ² |
+| Pressed | `--sa-900` (#104631) ² |
 | Focused | Same as Default |
 | Disabled | `--Global-text-default-disabled` (#9DA4AE) |
 
@@ -151,11 +151,13 @@ Or set `dir="rtl"` on a parent element.
 | Default | `--Link-link-neutral` (#384250) |
 | Visited | `--Link-link-primary-visited` (#14573A) ¹ |
 | Hovered | `--Link-link-neutral-hovered` (#6C737F) |
-| Pressed | `--Link-link-neutral-pressed` (#9DA4AE) |
+| Pressed | `--gray-900` (#111927) ² |
 | Focused | Same as Default |
 | Disabled | `--Global-text-default-disabled` (#9DA4AE) |
 
 ¹ Neutral Visited intentionally uses the primary-visited token per Figma design. No separate neutral-visited token exists.
+
+² Intentional deviation. Figma uses lighter colors (Primary hovered `#54C08A`, Primary pressed `#88D8AD`, Neutral pressed `#9DA4AE`), but their contrast on white is only 2.3:1, 1.7:1 and 2.5:1. Text needs 4.5:1.
 
 ### On-color
 
@@ -192,7 +194,7 @@ Offset: 2px. Radius: 2px.
 | Hovered | underline | underline |
 | Pressed | underline | underline |
 | Focused | none | underline |
-| Disabled | none | none |
+| Disabled | none | underline |
 
 `text-decoration-skip-ink: none` and `text-underline-position: from-font` are applied on all underlined states to ensure correct rendering with Arabic (and other) text.
 

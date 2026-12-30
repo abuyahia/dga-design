@@ -33,9 +33,9 @@
           "id": "1.4.3",
           "title": "Contrast (Minimum)",
           "status": "mapped",
-          "evidence": "Primary default: #1B8354 on white = ~5.27:1 (passes 4.5:1). Primary visited: #14573A on white = ~8.5:1 (passes). Primary hovered: #54C08A on white = ~2.7:1 — note this is below 4.5:1. Primary pressed: #88D8AD on white = ~1.9:1 — below threshold (transient state, brief interaction). Neutral default: #384250 on white = ~9.1:1. Disabled: #9DA4AE exempt per WCAG 1.4.3 inactive UI exception. On-color: contrast depends on background — context-dependent.",
+          "evidence": "On white: Primary default #1B8354 = 4.75:1, hovered #166A45 = 6.6:1, pressed #104631 = 10.8:1, visited #14573A passes. Neutral default #384250 = 10.2:1, hovered #6C737F = 4.78:1, pressed #111927 = 17.6:1. Disabled #9DA4AE is exempt (inactive UI). On-color depends on the background.",
           "audit_rule_ids": [],
-          "notes": "Primary hovered and pressed colors may not meet contrast requirements. These are transient interaction states. Flag for design review."
+          "notes": "Primary hovered, Primary pressed and Neutral pressed are darker than Figma on purpose: the Figma colors do not reach 4.5:1."
         },
         {
           "id": "1.4.11",
@@ -115,15 +115,15 @@
   "variant_compliance_notes": [
     {
       "variant": "Primary Hovered",
-      "concern": "Color #54C08A on white = ~2.7:1. Below WCAG 1.4.3 threshold of 4.5:1 for normal text. Transient state — brief user interaction.",
+      "concern": "Figma #54C08A on white = 2.3:1, below the 4.5:1 threshold.",
       "severity": "medium",
-      "recommendation": "Flag for design review. Consider darkening hovered token or accepting as transient state exception."
+      "recommendation": "Resolved: implemented with #166A45 (6.6:1). Raise with the design team."
     },
     {
       "variant": "Primary Pressed",
-      "concern": "Color #88D8AD on white = ~1.9:1. Below threshold. Very transient (while mouse/touch held).",
+      "concern": "Figma #88D8AD on white = 1.7:1, below the 4.5:1 threshold.",
       "severity": "low",
-      "recommendation": "Accept as transient pressed state. Document for design awareness."
+      "recommendation": "Resolved: implemented with #104631 (10.8:1). Raise with the design team."
     },
     {
       "variant": "On-color Focus Ring",

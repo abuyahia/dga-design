@@ -14,6 +14,7 @@
   /* Default style = Primary (overridden by .link--neutral and .link--on-color) */
   --_link-color: var(--sa-600);
   --_link-visited-color: var(--sa-800);
+  /* Deviation from Figma: hovered #54C08A and pressed #88D8AD are not readable on white (2.3:1 and 1.7:1). */
   --_link-hovered-color: var(--sa-700);
   --_link-pressed-color: var(--sa-900);
   --_link-disabled-color: var(--gray-400);
@@ -65,7 +66,8 @@
   --_link-color: var(--gray-700);
   /* Intentional: Neutral Visited reuses primary-visited token per Figma. No --Link-link-neutral-visited token exists. */
   --_link-visited-color: var(--sa-800);
-  --_link-hovered-color: var(--gray-600);
+  --_link-hovered-color: var(--gray-500);
+  /* Deviation from Figma: pressed #9DA4AE is not readable on white (2.5:1). */
   --_link-pressed-color: var(--gray-900);
   /* --_link-disabled-color and --_link-focus-ring unchanged (same as Primary) */
 }
@@ -123,12 +125,12 @@
 
 /* ── Disabled ────────────────────────────────────────────────── */
 /* <a> cannot use disabled. Remove href, then use role="link" + aria-disabled="true". */
+/* An inline link keeps its underline (Figma: Inline=True, State=Disabled). */
 /* A JS guard may remain as a defensive enhancement, but href removal prevents navigation. */
 .link[aria-disabled="true"] {
   color: var(--_link-disabled-color);
   cursor: not-allowed;
   pointer-events: none;
-  text-decoration: none;
 }
 
 /* ── RTL ─────────────────────────────────────────────────────── */

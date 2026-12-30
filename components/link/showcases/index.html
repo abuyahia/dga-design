@@ -47,19 +47,19 @@
             <div class="showcase__row" data-props="Style=Primary, Size=Small, State=Visited, Inline=False, RTL=False">
               <span class="showcase__label">Visited</span>
               <div class="showcase__item">
-                <a class="link link--primary" href="#" style="color: var(--Link-link-primary-visited, #14573A);">Link Text</a>
+                <a class="link link--primary" href="#" style="color: var(--_link-visited-color);">Link Text</a>
               </div>
             </div>
             <div class="showcase__row" data-props="Style=Primary, Size=Small, State=Hovered, Inline=False, RTL=False">
               <span class="showcase__label">Hovered</span>
               <div class="showcase__item">
-                <a class="link link--primary" href="#" style="color: var(--Link-link-primary-hovered, #54C08A); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
+                <a class="link link--primary" href="#" style="color: var(--_link-hovered-color); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
               </div>
             </div>
             <div class="showcase__row" data-props="Style=Primary, Size=Small, State=Pressed, Inline=False, RTL=False">
               <span class="showcase__label">Pressed</span>
               <div class="showcase__item">
-                <a class="link link--primary" href="#" style="color: var(--Link-link-primary-pressed, #88D8AD); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
+                <a class="link link--primary" href="#" style="color: var(--_link-pressed-color); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
               </div>
             </div>
             <div class="showcase__row" data-props="Style=Primary, Size=Small, State=Focused, Inline=False, RTL=False">
@@ -92,19 +92,19 @@
               <span class="showcase__label">Visited</span>
               <div class="showcase__item">
                 <!-- Intentional: Neutral reuses the primary-visited token (no separate neutral-visited token) -->
-                <a class="link link--neutral" href="#" style="color: var(--Link-link-primary-visited, #14573A);">Link Text</a>
+                <a class="link link--neutral" href="#" style="color: var(--_link-visited-color);">Link Text</a>
               </div>
             </div>
             <div class="showcase__row" data-props="Style=Neutral, Size=Small, State=Hovered, Inline=False, RTL=False">
               <span class="showcase__label">Hovered</span>
               <div class="showcase__item">
-                <a class="link link--neutral" href="#" style="color: var(--Link-link-neutral-hovered, #6C737F); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
+                <a class="link link--neutral" href="#" style="color: var(--_link-hovered-color); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
               </div>
             </div>
             <div class="showcase__row" data-props="Style=Neutral, Size=Small, State=Pressed, Inline=False, RTL=False">
               <span class="showcase__label">Pressed</span>
               <div class="showcase__item">
-                <a class="link link--neutral" href="#" style="color: var(--Link-link-neutral-pressed, #9DA4AE); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
+                <a class="link link--neutral" href="#" style="color: var(--_link-pressed-color); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
               </div>
             </div>
             <div class="showcase__row" data-props="Style=Neutral, Size=Small, State=Focused, Inline=False, RTL=False">
@@ -136,19 +136,19 @@
             <div class="showcase__row" data-props="Style=On-color, Size=Small, State=Visited, Inline=False, RTL=False">
               <span class="showcase__label">Visited</span>
               <div class="showcase__item">
-                <a class="link link--on-color" href="#" style="color: var(--Link-link-oncolor-visited, rgba(255,255,255,0.90));">Link Text</a>
+                <a class="link link--on-color" href="#" style="color: var(--_link-visited-color);">Link Text</a>
               </div>
             </div>
             <div class="showcase__row" data-props="Style=On-color, Size=Small, State=Hovered, Inline=False, RTL=False">
               <span class="showcase__label">Hovered</span>
               <div class="showcase__item">
-                <a class="link link--on-color" href="#" style="color: var(--Link-link-oncolor-hovered, rgba(255,255,255,0.80)); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
+                <a class="link link--on-color" href="#" style="color: var(--_link-hovered-color); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
               </div>
             </div>
             <div class="showcase__row" data-props="Style=On-color, Size=Small, State=Pressed, Inline=False, RTL=False">
               <span class="showcase__label">Pressed</span>
               <div class="showcase__item">
-                <a class="link link--on-color" href="#" style="color: var(--Link-link-oncolor-pressed, rgba(255,255,255,0.60)); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
+                <a class="link link--on-color" href="#" style="color: var(--_link-pressed-color); text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font;">Link Text</a>
               </div>
             </div>
             <div class="showcase__row" data-props="Style=On-color, Size=Small, State=Focused, Inline=False, RTL=False">
@@ -218,6 +218,15 @@
                 <p>For reference, here is an inline
                   <a class="link link--neutral link--inline" href="#inline-n">Neutral link</a>
                   in body copy.
+                </p>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Style=Primary, Size=Small, State=Disabled, Inline=True, RTL=False">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <p>A disabled inline
+                  <a class="link link--primary link--inline" role="link" aria-disabled="true">link</a>
+                  keeps its underline.
                 </p>
               </div>
             </div>

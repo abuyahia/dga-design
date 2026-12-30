@@ -169,6 +169,7 @@ The following tokens reference global typography collections and need component-
 | Focus ring as `border: 2px solid` on root | `outline: 2px solid` with `outline-offset: 2px` | `border` shifts layout; `outline` does not. Standard browser focus ring pattern. |
 | RTL axis produces separate LTR/RTL variants | RTL handled via `[dir="rtl"]` attribute; CSS produces no delta for text-only links | Text-only links have no layout difference in LTR vs RTL. `text-align` is not needed on inline-flex links without fixed width. RTL will matter when icon slots are added. |
 | Focused text color = separate token (`--Link-link-primary-focused`) | Color not reapplied in focused state CSS | The focused color token is identical to the default color (#1B8354 = #1B8354). No delta to implement. |
+| Primary Hovered `#54C08A` and Pressed `#88D8AD`; Neutral Pressed `#9DA4AE` | `#166A45`, `#104631` and `#111927` | On white, the Figma colors have contrast of only 2.3:1, 1.7:1 and 2.5:1. WCAG 1.4.3 requires 4.5:1. |
 | Neutral Visited uses `--Link-link-primary-visited` token | Preserved as-is | Confirmed intentional in Figma. Both Primary and Neutral visited states use the same green token. |
 
 ---
