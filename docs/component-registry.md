@@ -2,6 +2,8 @@
 
 سجل تدريجي للمكوّنات التي تمت مراجعتها أثناء بناء القوالب. مسارات CSS هي مصدر التنسيق؛ لا تُنسخ إلى القوالب.
 
+> **الحشو والإطار:** يقيس Figma الحشو من الحافة الخارجية، والإطار جزء منه. لذلك يطرح CSS سُمك الإطار من الحشو في Button وCard وTag وInline Alert وAccordion وFile Upload وCode Snippet وText Input وTextarea وContent Switcher وService Rating وقوائم Breadcrumb وPagination المنسدلة. اتبع القاعدة نفسها في أي مكوّن جديد له إطار.
+
 | المكوّن / القسم | المصدر | CSS / السلوك | الاستخدام والملاحظات |
 |---|---|---|---|
 | Digital Stamp | `components/digital-stamp/template.html`؛ `scripts/digital_stamp_markup.py` | `components/digital-stamp/digital-stamp.css` و`.js` | جميع الصفحات؛ preview/registered من الإعدادات |

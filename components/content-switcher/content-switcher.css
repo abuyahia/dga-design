@@ -31,6 +31,9 @@
   background: var(--content-switcher-item-bg-default);
   color: var(--content-switcher-item-text-default);
   border-block: none;
+  /* Figma counts the divider inside the padding, so the padding gives it up. */
+  --_switcher-divider-start: var(--content-switcher-item-border-inline-0p5px);
+  --_switcher-divider-end: var(--content-switcher-item-border-inline-0p5px);
   border-inline: var(--content-switcher-item-border-inline-0p5px) solid var(--content-switcher-item-border);
 }
 
@@ -38,6 +41,7 @@
 .content-switcher__item:first-child {
   border-start-start-radius: var(--content-switcher-radius);
   border-end-start-radius: var(--content-switcher-radius);
+  --_switcher-divider-start: var(--space-0);
   border-inline-start: none;
 }
 
@@ -45,6 +49,7 @@
 .content-switcher__item:last-child {
   border-start-end-radius: var(--content-switcher-radius);
   border-end-end-radius: var(--content-switcher-radius);
+  --_switcher-divider-end: var(--space-0);
   border-inline-end: none;
 }
 
@@ -55,6 +60,8 @@
 .content-switcher__item[aria-selected="true"] {
   background: var(--content-switcher-item-bg-selected);
   color: var(--content-switcher-item-text-selected);
+  --_switcher-divider-start: var(--space-0);
+  --_switcher-divider-end: var(--space-0);
   border-inline: none;
 }
 
@@ -119,7 +126,7 @@
 
 .content-switcher--sm .content-switcher__item {
   height: var(--content-switcher-sm-height);
-  padding-inline: var(--content-switcher-sm-padding-x);
+  padding-inline: calc(var(--content-switcher-sm-padding-x) - var(--_switcher-divider-start)) calc(var(--content-switcher-sm-padding-x) - var(--_switcher-divider-end));
   font-size: var(--content-switcher-sm-font-size);
   line-height: var(--content-switcher-sm-line-height);
 }
@@ -130,7 +137,7 @@
 
 .content-switcher--md .content-switcher__item {
   height: var(--content-switcher-md-height);
-  padding-inline: var(--content-switcher-md-padding-x);
+  padding-inline: calc(var(--content-switcher-md-padding-x) - var(--_switcher-divider-start)) calc(var(--content-switcher-md-padding-x) - var(--_switcher-divider-end));
   font-size: var(--content-switcher-md-font-size);
   line-height: var(--content-switcher-md-line-height);
 }
@@ -141,7 +148,7 @@
 
 .content-switcher--lg .content-switcher__item {
   height: var(--content-switcher-lg-height);
-  padding-inline: var(--content-switcher-lg-padding-x);
+  padding-inline: calc(var(--content-switcher-lg-padding-x) - var(--_switcher-divider-start)) calc(var(--content-switcher-lg-padding-x) - var(--_switcher-divider-end));
   font-size: var(--content-switcher-lg-font-size);
   line-height: var(--content-switcher-lg-line-height);
 }
@@ -155,14 +162,18 @@
   color: var(--content-switcher-item-text-oncolor);
   font-size: var(--content-switcher-font-size-oncolor);
   line-height: var(--content-switcher-line-height-oncolor);
+  --_switcher-divider-start: var(--content-switcher-item-border-inline-0p5px);
+  --_switcher-divider-end: var(--content-switcher-item-border-inline-0p5px);
   border-inline: var(--content-switcher-item-border-inline-0p5px) solid var(--content-switcher-item-border-oncolor);
 }
 
 .content-switcher--on-color .content-switcher__item:first-child {
+  --_switcher-divider-start: var(--space-0);
   border-inline-start: none;
 }
 
 .content-switcher--on-color .content-switcher__item:last-child {
+  --_switcher-divider-end: var(--space-0);
   border-inline-end: none;
 }
 

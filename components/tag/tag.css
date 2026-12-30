@@ -13,12 +13,14 @@
 .tag {
   display: inline-flex;
   height: var(--tag-height);
-  padding: 0 var(--tag-padding-inline);
+  /* Figma measures padding from the outer edge, so the border is part of it. */
+  --_tag-border-width: var(--border-width-thin);
+  padding: 0 calc(var(--tag-padding-inline) - var(--_tag-border-width));
   justify-content: center;
   align-items: center;
   gap: var(--tag-gap);
   border-radius: var(--tag-radius);
-  border: var(--border-width-thin) solid var(--tag-neutral-border);
+  border: var(--_tag-border-width) solid var(--tag-neutral-border);
   background: var(--tag-neutral-bg);
   font-family: var(--tag-font-family);
   font-size: var(--tag-font-size);
@@ -60,7 +62,7 @@
 
 .tag--xs {
   height: var(--tag-xs-height);
-  padding: 0 var(--tag-xs-padding-inline);
+  padding: 0 calc(var(--tag-xs-padding-inline) - var(--_tag-border-width));
   gap: var(--tag-xs-gap);
   font-size: var(--tag-xs-font-size);
   font-weight: var(--tag-xs-font-weight);
@@ -74,7 +76,7 @@
 
 .tag--sm {
   height: var(--tag-sm-height);
-  padding: 0 var(--tag-sm-padding-inline);
+  padding: 0 calc(var(--tag-sm-padding-inline) - var(--_tag-border-width));
   gap: var(--tag-sm-gap);
   font-size: var(--tag-sm-font-size);
   font-weight: var(--tag-sm-font-weight);
@@ -152,6 +154,7 @@
 /* On-Color — no border in default state */
 .tag--on-color {
   background: var(--tag-on-color-bg);
+  --_tag-border-width: var(--space-0);
   border: none;
   color: var(--tag-on-color-text);
 }
@@ -189,7 +192,8 @@
 
 .tag--outline.tag--on-color {
   background: none;
-  border: var(--border-width-thin) solid var(--tag-on-color-border-outline);
+  --_tag-border-width: var(--border-width-thin);
+  border: var(--_tag-border-width) solid var(--tag-on-color-border-outline);
 }
 
 /* TAG — RTL needs no rule: the flex row follows the text direction, so the

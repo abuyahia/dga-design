@@ -76,6 +76,10 @@
   padding-inline-end: var(--text-input-padding-inline-end);
 }
 
+/* Figma measures the inner padding from the field's outer edge, border included. */
+.text-input__field > :is(.text-input__inner, .input-affix, .text-input__input):first-child { margin-inline-start: calc(-1 * var(--border-width-thin)); }
+.text-input__field > :is(.text-input__inner, .input-affix, .text-input__input):last-of-type { margin-inline-end: calc(-1 * var(--border-width-thin)); }
+
 /* Figma keeps 8px on the left and 16px on the right in both directions, so the
    two values swap sides here instead of mirroring. */
 .text-input__inner:dir(rtl) {

@@ -24,6 +24,13 @@
   background: var(--file-item-bg);
 }
 
+/* Figma measures the row padding from the item's outer edge, border included. */
+.file-item > * { margin-inline: calc(-1 * var(--border-width-thin)); }
+.file-item > :first-child { margin-block-start: calc(-1 * var(--border-width-thin)); }
+.file-item__row:last-child,
+.file-item:not(.file-item--error) > .file-item__row,
+.file-item__error-row { margin-block-end: calc(-1 * var(--border-width-thin)); }
+
 .file-item--error {
   border: var(--file-item-border-error);
 }
@@ -123,6 +130,7 @@
   gap: var(--file-item-gap);
   align-self: stretch;
   border-top: var(--file-item-error-separator);
+  padding-block-start: calc(var(--file-item-padding) - var(--border-width-thin));
 }
 
 .file-item--error .file-item__error-row {
@@ -150,7 +158,8 @@
   justify-content: center;
   align-items: center;
   gap: var(--drop-zone-gap);
-  padding: var(--drop-zone-padding);
+  /* Figma measures padding from the outer edge, so the border is part of it. */
+  padding: calc(var(--drop-zone-padding) - var(--border-width-thin));
   border: var(--drop-zone-border);
   border-radius: var(--drop-zone-radius);
   background: var(--drop-zone-bg);
@@ -160,6 +169,7 @@
 /* Drag-hover state */
 .drop-zone.is-drag-hover {
   border: var(--drop-zone-border-draghover);
+  padding: calc(var(--drop-zone-padding) - var(--border-width-thick));
   background: var(--drop-zone-bg-draghover);
 }
 

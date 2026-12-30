@@ -240,7 +240,7 @@
   inset-inline-start: var(--space-8);
   z-index: var(--pagination-overflow-panel-z-index);
   flex-direction: column;
-  padding: var(--pagination-overflow-panel-padding);
+  padding: calc(var(--pagination-overflow-panel-padding) - var(--border-width-thin)); /* Figma: 4px from the outer edge */
   border-radius: var(--pagination-item-radius);
   border: var(--border-width-thin) solid var(--pagination-overflow-panel-border-color);
   background: var(--pagination-overflow-panel-bg);

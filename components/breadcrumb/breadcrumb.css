@@ -109,7 +109,7 @@ a.breadcrumb__link:hover {
   display: none;
   flex-direction: column;
   width: var(--breadcrumb-dropdown-width);
-  padding: var(--space-4);
+  padding: calc(var(--space-4) - var(--border-width-thin)); /* Figma: 4px from the outer edge */
   position: absolute;
   top: calc(100% + var(--space-4));
   inset-inline-start: 0;

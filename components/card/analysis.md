@@ -231,7 +231,7 @@ All `--card-*` tokens listed below are registered in `token.css` and consumed by
 ## Intentional Deviations From Figma
 
 1. **RTL axis discarded.** Figma RTL=yes variants use `align-items: flex-end` (physical). In code, `dir="rtl"` on an ancestor element handles bidirectional layout correctly. No separate CSS class is needed or appropriate.
-2. **Borderless effects keep a transparent 1px border.** Figma has no border for With Shadow and No Shadow. The transparent border keeps their content aligned with Stroke cards.
+2. **Borderless effects keep a transparent 1px border.** Figma has no border for With Shadow and No Shadow. The transparent border keeps their content aligned with Stroke cards. The padding subtracts the border in every state, so content always starts 16px from the outer edge, as in Figma.
 3. **Card width made flexible.** Figma shows 360px fixed. Production use requires responsive behavior. `var(--card-width, 360px)` allows override.
 4. **Toggle button simplified.** Figma shows a Button instance with arrow icon. In code this is a minimal `<button>` without the full Button component structure, since it carries no text, no standard size tokens, and no variant-specific behavior.
 

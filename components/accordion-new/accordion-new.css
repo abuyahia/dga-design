@@ -36,7 +36,8 @@
   display: flex;
   align-items: center;
   gap: var(--accordion-gap);
-  padding-block: var(--accordion-padding-block);
+  /* Figma draws the 1px divider inside the header, so it is part of the top padding. */
+  padding-block: calc(var(--accordion-padding-block) - var(--border-width-thin)) var(--accordion-padding-block);
   padding-inline: var(--accordion-padding-inline);
   align-self: stretch;
 

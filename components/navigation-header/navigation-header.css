@@ -109,7 +109,7 @@
 .nav-header__panel[hidden], .nav-header__toggle[hidden] { display: none; }
 /* Figma breakpoint axis: >960, 600–960, <600. */
 @media (max-width: 960px) {
-  .nav-header__bar { gap: var(--space-8); }
+  .nav-header__bar { gap: var(--space-8) 0; } /* Figma: no gap between brand, menu and actions */
   .nav-header__brand { flex: 1; min-inline-size: 0; }
   .nav-header__toggle { display: inline-flex; }
   .nav-header__navigation { flex-basis: 100%; order: 4; }

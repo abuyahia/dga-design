@@ -344,6 +344,24 @@
       "reason": "Scoped selection of registered design tokens; retained so sibling variants remain independent."
     },
     {
+      "path": "components/tag/tag.css",
+      "name": "--_tag-border-width",
+      "kind": "variant_binding",
+      "reason": "Border width of the current style; the padding subtracts it so the text keeps the Figma distance from the outer edge."
+    },
+    {
+      "path": "components/content-switcher/content-switcher.css",
+      "name": "--_switcher-divider-start",
+      "kind": "variant_binding",
+      "reason": "Divider width at the start of the item; the padding subtracts it, as Figma counts the divider inside the padding."
+    },
+    {
+      "path": "components/content-switcher/content-switcher.css",
+      "name": "--_switcher-divider-end",
+      "kind": "variant_binding",
+      "reason": "Divider width at the end of the item; the padding subtracts it, as Figma counts the divider inside the padding."
+    },
+    {
       "path": "components/button/button.css",
       "name": "--_btn-border-width",
       "kind": "variant_binding",

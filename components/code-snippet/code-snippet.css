@@ -18,13 +18,19 @@
   width: 100%;
 }
 
+/* Figma measures padding from the outer edge, border included. The border still
+   shows because the root clips its content inside it. */
+.code-snippet:not(.code-snippet--single) > * { margin-inline: calc(-1 * var(--border-width-thin)); }
+.code-snippet:not(.code-snippet--single) > :first-child { margin-block-start: calc(-1 * var(--border-width-thin)); }
+.code-snippet:not(.code-snippet--single) > :last-child { margin-block-end: calc(-1 * var(--border-width-thin)); }
+
 /* ── Tab Bar ──────────────────────────────────────────────── */
 
 /* Tab bar uses the existing tab component: tab.css (.tab-list--h + .tab--h).
    This wrapper only handles stretch alignment within the code-snippet root. */
 .code-snippet .tab-list--h {
   align-self: stretch;
-  width: 100%;
+  width: auto;
 }
 
 /* Keeps labels such as "C++" readable when the page is RTL. */
@@ -49,6 +55,7 @@
   align-items: flex-start;
   align-self: stretch;
   padding: var(--code-snippet-padding);
+  padding-inline-end: calc(var(--code-snippet-padding) - var(--border-width-thin));
   border-inline-end: var(--border-width-thin) solid var(--code-snippet-gutter-border-color);
   background: var(--code-snippet-gutter-bg);
   flex-shrink: 0;
@@ -159,7 +166,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--code-snippet-single-gap);
-  padding: var(--code-snippet-padding);
+  padding: calc(var(--code-snippet-padding) - var(--border-width-thin));
 }
 
 .code-snippet__inline {
