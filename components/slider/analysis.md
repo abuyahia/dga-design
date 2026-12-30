@@ -324,7 +324,8 @@ No Focus Ring layer in manifest. Implemented via native `input:focus-visible` ou
   .slider__track:        position: absolute, z-index: 0  (track bg)
   .slider__fill:         position: absolute, z-index: 1  (fill overlay)
   .slider__input:        position: relative, z-index: 2  (transparent, pointer events)
-  .slider__input--end:   position: relative, z-index: 3  (range: top input)
+  .slider__input--end:   position: absolute, z-index: 3  (range: top input)
+  Range inputs:          pointer-events: none, thumbs only: auto
 ```
 
 Range slider: when thumbs overlap, z-index is swapped via JavaScript to ensure the "ahead" thumb receives pointer events.

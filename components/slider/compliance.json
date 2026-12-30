@@ -102,7 +102,7 @@
   "variant_compliance_notes": {
     "slider--sm (small)": "Thumb visual diameter is 12px, below 24px. Native input click/drag area spans full track width. Design team must confirm whether 12px thumb is acceptable or should be raised to minimum 24px.",
     "slider--md (medium)": "Thumb visual diameter is 16px, below 24px. Same caveat as small. Click/drag area spans full track width.",
-    "slider--range": "Range mode requires JavaScript for fill positioning and z-index management. Static showcase uses inline style placeholders. JavaScript contract documented in slider.contract.md §JavaScript Contract.",
+    "slider--range": "Range mode requires JavaScript for fill positioning, z-index management and presses on the track; only the thumbs receive the pointer. Static showcase uses inline style placeholders. JavaScript contract documented in slider.contract.md §JavaScript Contract.",
     "rtl": "RTL needs no JavaScript adjustment: the fill percentages are the same in both directions. Documented in slider.contract.md §RTL Behavior.",
     "disabled (all variants)": "Low contrast of the disabled state is intentional. Inactive UI components are exempt from active-state contrast requirements per internal accessibility standards."
   }

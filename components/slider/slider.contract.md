@@ -255,6 +255,36 @@ function updateRangeFill() {
 updateRangeFill();
 ```
 
+In Range mode only the two thumbs receive the pointer; otherwise the end input would cover the start thumb. A press on the track therefore reaches `.slider__control-wrap`, and must move the nearest thumb and keep it following the pointer:
+
+```js
+/* Press on the track in Range mode */
+const wrap = slider.querySelector('.slider__control-wrap');
+let active = null;
+function follow(event) {
+  const box = wrap.getBoundingClientRect();
+  let ratio = (event.clientX - box.left) / box.width;
+  if (getComputedStyle(wrap).direction === 'rtl') ratio = 1 - ratio;
+  const min   = +startInput.min;
+  const value = min + ratio * (+startInput.max - min);
+  if (!active) active = value < (+startInput.value + +endInput.value) / 2 ? startInput : endInput;
+  active.value = value;
+  active.dispatchEvent(new Event('input', { bubbles: true }));
+}
+wrap.addEventListener('pointerdown', event => {
+  if (event.target !== wrap || event.button !== 0) return;
+  event.preventDefault();
+  wrap.setPointerCapture(event.pointerId);
+  follow(event);
+  active.focus();
+});
+wrap.addEventListener('pointermove', event => { if (active) follow(event); });
+wrap.addEventListener('lostpointercapture', () => {
+  if (active) active.dispatchEvent(new Event('change', { bubbles: true }));
+  active = null;
+});
+```
+
 RTL needs no change in this JavaScript: the percentages are the same, and `inset-inline-start` places the fill from the right.
 
 ---
@@ -274,6 +304,6 @@ When `dir="rtl"` is set on the slider root or any ancestor:
 
 ## 12. Known Limitations
 
-- Range slider thumb z-index management requires JavaScript.
+- Range slider thumb z-index management and presses on the track require JavaScript. Without it, both thumbs still work by drag and keyboard.
 - No native cross-browser solution for styling both thumbs independently without JS.
 - All `--slider-*` tokens are pending `token.css` update.

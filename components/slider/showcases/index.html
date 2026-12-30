@@ -433,6 +433,37 @@
         [startInput, endInput].forEach(function (i) {
           i.addEventListener('input', updateRange);
         });
+
+        /* Press on the track: the nearest thumb moves there and follows the
+           pointer (only the thumbs take the pointer natively) */
+        var wrap   = slider.querySelector('.slider__control-wrap');
+        var active = null;
+
+        function follow(event) {
+          var box   = wrap.getBoundingClientRect();
+          var ratio = (event.clientX - box.left) / box.width;
+          if (getComputedStyle(wrap).direction === 'rtl') ratio = 1 - ratio;
+          var min   = +startInput.min;
+          var value = min + ratio * (+startInput.max - min);
+          if (!active) active = value < (+startInput.value + +endInput.value) / 2 ? startInput : endInput;
+          active.value = value;
+          active.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+
+        wrap.addEventListener('pointerdown', function (event) {
+          if (event.target !== wrap || event.button !== 0) return;
+          event.preventDefault();
+          wrap.setPointerCapture(event.pointerId);
+          follow(event);
+          active.focus();
+        });
+        wrap.addEventListener('pointermove', function (event) {
+          if (active) follow(event);
+        });
+        wrap.addEventListener('lostpointercapture', function () {
+          if (active) active.dispatchEvent(new Event('change', { bubbles: true }));
+          active = null;
+        });
         updateRange();
       });
     })();

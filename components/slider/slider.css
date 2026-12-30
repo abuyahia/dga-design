@@ -159,6 +159,28 @@
 }
 
 
+/* ── Range hit areas ──────────────────────────────────────────────────────────
+   The end input covers the whole track, so only the thumbs take the pointer.
+   A press on the track reaches .slider__control-wrap (see the JavaScript contract). */
+
+.slider--range .slider__control-wrap {
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.slider--range .slider__input {
+  pointer-events: none;
+}
+
+.slider--range:not([aria-disabled="true"]) .slider__input::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.slider--range:not([aria-disabled="true"]) .slider__input::-moz-range-thumb {
+  pointer-events: auto;
+}
+
+
 /* ── Hover state ──────────────────────────────────────────────────────────── */
 
 .slider__input:hover::-webkit-slider-thumb {
