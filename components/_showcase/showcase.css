@@ -434,6 +434,19 @@ body {
   overflow: visible;
 }
 
+/* ── 17b. Reference tables ─────────────────────────────────────────────── */
+
+/* A wide table scrolls inside its own area instead of widening the page. */
+.showcase-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.showcase-table-scroll:focus-visible {
+  outline: 2px solid var(--color-text-strong, #161616);
+  outline-offset: 2px;
+}
+
 /* ── 18. Responsive ────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
