@@ -173,7 +173,7 @@ STYLE_SECTIONS = {
     'templates/error/error.css': {'error-state'},
     'sections/organization/organization.css': {'organization'},
     'sections/search-results/search-results.css': {'search-results'},
-    'components/inline-alert/inline-alert.css': {'regulatory-listing', 'regulatory-detail'},
+    'components/inline-alert/inline-alert.css': {'regulatory-listing', 'regulatory-detail', 'municipality-home', 'notices', 'consultations', 'participation-hub', 'report-issue'},
 }
 
 

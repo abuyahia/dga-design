@@ -56,6 +56,18 @@ class MunicipalityV1Tests(unittest.TestCase):
         self.assertTrue(REQUIRED_ROUTES.issubset(self.pages), REQUIRED_ROUTES - set(self.pages))
         self.assertGreaterEqual(len(self.pages), 60)
 
+    def test_pages_that_can_show_an_inline_alert_load_its_stylesheet(self):
+        stylesheet = 'components/inline-alert/inline-alert.css'
+        templates = ROOT / 'products' / 'municipality' / 'templates'
+        registered = BUILDER.STYLE_SECTIONS[stylesheet]
+        for renderer_id, spec in BUILDER.PRODUCT_RENDERER_REGISTRY['municipality'].items():
+            if 'module' in spec and 'inline_alert(' in (templates / spec['module']).read_text():
+                self.assertIn(renderer_id, registered)
+        shown = [name for name, page in self.html.items() if 'class="inline-alert ' in page]
+        self.assertTrue(shown)
+        for name in shown:
+            self.assertIn(f'href="{stylesheet}"', self.html[name], name)
+
     def test_single_h1_and_closed_link_graph(self):
         outlines = {}
         for name, markup in self.html.items():
