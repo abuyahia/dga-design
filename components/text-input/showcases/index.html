@@ -51,7 +51,8 @@
       }
 
       .state-focused .text-input__field {
-        border-color: transparent !important;
+        border-color: var(--text-input-border-default, #9DA4AE) !important;
+        box-shadow: var(--text-input-shadow-focused) !important;
       }
 
       .state-focused.text-input--error .text-input__field {
@@ -381,6 +382,28 @@
                     </div>
                     <span class="showcase__item-label">+ Error border override</span>
                   </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-darker text-input--disabled">
+                      <label class="text-input__label" for="sc-st-dk-dis">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-dk-dis" value="Entered text" disabled />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Disabled: no fill, grey border</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-darker text-input--readonly">
+                      <label class="text-input__label" for="sc-st-dk-ro">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-dk-ro" value="Entered text" readonly />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Read-only: no fill, grey border</span>
+                  </div>
                 </div>
               </div>
 
@@ -408,6 +431,28 @@
                       </div>
                     </div>
                     <span class="showcase__item-label">+ Error border override</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-lighter text-input--disabled">
+                      <label class="text-input__label" for="sc-st-lt-dis">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-lt-dis" value="Entered text" disabled />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Disabled: no fill, grey border</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-lighter text-input--readonly">
+                      <label class="text-input__label" for="sc-st-lt-ro">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-lt-ro" value="Entered text" readonly />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Read-only: no fill, grey border</span>
                   </div>
                 </div>
               </div>

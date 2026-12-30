@@ -68,12 +68,12 @@ Key canonical variants for reference.json: **18** (one per state × error × siz
 
 | State     | CSS trigger                                         | Border token                         | Background token        |
 |-----------|-----------------------------------------------------|--------------------------------------|-------------------------|
-| Default   | base class                                          | `--text-input-border-default` (#9DA4AE) | `--text-input-bg-default` (#FFF) |
-| Hovered   | `:hover` on `.text-input__field`                    | `--text-input-border-hovered` (#384250) | same as default |
-| Focused   | `:focus-within` on `.text-input__field`             | no border → underline via `::after` | same as default |
-| Pressed   | `:active` on `.text-input__field`                   | `--text-input-border-default` (#9DA4AE) | `--text-input-bg-pressed` (#F3F4F6) |
-| Disabled  | `.text-input--disabled`                             | `--text-input-border-disabled` (#D2D6DB) | same as default |
-| Read-only | `.text-input--readonly`                             | `--text-input-border-readonly` (#D2D6DB) | same as default |
+| Default   | base class                                          | `--text-input-border-default` (#9DA4AE); filled styles: none | `--text-input-bg-default` (#FFF) or the style background |
+| Hovered   | `:hover` on `.text-input__field`                    | `--text-input-border-hovered` (#384250); filled styles: `--text-input-border-default` | same as default |
+| Focused   | `:focus-within` on `.text-input__field`             | `--text-input-border-default` (#9DA4AE) + underline via `::after` + `--text-input-shadow-focused` | Default and Filled darker: #FFF; Filled lighter: unchanged |
+| Pressed   | `:active` on `.text-input__field`                   | `--text-input-border-default` (#9DA4AE); Filled lighter: #D2D6DB | `--text-input-bg-pressed` (#F3F4F6) |
+| Disabled  | `.text-input--disabled`                             | `--text-input-border-disabled` (#D2D6DB) | none |
+| Read-only | `.text-input--readonly`                             | `--text-input-border-readonly` (#D2D6DB) | none |
 
 Error overrides state borders for Default, Hovered and Focused, in all three styles:
 - `--text-input-border-error` (#B42318). In Focused, Figma draws this border on the nested `Contents` frame, together with the error underline.
@@ -95,7 +95,7 @@ Pressed, Read-only and Disabled override the error border:
 
 ## Architecture Findings
 
-1. **Focused state restructuring** — In Figma, the Focused state completely changes the `Input Field` layout (switches to `flex-direction: column`, drops explicit border/background). In CSS, this is implemented as: border becomes transparent + `::after` pseudo-element shows a 2px bottom accent. The `::after` approach avoids layout shift and is more semantically correct than changing flex direction.
+1. **Focused state restructuring** — In Figma, the Focused state completely changes the `Input Field` layout (switches to `flex-direction: column`, and the border/background move to the nested `Contents` frame). In CSS, this is implemented as: default gray border + `::after` pseudo-element showing a 2px bottom accent. The `::after` approach avoids layout shift and is more semantically correct than changing flex direction.
 
 2. **Underline as ::after pseudo-element** — The Figma `Thin underline` RECTANGLE is a `position: absolute; bottom: 0; width: 100%; height: 2px` element. CSS `::after` with `content: ''` and identical positioning is the correct implementation. This avoids adding a non-semantic element to the DOM.
 
@@ -129,6 +129,7 @@ Currently used as inline `var()` fallbacks in `text-input.css`.
 ### Background tokens (missing)
 - `--text-input-bg-default` — proposed: `var(--Form-field-background-default, #FFF)`
 - `--text-input-bg-pressed` — proposed: `var(--Form-field-background-darker, #F3F4F6)`
+- `--text-input-shadow-focused` — `0 4px 8px -2px` at 10% + `0 2px 4px -2px` at 6% (no Figma variable in the export)
 - `--text-input-bg-darker` — proposed: `var(--Form-field-background-darker, #F3F4F6)`
 - `--text-input-bg-lighter` — proposed: `var(--Form-field-background-lighter, #FCFCFD)`
 
@@ -194,7 +195,7 @@ Currently used as inline `var()` fallbacks in `text-input.css`.
 2. **Filled axis as ::placeholder** — `Filled=True/False` is a JS runtime state mapped to CSS `::placeholder`. No class modifier.
 3. **Thin underline as ::after** — `position: absolute; bottom: 0; left: 0; right: 0; height: 2px`. No DOM element added.
 4. **Type Cursor not implemented** — Browser native cursor. No implementation.
-5. **Focused state** — Implemented as `:focus-within` on `.text-input__field`. Border set to `transparent` on focus. `::after` shows underline.
+5. **Focused state** — Implemented as `:focus-within` on `.text-input__field`. Default gray border, `::after` underline, and a shadow. Figma sets the shadow on the unfilled root frame, so it is cast by the field box; CSS puts it on `.text-input__field`.
 6. **Pressed state** — Implemented as `:active` on `.text-input__field`. Darker background + partial-width underline (50%) kept as visual approximation since exact pixel value (112px/320px = 35%) is layout-dependent.
 7. **Style=Filled darker/lighter** — In Figma, these styles have no border in the default non-error state. Border is only shown when error=true. Implemented as: `.text-input--filled-darker .text-input__field { border-color: transparent; background: --text-input-bg-darker }`.
 

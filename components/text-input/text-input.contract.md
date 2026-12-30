@@ -208,11 +208,11 @@ do not introduce consumer-specific marker classes.
 | State | CSS trigger | Description |
 |---|---|---|
 | Default | base | Resting state |
-| Hovered | `:hover` on `.text-input__field` | Border darkens |
-| Focused | `:focus-within` on `.text-input__field` | Border transparent + 2px underline shown |
-| Pressed | `:active` on `.text-input__field` | Darker background + partial underline |
-| Disabled | `.text-input--disabled` | Muted border, no interactions |
-| Read-only | `.text-input--readonly` | Neutral border, focus ring suppressed |
+| Hovered | `:hover` on `.text-input__field` | Default style: border darkens. Filled styles: default gray border appears |
+| Focused | `:focus-within` on `.text-input__field` | Default gray border + 2px underline + shadow. Filled darker turns white |
+| Pressed | `:active` on `.text-input__field` | Darker background + light gray border + partial underline |
+| Disabled | `.text-input--disabled` | Light gray border, no fill in any style, no interactions |
+| Read-only | `.text-input--readonly` | Light gray border, no fill in any style. No hover, press, underline or shadow; the keyboard outline stays |
 
 ---
 

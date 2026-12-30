@@ -44,7 +44,7 @@
   border: var(--border-width-thin) solid var(--text-input-border-default);
   background: var(--text-input-bg-default);
   overflow: hidden;
-  transition: border-color var(--transition-fast) var(--ease-default), background-color var(--transition-fast) var(--ease-default);
+  transition: border-color var(--transition-fast) var(--ease-default), background-color var(--transition-fast) var(--ease-default), box-shadow var(--transition-fast) var(--ease-default);
 }
 
 /* Focus underline via ::after */
@@ -115,87 +115,6 @@
 }
 
 
-/* ── State: Hover ──────────────────────────────────────────────────────────── */
-
-.text-input:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:hover {
-  border-color: var(--text-input-border-hovered);
-}
-
-
-/* ── State: Focused (:focus-within) ───────────────────────────────────────── */
-
-.text-input:not(.text-input--disabled) .text-input__field:focus-within {
-  border-color: transparent;
-}
-
-.text-input:not(.text-input--disabled) .text-input__field:focus-within::after {
-  transform: scaleX(1);
-}
-
-.text-input:not(.text-input--disabled) .text-input__field:focus-within .text-input__input {
-  color: var(--text-input-text-focused);
-}
-
-.text-input--error:not(.text-input--disabled) .text-input__field::after {
-  background: var(--text-input-underline-error);
-}
-
-
-/* ── State: Pressed / Active ───────────────────────────────────────────────── */
-
-.text-input:not(.text-input--disabled) .text-input__field:active {
-  background: var(--text-input-bg-pressed);
-}
-
-/* Partial underline on active (press moment) */
-.text-input:not(.text-input--disabled) .text-input__field:active::after {
-  transform: scaleX(0.5);
-  transform-origin: left; /* Physical axis: transform-origin has no logical keyword. */
-}
-
-
-/* ── State: Disabled ───────────────────────────────────────────────────────── */
-
-.text-input--disabled .text-input__field {
-  border-color: var(--text-input-border-disabled);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.text-input--disabled .text-input__input {
-  color: var(--text-input-text-disabled);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.text-input--disabled .text-input__input::placeholder {
-  color: var(--text-input-text-disabled);
-}
-
-
-/* ── State: Read-only ──────────────────────────────────────────────────────── */
-
-.text-input--readonly .text-input__field {
-  border-color: var(--text-input-border-readonly);
-}
-
-.text-input--readonly .text-input__field:hover {
-  border-color: var(--text-input-border-readonly);
-}
-
-.text-input--readonly .text-input__input {
-  color: var(--text-input-text-readonly);
-}
-
-.text-input--readonly .text-input__field:focus-within {
-  border-color: var(--text-input-border-readonly);
-}
-
-.text-input--readonly .text-input__field:focus-within::after {
-  transform: scaleX(0);
-}
-
-
 /* ── Modifier: Size — Medium ───────────────────────────────────────────────── */
 
 .text-input--md .text-input__field {
@@ -208,41 +127,53 @@
 }
 
 
-/* ── Modifier: Style — Filled Darker ──────────────────────────────────────── */
+/* ── Modifier: Style — Filled Darker / Filled Lighter ──────────────────────────
+   Styles come before the states, so every state below applies to all three. */
 
 .text-input--filled-darker .text-input__field {
   background: var(--text-input-bg-darker);
   border-color: transparent;
 }
 
-.text-input--filled-darker:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:hover {
-  border-color: var(--text-input-border-hovered);
-}
-
-.text-input--filled-darker:not(.text-input--disabled) .text-input__field:focus-within {
-  border-color: transparent;
-}
-
-
-/* ── Modifier: Style — Filled Lighter ─────────────────────────────────────── */
-
 .text-input--filled-lighter .text-input__field {
   background: var(--text-input-bg-lighter);
   border-color: transparent;
 }
 
-.text-input--filled-lighter:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:hover {
+
+/* ── State: Hover ──────────────────────────────────────────────────────────── */
+
+.text-input:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:hover {
   border-color: var(--text-input-border-hovered);
 }
 
-.text-input--filled-lighter:not(.text-input--disabled) .text-input__field:focus-within {
-  border-color: transparent;
+.text-input--filled-darker:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:hover,
+.text-input--filled-lighter:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:hover {
+  border-color: var(--text-input-border-default);
 }
 
 
-/* ── Modifier: Error, and the states that override it ──────────────────────────
-   Kept after the style modifiers: these borders apply to all three styles.
-   Order matters: error, then pressed, then read-only and disabled. */
+/* ── State: Focused (:focus-within) ───────────────────────────────────────── */
+
+.text-input:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:focus-within {
+  border-color: var(--text-input-border-default);
+  box-shadow: var(--text-input-shadow-focused);
+}
+
+.text-input--filled-darker:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:focus-within {
+  background: var(--text-input-bg-default);
+}
+
+.text-input:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:focus-within::after {
+  transform: scaleX(1);
+}
+
+.text-input:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:focus-within .text-input__input {
+  color: var(--text-input-text-focused);
+}
+
+
+/* ── Modifier: Error ───────────────────────────────────────────────────────── */
 
 .text-input--error:not(.text-input--disabled):not(.text-input--readonly) .text-input__field,
 .text-input--error:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:hover,
@@ -250,28 +181,70 @@
   border-color: var(--text-input-border-error);
 }
 
-.text-input--error:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:active {
+.text-input--error .text-input__field::after {
+  background: var(--text-input-underline-error);
+}
+
+
+/* ── State: Pressed / Active (also over an error) ──────────────────────────── */
+
+.text-input:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:active {
   border-color: var(--text-input-border-default);
+  background: var(--text-input-bg-pressed);
+  box-shadow: none;
 }
 
 /* Figma uses the same light gray here as in read-only. */
-.text-input--error.text-input--filled-lighter:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:active {
+.text-input--filled-lighter:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:active {
   border-color: var(--text-input-border-readonly);
 }
 
-.text-input--error.text-input--readonly .text-input__field,
-.text-input--error.text-input--readonly .text-input__field:hover,
-.text-input--error.text-input--readonly .text-input__field:focus-within {
-  border-color: var(--text-input-border-readonly);
+.text-input:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:active .text-input__input {
+  color: var(--text-input-text-focused);
 }
 
-.text-input--error.text-input--disabled .text-input__field {
-  border-color: var(--text-input-border-disabled);
+/* Partial underline on active (press moment) */
+.text-input:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:active::after {
+  transform: scaleX(0.5);
+  transform-origin: left; /* Physical axis: transform-origin has no logical keyword. */
 }
 
-.text-input:dir(rtl):not(.text-input--disabled) .text-input__field:active::after {
+.text-input:dir(rtl):not(.text-input--disabled):not(.text-input--readonly) .text-input__field:active::after {
   transform-origin: right;
 }
+
+
+/* ── State: Read-only ──────────────────────────────────────────────────────── */
+
+.text-input--readonly .text-input__field {
+  border-color: var(--text-input-border-readonly);
+  background: transparent;
+}
+
+.text-input--readonly .text-input__field .text-input__input:not(:placeholder-shown) {
+  color: var(--text-input-text-readonly);
+}
+
+
+/* ── State: Disabled ───────────────────────────────────────────────────────── */
+
+.text-input--disabled .text-input__field {
+  border-color: var(--text-input-border-disabled);
+  background: transparent;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.text-input--disabled .text-input__field .text-input__input {
+  color: var(--text-input-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.text-input--disabled .text-input__input::placeholder {
+  color: var(--text-input-text-disabled);
+}
+
 
 /* Native readonly inputs remain focusable. */
 .text-input__field:has(input:focus-visible) {
