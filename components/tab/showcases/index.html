@@ -805,8 +805,9 @@
           var idx = tabs.indexOf(current);
           if (idx === -1) return;
 
-          var prev = isVertical ? 'ArrowUp' : 'ArrowLeft';
-          var next = isVertical ? 'ArrowDown' : 'ArrowRight';
+          var isRtl = getComputedStyle(tablist).direction === 'rtl';
+          var prev = isVertical ? 'ArrowUp' : isRtl ? 'ArrowRight' : 'ArrowLeft';
+          var next = isVertical ? 'ArrowDown' : isRtl ? 'ArrowLeft' : 'ArrowRight';
 
           var target = null;
           if (e.key === next) target = tabs[(idx + 1) % tabs.length];

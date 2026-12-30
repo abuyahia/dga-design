@@ -437,6 +437,12 @@ body {
 /* ── 18. Responsive ────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
+  /* Wide examples scroll inside their own frame instead of being cut off. */
+  .showcase,
+  .preview-pane {
+    overflow-x: auto;
+  }
+
   .showcase__row {
     gap: var(--space-16, 16px);
   }

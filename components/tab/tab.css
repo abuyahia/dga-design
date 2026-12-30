@@ -273,16 +273,11 @@
    RTL support — Tab buttons
    ============================================================= */
 
-/* Horizontal: indicator stays at bottom — no RTL change */
-[dir="rtl"] .tab--h {
-  flex-direction: row-reverse;
-}
+/* Flex rows already follow the text direction: the icon starts on the right
+   without row-reverse, which would flip it back to the left.
+   Horizontal: indicator stays at bottom — no RTL change */
 
 /* Vertical: indicator moves from left to right */
-[dir="rtl"] .tab--v {
-  flex-direction: row-reverse;
-}
-
 [dir="rtl"] .tab--v::before {
   inset-inline-end: auto;
   inset-inline-start: 0;
@@ -349,11 +344,8 @@
    RTL support — Tab list
    ============================================================= */
 
-[dir="rtl"] .tab-list--h {
-  flex-direction: row-reverse;
-}
-
-/* Horizontal divider stays at bottom — no RTL change needed */
+/* The first tab starts on the right through the inherited direction, and the
+   horizontal divider stays at bottom — no RTL change needed */
 
 
 /* =============================================================
