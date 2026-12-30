@@ -37,6 +37,7 @@
   /* Size default (Medium — overridden by size modifiers) */
   --checkbox-size:                 var(--space-24);
   --checkbox-ripple-size:          var(--space-40);
+  --checkbox-focus-ring-size:      calc(var(--checkbox-size) + var(--space-8));
 }
 
 
@@ -52,6 +53,8 @@
 .checkbox--sm {
   --checkbox-size:       var(--space-20);
   --checkbox-ripple-size: var(--space-36);
+  /* Figma scales the 24px box / 32px ring pair down to 20px / 26.67px. */
+  --checkbox-focus-ring-size: calc(var(--checkbox-size) * 4 / 3);
 }
 
 .checkbox--md {
@@ -146,15 +149,17 @@
    FOCUS RING — .checkbox__box::after   z-index: 2
    Visible on keyboard :focus-visible only.
    mix-blend-mode: multiply matches Figma design intent.
-   Focus ring size: box + 8px — matches Figma for xs (24px)
-   and md (32px); 1.33px deviation for sm (28px vs 26.67px).
+   Outer size including the 2px border: 24px (xs), 26.67px (sm),
+   32px (md). box-sizing is set here because the global reset does
+   not reach pseudo-elements.
    ============================================================ */
 
 .checkbox__box::after {
   content: '';
   position: absolute;
-  width: calc(var(--checkbox-size) + var(--space-8));
-  height: calc(var(--checkbox-size) + var(--space-8));
+  box-sizing: border-box;
+  width: var(--checkbox-focus-ring-size);
+  height: var(--checkbox-focus-ring-size);
   border-radius: var(--checkbox-focus-ring-radius);
   border: var(--border-width-thick) solid var(--checkbox-focus-ring-color);
   top: 50%;

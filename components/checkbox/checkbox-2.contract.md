@@ -55,7 +55,7 @@ label.checkbox                         (root, position: relative, stacking conte
 | Modifier | Figma name | Box size | Ripple | Focus ring |
 |---|---|---|---|---|
 | `.checkbox--xs` | x Small | 16px | 32px | 24px |
-| `.checkbox--sm` | Small | 20px | 36px | ~28px (1.33px deviation from Figma 26.67px) |
+| `.checkbox--sm` | Small | 20px | 36px | 26.67px |
 | `.checkbox--md` | Medium | 24px | 40px | 32px |
 
 Default: Medium. Without a size modifier, medium sizing applies via CSS custom property defaults.

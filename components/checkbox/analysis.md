@@ -87,9 +87,9 @@ Interaction Circle and Focus Ring are **mutually exclusive** in the Figma.
 | `.checkbox--sm` | Small | 20px | 36px | 26.67px |
 | `.checkbox--md` | Medium | 24px | 40px | 32px |
 
-Ripple = box + 16px. Focus ring = box + 8px (computed as `calc(var(--checkbox-size) + 8px)`).
+Ripple = box + 16px. Focus ring = box + 8px for xs and md, box × 4/3 for sm (`--checkbox-focus-ring-size`). Sizes include the 2px border.
 
-Note: Small focus ring (26.67px in Figma) is approximated as 28px via `calc(20 + 8)` — deviation of 1.33px documented below.
+Note: Figma scales the 24px box / 32px ring pair down for Small, which gives 26.67px.
 
 ---
 
@@ -130,7 +130,7 @@ Note: Small focus ring (26.67px in Figma) is approximated as 28px via `calc(20 +
 | Layer | Pseudo-element | Attached to | Reason |
 |---|---|---|---|
 | `Interaction Circle` | `::before` | `.checkbox` (root) | Interaction layer rule: attach to root component. The ripple is a sibling of the box at Figma component level, not inside the box. Using root avoids z-index clipping issues. |
-| `Focus Ring` | `::after` | `.checkbox__box` | Focus ring geometry is relative to the box dimensions (box + 8px each side). Attaching to box keeps geometry self-contained and allows `input:focus-visible ~` sibling selector. |
+| `Focus Ring` | `::after` | `.checkbox__box` | Focus ring geometry is relative to the box dimensions (4px outside the box on each side; 3.33px for sm). Attaching to box keeps geometry self-contained and allows `input:focus-visible ~` sibling selector. |
 
 ---
 
@@ -150,7 +150,8 @@ Note: Small focus ring (26.67px in Figma) is approximated as 28px via `calc(20 +
 
 - `Focus Ring` → `.checkbox__box::after`
 - Triggered by `.checkbox__input:focus-visible ~ .checkbox__box::after { opacity: 1 }`
-- Size: `calc(var(--checkbox-size) + 8px)` — matches Figma for xs (24px) and md (32px); 1.33px deviation for sm (28px computed vs 26.67px Figma)
+- Size: `--checkbox-focus-ring-size` with `box-sizing: border-box` — matches Figma for xs (24px), sm (26.67px) and md (32px)
+- `box-sizing` is declared on the pseudo-element itself: `:where(*, *::before, *::after)` in `global.css` does not reach pseudo-elements
 - Style: `2px solid var(--checkbox-focus-ring-color)`, `mix-blend-mode: multiply`
 - `mix-blend-mode: multiply` preserved from Figma — creates a visually darkened focus ring without solid fill
 
@@ -246,7 +247,6 @@ The input (z-index:3) sits above the box to ensure it can receive mouse events a
 | Ripple on `.checkbox::before` not sibling `<span>` | Interaction Layer rule: pseudo-element on root |
 | Focus ring on `.checkbox__box::after` not sibling `<span>` | Focus Layer rule: pseudo-element on control |
 | `Controls-*` tokens not used directly | They do not exist in token.css — bridged to primitives |
-| Focus ring for Small: 28px vs Figma 26.67px | `calc(20 + 8)` rounding; no intermediate token available |
 | Read-only mark color = `--gray-400` | Manifest shows no fill on readonly checked; mark must be visible on white bg |
 | Disabled mark color = `--gray-400` | Figma fill is #E5E7EB — white mark would be invisible |
 | SVG icons provided as inline paths | Figma shows empty FRAME nodes — actual icon must be defined |
@@ -278,9 +278,8 @@ The input (z-index:3) sits above the box to ensure it can receive mouse events a
 
 ## Known Issues
 
-1. Focus ring size for Small (20px box): CSS computes 28px; Figma specifies 26.67px. 1.33px deviation.
-2. The focus ring may co-exist with the ripple on keyboard-focus + hover in browsers without `:has()` support.
-3. Transition is not applied to `color` property (mark color) — disabled/read-only mark color changes are instant. No Figma specification for mark color transition.
+1. The focus ring may co-exist with the ripple on keyboard-focus + hover in browsers without `:has()` support.
+2. Transition is not applied to `color` property (mark color) — disabled/read-only mark color changes are instant. No Figma specification for mark color transition.
 
 ---
 

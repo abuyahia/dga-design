@@ -93,7 +93,7 @@
       "figma_layer": "Focus Ring",
       "figma_type": "RECTANGLE",
       "z_index": 2,
-      "notes": "Pseudo-element on box. Geometry is box-relative (box + 8px). mix-blend-mode: multiply."
+      "notes": "Pseudo-element on box. Geometry is box-relative: outer size is box + 8px (xs, md) or box × 4/3 (sm), border included. mix-blend-mode: multiply."
     }
   },
 
@@ -135,7 +135,7 @@
 
   "sizes": {
     "xs": { "box": "16px", "ripple": "32px", "focus_ring": "24px", "figma_name": "x Small" },
-    "sm": { "box": "20px", "ripple": "36px", "focus_ring": "28px (computed) / 26.67px (Figma — 1.33px deviation)", "figma_name": "Small" },
+    "sm": { "box": "20px", "ripple": "36px", "focus_ring": "26.67px", "figma_name": "Small" },
     "md": { "box": "24px", "ripple": "40px", "focus_ring": "32px", "figma_name": "Medium" }
   },
 

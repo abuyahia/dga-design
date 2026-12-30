@@ -52,7 +52,7 @@
       "requirement": "Keyboard focus indicator must be visible.",
       "status": "pending_audit",
       "implementation": "Focus ring via ::after pseudo on .checkbox__box, triggered by :focus-visible. 2px solid #161616 border. Appears on keyboard focus, suppressed on mouse click.",
-      "notes": "mix-blend-mode: multiply applied to match Figma design intent. Focus ring size: box + 8px offset."
+      "notes": "mix-blend-mode: multiply applied to match Figma design intent. Focus ring outer size: 24px (xs), 26.67px (sm), 32px (md)."
     },
     {
       "id": "PLATFORM-CODE-FOCUS-002",
