@@ -20,7 +20,7 @@
       }
       .showcase-focused {
         outline: var(--pagination-item-focus-border-width, 2px) solid var(--pagination-item-focus-border-color, var(--Border-border-black, #161616)) !important;
-        outline-offset: 0 !important;
+        outline-offset: calc(-1 * var(--pagination-item-focus-border-width, 2px)) !important;
       }
       /* Extra vertical room for absolutely-positioned overflow panels */
       .showcase--overflow-open {

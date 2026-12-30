@@ -77,7 +77,7 @@
   "implementation_notes": [
     "RTL axis implemented via [dir='rtl'] on the <nav> element. Flexbox order reverses automatically. Arrow icons flip via transform: scaleX(-1).",
     "Selector layer (Current Page bottom indicator) is a 3px bar converted to ::after pseudo-element on .pagination__item[aria-current='page'].",
-    "Focus ring uses CSS outline (not border) to prevent layout shift. outline-offset: 0 matches Figma inset appearance.",
+    "Focus ring uses CSS outline (not border) to prevent layout shift. outline-offset: -2px keeps it inside the item box, as in Figma.",
     "Overflow/ellipsis items render as <span class='pagination__item pagination__item--overflow'> — non-interactive, aria-hidden='true'.",
     "Navigation buttons are minimal wrappers. Full interactive states (hover, focus, pressed) defer to Button component.",
     "Figma typo 'Focsed' corrected to 'focused' in all CSS and documentation.",

@@ -100,6 +100,7 @@
 .pagination--md .pagination__item {
   padding: var(--pagination-item-md-padding);
   width: var(--pagination-item-md-size);
+  min-width: var(--pagination-item-md-size);
   height: var(--pagination-item-md-size);
   font-size: var(--pagination-item-md-font-size);
   line-height: var(--pagination-item-md-line-height);
@@ -139,7 +140,8 @@
 .pagination__item:focus-visible,
 .pagination__item:focus {
   outline: var(--pagination-item-focus-border-width) solid var(--pagination-item-focus-border-color);
-  outline-offset: 0;
+  /* Figma draws the 2px focus border inside the item box */
+  outline-offset: calc(-1 * var(--pagination-item-focus-border-width));
 }
 
 /* ─── State: Disabled (not in Figma — best-practice) ────────── */
@@ -161,7 +163,6 @@
 
 .pagination__item[aria-current="page"],
 .pagination__item--current {
-  font-weight: var(--font-weight-semibold);
   overflow: visible;
 }
 
@@ -184,9 +185,9 @@
 
 .pagination--md .pagination__item[aria-current="page"]::after,
 .pagination--md .pagination__item--current::after {
-  /* Deviation: Figma shows left=4px but padding is 6px. Using padding-based calc for consistency. See analysis.md. */
-  inset-inline-start: var(--pagination-item-md-padding);
-  width: calc(100% - var(--pagination-item-md-padding) * 2);
+  /* Figma: 24px bar, 4px from each side (narrower than the 6px item padding) */
+  inset-inline-start: var(--space-4);
+  width: calc(100% - var(--space-4) * 2);
   /* Deviation: Figma shows bottom=2.5px — corrected to 0 to avoid sub-pixel inconsistency. See analysis.md. */
   bottom: 0;
 }
@@ -217,7 +218,9 @@
   overflow: visible;
 }
 
-.pagination__item--overflow:hover {
+.pagination__item--overflow:hover,
+.pagination__item--overflow:focus-visible,
+.pagination__item--overflow:focus {
   background: var(--pagination-item-hover-bg);
 }
 
@@ -289,8 +292,9 @@
   outline-offset: 0;
 }
 
+/* Figma keeps the selected option at weight 400; the check icon marks it */
 .pagination__overflow-option--selected {
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-body);
 }
 
 /* Check icon — visible only on selected option */

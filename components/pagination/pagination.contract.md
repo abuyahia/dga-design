@@ -104,8 +104,8 @@ Platform Code Design System — Internal component contract.
 | Default | — | transparent background, weight 400 |
 | Hovered | `:hover` | neutral-100 background |
 | Pressed | `:active` | neutral-100 background |
-| Focused | `:focus-visible` | 2px solid outline (border-black) |
-| Current Page | `aria-current="page"` or `.pagination__item--current` | weight 600 + 3px green bottom bar (`::after`) |
+| Focused | `:focus-visible` | 2px solid outline (border-black) inside the item; the overflow trigger also gets neutral-100 |
+| Current Page | `aria-current="page"` or `.pagination__item--current` | 3px green bottom bar (`::after`), weight stays 400 |
 | Disabled | `disabled` attr or `aria-disabled="true"` | 40% opacity, no pointer events |
 | Overflow (closed) | `.pagination__item--overflow` | 1px solid border, interactive (cursor: pointer) |
 | Overflow (open) | `[aria-expanded="true"]` | 2px solid border + neutral-100 bg, panel visible |
@@ -150,7 +150,7 @@ Semantics in RTL:
 | Overflow options | `role="option"` on each `<button>`; `aria-selected="true"` on the selected page |
 | Disabled nav buttons | `aria-disabled="true"` or `disabled` attribute |
 | Focus visibility | `:focus-visible` 2px solid outline — never suppressed |
-| Color not sole indicator | Current page uses font-weight change + bottom bar |
+| Color not sole indicator | Current page is marked by a bottom bar (shape) and `aria-current="page"` |
 
 ---
 
@@ -228,7 +228,6 @@ See `analysis.md` — Intentional Deviations From Figma for full list.
 
 Summary:
 1. Medium current-indicator `bottom` corrected from `2.5px` to `0`.
-2. Medium current-indicator `left` corrected from `4px` to `var(--pagination-item-md-padding, 6px)`.
-3. Focus state implemented as CSS `outline` (not `border`) to avoid layout shift.
-4. Figma typo "Focsed" corrected to `focused`.
-5. Figma typo "Meduim" corrected to `medium`.
+2. Focus state implemented as CSS `outline` (not `border`) to avoid layout shift.
+3. Figma typo "Focsed" corrected to `focused`.
+4. Figma typo "Meduim" corrected to `medium`.

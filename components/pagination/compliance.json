@@ -20,9 +20,9 @@
       "id": "PLATFORM-CODE-A11Y-002",
       "standard": "WCAG 2.1 AA",
       "criterion": "1.4.1 Use of Color",
-      "description": "Current page is not indicated by color alone. Font-weight (400→600) change is also present alongside the green bottom indicator.",
+      "description": "Current page is not indicated by color alone. It has a bottom bar (a shape no other item has) and aria-current='page'; text weight stays 400, as in Figma.",
       "status": "internal_pass",
-      "notes": "Color is supplementary. Font-weight change is the primary non-color indicator."
+      "notes": "The bar is recognizable by its presence, not its color; its contrast on white is above 3:1."
     },
     {
       "id": "PLATFORM-CODE-A11Y-003",

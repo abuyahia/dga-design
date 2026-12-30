@@ -161,7 +161,7 @@ All token names below are **component-level semantic tokens** that do not yet ex
 
 1. `aria-current="page"` required — not optional.
 2. Focus indicator (2px solid outline) must have 3:1 contrast ratio — `#161616` on white background passes.
-3. Current page indicator (green bottom bar) — purely decorative; color not the sole conveyor of meaning (font-weight change also present). Acceptable.
+3. Current page indicator (green bottom bar) — the bar is a shape that only the current page has, so color is not the sole conveyor of meaning; `aria-current="page"` exposes the state to assistive technology. Text weight stays 400, as in Figma. Acceptable.
 4. Touch target for Small size (24px) is below the recommended 44px minimum. Noted as risk.
 
 ---
@@ -170,12 +170,12 @@ All token names below are **component-level semantic tokens** that do not yet ex
 
 1. **Selector layer → `::after` pseudo-element** on `.pagination__item--current` / `[aria-current="page"]`. The `_PaginationItem` receives `position: relative`.
 2. **Hovered state → `:hover`** on `.pagination__item`. No extra HTML element needed.
-3. **Focused state → `:focus-visible`**. Uses `outline` (not `border`) to avoid layout shift. `outline-offset: 0` matches Figma's inset focus appearance.
+3. **Focused state → `:focus-visible`**. Uses `outline` (not `border`) to avoid layout shift. `outline-offset: -2px` keeps it inside the item box, as in Figma. The overflow trigger also gets the neutral-100 background when focused.
 4. **RTL via `[dir="rtl"]`** — no separate markup required. Arrow icons flip via `transform: scaleX(-1)`.
 5. **Overflow items** rendered as `<button>` with `aria-expanded`/`aria-haspopup="listbox"`. The Figma `State=Opened` state confirms the "..." is an interactive trigger that opens a page-jump dropdown. The panel is a `<ul role="listbox">` with `<button role="option">` items. Selected item has `aria-selected="true"` + check icon.
 6. **Nav buttons** use `<button type="button">` with icon SVG. Minimal pagination-specific sizing overrides only.
 7. **Selector bottom offset**: Figma shows `bottom: -1px` for Small. Implemented as-is with overflow allowed via `overflow: visible` on the item. Medium shows `bottom: 2.5px` — corrected to `bottom: 0` (see Intentional Deviations).
-8. **Selector width**: computed via `calc(100% - padding * 2)` to stay aligned with content area.
+8. **Selector width**: computed from the side inset: 8px Large, 4px Medium, 4px Small (24 / 24 / 16px bar at the base item size, as in Figma).
 
 ---
 
@@ -185,10 +185,9 @@ All token names below are **component-level semantic tokens** that do not yet ex
 |---|----------|-------------|---------------------|--------|
 | 1 | Small item indicator: `bottom: -1px` | -1px | -1px | Preserved. Parent needs `overflow: visible`. |
 | 2 | Medium item indicator: `bottom: 2.5px` | 2.5px | 0 | Sub-pixel value causes rendering inconsistency across browsers. Zero bottom is more reliable. |
-| 3 | Medium item indicator: `left: 4px` | 4px (but padding is 6px) | `calc(left: var(--pagination-item-md-padding))` = 6px | Design inconsistency — left=4px in a 32px item with 6px padding leaves the bar off-center. Using padding-based calc is correct. |
-| 4 | Figma typo "Focsed" | "Focsed" | "focused" | Typo correction |
-| 5 | Figma typo "Meduim" | "Meduim" | "medium" | Typo correction |
-| 6 | No pressed/disabled states in Figma | missing | `:active`, `:disabled` added | Government platform standard requires all states |
+| 3 | Figma typo "Focsed" | "Focsed" | "focused" | Typo correction |
+| 4 | Figma typo "Meduim" | "Meduim" | "medium" | Typo correction |
+| 5 | No pressed/disabled states in Figma | missing | `:active`, `:disabled` added | Government platform standard requires all states |
 
 ---
 
@@ -206,7 +205,7 @@ All token names below are **component-level semantic tokens** that do not yet ex
 1. Navigation buttons use the Button component's transparent icon-only variant. Pagination CSS does not re-implement Button interactive states.
 2. Items in the assembly may flex beyond their `min-width` when page numbers have more digits (e.g., "999"). This is intentional.
 3. `aria-label="Page N"` is the expected accessible name pattern (confirmed standard practice).
-4. The `Selector` bottom bar in `Current Page` state is purely decorative (confirmed: font-weight change also present, passing WCAG 1.4.1).
+4. The `Selector` bottom bar in `Current Page` state is the visual mark of the current page; it is a shape, not only a color change (WCAG 1.4.1), and `aria-current="page"` carries the state for assistive technology.
 
 ---
 
@@ -258,8 +257,9 @@ All component-level pagination tokens listed in **Token Findings** are missing f
 | Default | none | none | none | 400 |
 | Hovered | neutral-100 | none | none | 400 |
 | Focused | none | 2px solid border-black (outline) | none | 400 |
-| Current Page | none | none | 3px green bar at bottom | 600 |
+| Current Page | none | none | 3px green bar at bottom | 400 |
 | Overflow (closed) | none | 1px solid border-black | none | 400 |
+| Overflow (focused) | neutral-100 | 2px solid border-black (outline) | none | 400 |
 | Overflow (opened) | neutral-100 | 2px solid border-black | none | 400 |
 | Pressed* | neutral-100 | none | none | 400 |
 | Disabled* | none | none | none | 400 (reduced opacity) |
@@ -273,7 +273,7 @@ All component-level pagination tokens listed in **Token Findings** are missing f
 | Default option | none | 400 |
 | Hovered option | neutral-100 | 400 |
 | Focused option | 2px outline border-black | 400 |
-| Selected option | none | 600 + check icon visible |
+| Selected option | none | 400 + check icon visible |
 
 ---
 
@@ -293,7 +293,7 @@ No standalone interaction layers (ripple, hover overlay) detected in manifest. H
 
 ## Focus Layer Decisions
 
-Focus state in Figma shows `border: 2px solid var(--Border-border-black)` added to the item. Implemented as CSS `outline` (not border) to avoid layout shift. `outline-offset: 0` replicates the inset appearance.
+Focus state in Figma shows `border: 2px solid var(--Border-border-black)` added to the item. Implemented as CSS `outline` (not border) to avoid layout shift. `outline-offset: -2px` draws it inside the item box, over the overflow trigger's own 1px border.
 
 ---
 
