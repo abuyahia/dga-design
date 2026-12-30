@@ -4,12 +4,17 @@
 
 /* ── Base ──────────────────────────────────────────────────── */
 .btn {
+  /* Border width of the current state. Every rule that sets the border sets
+     this too; the padding subtracts it, so the border never changes the size. */
+  --_btn-border-width: var(--space-0);
+
   position: relative;
   display: inline-flex;
   height: var(--button-lg-height);
   min-height: var(--button-lg-height);
   max-height: var(--button-lg-height);
-  padding: calc(var(--button-lg-padding-inline) / 2) var(--button-lg-padding-inline);
+  padding-block: calc((var(--button-lg-height) - var(--button-label-line-height)) / 2 - var(--_btn-border-width));
+  padding-inline: calc(var(--button-lg-padding-inline) - var(--_btn-border-width));
   justify-content: center;
   align-items: center;
   gap: var(--button-lg-gap);
@@ -61,7 +66,8 @@
   height: var(--button-sm-height);
   min-height: var(--button-sm-height);
   max-height: var(--button-sm-height);
-  padding: calc(var(--button-sm-padding-inline) / 2) var(--button-sm-padding-inline);
+  padding-block: calc((var(--button-sm-height) - var(--button-sm-label-line-height)) / 2 - var(--_btn-border-width));
+  padding-inline: calc(var(--button-sm-padding-inline) - var(--_btn-border-width));
   gap: var(--button-sm-gap);
   font-size: var(--button-sm-label-font-size);
   line-height: var(--button-sm-label-line-height);
@@ -76,7 +82,8 @@
   height: var(--button-md-height);
   min-height: var(--button-md-height);
   max-height: var(--button-md-height);
-  padding: calc(var(--button-md-padding-inline) / 2) var(--button-md-padding-inline);
+  padding-block: calc((var(--button-md-height) - var(--button-md-label-line-height)) / 2 - var(--_btn-border-width));
+  padding-inline: calc(var(--button-md-padding-inline) - var(--_btn-border-width));
   gap: var(--button-md-gap);
   font-size: var(--button-md-label-font-size);
   line-height: var(--button-md-label-line-height);
@@ -133,6 +140,7 @@
 .btn--primary:focus-visible,
 .btn--primary.is-focused {
   background: var(--button-primary-bg-default);
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--button-focus-ring-outer-color);
 }
 
@@ -151,6 +159,7 @@
 .btn--primary:active:not(:disabled):not([aria-disabled="true"]),
 .btn--primary.is-pressed {
   background: var(--button-primary-bg-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -195,6 +204,7 @@
 .btn--neutral:focus-visible,
 .btn--neutral.is-focused {
   background: var(--button-neutral-bg-default);
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--button-focus-ring-outer-color);
 }
 
@@ -213,6 +223,7 @@
 .btn--neutral:active:not(:disabled):not([aria-disabled="true"]),
 .btn--neutral.is-pressed {
   background: var(--button-neutral-bg-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -257,6 +268,7 @@
 .btn--secondary-solid:focus-visible,
 .btn--secondary-solid.is-focused {
   background: var(--button-secondary-solid-bg-default);
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--button-focus-ring-outer-color);
 }
 
@@ -264,6 +276,7 @@
 .btn--secondary-solid:active:not(:disabled):not([aria-disabled="true"]),
 .btn--secondary-solid.is-pressed {
   background: var(--button-secondary-solid-bg-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -303,6 +316,7 @@
 .btn--secondary-solid-on-color:focus-visible,
 .btn--secondary-solid-on-color.is-focused {
   background: var(--button-secondary-solid-on-color-bg-default);
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--white);
 }
 
@@ -310,6 +324,7 @@
 .btn--secondary-solid-on-color:active:not(:disabled):not([aria-disabled="true"]),
 .btn--secondary-solid-on-color.is-pressed {
   background: var(--button-secondary-solid-on-color-bg-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -337,6 +352,7 @@
 .btn--secondary-outline {
   background: transparent;
   color: var(--button-secondary-outline-text);
+  --_btn-border-width: var(--border-width-thin);
   border: var(--border-width-thin) solid var(--button-secondary-outline-border);
 }
 
@@ -351,6 +367,7 @@
 .btn--secondary-outline:focus-visible,
 .btn--secondary-outline.is-focused {
   background: transparent;
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--button-focus-ring-outer-color);
 }
 
@@ -358,6 +375,7 @@
 .btn--secondary-outline:active:not(:disabled):not([aria-disabled="true"]),
 .btn--secondary-outline.is-pressed {
   background: var(--button-secondary-outline-bg-pressed);
+  --_btn-border-width: var(--border-width-thin);
   border: var(--border-width-thin) solid var(--button-secondary-outline-border);
 }
 
@@ -365,6 +383,7 @@
 .btn--secondary-outline:disabled,
 .btn--secondary-outline[aria-disabled="true"] {
   background: transparent;
+  --_btn-border-width: var(--border-width-thin);
   border: var(--border-width-thin) solid var(--button-secondary-outline-border-hover);
   color: var(--button-disabled-text);
   cursor: not-allowed;
@@ -375,6 +394,7 @@
 .btn--secondary-outline[aria-pressed="true"],
 .btn--secondary-outline.is-selected {
   background: var(--button-secondary-outline-bg-selected);
+  --_btn-border-width: var(--border-width-thin);
   border: var(--border-width-thin) solid var(--button-secondary-outline-border);
   color: var(--button-secondary-outline-text);
 }
@@ -387,6 +407,7 @@
 .btn--secondary-outline-on-color {
   background: transparent;
   color: var(--button-secondary-outline-on-color-text);
+  --_btn-border-width: var(--border-width-thin);
   border: var(--border-width-thin) solid var(--button-secondary-outline-on-color-border);
 }
 
@@ -400,6 +421,7 @@
 .btn--secondary-outline-on-color:focus-visible,
 .btn--secondary-outline-on-color.is-focused {
   background: transparent;
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--white);
 }
 
@@ -407,6 +429,7 @@
 .btn--secondary-outline-on-color:active:not(:disabled):not([aria-disabled="true"]),
 .btn--secondary-outline-on-color.is-pressed {
   background: var(--button-secondary-outline-on-color-bg-pressed);
+  --_btn-border-width: var(--border-width-thin);
   border: var(--border-width-thin) solid var(--button-secondary-outline-on-color-border);
 }
 
@@ -414,6 +437,7 @@
 .btn--secondary-outline-on-color:disabled,
 .btn--secondary-outline-on-color[aria-disabled="true"] {
   background: transparent;
+  --_btn-border-width: var(--border-width-thin);
   border: var(--border-width-thin) solid var(--button-secondary-outline-on-color-border);
   color: var(--button-secondary-outline-on-color-disabled-text);
   cursor: not-allowed;
@@ -424,6 +448,7 @@
 .btn--secondary-outline-on-color[aria-pressed="true"],
 .btn--secondary-outline-on-color.is-selected {
   background: var(--button-secondary-outline-on-color-bg-selected);
+  --_btn-border-width: var(--border-width-thin);
   border: var(--border-width-thin) solid var(--button-secondary-outline-on-color-border);
   color: var(--button-secondary-outline-on-color-text);
 }
@@ -448,6 +473,7 @@
 .btn--subtle:focus-visible,
 .btn--subtle.is-focused {
   background: transparent;
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--button-focus-ring-outer-color);
 }
 
@@ -455,6 +481,7 @@
 .btn--subtle:active:not(:disabled):not([aria-disabled="true"]),
 .btn--subtle.is-pressed {
   background: var(--button-subtle-bg-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -496,6 +523,7 @@
 .btn--transparent.is-focused {
   background: transparent;
   color: var(--button-transparent-text);
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--button-focus-ring-outer-color);
 }
 
@@ -504,6 +532,7 @@
 .btn--transparent.is-pressed {
   background: transparent;
   color: var(--button-transparent-text-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -543,6 +572,7 @@
 .btn--neutral-on-color:focus-visible,
 .btn--neutral-on-color.is-focused {
   background: var(--button-neutral-on-color-bg-default);
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--white);
 }
 
@@ -561,6 +591,7 @@
 .btn--neutral-on-color:active:not(:disabled):not([aria-disabled="true"]),
 .btn--neutral-on-color.is-pressed {
   background: var(--button-neutral-on-color-bg-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -605,6 +636,7 @@
 .btn--primary-on-color:focus-visible,
 .btn--primary-on-color.is-focused {
   background: var(--button-primary-on-color-bg-default);
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--white);
 }
 
@@ -623,6 +655,7 @@
 .btn--primary-on-color:active:not(:disabled):not([aria-disabled="true"]),
 .btn--primary-on-color.is-pressed {
   background: var(--button-primary-on-color-bg-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -667,6 +700,7 @@
 .btn--subtle-on-color:focus-visible,
 .btn--subtle-on-color.is-focused {
   background: transparent;
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--white);
 }
 
@@ -674,6 +708,7 @@
 .btn--subtle-on-color:active:not(:disabled):not([aria-disabled="true"]),
 .btn--subtle-on-color.is-pressed {
   background: var(--button-subtle-on-color-bg-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -715,6 +750,7 @@
 .btn--transparent-on-color.is-focused {
   background: transparent;
   color: var(--button-transparent-on-color-text);
+  --_btn-border-width: var(--button-focus-border-width);
   border: var(--button-focus-border-width) solid var(--white);
 }
 
@@ -723,6 +759,7 @@
 .btn--transparent-on-color.is-pressed {
   background: transparent;
   color: var(--button-transparent-on-color-text-pressed);
+  --_btn-border-width: var(--space-0);
   border: none;
 }
 
@@ -747,4 +784,5 @@
   outline-offset: var(--focus-ring-offset);
   box-shadow: 0 0 0 var(--focus-ring-offset) var(--focus-ring-inner-color);
 }
+/* Long labels wrap: the button grows in height instead of clipping the text. */
 .btn:not(.btn--icon-only) { height: auto; max-height: none; max-inline-size: 100%; overflow-wrap: anywhere; white-space: normal; }

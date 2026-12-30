@@ -332,6 +332,12 @@
       "reason": "Scoped selection of registered design tokens; retained so sibling variants remain independent."
     },
     {
+      "path": "components/button/button.css",
+      "name": "--_btn-border-width",
+      "kind": "variant_binding",
+      "reason": "Border width of the current state; the padding subtracts it so the border never changes the button size."
+    },
+    {
       "path": "components/footer/footer.css",
       "name": "--button-secondary-outline-on-color-border",
       "kind": "variant_binding",

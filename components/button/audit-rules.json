@@ -247,7 +247,7 @@
       "severity": "warning",
       "validation_status": "not_run",
       "title": "Button label exceeds recommended length",
-      "description": "Labels longer than 40 characters cause unpredictable text wrapping within the fixed-height container defined by size tokens.",
+      "description": "Labels longer than 40 characters are likely to wrap, which makes the button taller than its size token.",
       "target": ".btn__text",
       "expected": "text content length is between 2 and 40 characters inclusive",
       "check": {

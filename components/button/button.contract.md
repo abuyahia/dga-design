@@ -142,13 +142,18 @@ All shapes are interchangeable at the CSS level. Choose based on **visual hierar
 | `medium` | `.btn--md` | 32×32px | Compact toolbars, inline actions, table rows |
 | `small` | `.btn--sm` | 24×24px | Dense UI, tags, chips — avoid for primary actions |
 
+- A one-line button is exactly 40, 32 or 24px high in every style and state.
+- The border is part of that size: the padding subtracts it, so focus does not move the button or its neighbors.
+- When you add a rule that sets `border` on `.btn`, set `--_btn-border-width` to the same width in that rule.
+- A label that does not fit wraps, and the button grows in height.
+
 ---
 
 ## 7. Content Rules
 
 **Label text:**
 - Minimum 2 characters
-- Maximum 40 characters (longer text wraps unpredictably and breaks fixed height)
+- Maximum 40 characters (longer text wraps, and the button becomes taller than its size)
 - Use **sentence case**: "Submit application" not "Submit Application" or "SUBMIT"
 - Arabic labels: right-to-left, font inherits IBM Plex Sans Arabic via token
 
