@@ -165,9 +165,9 @@ name and remove control without a consumer-specific width repair.
 
 RTL is handled via `dir="rtl"` on an ancestor element (or the component root).
 
-- Single: header alignment flips to `flex-end`; label and helper text align right
-- File Item: Trail wrapper (remove button) moves to start; text aligns right
-- Drop Zone: no CSS change needed (centered symmetric layout)
+- Single: header, label and helper text start on the right (inherited direction)
+- File Item: icon and name on the right, remove button on the left (inherited direction; no `row-reverse`)
+- Drop Zone: no CSS change needed (centered symmetric layout); it fills the width in Multiple
 
 ---
 

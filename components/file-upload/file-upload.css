@@ -138,26 +138,9 @@
   line-height: var(--file-item-name-line-height);
 }
 
-/* RTL — File Item */
-[dir="rtl"] .file-item__row {
-  flex-direction: row-reverse;
-}
-
-[dir="rtl"] .file-item__lead {
-  flex-direction: row-reverse;
-}
-
-[dir="rtl"] .file-item__name {
-  text-align: start;
-}
-
-[dir="rtl"] .file-item__error-row {
-  flex-direction: row-reverse;
-}
-
-[dir="rtl"] .file-item__error-text {
-  text-align: start;
-}
+/* RTL — File Item needs no rule: the rows follow the text direction, so the
+   icon and name start on the right and the remove button ends on the left.
+   row-reverse would flip them back. */
 
 /* ── 2. Drop Zone ──────────────────────────────────────────────────────── */
 
@@ -425,6 +408,11 @@
   gap: var(--file-upload-gap);
 }
 
+/* The drop zone fills the component width in both directions */
+.file-upload--multiple > .drop-zone {
+  align-self: stretch;
+}
+
 /* File list */
 .file-upload__files {
   display: flex;
@@ -432,9 +420,4 @@
   align-items: flex-start;
   gap: var(--space-8);
   align-self: stretch;
-}
-
-/* RTL — Multiple */
-[dir="rtl"] .file-upload--multiple {
-  align-items: flex-end;
 }

@@ -115,8 +115,8 @@ No size axis. All dimensions are fixed from manifest tokens:
 1. Four component sets are treated as one package. `_File` and `_Drop Zone` are sub-components consumed by Single and Multiple.
 2. The Button instances inside these components are inline — their tokens are borrowed from Button namespace.
 3. RTL for Drop Zone is symmetric (centered layout) — no separate CSS class needed. Handled via `[dir=rtl]` on ancestor and `dir` attribute.
-4. RTL for Single: header alignment flips from `flex-start` to `flex-end`. Handled via `[dir=rtl]`.
-5. RTL for File Item: Trail wrapper and Text wrapper swap order in RTL. Handled via `[dir=rtl]` flex-direction reversal.
+4. RTL for Single: the header starts on the right. `flex-start` follows the inherited direction.
+5. RTL for File Item: Icon and name are on the right, the remove button on the left. The flex rows follow the inherited direction; no `row-reverse`, which would flip the order a second time.
 6. Loading spinner (two ELLIPSE shapes in Figma) is implemented as a CSS `@keyframes` border spinner — avoids SVG complexity while matching visual intent.
 7. `Feedback Icon` is a 20×20 instance. In Uploaded = success checkmark. In Error = error icon. Represented as inline SVG in template (TODO: source from icon library).
 8. `Button-Close` is rendered as `<button type="button">` following semantic HTML requirements.

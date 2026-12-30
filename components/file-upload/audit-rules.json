@@ -91,7 +91,7 @@
       "severity": "warning",
       "category": "rtl",
       "rule": "Single upload and file item must mirror layout in RTL",
-      "check": "[dir=rtl] selectors must flip alignment of .file-upload__header and .file-item__row",
+      "check": ".file-upload__header and .file-item__row must follow the inherited direction: icon and name on the right, remove button on the left, without row-reverse",
       "rationale": "Arabic/RTL users expect right-to-left reading order",
   "source_rule_type": null,
   "rule_type": "manual_review",
