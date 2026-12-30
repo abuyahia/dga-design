@@ -185,7 +185,7 @@ do not introduce consumer-specific marker classes.
 | Class | Description |
 |---|---|
 | `.text-input--md` | Medium size (32px height, 14px font) |
-| `.text-input--error` | Error state (error border color, error underline on focus) |
+| `.text-input--error` | Error state (error border in default, hover and focus; error underline on focus and press) |
 | `.text-input--disabled` | Disabled state (muted border, muted text, no interactions) |
 | `.text-input--readonly` | Read-only state (neutral border, focus ring suppressed) |
 | `.text-input--filled-darker` | Filled darker background style (no default border) |
@@ -197,7 +197,7 @@ do not introduce consumer-specific marker classes.
 |---|---|---|
 | `--md` + `--error` | Yes | Medium size with error |
 | `--error` + `--disabled` | Yes | Disabled takes visual priority — error border suppressed |
-| `--error` + `--readonly` | Yes | Error border shown (design decision: readonly can still be invalid) |
+| `--error` + `--readonly` | Yes | Read-only border takes priority, as in Figma. Keep `aria-invalid` and the visible error message |
 | `--filled-darker` + `--error` | Yes | Error border overrides transparent border |
 | `--disabled` + `--readonly` | Not recommended | Use one or the other |
 

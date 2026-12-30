@@ -75,10 +75,12 @@ Key canonical variants for reference.json: **18** (one per state × error × siz
 | Disabled  | `.text-input--disabled`                             | `--text-input-border-disabled` (#D2D6DB) | same as default |
 | Read-only | `.text-input--readonly`                             | `--text-input-border-readonly` (#D2D6DB) | same as default |
 
-Error overrides state borders for Default, Hovered:
-- Error Default/Hovered: `--text-input-border-error` (#B42318)
+Error overrides state borders for Default, Hovered and Focused, in all three styles:
+- `--text-input-border-error` (#B42318). In Focused, Figma draws this border on the nested `Contents` frame, together with the error underline.
 
-Pressed state overrides error border (uses `--text-input-border-default`).
+Pressed, Read-only and Disabled override the error border:
+- Pressed: `--text-input-border-default` (#9DA4AE); Filled lighter uses #D2D6DB. The partial underline stays in the error color.
+- Read-only and Disabled: #D2D6DB.
 
 ---
 
@@ -214,7 +216,7 @@ Currently used as inline `var()` fallbacks in `text-input.css`.
 
 1. **`:focus-within` browser support** — Supported in all modern browsers (Chrome 60+, Firefox 52+, Safari 10.1+). IE not supported. Risk: none for modern platform.
 2. **Pressed underline width** — Fixed-pixel width in Figma is non-responsive. Responsive approximation (50%) diverges from exact Figma spec.
-3. **Error state on Pressed/Disabled** — Figma shows `Error=True` variants for Disabled, but with the same border as non-error disabled. This is correct: when disabled, error styling is suppressed. CSS specificity handles this automatically.
+3. **Error state on Pressed/Disabled** — Figma shows `Error=True` variants for Disabled, but with the same border as non-error disabled. This is correct: when disabled, error styling is suppressed. The rules live after the style modifiers in `text-input.css` so that they also apply to the filled styles.
 4. **input-affix assembly** — The `text-input` component does not include prefix/suffix affixes. If assembled without `input-affix`, consumers may assume icon support is built-in.
 
 ---
