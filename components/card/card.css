@@ -23,6 +23,19 @@
   box-sizing: border-box;
 }
 
+/* ── 1b. Effect (Figma: Effect) ──────────────────────────────────────────── */
+
+/* No modifier = Stroke (visible border). The other two effects have no visible
+   border; it stays transparent so content lines up with Stroke cards. */
+.card--shadow,
+.card--no-shadow {
+  border-color: transparent;
+}
+
+.card--shadow {
+  box-shadow: var(--card-shadow);
+}
+
 /* ── 2. Content ──────────────────────────────────────────────────────────── */
 
 .card__content {
@@ -127,6 +140,8 @@
 /* Focused — bg stays white for Expandable, only border changes */
 .card--expandable:focus-within:not([aria-disabled="true"]):not(.card--disabled),
 .card--expandable.is-focused {
+  /* The padding gives up what the border gains, so focus does not move the content. */
+  padding: calc(var(--card-padding) + var(--border-width-thin) - var(--border-width-thick));
   border-width: var(--border-width-thick);
   border-color: var(--card-border-focused);
 }
@@ -143,6 +158,7 @@
 .card--selectable:focus-within:not([aria-disabled="true"]):not(.card--disabled),
 .card--selectable.is-focused {
   background: var(--card-bg-hover);
+  padding: calc(var(--card-padding) + var(--border-width-thin) - var(--border-width-thick));
   border-width: var(--border-width-thick);
   border-color: var(--card-border-focused);
 }
@@ -155,6 +171,15 @@
   border-color: var(--card-border-disabled);
   pointer-events: none;
   cursor: not-allowed;
+}
+
+/* Disabled: no border and no shadow for these two effects */
+.card--shadow[aria-disabled="true"],
+.card--shadow.card--disabled,
+.card--no-shadow[aria-disabled="true"],
+.card--no-shadow.card--disabled {
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .card[aria-disabled="true"] .card__title,

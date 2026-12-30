@@ -44,7 +44,7 @@ Figma export — `COMPONENT_SET` named `Card`. Total Figma variants: 34. Meaning
 | Expanded | False, True | `.card--expanded` + `aria-expanded` on toggle button |
 | Selected | False, True | `.card--selected` + checkbox checked state |
 | RTL | yes, no | **Discarded** — see RTL section |
-| Effect | Stroke | **Discarded** — single value, always present |
+| Effect | Stroke, With Shadow, No Shadow | no modifier, `.card--shadow`, `.card--no-shadow` |
 
 ---
 
@@ -157,6 +157,12 @@ No interaction layers (ripple, overlay) detected in Figma. No focus ring layer d
 - border-width: → `2px` ← changed
 - border-color: → `var(--card-border-focused, #161616)` ← changed
 
+**Effect (all types and states):**
+- With Shadow (`manifest-1.json`): no visible border, `box-shadow: var(--card-shadow)`; no shadow when disabled
+- No Shadow (`manifest-2.json`): no visible border, no shadow
+- Stroke (`manifest-3.json`): baseline border
+- Focused: the same 2px dark border for all effects
+
 **Disabled (both types):**
 - bg: → `var(--card-bg-disabled, #E5E7EB)` ← changed
 - border-color: → `var(--card-border-disabled, #9DA4AE)` ← changed
@@ -225,7 +231,7 @@ All `--card-*` tokens listed below are registered in `token.css` and consumed by
 ## Intentional Deviations From Figma
 
 1. **RTL axis discarded.** Figma RTL=yes variants use `align-items: flex-end` (physical). In code, `dir="rtl"` on an ancestor element handles bidirectional layout correctly. No separate CSS class is needed or appropriate.
-2. **Effect=Stroke discarded.** Only one value present. The stroke (border) is always applied as the base style.
+2. **Borderless effects keep a transparent 1px border.** Figma has no border for With Shadow and No Shadow. The transparent border keeps their content aligned with Stroke cards.
 3. **Card width made flexible.** Figma shows 360px fixed. Production use requires responsive behavior. `var(--card-width, 360px)` allows override.
 4. **Toggle button simplified.** Figma shows a Button instance with arrow icon. In code this is a minimal `<button>` without the full Button component structure, since it carries no text, no standard size tokens, and no variant-specific behavior.
 
@@ -334,6 +340,7 @@ now the resolved token values or their equivalent primitives.
 | `--card-border-focused` | `var(--Border-border-black)` | `#161616` |
 | `--card-bg-disabled` | `var(--Global-background-disabled)` | `#E5E7EB` |
 | `--card-border-disabled` | `var(--Global-border-disabled)` | `#9DA4AE` |
+| `--card-shadow` | effect style | `0 4px 8px -2px` 10%, `0 2px 4px -2px` 6% |
 | `--card-text-default` | `var(--Text-text-display)` | `#1F2A37` |
 | `--card-text-disabled` | `var(--Global-text-default-disabled)` | `#9DA4AE` |
 | `--card-content-gap` | `var(--Global-spacing-md)` | `8px` |

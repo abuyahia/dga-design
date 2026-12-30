@@ -12,15 +12,16 @@
     "meaningful_variants": 17,
     "axis_reduction_notes": [
       "RTL axis discarded — handled by dir='rtl' on ancestor element, produces no separate CSS modifier",
-      "Effect axis discarded — single value 'Stroke', always present as base border style"
+      "Effect axis: 'Stroke' is the base style; 'With Shadow' and 'No Shadow' come from manifest-1.json and manifest-2.json and combine with every type and state, so they are not repeated in variants"
     ]
   },
-  "axes": ["type", "state", "expanded", "selected"],
+  "axes": ["type", "state", "expanded", "selected", "effect"],
   "axis_values": {
     "type": ["default", "expandable", "selectable"],
     "state": ["default", "hover", "focused", "disabled"],
     "expanded": ["false", "true"],
-    "selected": ["false", "true"]
+    "selected": ["false", "true"],
+    "effect": ["stroke", "shadow", "no-shadow"]
   },
   "axis_applicability": {
     "type=default": {
@@ -55,6 +56,11 @@
     "selected": {
       "false": "(no modifier)",
       "true": ".card--selected — checkbox checked state"
+    },
+    "effect": {
+      "stroke": "(no modifier)",
+      "shadow": ".card--shadow",
+      "no-shadow": ".card--no-shadow"
     }
   },
   "anatomy": {

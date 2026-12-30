@@ -215,6 +215,8 @@ the Card itself needs to expose a named group.
 | Class | Purpose | Required |
 |---|---|---|
 | `.card` | Base card styles | Yes |
+| `.card--shadow` | Effect: shadow, no visible border | When the card should look raised |
+| `.card--no-shadow` | Effect: no shadow, no visible border | On a background that already separates the card (not white on white) |
 | `.card--expandable` | Expandable type modifier | Only for Expandable type |
 | `.card--selectable` | Selectable type modifier | Only for Selectable type |
 | `.card--expanded` | Expanded state modifier | Only when Expandable card is expanded |
@@ -230,6 +232,10 @@ the Card itself needs to expose a named group.
 | `.card__checkbox-wrapper` | Checkbox slot wrapper | Selectable type only |
 | `.is-hover` | Showcase-only hover state | **Never in production** |
 | `.is-focused` | Showcase-only focused state | **Never in production** |
+
+### Effect
+
+A card without an effect modifier has a visible border (Figma: Effect=Stroke). `.card--shadow` and `.card--no-shadow` replace that border; use only one of them. Both work with every type and state. Focus still shows the 2px dark border, and a disabled card has no shadow.
 
 ---
 
@@ -304,6 +310,7 @@ These are the tokens this component reads. Define them in `token.css` to enable 
 --card-radius                --card-border-default        --card-bg-default
 --card-bg-hover              --card-border-focused        --card-bg-disabled
 --card-border-disabled       --card-text-default          --card-text-disabled
+--card-shadow
 --card-content-gap           --card-actions-gap
 --card-font-family           --card-title-font-size       --card-title-line-height
 --card-body-font-size        --card-body-line-height

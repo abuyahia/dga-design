@@ -134,6 +134,195 @@
 
 
         <!-- ════════════════════════════════════════════════════
+             1b. Effect
+             ════════════════════════════════════════════════════ -->
+
+        <section class="variant">
+          <h2 class="variant__title">Effect</h2>
+          <p class="variant__desc">A card has a border by default. Use <code>.card--shadow</code> or <code>.card--no-shadow</code> to replace it.</p>
+
+          <div class="showcase" style="background: var(--gray-100);">
+
+            <div class="showcase__row" data-props="Type=Default, State=Default, Effect=With Shadow">
+              <span class="showcase__label">Shadow</span>
+              <div class="showcase__item">
+                <div class="card card--shadow" role="group" aria-labelledby="sc-title-x1">
+                  <div class="avatar avatar--40" role="img" aria-label="User">
+                    <span class="avatar__icon" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 12C14.761 12 17 9.761 17 7C17 4.239 14.761 2 12 2C9.239 2 7 4.239 7 7C7 9.761 9.239 12 12 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="card__content">
+                    <p class="card__title" id="sc-title-x1">Card Title</p>
+                    <p class="card__body">Card content placeholder text goes here.</p>
+                  </div>
+                  <div class="card__actions">
+                    <button class="btn btn--secondary-outline" type="button">
+                      <span class="btn__text">Action</span>
+                    </button>
+                    <button class="btn btn--primary" type="button">
+                      <span class="btn__text">Action</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="Type=Expandable, State=Focused, Effect=With Shadow">
+              <span class="showcase__label">Shadow — Focused</span>
+              <div class="showcase__item">
+                <div class="card card--shadow card--expandable is-focused" role="group" aria-labelledby="sc-title-x2">
+                  <div class="avatar avatar--40" role="img" aria-label="User">
+                    <span class="avatar__icon" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 12C14.761 12 17 9.761 17 7C17 4.239 14.761 2 12 2C9.239 2 7 4.239 7 7C7 9.761 9.239 12 12 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="card__content">
+                    <p class="card__title" id="sc-title-x2">Card Title</p>
+                    <p class="card__body">Card content placeholder text goes here.</p>
+                  </div>
+                  <div class="card__actions">
+                    <button class="card__toggle" type="button" aria-expanded="false" aria-controls="sc-expand-x2"
+                      aria-label="Expand card">
+                      <svg class="card__toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="card__expandable-content" id="sc-expand-x2" hidden></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="Type=Expandable, State=Disabled, Effect=With Shadow">
+              <span class="showcase__label">Shadow — Disabled</span>
+              <div class="showcase__item">
+                <div class="card card--shadow card--expandable card--disabled" aria-disabled="true" role="group"
+                  aria-labelledby="sc-title-x3">
+                  <div class="avatar avatar--40" role="img" aria-label="User">
+                    <span class="avatar__icon" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 12C14.761 12 17 9.761 17 7C17 4.239 14.761 2 12 2C9.239 2 7 4.239 7 7C7 9.761 9.239 12 12 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="card__content">
+                    <p class="card__title" id="sc-title-x3">Card Title</p>
+                    <p class="card__body">Card content placeholder text goes here.</p>
+                  </div>
+                  <div class="card__actions">
+                    <button class="card__toggle" type="button" disabled aria-disabled="true" aria-expanded="false"
+                      aria-controls="sc-expand-x3" aria-label="Expand card (unavailable)">
+                      <svg class="card__toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="card__expandable-content" id="sc-expand-x3" hidden></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="Type=Default, State=Default, Effect=No Shadow">
+              <span class="showcase__label">No shadow</span>
+              <div class="showcase__item">
+                <div class="card card--no-shadow" role="group" aria-labelledby="sc-title-y1">
+                  <div class="avatar avatar--40" role="img" aria-label="User">
+                    <span class="avatar__icon" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 12C14.761 12 17 9.761 17 7C17 4.239 14.761 2 12 2C9.239 2 7 4.239 7 7C7 9.761 9.239 12 12 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="card__content">
+                    <p class="card__title" id="sc-title-y1">Card Title</p>
+                    <p class="card__body">Card content placeholder text goes here.</p>
+                  </div>
+                  <div class="card__actions">
+                    <button class="btn btn--secondary-outline" type="button">
+                      <span class="btn__text">Action</span>
+                    </button>
+                    <button class="btn btn--primary" type="button">
+                      <span class="btn__text">Action</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="Type=Expandable, State=Focused, Effect=No Shadow">
+              <span class="showcase__label">No shadow — Focused</span>
+              <div class="showcase__item">
+                <div class="card card--no-shadow card--expandable is-focused" role="group" aria-labelledby="sc-title-y2">
+                  <div class="avatar avatar--40" role="img" aria-label="User">
+                    <span class="avatar__icon" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 12C14.761 12 17 9.761 17 7C17 4.239 14.761 2 12 2C9.239 2 7 4.239 7 7C7 9.761 9.239 12 12 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="card__content">
+                    <p class="card__title" id="sc-title-y2">Card Title</p>
+                    <p class="card__body">Card content placeholder text goes here.</p>
+                  </div>
+                  <div class="card__actions">
+                    <button class="card__toggle" type="button" aria-expanded="false" aria-controls="sc-expand-y2"
+                      aria-label="Expand card">
+                      <svg class="card__toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="card__expandable-content" id="sc-expand-y2" hidden></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="Type=Expandable, State=Disabled, Effect=No Shadow">
+              <span class="showcase__label">No shadow — Disabled</span>
+              <div class="showcase__item">
+                <div class="card card--no-shadow card--expandable card--disabled" aria-disabled="true" role="group"
+                  aria-labelledby="sc-title-y3">
+                  <div class="avatar avatar--40" role="img" aria-label="User">
+                    <span class="avatar__icon" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 12C14.761 12 17 9.761 17 7C17 4.239 14.761 2 12 2C9.239 2 7 4.239 7 7C7 9.761 9.239 12 12 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="card__content">
+                    <p class="card__title" id="sc-title-y3">Card Title</p>
+                    <p class="card__body">Card content placeholder text goes here.</p>
+                  </div>
+                  <div class="card__actions">
+                    <button class="card__toggle" type="button" disabled aria-disabled="true" aria-expanded="false"
+                      aria-controls="sc-expand-y3" aria-label="Expand card (unavailable)">
+                      <svg class="card__toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="card__expandable-content" id="sc-expand-y3" hidden></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════
              2. Expandable Card
              ════════════════════════════════════════════════════ -->
 
