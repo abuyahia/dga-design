@@ -208,10 +208,7 @@
 }
 
 /* =============================================================
-   RTL — labeled mode
-   Icon-only (circular) is symmetric; RTL has no visual delta.
-   Label mode reverses icon/text order.
+   RTL — no rule needed
+   The flex row follows the text direction, so in labeled mode the
+   icon starts on the right. row-reverse would flip it back.
    ============================================================= */
-[dir="rtl"] .fab {
-  flex-direction: row-reverse;
-}

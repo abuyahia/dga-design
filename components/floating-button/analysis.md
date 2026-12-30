@@ -79,7 +79,7 @@ Computed button diameter (icon-only):
 - No explicit width is set; the button sizes itself from padding + content.
 - Icon-only vs. labeled is a pure HTML structure difference; no CSS modifier is required for icon-only mode.
 - The gap between icon and label (labeled mode) is 8px (`--spacing-sm`).
-- A `[dir="rtl"]` selector reverses flex direction for labeled mode. Icon-only is symmetric — RTL has no visual effect.
+- In labeled mode the flex row follows the inherited direction, so the icon is on the right; no `row-reverse`. Icon-only is symmetric — RTL has no visual effect.
 
 ---
 

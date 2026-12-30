@@ -258,13 +258,7 @@ Use `inset-inline-end` (not `right`) for RTL compatibility.
 
 ## 9. RTL
 
-For labeled mode, flex direction reverses automatically via:
-
-```css
-[dir="rtl"] .fab {
-  flex-direction: row-reverse;
-}
-```
+In labeled mode the flex row follows the text direction: the icon is on the right and the label to its left, as in Figma. No RTL rule is needed; do not add `row-reverse`.
 
 For icon-only mode: no change needed (circular, symmetric).
 
