@@ -52,14 +52,14 @@
       "css-selector": "default (no modifier)"
     },
     "rtl": {
-      "root-align-items": "flex-end",
-      "body-align-items": "flex-end",
-      "author-info-align-items": "flex-end",
-      "body-text-align": "right",
+      "root-align-items": "flex-start (physical right in RTL)",
+      "body-align-items": "flex-start (physical right in RTL)",
+      "author-info-align-items": "flex-start (physical right in RTL)",
+      "body-text-align": "start (right)",
       "author-text-align": "right",
       "mark-open-position": "right: 7px; top: 20px (Large and Small — same)",
       "mark-close-position": "left: 23px; bottom: 23px (Large and Small — same)",
-      "css-selector": "[dir='rtl'] .quote"
+      "css-selector": ".quote:dir(rtl)"
     }
   },
   "anatomy": {
@@ -86,12 +86,12 @@
     "author-details": {
       "element": "footer",
       "class": ".quote__author-details",
-      "description": "Author attribution container. justify-content: flex-end aligns the author block to the end of the row in both LTR and RTL."
+      "description": "Author attribution container. It hugs its content and sits at the start side: left in LTR, right in RTL."
     },
     "author-info": {
       "element": "div",
       "class": ".quote__author-info",
-      "description": "Column stack for author name and description. align-items changes between LTR and RTL."
+      "description": "Column stack for author name and description. min-height 74px, as in Figma."
     },
     "author-name": {
       "element": "cite",
@@ -106,12 +106,12 @@
     "mark-open": {
       "element": "::before pseudo-element on .quote",
       "class": null,
-      "description": "Opening decorative quotation mark \" (U+201C). Absolute positioned. Not in HTML. CSS content alt text empty to suppress from screen readers."
+      "description": "Opening decorative quotation mark ” (U+201D). Absolute positioned. Not in HTML. CSS content alt text empty to suppress from screen readers."
     },
     "mark-close": {
       "element": "::after pseudo-element on .quote",
       "class": null,
-      "description": "Closing decorative quotation mark \" (U+201D). Absolute positioned. Not in HTML. CSS content alt text empty to suppress from screen readers."
+      "description": "Closing decorative quotation mark “ (U+201C). Absolute positioned. Not in HTML. CSS content alt text empty to suppress from screen readers."
     }
   },
   "missing_component_tokens": [
@@ -143,9 +143,9 @@
   "variants": [],
   "implementation_notes": [
     "Decorative quotation marks \" and \" are rendered via ::before and ::after pseudo-elements, not HTML. CSS content alt text ('/ \"\"') suppresses them from modern screen readers.",
-    "Quote mark positions differ between LTR Large, LTR Small, and RTL (same for both RTL sizes). Handled via .quote--sm and [dir='rtl'] selectors.",
-    "align-items uses physical values (flex-start/flex-end) per Figma. RTL overrides explicitly set flex-end on root, body, and author-info.",
-    "justify-content: flex-end on .quote__author-details is the same for LTR and RTL. No override needed. Physical right-alignment is intentional for both directions.",
+    "Quote mark positions differ between LTR Large, LTR Small, and RTL (same for both RTL sizes). Handled via .quote--sm and :dir(rtl) selectors. Offsets are measured from cap height and baseline (Figma leading-trim) with text-box.",
+    "align-items: flex-start follows the text direction, so RTL needs no alignment override.",
+    "justify-content: flex-end on .quote__author-details is the same for LTR and RTL and has no visible effect, because the row hugs its content.",
     "text-align: right on .quote__author-name and .quote__author-description is preserved for both LTR and RTL per Figma specification.",
     "Root element is <blockquote> for semantic quotation. Author name uses <cite>. Attribution section uses <footer> inside blockquote.",
     "No interactive states in this component. No hover, focus, pressed, or disabled CSS needed.",

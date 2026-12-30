@@ -42,8 +42,8 @@ Do NOT use Quote for:
 
 ```
 .quote                         ← <blockquote> root, position: relative
-  ::before                     ← opening " decorative mark (CSS pseudo-element)
-  ::after                      ← closing " decorative mark (CSS pseudo-element)
+  ::before                     ← opening ” decorative mark (CSS pseudo-element)
+  ::after                      ← closing “ decorative mark (CSS pseudo-element)
   .quote__body                 ← <div> content inset area (64px horizontal padding)
     .quote__title              ← <p> optional heading text (display font, 500 weight)
     .quote__text               ← <p> main quote body text (text font, 400 weight)
@@ -68,7 +68,7 @@ Do NOT use Quote for:
 
 | Modifier | Description | Required? |
 |---|---|---|
-| `.quote--sm` | Small size — 640px width | Default is Large (846px) |
+| `.quote--sm` | Small size — 640px width, never wider than its container | Default is Large (846px) |
 | `.quote--white-bg` | White surface background (`#F9FAFB`) | Default is transparent |
 
 **Direction** is not a CSS modifier class. Set `dir="rtl"` or `dir="ltr"` on the `.quote` root element or an ancestor element.
@@ -168,7 +168,7 @@ This component has no interactive states. It is purely presentational.
 
 | Axis | Values | CSS mechanism |
 |---|---|---|
-| Direction | LTR, RTL | `[dir="rtl"] .quote` selector |
+| Direction | LTR, RTL | `dir` on the root or any ancestor (`:dir(rtl)`) |
 | Size | Large (default), Small | `.quote--sm` modifier |
 | Background | None (default), White | `.quote--white-bg` modifier |
 
@@ -188,7 +188,9 @@ This component has no interactive states. It is purely presentational.
 
 ## 9. Decorative Quotation Marks
 
-The opening `"` (U+201C) and closing `"` (U+201D) marks are **decorative** and rendered via CSS `::before`/`::after` pseudo-elements. They are not part of the HTML markup.
+The opening `”` (U+201D) and closing `“` (U+201C) marks are **decorative** and rendered via CSS `::before`/`::after` pseudo-elements. They are not part of the HTML markup.
+
+Figma uses `”` to open and `“` to close, in both directions. Offsets are measured from the cap height (top) and the baseline (bottom) of the mark.
 
 CSS positions by variant:
 

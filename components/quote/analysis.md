@@ -15,8 +15,8 @@ Figma export: `COMPONENT_SET` named `"Quote"`. Contains 8 `COMPONENT` children.
 
 ```
 .quote                    ← root element (<blockquote>), position: relative
-  ::before                ← opening decorative quotation mark " (pseudo-element, not HTML)
-  ::after                 ← closing decorative quotation mark " (pseudo-element, not HTML)
+  ::before                ← opening decorative quotation mark ” (pseudo-element, not HTML)
+  ::after                 ← closing decorative quotation mark “ (pseudo-element, not HTML)
   .quote__body            ← content area with horizontal inset padding
     .quote__title         ← optional heading text for the quote
     .quote__text          ← main quote body text
@@ -76,9 +76,9 @@ Both sizes share the same padding, gap, radius, and typography — only the widt
 ## Architecture Findings
 
 1. **No interactive states.** This component requires only layout and typography CSS. No state machine.
-2. **Decorative quote marks are absolute-positioned text layers.** Both `"` (U+201C) and `"` (U+201D) have no semantic meaning. They are implemented as `::before`/`::after` pseudo-elements.
-3. **RTL axis does produce CSS differences.** `align-items` on root, body, and author-info changes between `flex-start` (LTR) and `flex-end` (RTL). Quote mark positions are mirrored. Unlike text-only components, this component requires explicit RTL CSS overrides.
-4. **`justify-content: flex-end` on Author Details is consistent across LTR and RTL.** In LTR this right-aligns the author attribution (intentional design decision). In RTL, flex-end in a row is also physical right, which aligns with logical start in RTL. No override needed.
+2. **Decorative quote marks are absolute-positioned text layers.** Figma opens with `”` (U+201D) and closes with `“` (U+201C) in all 8 variants. They have no semantic meaning. They are implemented as `::before`/`::after` pseudo-elements.
+3. **RTL axis does produce CSS differences.** `align-items` on root, body, and author-info changes between `flex-start` (LTR) and `flex-end` (RTL) because Figma frames are always LTR. In CSS `flex-start` already follows the direction, so only the quote mark offsets need an RTL rule.
+4. **`justify-content: flex-end` on Author Details has no visible effect:** the row hugs its content. The author sits at the start side: left in LTR, right in RTL.
 5. **Author name and description are always `text-align: right`** even in LTR variants per Figma. This is intentional — preserved as-is.
 6. **Body text (title, quote text) in LTR has no explicit text-align** — inherits from context. In RTL it is set to `text-align: right`.
 7. **Large size width (846px) is hardcoded in Figma.** No Figma variable maps to it. A missing token `--quote-width-lg` is proposed.
@@ -122,7 +122,7 @@ All listed tokens are missing from `token.css`. Component-level semantic token n
 
 1. **Semantic root element:** `<blockquote>` is the correct semantic element for attributed quotations.
 2. **Author attribution:** `<cite>` wraps the author name. `<footer>` contains the author attribution section inside the blockquote.
-3. **Decorative quote marks:** `"` and `"` are decorative. Using `::before`/`::after` pseudo-elements with `content: "\201C" / ""` (CSS alt text empty string) suppresses them from modern screen readers.
+3. **Decorative quote marks:** `"` and `"` are decorative. Using `::before`/`::after` pseudo-elements with `content: "\201D" / ""` (CSS alt text empty string) suppresses them from modern screen readers.
 4. **No interactive elements:** No keyboard focus or ARIA state management required.
 5. **`dir` attribute:** The `dir="rtl"` / `dir="ltr"` attribute on the root element must be set correctly for proper text direction. The component does not set direction internally.
 6. **Quote title element:** `.quote__title` uses `<p>`. If the quote appears as a section heading in the document hierarchy, the implementer may use an `<h*>` element at the appropriate level. The contract documents this.
@@ -144,7 +144,9 @@ No official compliance audit has been performed. All compliance claims are inter
 5. **Quote marks as pseudo-elements** — Eliminates semantic noise; positions are controlled purely by CSS.
 6. **`margin: 0` on `<blockquote>`** — Browsers apply default margin to blockquote. Reset to match Figma layout.
 7. **`box-sizing: border-box`** — Width values include padding, matching Figma behavior.
-8. **RTL via `[dir="rtl"]` attribute selector** — Not a modifier class. Direction is a document/context concern, not a component modifier.
+8. **RTL via `:dir(rtl)`** — Works with `dir` on the component root or on any ancestor. Not a modifier class. Direction is a document/context concern, not a component modifier.
+9. **Mark offsets use `text-box: trim-both cap alphabetic`** — Figma sets `leading-trim: both; text-edge: cap` on the marks, so `top`/`bottom` are measured from the cap height and the baseline. Browsers without `text-box` get the same position from `--quote-mark-top-shift` / `--quote-mark-bottom-shift`.
+10. **`max-width: 100%`** — The fixed Figma widths shrink on narrower screens.
 
 ---
 
@@ -285,7 +287,7 @@ No interactive states. All variants are layout/direction/surface deltas, not sta
 |---|---|---|
 | + White Background | no background | `background: var(--_quote-bg)` |
 | + Small | width: 846px | width: 640px; `::before` left:13px; `::after` right:13px, bottom:36px |
-| + RTL | `align-items: flex-start` on root/body/author-info; `::before` left:14px; `::after` right:19px | `align-items: flex-end`; `::before` right:7px left:unset; `::after` left:23px right:unset bottom:23px; body/title/text `text-align: right` |
+| + RTL | `align-items: flex-start` on root/body/author-info; `::before` left:14px; `::after` right:19px | `::before` right:7px; `::after` left:23px, bottom:23px (alignment follows the direction) |
 
 ---
 
@@ -293,10 +295,10 @@ No interactive states. All variants are layout/direction/surface deltas, not sta
 
 | Layer | Decision | Reason |
 |---|---|---|
-| Opening `"` (top) | `::before` on `.quote` | Decorative, absolute-positioned, no semantic meaning. Mirrored by RTL. |
-| Closing `"` (bottom) | `::after` on `.quote` | Same reasoning. Position differs between LTR Large, LTR Small, and RTL. |
+| Opening `”` (top) | `::before` on `.quote` | Decorative, absolute-positioned, no semantic meaning. Mirrored by RTL. |
+| Closing `“` (bottom) | `::after` on `.quote` | Same reasoning. Position differs between LTR Large, LTR Small, and RTL. |
 
-CSS alt text syntax `content: "\201C" / ""` used to suppress from screen readers in supporting browsers.
+CSS alt text syntax `content: "\201D" / ""` used to suppress from screen readers in supporting browsers.
 
 ---
 

@@ -39,6 +39,7 @@
   gap: var(--_quote-gap);
   border-radius: var(--_quote-radius);
   width: var(--_quote-width);
+  max-width: 100%;
   box-sizing: border-box;
   margin: 0;
 }
@@ -55,19 +56,27 @@
   font-weight: var(--font-weight-body);
   font-style: normal;
   line-height: var(--lh-display-xs);
+  /* Figma leading-trim: offsets are measured from the cap height and the baseline */
+  text-box: trim-both cap alphabetic;
   pointer-events: none;
 }
 
-/* LTR Large: opening mark top-left */
+/* Same position where text-box is not supported (IBM Plex Sans Arabic metrics) */
+@supports not (text-box: trim-both cap alphabetic) {
+  .quote::before { margin-block-start: var(--quote-mark-top-shift); }
+  .quote::after { margin-block-end: var(--quote-mark-bottom-shift); }
+}
+
+/* LTR Large: opening mark top-left (Figma glyphs: ” opens, “ closes) */
 .quote::before {
-  content: "\201C" / "";
+  content: "\201D" / "";
   inset-inline-start: var(--quote-before-left);
   top: var(--space-20);
 }
 
 /* LTR Large: closing mark bottom-right */
 .quote::after {
-  content: "\201D" / "";
+  content: "\201C" / "";
   inset-inline-end: var(--quote-after-right);
   bottom: var(--quote-after-bottom);
 }
@@ -107,7 +116,7 @@
 }
 
 /* ── Author Details ──────────────────────────────────────────── */
-/* justify-content: flex-end is the same for LTR and RTL per Figma — no RTL override needed */
+/* Hugs its content, so it sits at the start side: left in LTR, right in RTL */
 .quote__author-details {
   display: flex;
   justify-content: flex-end;
@@ -122,6 +131,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--_quote-author-info-gap);
+  min-height: var(--quote-author-info-min-height);
 }
 
 /* ── Author Name ─────────────────────────────────────────────── */
@@ -174,38 +184,14 @@
 }
 
 /* ── RTL ─────────────────────────────────────────────────────── */
-/* Direction is set via dir="rtl" on the component root or an ancestor. */
-/* Not a modifier class — direction is a document-level concern. */
-
-[dir="rtl"] .quote {
-  align-items: flex-end;
-}
-
-[dir="rtl"] .quote__body {
-  align-items: flex-end;
-}
-
-[dir="rtl"] .quote__author-info {
-  align-items: flex-end;
-}
-
-[dir="rtl"] .quote__title,
-[dir="rtl"] .quote__text {
-  text-align: start;
-}
-
-/* RTL: opening mark at top-right, closing mark at bottom-left */
-/* Positions are the same for both Large and Small in RTL per manifest */
-[dir="rtl"] .quote::before {
-  content: "\201C" / "";
+/* Alignment follows the text direction by itself (flex-start / logical insets).
+   Only the mark offsets differ in Figma; they are the same for Large and Small.
+   :dir() covers dir="rtl" on the component root or on any ancestor. */
+.quote:dir(rtl)::before {
   inset-inline-start: var(--quote-before-rtl-right);
-  inset-inline-end: unset;
-  top: var(--space-20);
 }
 
-[dir="rtl"] .quote::after {
-  content: "\201D" / "";
+.quote:dir(rtl)::after {
   inset-inline-end: var(--quote-after-rtl-left);
-  inset-inline-start: unset;
   bottom: var(--quote-after-rtl-bottom);
 }
