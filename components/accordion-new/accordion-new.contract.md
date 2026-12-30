@@ -129,7 +129,7 @@ Modifiers can be combined:
 | Hovered | `:hover` on trigger | Background overlay via `::before` |
 | Pressed | `:active` on trigger | Darker background overlay via `::before` |
 | Focused | `:focus-visible` on trigger | 2px inset outline; Flush uses bleed `::after` |
-| Disabled | `[disabled]` on trigger | Muted title color; no bg states; cursor: not-allowed |
+| Disabled | `[disabled]` on trigger | Muted title and content color; no bg states; cursor: not-allowed. Do not add `data-enhancement-disabled` to a permanently disabled item: it marks the temporary state before JavaScript runs, and its content stays readable. |
 
 ---
 
@@ -201,6 +201,7 @@ All tokens below are pending addition to `token.css`. Component uses global toke
 --accordion-border-color
 --accordion-title-color
 --accordion-title-color-disabled
+--accordion-content-color-disabled
 --accordion-content-color
 --accordion-bg-hovered
 --accordion-bg-pressed

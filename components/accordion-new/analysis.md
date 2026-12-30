@@ -60,7 +60,7 @@ No duplicate axes detected between mainifest-1 and mainifest-2 — they cover co
 | Hovered | `:hover` | `::before` bg = `var(--Button-button-background-neutral-hovered, #F3F4F6)` |
 | Pressed | `:active` | `::before` bg = `var(--Button-button-background-neutral-pressed, #E5E7EB)` |
 | Focused | `:focus-visible` | `outline: 2px solid var(--Border-border-black)` inset; Flush mode uses `::after` bleed |
-| Disabled | `[disabled]` | Title/icon color → `var(--Global-text-default-disabled, #9DA4AE)`; no bg states |
+| Disabled | `[disabled]` | Title/icon/content color → `var(--Global-text-default-disabled, #9DA4AE)`; no bg states |
 
 ---
 
@@ -131,6 +131,8 @@ Not applicable — Primitive component.
 | Pressed | `--accordion-bg-pressed` | `--accordion-title-color` | currentColor | none |
 | Focused | none | `--accordion-title-color` | currentColor | 2px solid `--accordion-focus-ring-color` |
 | Disabled | none | `--accordion-title-color-disabled` | 0.4 opacity | none |
+
+Disabled content uses `--accordion-content-color-disabled` (Figma: `#9DA4AE` in all 12 expanded disabled variants).
 
 ---
 
@@ -246,6 +248,7 @@ All `--accordion-*` tokens below are proposed — not yet in `token.css`:
 | `--accordion-border-color` | `var(--Border-border-neutral-primary)` | `#D2D6DB` |
 | `--accordion-title-color` | `var(--Text-text-default)` | `#161616` |
 | `--accordion-title-color-disabled` | `var(--Global-text-default-disabled)` | `#9DA4AE` |
+| `--accordion-content-color-disabled` | `var(--Global-text-default-disabled)` | `#9DA4AE` |
 | `--accordion-content-color` | `var(--Text-text-primary-paragraph)` | `#384250` |
 | `--accordion-bg-hovered` | `var(--Button-button-background-neutral-hovered)` | `#F3F4F6` |
 | `--accordion-bg-pressed` | `var(--Button-button-background-neutral-pressed)` | `#E5E7EB` |

@@ -213,6 +213,13 @@
   opacity: var(--opacity-disabled);
 }
 
+/* Only a real disabled state mutes the content. data-enhancement-disabled is
+   the temporary state before JavaScript runs; its content must stay readable. */
+.accordion__trigger:is([disabled]:not([data-enhancement-disabled]), [aria-disabled="true"]) + .accordion__panel > .accordion__body,
+.accordion__heading:has(> .accordion__trigger:is([disabled]:not([data-enhancement-disabled]), [aria-disabled="true"])) + .accordion__panel > .accordion__body {
+  color: var(--accordion-content-color-disabled);
+}
+
 /* ── 14. Reduced motion ──────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
