@@ -361,8 +361,9 @@
   background-color: transparent;
 }
 
-.checkbox--readonly .checkbox__input:checked ~ .checkbox__box,
-.checkbox--readonly .checkbox__input:indeterminate ~ .checkbox__box {
+/* Same specificity as the checked/indeterminate rules above, so this later rule wins. */
+.checkbox.checkbox--readonly .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box,
+.checkbox.checkbox--readonly .checkbox__input:indeterminate ~ .checkbox__box {
   background-color: transparent;
   border-color: var(--checkbox-border-disabled);
 }
@@ -385,8 +386,8 @@
 
 /* ============================================================
    STATE: DISABLED
-   No interaction. Border uses disabled color.
-   Checked/indeterminate: light gray fill.
+   No interaction. Unchecked border uses disabled color.
+   Checked/indeterminate: light gray fill, no visible border.
    ============================================================ */
 
 .checkbox--disabled {
@@ -399,10 +400,11 @@
   background-color: transparent;
 }
 
-.checkbox--disabled .checkbox__input:checked ~ .checkbox__box,
-.checkbox--disabled .checkbox__input:indeterminate ~ .checkbox__box {
+/* Same specificity as the checked/indeterminate rules above, so this later rule wins. */
+.checkbox.checkbox--disabled .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box,
+.checkbox.checkbox--disabled .checkbox__input:indeterminate ~ .checkbox__box {
   background-color: var(--checkbox-bg-disabled);
-  border-color: var(--checkbox-border-disabled);
+  border-color: var(--checkbox-bg-disabled);
 }
 
 /* Disabled mark: visible on light gray disabled background */

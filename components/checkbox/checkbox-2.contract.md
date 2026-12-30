@@ -88,7 +88,7 @@ Default: Primary. Without `.checkbox--neutral`, Primary token values apply.
 | Pressed indeterminate | `:active + :indeterminate` | Ripple + darker fill |
 | Focused | `.checkbox__input:focus-visible` | Focus ring appears; ripple suppressed |
 | Read-only | `.checkbox--readonly` | Disabled border, transparent fill, `pointer-events: none` |
-| Disabled | `.checkbox--disabled` + `disabled` attr | Disabled border + light gray fill (checked), `pointer-events: none` |
+| Disabled | `.checkbox--disabled` + `disabled` attr | Unchecked: disabled border. Checked/indeterminate: light gray fill without a visible border. `pointer-events: none` |
 
 ### Unsupported States
 
@@ -128,7 +128,7 @@ Component CSS uses `--checkbox-*` semantic tokens exclusively. No primitive toke
 | `--checkbox-bg-neutral-pressed` | `var(--gray-500)` | `--Controls-control-neutral-pressed` | Neutral press fill (checked) |
 | `--checkbox-bg-unchecked-pressed` | `var(--gray-300)` | `--Controls-control-pressed` | Unchecked press fill |
 | `--checkbox-ripple-bg` | `var(--gray-100)` | `--Controls-control-ripple-effect` | Ripple circle color |
-| `--checkbox-border-disabled` | `var(--gray-400)` | `--Global-border-disabled` | Disabled + read-only border |
+| `--checkbox-border-disabled` | `var(--gray-400)` | `--Global-border-disabled` | Border: unchecked disabled, all read-only |
 | `--checkbox-bg-disabled` | `var(--gray-200)` | `--Global-background-disabled` | Disabled checked fill |
 | `--checkbox-focus-ring-color` | `#161616` ¹ | `--Border-border-black` | Focus ring border color |
 | `--checkbox-radius` | `var(--radius-xs)` | — | Box corner radius |

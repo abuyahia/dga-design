@@ -106,7 +106,7 @@ Note: Small focus ring (26.67px in Figma) is approximated as 28px via `calc(20 +
 | Box bg (unchecked) | transparent | transparent | **`--checkbox-bg-unchecked-pressed`** | transparent | transparent | transparent |
 | Box bg (primary, checked/indet) | `--checkbox-bg-primary-checked` | **`--checkbox-bg-primary-hovered`** | **`--checkbox-bg-primary-pressed`** | ← | **transparent** | **`--checkbox-bg-disabled`** |
 | Box bg (neutral, checked/indet) | `--checkbox-bg-neutral-checked` | **`--checkbox-bg-neutral-hovered`** | **`--checkbox-bg-neutral-pressed`** | ← | **transparent** | **`--checkbox-bg-disabled`** |
-| Box border (checked) | matches bg | **matches hovered bg** | **matches pressed bg** | ← | **`--checkbox-border-disabled`** | **`--checkbox-border-disabled`** |
+| Box border (checked) | matches bg | **matches hovered bg** | **matches pressed bg** | ← | **`--checkbox-border-disabled`** | **`--checkbox-bg-disabled`** (matches bg) |
 | Checkmark / indet mark color | `--checkbox-mark-color` | ← | ← | ← | **`--checkbox-mark-color-readonly`** | **`--checkbox-mark-color-disabled`** |
 | Cursor | pointer | pointer | pointer | pointer | **default** | **not-allowed** |
 | pointer-events | auto | auto | auto | auto | **none** | **none** |
