@@ -205,9 +205,10 @@
   font-weight: var(--tab-v-font-weight-selected);
 }
 
-/* Disabled+selected vertical: Figma shows font-weight 500, not 600 */
-.tab--v[aria-selected="true"][disabled],
-.tab--v[aria-selected="true"][aria-disabled="true"] {
+/* Disabled+selected vertical: Figma shows font-weight 500 in Small and Medium;
+   Large keeps the selected weight (600). */
+.tab--v:not(.tab--lg)[aria-selected="true"][disabled],
+.tab--v:not(.tab--lg)[aria-selected="true"][aria-disabled="true"] {
   font-weight: var(--font-weight-medium);
 }
 

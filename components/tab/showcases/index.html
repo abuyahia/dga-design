@@ -42,7 +42,8 @@
       /* Tab panel demo content */
       .panel-content { font-size: 14px; color: #384250; margin: 0; padding: 12px 0; }
 
-      /* States matrix table */
+      /* States matrix table — scrolls inside its own area on small screens */
+      .states-scroll { overflow-x: auto; }
       .states-matrix { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 12px; }
       .states-matrix th,
       .states-matrix td { padding: 12px 16px; text-align: left; border: 1px solid #e5e7eb; vertical-align: middle; }
@@ -200,7 +201,7 @@
             The focus ring applies to both unselected and selected tabs.
           </p>
 
-          <table class="states-matrix">
+          <div class="states-scroll"><table class="states-matrix">
             <thead>
               <tr>
                 <th>State</th>
@@ -301,7 +302,7 @@
                 </td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         </section>
 
         <!-- ═══════════════════════════════════ Horizontal Tab — Flush ═══════════════════════════════════ -->
@@ -485,7 +486,7 @@
             The focus ring and the green left indicator are both visible together when focused + selected.
           </p>
 
-          <table class="states-matrix">
+          <div class="states-scroll"><table class="states-matrix">
             <thead>
               <tr>
                 <th>State</th>
@@ -601,7 +602,7 @@
                 </td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         </section>
 
         <!-- ═══════════════════════════════════ Vertical Tab — RTL ═══════════════════════════════════ -->

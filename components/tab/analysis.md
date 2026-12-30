@@ -328,7 +328,7 @@ Same as Horizontal Tab. Selection indicator positioned left (not bottom).
 Key differences between H and V:
 - Unselected weight: 500 (H) vs 400 (V)
 - Selected weight: 700 (H) vs 600 (V)
-- Disabled+Selected weight: 700 (H, no drop) vs **500** (V, drops from 600)
+- Disabled+Selected weight: 700 (H, no drop) vs **500** (V Small/Medium, drops from 600); V Large keeps 600
 - Large size uses 16px/24px font (V only; H is always 14px/20px)
 
 ---
@@ -342,7 +342,7 @@ Key differences between H and V:
 
 ### Focus ring — `:focus-visible` box-shadow
 - Applied on `.tab:focus-visible` directly (no pseudo-element)
-- `box-shadow: inset 0 0 0 1px white, 0 0 0 3px var(--gray-900, #161616)`
+- `box-shadow: inset 0 0 0 1px white, 0 0 0 3px var(--tab-indicator-color-dark)` (#161616)
 - `border-radius` changes to `var(--radius-xs, 2px)` on focus (Figma: `--Radius-radius-xs`)
 - Provides: inset white inner ring + outer 3px dark ring
 - No layout shift (box-shadow is off-flow)
