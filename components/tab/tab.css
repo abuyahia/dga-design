@@ -94,6 +94,12 @@
   pointer-events: none;
 }
 
+/* Disabled+selected: text turns gray too, over the selected text color */
+.tab[aria-selected="true"][disabled],
+.tab[aria-selected="true"][aria-disabled="true"] {
+  color: var(--tab-text-disabled);
+}
+
 /* Disabled+selected: indicator turns gray (not green) */
 .tab[aria-selected="true"][disabled]::before,
 .tab[aria-selected="true"][aria-disabled="true"]::before {
@@ -323,9 +329,10 @@
   z-index: var(--z-content);
 }
 
-/* Flush modifier — removes horizontal container padding */
-.tab-list--h.tab-list--flush {
-  padding-inline: 0;
+/* Flush modifier — Figma shifts the tabs 16px past the start edge in every
+   size, so the first label lines up with the divider. The divider stays. */
+.tab-list--h.tab-list--flush > .tab:first-child {
+  margin-inline-start: calc(-1 * var(--tab-h-md-h-padding));
 }
 
 

@@ -77,7 +77,7 @@ Four Figma COMPONENT_SET exports in the same folder:
 | RTL | False, True | `[dir="rtl"]` |
 | Size | Small, Medium, Large | Modifier: `--sm`, default=Medium, `--lg` |
 | Tab Icons | True, False | No CSS difference — affects tab instance children only |
-| Flush | True, False | Modifier: `--flush` — removes horizontal padding from list container |
+| Flush | True, False | Modifier: `--flush` — shifts the tabs 16px past the inline-start edge |
 
 ### Vertical Tab
 
@@ -161,7 +161,7 @@ Note: Vertical Large switches to 16px/24px font (md scale). All others use 14px/
 
 6. **Tab Icons axis produces no CSS delta:** Whether Tab Icons=True or False, the tab list container CSS is identical. Icon presence is handled by presence/absence of `.tab__icon` child elements.
 
-7. **Flush modifier (horizontal list only):** Flush=True and Flush=False show no Figma CSS difference in the container itself. Flush is treated as removing any container horizontal padding. This allows tabs to be flush with the container edge.
+7. **Flush modifier (horizontal list only):** Flush=True positions the inner `Tabs` frame at `left: -16px` (RTL: `right: -16px`) in both Medium and Small; the divider does not move.
 
 8. **More Tab=Yes is out of scope:** The "More Tab" state (Closed/Open) represents an overflow button that contains a `Button` INSTANCE child. It is a different component pattern (overflow trigger/dropdown). It is documented but not implemented in this component package.
 
@@ -237,7 +237,7 @@ Key Figma token references:
 
 6. **Vertical tab list is width: 100%:** The 150px Figma width is dropped. Consuming layout controls the column width.
 
-7. **Flush modifier affects tab list padding:** `.tab-list--flush` removes the 16px implicit left/right padding from the tab list container.
+7. **Flush modifier affects tab list padding:** `.tab-list--flush` gives the first tab a -16px inline-start margin.
 
 ---
 
@@ -387,7 +387,7 @@ Tab list divider (`.tab-list--h::after`) is at `z-index: 0`. Tab buttons are `z-
 
 1. The ARIA Tabs pattern is required. `<button role="tab">` is the only valid tab root.
 2. RTL layout uses `[dir="rtl"]` on an ancestor element.
-3. Flush=True removes container horizontal padding. The Figma CSS delta is not visible.
+3. Flush=True shifts the tabs 16px past the inline-start edge, as in the Figma `Tabs` frame.
 4. More Tab (overflow) is out of scope.
 5. Tab panel content is provided by the consuming application.
 6. Arrow key navigation is implemented by the consuming application's JavaScript.

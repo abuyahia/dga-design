@@ -26,6 +26,19 @@
         color: #384250;
       }
 
+      /* Flush and Dashboard demos: on small screens the label moves above the
+         example. Dashboard tabs also scroll sideways; 3px leaves room for the
+         focus ring. */
+      .dashboard-tabs { padding: 0 24px; }
+      .dashboard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      @media (max-width: 768px) {
+        .stack-row { flex-direction: column; }
+        .stack-row .showcase__item { align-self: stretch; }
+        .dashboard-tabs { padding-block: 3px; overflow-x: auto; }
+        .dashboard-stats { grid-template-columns: 1fr; }
+        .dashboard-tabs .tab-list { min-width: max-content; }
+      }
+
       /* Tab panel demo content */
       .panel-content { font-size: 14px; color: #384250; margin: 0; padding: 12px 0; }
 
@@ -296,8 +309,8 @@
           <h2 class="variant__title">Horizontal Tab — Flush Modifier</h2>
 
           <div class="showcase">
-            <div class="showcase__row" data-props="Orientation=Horizontal, Modifier=Flush">
-              <span class="showcase__label">Flush (removes container horizontal padding)</span>
+            <div class="showcase__row stack-row" data-props="Orientation=Horizontal, Modifier=Flush">
+              <span class="showcase__label">Flush (first label lines up with the divider edge)</span>
               <div class="showcase__item">
                 <div style="background:#fff;border:1px solid #e5e7eb;border-radius:4px;padding:0 16px">
                   <div id="demo-flush" data-tabs>
@@ -312,9 +325,9 @@
                         <span class="tab__text">Exports</span>
                       </button>
                     </div>
-                    <div class="tab-panel" role="tabpanel" id="flush-p1" aria-labelledby="flush-t1"><p style="padding:16px;font-size:14px;color:#384250;margin:0">Reports panel content.</p></div>
-                    <div class="tab-panel" role="tabpanel" id="flush-p2" aria-labelledby="flush-t2" hidden><p style="padding:16px;font-size:14px;color:#384250;margin:0">Analytics panel content.</p></div>
-                    <div class="tab-panel" role="tabpanel" id="flush-p3" aria-labelledby="flush-t3" hidden><p style="padding:16px;font-size:14px;color:#384250;margin:0">Exports panel content.</p></div>
+                    <div class="tab-panel" role="tabpanel" id="flush-p1" aria-labelledby="flush-t1"><p style="padding:16px 0;font-size:14px;color:#384250;margin:0">Reports panel content.</p></div>
+                    <div class="tab-panel" role="tabpanel" id="flush-p2" aria-labelledby="flush-t2" hidden><p style="padding:16px 0;font-size:14px;color:#384250;margin:0">Analytics panel content.</p></div>
+                    <div class="tab-panel" role="tabpanel" id="flush-p3" aria-labelledby="flush-t3" hidden><p style="padding:16px 0;font-size:14px;color:#384250;margin:0">Exports panel content.</p></div>
                   </div>
                 </div>
               </div>
@@ -639,8 +652,8 @@
             <div class="showcase__row" data-props="Orientation=Vertical, Pattern=Settings Page">
               <span class="showcase__label">Vertical tabs with page content area</span>
               <div class="showcase__item">
-                <div style="display:flex;gap:0;border:1px solid #e5e7eb;border-radius:6px;overflow:hidden;background:#fff;min-height:240px" id="demo-settings" data-tabs>
-                  <div class="tab-list tab-list--v" role="tablist" aria-label="Account settings" aria-orientation="vertical" style="width:200px;background:#f9fafb;border-right:1px solid #e5e7eb;padding:12px 0">
+                <div style="display:flex;gap:0;border:1px solid #e5e7eb;border-radius:6px;background:#fff;min-height:240px" id="demo-settings" data-tabs>
+                  <div class="tab-list tab-list--v" role="tablist" aria-label="Account settings" aria-orientation="vertical" style="width:200px;background:#f9fafb;border-right:1px solid #e5e7eb;border-radius:5px 0 0 5px;padding:12px 0">
                     <button class="tab tab--v" role="tab" aria-selected="true" aria-controls="set-p1" id="set-t1" type="button">
                       <span class="tab__icon" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5 6a5 5 0 0 1 10 0H3Z" fill="currentColor"/></svg>
@@ -702,11 +715,11 @@
           <h2 class="variant__title">Realistic Pattern — Dashboard</h2>
 
           <div class="showcase">
-            <div class="showcase__row" data-props="Orientation=Horizontal, Pattern=Dashboard">
+            <div class="showcase__row stack-row" data-props="Orientation=Horizontal, Pattern=Dashboard">
               <span class="showcase__label">Horizontal tabs with icon + realistic panel content</span>
               <div class="showcase__item">
-                <div style="background:#fff;border:1px solid #e5e7eb;border-radius:6px;overflow:hidden" id="demo-dashboard" data-tabs>
-                  <div style="padding:0 24px">
+                <div style="background:#fff;border:1px solid #e5e7eb;border-radius:6px" id="demo-dashboard" data-tabs>
+                  <div class="dashboard-tabs">
                     <div class="tab-list tab-list--h" role="tablist" aria-label="Dashboard sections">
                       <button class="tab tab--h" role="tab" aria-selected="true" aria-controls="dash-p1" id="dash-t1" type="button">
                         <span class="tab__icon" aria-hidden="true">
@@ -727,7 +740,7 @@
                   </div>
                   <div style="padding:24px;border-top:none">
                     <div class="tab-panel" role="tabpanel" id="dash-p1" aria-labelledby="dash-t1">
-                      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+                      <div class="dashboard-stats">
                         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:16px">
                           <div style="font-size:11px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Total Cases</div>
                           <div style="font-size:24px;font-weight:700;color:#161616">1,284</div>
