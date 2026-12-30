@@ -102,7 +102,7 @@
     "Hovered": {
       "selector": ".content-switcher__item:not([aria-selected='true']):hover",
       "source": "mainifest-items.json",
-      "note": "Token delta exists but fallback primitives are identical — visually inactive until tokens are defined"
+      "note": "Uses #E5E7EB. Figma has the same color for normal and hovered; audit rule 015 requires a visible difference"
     },
     "Selected": {
       "selector": ".content-switcher__item[aria-selected='true']",
@@ -111,7 +111,7 @@
     "Focused": {
       "selector": ".content-switcher__item:focus-visible",
       "source": "mainifest-items.json",
-      "implementation": "outline + ::after inner ring"
+      "implementation": "outline inside the item + ::after inner ring"
     }
   },
   "item_positions": {
@@ -124,7 +124,7 @@
     "Selection state driven by aria-selected=true on role=tab items.",
     "Item position (cap rounding, border sides) driven by :first-child / :last-child.",
     "Focus ring uses two layers: outline (outer dark) + ::after (inner white inset ring).",
-    "Hover delta is token-dependent; current fallback values produce no visible change.",
+    "Hover is darker than Figma on purpose; OnColor hover has no change, as in Figma.",
     "All --content-switcher-* tokens are missing from token.css. See analysis.md for full proposed mappings.",
     "Disabled state not in manifest — not implemented."
   ],
@@ -185,6 +185,7 @@
       "Medium": "28px (var(--Line-Height-Text-line-heights-text-Ig))",
       "Large": "30px (var(--Line-Height-Text-line-heights-text-xl))"
     },
+    "oncolor_text": "16px / 24px in all sizes",
     "radius": "8px (var(--radius-md))",
     "min_item_width": "76px"
   },

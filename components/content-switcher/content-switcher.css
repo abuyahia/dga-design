@@ -76,7 +76,8 @@
 
 .content-switcher__item:focus-visible {
   outline: var(--border-width-thick) solid var(--content-switcher-focus-ring);
-  outline-offset: 0;
+  /* Inside the item, as in Figma: the dark ring touches the white ring. */
+  outline-offset: calc(-1 * var(--border-width-thick));
   z-index: var(--z-content);
 }
 
@@ -152,6 +153,8 @@
 .content-switcher--on-color .content-switcher__item {
   background: var(--content-switcher-item-bg-default-oncolor);
   color: var(--content-switcher-item-text-oncolor);
+  font-size: var(--content-switcher-font-size-oncolor);
+  line-height: var(--content-switcher-line-height-oncolor);
   border-inline: var(--content-switcher-item-border-inline-0p5px) solid var(--content-switcher-item-border-oncolor);
 }
 
@@ -166,7 +169,6 @@
 .content-switcher--on-color .content-switcher__item[aria-selected="true"] {
   background: var(--content-switcher-item-bg-selected-oncolor);
   color: var(--content-switcher-item-text-oncolor);
-  border-inline: none;
 }
 
 /* OnColor hover: no token delta — both normal and hovered map to same token */

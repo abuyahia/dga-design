@@ -62,6 +62,8 @@ Disabled state: NOT present in either manifest.
 | Medium | 40px | 12px (`--spacing-buttonbuttons-md-padding`) | 18px (`text-Ig`) | 28px |
 | Large | 48px | 16px (`--spacing-buttonbuttons-lg-padding`) | 20px (`text-xl`) | 30px |
 
+With OnColor=True the font is 16px / 24px in all three sizes.
+
 ## Architecture Findings
 
 **1. RTL axis discarded from CSS.**
@@ -73,7 +75,7 @@ RTL=True vs RTL=False changes only which item is shown as "selected" in the stat
 **3. Hover token delta is invisible with current fallback values.**
 Normal: `--Button-button-background-neutral-default` → `#F3F4F6`
 Hovered: `--Button-button-background-neutral-hovered` → `#F3F4F6`
-Both primitives resolve to the same value. Hover delta is token-dependent and will become visible once `--content-switcher-item-bg-hovered` is defined with a distinct value.
+Both resolve to the same value, so Figma shows no change on hover. The implementation uses `#E5E7EB` for hover (see Intentional Deviations).
 
 **4. Focus indicator uses two-layer ring.**
 Figma Focused state: outer `border: 2px solid --Border-border-black` on the item itself + inner `Focus outline` layer (`position: absolute; inset: 2px; border: 1px solid --Border-border-white`). Implemented via `:focus-visible` + `::after` pseudo-element.
@@ -141,7 +143,7 @@ In OnColor=True, both normal and hovered states use `--Button-button-background-
 1. No official compliance claim made.
 2. Focus indicator sourced from items manifest (`Focus outline` layer).
 3. Disabled state not in manifest — not implemented; marked as TODO.
-4. Hover delta is invisible with current token fallbacks — token-dependent.
+4. Hover is visible in the default mode; it differs from Figma on purpose.
 
 ## Implementation Decisions
 
@@ -152,7 +154,7 @@ In OnColor=True, both normal and hovered states use `--Button-button-background-
 5. **OnColor via modifier class:** `--on-color`.
 6. **Focus via `:focus-visible` + `::after`.** Matches Figma two-layer ring.
 7. **`Focus outline` layer → `::after` pseudo-element.** Absolute positioned, inset 2px, 1px white border.
-8. **Hover state added.** Token-driven; visually inactive with current fallback values.
+8. **Hover state added.** Token-driven.
 
 ## Intentional Deviations From Figma
 
@@ -161,11 +163,12 @@ In OnColor=True, both normal and hovered states use `--Button-button-background-
 3. **`border` on focus replaced with `outline`.** Avoids layout shift; `::after` provides inner ring.
 4. **`Focus outline` converted to `::after`.** Not standalone HTML.
 5. **Disabled state added as TODO.** Not in manifest.
+6. **Hover background is `#E5E7EB`, not `#F3F4F6`.** Figma uses the same color for normal and hovered. Audit rule 015 requires a visible difference.
 
 ## Risks
 
 1. All `--content-switcher-*` tokens missing — CSS uses proposed names; fallback to primitives via comments.
-2. Hover delta invisible until tokens are defined with distinct values.
+2. OnColor hover has no visible change (same as Figma).
 3. Keyboard navigation requires JavaScript not included in CSS/HTML templates.
 
 ## Assumptions
@@ -177,7 +180,7 @@ In OnColor=True, both normal and hovered states use `--Button-button-background-
 
 ## Known Issues
 
-1. `--Button-button-background-neutral-hovered` resolves to same fallback as `--neutral-default` — hover is invisible with current tokens.
+1. In Figma, `neutral-hovered` and `neutral-default` have the same color. The implementation uses a darker hover color.
 2. Medium size font-size token uses `text-Ig` (unusual casing) — may be a typo in the design system.
 3. Disabled state not present in manifest — not included in implementation.
 
@@ -255,7 +258,7 @@ No interaction/ripple/hover-overlay layers found. No `::before` needed.
 - `border-radius: calc(var(--content-switcher-radius) - 2px)` on cap items, `0` on mid items
 - `pointer-events: none`
 
-Outer focus ring implemented via `outline: 2px solid var(--content-switcher-focus-ring)` on `:focus-visible`.
+Outer focus ring implemented via `outline: 2px solid var(--content-switcher-focus-ring)` on `:focus-visible`, with `outline-offset: -2px` so it sits inside the item as in Figma.
 
 Focus strategy: `:focus-visible` (keyboard-only). Justification: items are interactive controls (`button` with `role="tab"`); pointer focus does not need the visible ring.
 
@@ -268,7 +271,7 @@ No complex layering. `position: relative` on `.content-switcher__item` required 
 - Add all missing tokens to `token.css` (see Missing Tokens list)
 - Verify `text-Ig` token naming — possible typo
 - Add keyboard interaction JavaScript for `tablist` activation pattern
-- Review hover token values with designer to define a distinct hovered background
+- Confirm the hovered background with the designer
 - Define and implement disabled state when available from design
 - Review focus ring offset and thickness with accessibility team
-- Confirm `--content-switcher-focus-ring` maps to platform-level focus color
+

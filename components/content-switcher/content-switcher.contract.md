@@ -67,7 +67,7 @@ Prohibited:
 | `content-switcher--sm` | Size | Small: height 32px, padding-x 8px, font 16px |
 | `content-switcher--md` | Size | Medium: height 40px, padding-x 12px, font 18px |
 | `content-switcher--lg` | Size | Large: height 48px, padding-x 16px, font 20px |
-| `content-switcher--on-color` | OnColor | Green selected on transparent unselected |
+| `content-switcher--on-color` | OnColor | Green selected on transparent unselected; font 16px in every size |
 
 Exactly one size modifier is required. OnColor is optional.
 
@@ -78,8 +78,8 @@ Exactly one size modifier is required. OnColor is optional.
 | State | Selector | Description |
 |-------|----------|-------------|
 | Default (unselected) | `.content-switcher__item` | Neutral bg, default text, inline borders |
-| Hovered (unselected) | `.content-switcher__item:not([aria-selected="true"]):hover` | Hover bg token (token-dependent delta) |
-| Selected | `.content-switcher__item[aria-selected="true"]` | Dark/primary bg, on-color text, no borders |
+| Hovered (unselected) | `.content-switcher__item:not([aria-selected="true"]):hover` | Slightly darker bg (`#E5E7EB`). Figma shows no change on hover; see `analysis.md`. No change in OnColor |
+| Selected | `.content-switcher__item[aria-selected="true"]` | Dark/primary bg, on-color text; borders removed, except in OnColor |
 | Focused | `.content-switcher__item:focus-visible` | Outer dark outline + inner white `::after` ring |
 | Disabled | `.content-switcher__item[aria-disabled="true"]` | Opacity 0.38, no pointer events |
 
@@ -92,7 +92,7 @@ Exactly one size modifier is required. OnColor is optional.
 | First | `:first-child` | Left cap (start-start + end-start) | No inline-start border |
 | Middle | `:not(:first-child):not(:last-child)` | None | Both inline borders |
 | Last | `:last-child` | Right cap (start-end + end-end) | No inline-end border |
-| Any selected | `[aria-selected="true"]` | Inherited | No inline borders |
+| Any selected | `[aria-selected="true"]` | Inherited | No inline borders. OnColor keeps its 10% white borders |
 
 ---
 
@@ -106,7 +106,7 @@ RTL layout is handled by adding `dir="rtl"` on the container or any ancestor ele
 
 The focus ring is sourced from `mainifest-items.json` (`Focus outline` layer in the Focused state):
 
-1. **Outer ring:** `outline: 2px solid var(--content-switcher-focus-ring)` on `:focus-visible`
+1. **Outer ring:** `outline: 2px solid var(--content-switcher-focus-ring)` on `:focus-visible`, drawn inside the item (`outline-offset: -2px`)
 2. **Inner ring:** `::after` pseudo-element — `position: absolute; inset: 2px; border: 1px solid var(--content-switcher-focus-ring-inner)`
 3. **Focus strategy:** `:focus-visible` only (keyboard-initiated focus)
 
@@ -132,7 +132,7 @@ JavaScript is required for keyboard interaction and panel switching.
 
 ## Token Dependencies
 
-All `--content-switcher-*` tokens are currently undefined in `token.css`. The CSS uses the proposed token names. Fallback primitives are documented in `analysis.md`.
+All `--content-switcher-*` tokens are defined in `token.css`.
 
 Key tokens:
 - `--content-switcher-item-bg-default` → neutral background
@@ -143,7 +143,7 @@ Key tokens:
 - `--content-switcher-focus-ring-inner` → inner focus ring color (white)
 - `--content-switcher-radius` → item cap border radius
 
-See `analysis.md` — Missing Tokens for the complete list.
+See `token.css` for the complete list.
 
 ---
 
