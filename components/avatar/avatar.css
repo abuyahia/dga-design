@@ -52,23 +52,24 @@
   font-family: var(--font-sans);
   color: var(--avatar-text-color);
   text-align: center;
-  line-height: 1;
   user-select: none;
 }
 
-.avatar--24  .avatar__initials { font-size: var(--space-10); font-weight: var(--font-weight-heading); }
-.avatar--32  .avatar__initials { font-size: var(--fs-text-xs);  font-weight: var(--font-weight-semibold); }
-.avatar--40  .avatar__initials { font-size: var(--fs-text-sm);  font-weight: var(--font-weight-semibold); }
-.avatar--48  .avatar__initials { font-size: var(--fs-text-md);  font-weight: var(--font-weight-medium); }
-.avatar--64  .avatar__initials { font-size: var(--fs-text-xl);  font-weight: var(--font-weight-medium); }
+.avatar--24  .avatar__initials { font-size: var(--space-10); line-height: var(--avatar-24-initials-line-height); font-weight: var(--font-weight-heading); }
+.avatar--32  .avatar__initials { font-size: var(--fs-text-xs); line-height: var(--lh-text-xs); font-weight: var(--font-weight-semibold); }
+.avatar--40  .avatar__initials { font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); font-weight: var(--font-weight-semibold); }
+.avatar--48  .avatar__initials { font-size: var(--fs-text-md); line-height: var(--lh-text-md); font-weight: var(--font-weight-medium); }
+.avatar--64  .avatar__initials { font-size: var(--fs-text-xl); line-height: var(--lh-text-xl); font-weight: var(--font-weight-medium); }
 .avatar--80  .avatar__initials {
   font-family: var(--font-sans);
   font-size: var(--fs-display-sm);
+  line-height: var(--lh-display-sm);
   font-weight: var(--font-weight-medium);
 }
 .avatar--120 .avatar__initials {
   font-family: var(--font-sans);
   font-size: var(--fs-display-md);
+  line-height: var(--lh-display-md);
   font-weight: var(--font-weight-medium);
   letter-spacing: calc(-1 * var(--avatar-initials-letter-spacing));
 }
@@ -110,6 +111,7 @@
 
 .avatar--overflow .avatar__initials {
   font-size: var(--fs-text-xs);
+  line-height: var(--lh-text-xs);
   font-weight: var(--font-weight-semibold);
   color: var(--avatar-text-color);
 }

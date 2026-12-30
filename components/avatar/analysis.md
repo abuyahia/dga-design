@@ -292,7 +292,6 @@ Not applicable. No overlapping layers requiring z-index management.
 
 **Low:**
 - Avatar Group defined in a separate source file (`avatar-group.json`) — split source of truth.
-- Initials text `line-height: 1` deviation from Figma `line-height` tokens (acceptable for centered single-line initials).
 
 **Advisory:**
 - When Avatar is used inside interactive elements, focus ring should be applied to the wrapper, not the avatar root.

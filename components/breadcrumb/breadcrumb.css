@@ -29,11 +29,8 @@
   position: relative;
 }
 
-.breadcrumb__item--root {
-  gap: 0;
-}
-
 .breadcrumb__item--current {
+  /* Figma adds 4px after the last crumb. It is invisible there and makes long titles wrap earlier on mobile. */
   padding-inline-end: 0;
   min-inline-size: 0;
 }
@@ -145,10 +142,4 @@ a.breadcrumb__link:hover {
 
 .breadcrumb__dropdown-link:hover {
   background: var(--gray-50);
-}
-
-[dir="rtl"] .breadcrumb__dropdown {
-  inset-inline-start: auto;
-  inset-inline-end: 0;
-  text-align: start;
 }
