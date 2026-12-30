@@ -124,7 +124,7 @@ Tag and Status Tag are non-interactive by default. If made interactive (e.g., di
 
 1. **Two component sets, one folder:** `manifest.json` (Tag) and `status-tag.json` (Status Tag) share the `components/tag/` directory. Generated as `.tag` and `.status-tag` BEM namespaces in a single `tag.css`.
 
-2. **RTL is a layout-only axis:** Both components use the same visual tokens for RTL and LTR. The difference is `flex-direction: row-reverse` under `[dir="rtl"]` and `text-align: right` for text content. No separate visual token set needed. RTL axis is discarded from `reference.json` variant matrix and handled via global CSS direction support.
+2. **RTL is a layout-only axis:** Both components use the same visual tokens for RTL and LTR. The flex row follows the inherited direction, so the icon or dot sits to the right of the text without any RTL rule. No separate visual token set needed. RTL axis is discarded from `reference.json` variant matrix and handled via global CSS direction support.
 
 3. **Tag is not interactive:** The root element should be `<span>` (non-semantic inline). No `role="button"` unless the component is explicitly made interactive. If a tag needs a dismiss action, the close button should be a separate child `<button>` inside the tag, not part of this component's base implementation.
 
@@ -194,7 +194,7 @@ The component CSS consumes:
 
 5. **Proposed `:root` token block in tag.css:** Component tokens are defined inline with fallbacks. This allows the showcase to render without modifying global `token.css`. Must be extracted to `token.css` for production.
 
-6. **RTL via `[dir="rtl"]`:** Uses `flex-direction: row-reverse` on the root container under `[dir="rtl"]`. Does not use `padding-inline-start/end` for this component because the fixed padding-inline is symmetric.
+6. **RTL via `[dir="rtl"]`:** The root flex row follows the inherited direction; no `row-reverse`, which would flip the order a second time. Does not use `padding-inline-start/end` for this component because the fixed padding-inline is symmetric.
 
 ---
 

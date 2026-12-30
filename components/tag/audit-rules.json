@@ -167,7 +167,7 @@
         "excluded_contexts": ["[dir='rtl'] selectors"]
       },
       "message": "Physical directional padding or margin detected in tag.css. Replace with padding-inline or use [dir='rtl'] flex-direction reversal.",
-      "fix": "Replace padding-left/padding-right with padding-inline. Use [dir='rtl'] { flex-direction: row-reverse; } for visual RTL adaptation.",
+      "fix": "Replace padding-left/padding-right with padding-inline. The flex row follows dir='rtl' by itself; do not add row-reverse.",
       "standard_refs": ["PLATFORM-CODE-TAG-002"],
   "source_rule_type": "no_physical_properties"
 },

@@ -80,7 +80,7 @@
           "id": "PLATFORM-CODE-TAG-002",
           "title": "RTL layout support is mandatory",
           "status": "mapped",
-          "evidence": "tag.css uses [dir='rtl'] selectors for flex-direction: row-reverse on both .tag and .status-tag. text-align: right applied to text slots under RTL. TAG-RTL-001 enforces no physical left/right properties in component selectors.",
+          "evidence": "tag.css has no RTL overrides: both .tag and .status-tag are flex rows that follow the inherited direction, so the icon or dot sits to the right of the text. TAG-RTL-001 enforces no physical left/right properties in component selectors.",
           "audit_rule_ids": ["TAG-RTL-001"]
         },
         {

@@ -29,7 +29,7 @@
         "icon_only": [false, true]
       },
       "discarded_axes": {
-        "RTL": "Layout-only axis. Handled via [dir='rtl'] CSS selector. No separate visual tokens. Produces flex row-reverse and text-align: right — no token differences between LTR and RTL."
+        "RTL": "Layout-only axis. Handled by the inherited direction: the flex row puts the icon on the right. No separate visual tokens and no RTL rule."
       },
       "default_variant": {
         "size": "md",
@@ -206,7 +206,7 @@
         "status": ["subtle", "ghost", "inverted"]
       },
       "discarded_axes": {
-        "RTL": "Layout-only axis. Handled via [dir='rtl'] CSS selector. Dot and text order reversed via flex row-reverse."
+        "RTL": "Layout-only axis. Handled by the inherited direction: the flex row puts the dot on the right. No RTL rule."
       },
       "default_variant": {
         "size": "md",

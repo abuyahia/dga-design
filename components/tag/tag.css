@@ -192,17 +192,8 @@
   border: var(--border-width-thin) solid var(--tag-on-color-border-outline);
 }
 
-/* =============================================================
-   TAG — RTL support
-   ============================================================= */
-
-[dir="rtl"] .tag {
-  flex-direction: row-reverse;
-}
-
-[dir="rtl"] .tag__text {
-  text-align: start;
-}
+/* TAG — RTL needs no rule: the flex row follows the text direction, so the
+   icon starts on the right. row-reverse would flip it back to the left. */
 
 
 /* =============================================================
@@ -370,17 +361,8 @@
   background: var(--status-tag-yellow-inverted-dot);
 }
 
-/* =============================================================
-   STATUS TAG — RTL support
-   ============================================================= */
-
-[dir="rtl"] .status-tag {
-  flex-direction: row-reverse;
-}
-
-[dir="rtl"] .status-tag__text {
-  text-align: start;
-}
+/* STATUS TAG — RTL needs no rule: the flex row follows the text direction, so the
+   dot starts on the right. row-reverse would flip it back to the left. */
 
 /* =============================================================
    Utility: Screen-reader only text
