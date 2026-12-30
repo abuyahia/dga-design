@@ -143,7 +143,7 @@ Use it for a single, high-emphasis action: create, add, compose, navigate.
 
 - Implemented as `::after` pseudo-element.
 - Extends 5px beyond the button boundary.
-- Width: 3px solid `var(--fab-focus-ring-color)`.
+- Width: 3px solid. Color: `--fab-focus-ring-color` (`#161616`), or `--fab-focus-ring-color-on-color` (white) with `.fab--on-color`.
 - Present on both `:focus` and `:focus-visible`.
 - Suppressed during `:active` (press cancels focus ring).
 
@@ -274,5 +274,5 @@ See `analysis.md → Missing Tokens` for the full list.
 
 ## 11. Known Issues
 
-- Focus ring color (`--fab-focus-ring-color`) uses `--gray-950` (#0D121C). On dark page backgrounds, this ring may have insufficient contrast. A separate on-color focus ring token is needed.
+- On dark or colored surfaces, always add `.fab--on-color`. Without it the focus ring stays dark (`#161616`) and may not be visible.
 - Secondary-Solid On-Color Focused state produces a fully transparent background. Icon visual containment may be lost.

@@ -62,7 +62,7 @@
       "category": "accessibility",
       "description": "Focus indicator must be visible and meet WCAG 2.2 Focus Appearance requirements.",
       "status": "partial",
-      "notes": "Focus ring: 3px solid, extends 5px beyond button. Color: --fab-focus-ring-color (--gray-950 = #0D121C). On white/light backgrounds: contrast ratio ~19:1 (pass). On dark page backgrounds: potentially insufficient. Risk documented in analysis.md."
+      "notes": "Focus ring: 3px solid, extends 5px beyond button. Color: --fab-focus-ring-color (#161616), or white (--fab-focus-ring-color-on-color) with .fab--on-color. Contrast against each page background still needs review."
     },
     {
       "id": "PLATFORM-CODE-A11Y-002",

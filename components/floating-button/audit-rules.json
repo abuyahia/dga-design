@@ -128,9 +128,9 @@
       "id": "FAB-A11Y-003",
       "severity": "warning",
       "category": "accessibility",
-      "description": "Focus ring color may have insufficient contrast on dark page backgrounds. Review per usage context.",
-      "check": "Focus ring color (--fab-focus-ring-color) achieves ≥3:1 contrast ratio against the page background.",
-      "fix": "Apply --fab-focus-ring-color-on-color token (to be added) when FAB is on a dark background.",
+      "description": "The dark focus ring has insufficient contrast on dark page backgrounds. Use .fab--on-color there; it switches the ring to white.",
+      "check": "Focus ring color (--fab-focus-ring-color, or --fab-focus-ring-color-on-color with .fab--on-color) achieves ≥3:1 contrast ratio against the page background.",
+      "fix": "Add .fab--on-color when FAB is on a dark or colored background.",
   "source_rule_type": null,
   "rule_type": "manual_review",
   "validation_status": "not_run"

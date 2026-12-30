@@ -16,6 +16,7 @@
   --_fab-bg-disabled: var(--fab-bg-disabled);
   --_fab-text: var(--fab-text-primary-neutral);
   --_fab-text-disabled: var(--fab-text-disabled);
+  --_fab-focus-ring: var(--fab-focus-ring-color);
 
   position: relative;
   display: inline-flex;
@@ -101,7 +102,8 @@
 
 /* =============================================================
    On-Color Context
-   Primary-Neutral on a colored / dark background
+   Primary-Neutral on a colored / dark background.
+   The white focus ring set here applies to all three styles.
    ============================================================= */
 .fab--on-color {
   --_fab-bg: var(--fab-bg-primary-neutral-on-color-default);
@@ -112,6 +114,7 @@
   --_fab-bg-disabled: var(--fab-bg-disabled-on-color);
   --_fab-text: var(--fab-text-primary-neutral-on-color);
   --_fab-text-disabled: var(--fab-text-disabled-on-color);
+  --_fab-focus-ring: var(--fab-focus-ring-color-on-color);
 }
 
 /* Primary-Brand on a colored / dark background
@@ -157,13 +160,14 @@
 
 /* Focus ring — ::after
    Figma: Focus outline RECTANGLE, position absolute, left: -5px, top: -5px,
-   border: 3px solid var(--Icon-icon-default, #161616), border-radius: full. */
+   border: 3px solid, border-radius: full.
+   Color: #161616, or #FFF when On color=Yes. */
 .fab::after {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--fab-focus-ring-offset));
   border-radius: var(--fab-radius);
-  border: var(--fab-focus-ring-width) solid var(--fab-focus-ring-color);
+  border: var(--fab-focus-ring-width) solid var(--_fab-focus-ring);
   opacity: var(--fab-after-opacity);
   pointer-events: none;
   z-index: var(--z-decoration);

@@ -100,16 +100,17 @@ All 41 component-level tokens (`--fab-*`) are missing from `token.css`. Provisio
 | `--fab-bg-secondary-solid-on-color-selected` | `rgba(255,255,255,0.30)` | No primitive; hardcoded |
 | `--fab-bg-disabled-on-color` | `rgba(255,255,255,0.20)` | Same value as `--button-primary-on-color-disabled-bg` |
 | `--fab-text-disabled-on-color` | `rgba(255,255,255,0.40)` | Same as `--button-primary-on-color-disabled-text` |
-| `--fab-text-primary-neutral-on-color` | `#161616` | Closest primitive: `--gray-950` (`#0d121c`) — minor deviation |
-| `--fab-text-secondary-solid` | `#161616` | Closest primitive: `--gray-950` — minor deviation |
-| `--fab-focus-ring-color` | `#161616` | Closest primitive: `--gray-950` — minor deviation |
+| `--fab-text-primary-neutral-on-color` | `#161616` | `--color-text-strong` — exact |
+| `--fab-text-secondary-solid` | `#161616` | `--color-text-strong` — exact |
+| `--fab-focus-ring-color` | `#161616` | `--color-text-strong` — exact |
+| `--fab-focus-ring-color-on-color` | `#FFFFFF` | `--white` — exact |
 
 ---
 
 ## Accessibility Findings
 
 1. **Icon-only buttons require `aria-label`** — The Figma icon-only variants have no visible label. HTML implementations must include `aria-label` or `aria-labelledby`.
-2. **Focus ring color contrast risk** — Figma specifies `#161616` (dark) focus ring color for all styles, including Primary-Neutral (dark bg: `#0D121C`). The focus ring appears on the page background outside the button, so contrast is against the page background rather than the button. Risk: insufficient contrast if page background is also dark. Document in compliance.
+2. **Focus ring color** — Figma uses `#161616` when `On color=No` and `#FFFFFF` when `On color=Yes`, for all styles. The ring sits on the page background, so `.fab--on-color` is required on dark or colored surfaces.
 3. **Selected state** — `aria-pressed="true"` required for toggle/selected semantics.
 4. **Disabled state** — `[disabled]` is recommended over `aria-disabled` for `<button>` elements. Both are supported.
 5. **Figma `On color=Yes` for Secondary-Solid focused** — background becomes fully transparent (`rgba(0,0,0,0)`). At full transparency, the button content (icon) may lack adequate background contrast. Flagged as medium accessibility risk.
@@ -122,7 +123,7 @@ All 41 component-level tokens (`--fab-*`) are missing from `token.css`. Provisio
 - WCAG 2.2 target level: AA.
 - Focus ring: 3px solid border extending 5px beyond bounds satisfies the WCAG 2.2 Focus Appearance non-interference requirement if ring-to-background contrast ≥ 3:1.
 - Focus ring color `#161616` on white page background = contrast ratio ≈ 19:1 (passes).
-- Focus ring on dark page backgrounds: not specified by manifest; marked as risk.
+- Focus ring on dark page backgrounds: white with `.fab--on-color` (Figma `On color=Yes`).
 
 ---
 
@@ -143,7 +144,9 @@ All 41 component-level tokens (`--fab-*`) are missing from `token.css`. Provisio
 
 | Deviation | Reason |
 |---|---|
-| `--gray-950` (#0D121C) used for `#161616` text tokens | `#161616` has no primitive in `token.css`. `--gray-950` is the closest available value. Color difference is negligible (7px in lightness). |
+| Primary-Neutral On-Color Default is white in every size | Figma is inconsistent: 6 of 8 variants use `oncolor-default` (`#FFF`); the two Large labeled variants use `neutral-default` (`#F3F4F6`). Button and Chip use white. |
+| Primary-Neutral On-Color Pressed is white 60% in every size | Figma is inconsistent: Small uses `oncolor-pressed` (white 60%); Large uses `neutral-pressed` (`#E5E7EB`). Button and Chip use white 60%. |
+| Primary-Brand On-Color Selected is `#14573A` in every size | Figma is inconsistent: Large uses `primary-selected` (`#14573A`); Small uses `primary-hovered` (`#166A45`). All `On color=No` variants use `primary-selected`. |
 | `--fab-bg-secondary-solid-on-color-focused` → `transparent` | Figma value is `rgba(255,255,255,0.00)`. `transparent` is semantically equivalent and avoids raw rgba in the provisional definition. |
 | No fixed width on labeled variant | Figma shows `width: 116px` for the labeled small variant. This is a Figma frame constraint, not a CSS requirement. Component width is content-driven. |
 | RTL for icon-only: no CSS delta applied | Circular icon-only button has no axis asymmetry. RTL produces no visual change for this mode. |
@@ -152,9 +155,9 @@ All 41 component-level tokens (`--fab-*`) are missing from `token.css`. Provisio
 
 ## Risks
 
-1. **Focus ring on dark backgrounds** — Focus ring is always `--gray-950` regardless of style or on-color context. On dark page backgrounds (Primary-Neutral/Primary-Brand contexts), the ring may be invisible. Recommend adding a `--fab-focus-ring-color-on-color` token for on-color contexts.
+1. **Focus ring on dark backgrounds** — The ring is white only with `.fab--on-color`. Without that class it stays `#161616` and may be invisible on a dark page.
 2. **Secondary-Solid On-Color Focused = transparent** — When focused on a colored background, the Secondary-Solid FAB becomes fully transparent. This could cause the icon to lose visual containment. Consider a minimum background for focused on-color state.
-3. **Minor color deviation** — `#161616` ≠ `--gray-950` (`#0D121C`). If exact Figma color fidelity is required, add `--color-text-strong: #161616` to `token.css`.
+3. **Color fidelity** — Resolved: `#161616` values use `--color-text-strong`.
 4. **Provisional tokens in component CSS** — The `:root` block in `floating-button.css` is a temporary measure. If `token.css` defines conflicting `--fab-*` tokens with different values, the component may render incorrectly. Token migration must be coordinated.
 
 ---
@@ -269,16 +272,14 @@ Reusable boundaries must be preserved; do not merge into larger assemblies.
 - None detected.
 
 ### Medium
-- Focus ring color on dark page backgrounds may have insufficient contrast (risk, not confirmed defect).
+- Focus ring is not visible on dark page backgrounds if `.fab--on-color` is missing.
 - Secondary-Solid On-Color Focused = transparent background — icon may lose visual containment.
 
 ### Low
-- `#161616` ≠ `--gray-950` — minor color deviation.
 - Provisional `:root` token block must be migrated to `token.css`.
 
 ### Advisory
-- Consider adding `--fab-focus-ring-color-on-color: var(--white)` for on-color context focus ring.
-- Add `--color-text-strong: #161616` to `token.css` to eliminate color deviation.
+- None.
 
 ---
 
@@ -297,6 +298,7 @@ All 41 `--fab-*` tokens are missing from `token.css`. Full list:
 --fab-label-font-weight
 --fab-label-line-height
 --fab-focus-ring-color
+--fab-focus-ring-color-on-color
 --fab-focus-ring-width
 --fab-focus-ring-offset
 --fab-bg-primary-neutral-default
@@ -336,7 +338,6 @@ All 41 `--fab-*` tokens are missing from `token.css`. Full list:
 
 ## Missing Standards
 
-- No `--fab-focus-ring-color-on-color` token for on-color focus ring inversion.
 - No official audit mapping exists yet for this component.
 
 ---
@@ -345,15 +346,12 @@ All 41 `--fab-*` tokens are missing from `token.css`. Full list:
 
 - Manifest filename typo: `mainifest.json` (missing 'f'). Preserved as-is; referenced correctly in this analysis.
 - Figma axis name typo: "Foucsed" → implemented as "focused" in all generated files.
-- `#161616` used in Figma for text/focus-ring has no exact match in `token.css`.
 
 ---
 
 ## TODO
 
 - [ ] Add all 41 `--fab-*` tokens to `token.css` and remove provisional `:root` block from `floating-button.css`.
-- [ ] Add `--color-text-strong: #161616` to `token.css`.
-- [ ] Add `--fab-focus-ring-color-on-color: var(--white)` token for on-color focus ring.
 - [ ] Commission accessibility audit for focus ring color on dark backgrounds.
 - [ ] Commission official compliance audit (WCAG 2.2 AA, Platform Code standards).
 - [ ] Review Secondary-Solid On-Color Focused transparent background behavior.
