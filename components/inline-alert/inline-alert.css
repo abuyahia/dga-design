@@ -28,7 +28,7 @@
 }
 
 
-/* ── Vertical accent bar ── */
+/* ── Accent bar: inline-start edge on desktop, top edge on mobile ── */
 /* Accent color is selected locally by variant; width and opacity are central tokens. */
 .inline-alert::before {
   content: "";
@@ -174,46 +174,28 @@
 .inline-alert--info.inline-alert--color-bg {
   --inline-alert-bg: var(--info-25);
   --inline-alert-border-color: var(--info-200);
+  --inline-alert-title-color: var(--info-700);
 }
 
 /* Destructive + color bg */
 .inline-alert--destructive.inline-alert--color-bg {
   --inline-alert-bg: var(--error-25);
   --inline-alert-border-color: var(--error-200);
+  --inline-alert-title-color: var(--error-700);
 }
 
 /* Warning + color bg */
 .inline-alert--warning.inline-alert--color-bg {
   --inline-alert-bg: var(--warning-25);
   --inline-alert-border-color: var(--warning-200);
+  --inline-alert-title-color: var(--warning-700);
 }
 
 /* Success + color bg */
 .inline-alert--success.inline-alert--color-bg {
   --inline-alert-bg: var(--success-25);
   --inline-alert-border-color: var(--success-200);
-}
-
-
-/* ══════════════════════════════════════════════════════════════
-   RTL
-   ══════════════════════════════════════════════════════════════ */
-
-[dir="rtl"] .inline-alert {
-  align-items: flex-end;
-}
-
-[dir="rtl"] .inline-alert__content {
-  align-items: flex-end;
-  text-align: start;
-}
-
-/* Accent bar moves to inline-end (right in RTL) */
-[dir="rtl"] .inline-alert::before {
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
-  border-start-end-radius: var(--inline-alert-border-radius);
-  border-end-end-radius: var(--inline-alert-border-radius);
+  --inline-alert-title-color: var(--success-700);
 }
 
 
@@ -222,11 +204,24 @@
    ══════════════════════════════════════════════════════════════ */
 
 /* Mobile modifier (explicit class) */
+.inline-alert--mobile {
+  padding: var(--inline-alert-padding-block);
+}
+
+.inline-alert--mobile::before {
+  inset-block-end: auto;
+  inset-inline: 0;
+  width: auto;
+  height: var(--inline-alert-accent-width);
+  border-start-end-radius: var(--inline-alert-border-radius);
+  border-end-start-radius: 0;
+}
+
 .inline-alert--mobile .inline-alert__header {
   position: relative;
   flex-direction: column;
-  align-items: center;
-  gap: 0;
+  align-items: flex-start;
+  gap: var(--inline-alert-gap);
 }
 
 .inline-alert--mobile .inline-alert__close {
@@ -236,6 +231,7 @@
 }
 
 .inline-alert--mobile .inline-alert__content {
+  align-self: stretch;
   gap: var(--space-4);
   min-height: unset;
 }
@@ -251,11 +247,24 @@
 
 /* Responsive breakpoint (automatic mobile) */
 @media (max-width: 767px) {
+  .inline-alert {
+    padding: var(--inline-alert-padding-block);
+  }
+
+  .inline-alert::before {
+    inset-block-end: auto;
+    inset-inline: 0;
+    width: auto;
+    height: var(--inline-alert-accent-width);
+    border-start-end-radius: var(--inline-alert-border-radius);
+    border-end-start-radius: 0;
+  }
+
   .inline-alert .inline-alert__header {
     position: relative;
     flex-direction: column;
-    align-items: center;
-    gap: 0;
+    align-items: flex-start;
+    gap: var(--inline-alert-gap);
   }
 
   .inline-alert .inline-alert__close {
@@ -265,6 +274,7 @@
   }
 
   .inline-alert .inline-alert__content {
+    align-self: stretch;
     gap: var(--space-4);
     min-height: unset;
   }

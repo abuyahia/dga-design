@@ -58,8 +58,8 @@ Corrected post-review. Initial autonomous generation implemented action buttons 
 |---|---|---|
 | type | neutral, info, destructive, warning, success | `.inline-alert--[type]` modifier |
 | background | white, color | `.inline-alert--color-bg` modifier |
-| mobile | false, true | `.inline-alert--mobile` modifier + `@media (max-width: 768px)` |
-| rtl | false, true | `[dir="rtl"]` attribute selectors |
+| mobile | false, true | `.inline-alert--mobile` modifier + `@media (max-width: 767px)` |
+| rtl | false, true | `dir="rtl"` + CSS logical properties (no RTL selectors) |
 
 ---
 
@@ -68,7 +68,7 @@ Corrected post-review. Initial autonomous generation implemented action buttons 
 40 Figma COMPONENT children = 2 RTL × 5 Type × 2 Background × 2 Mobile.
 
 After deduplication and CSS strategy:
-- RTL → `[dir="rtl"]` attribute selector (no standalone modifier class)
+- RTL → `dir="rtl"` + CSS logical properties (no RTL selector or modifier class)
 - Mobile → `.inline-alert--mobile` modifier + responsive `@media`
 - Type → 5 modifier classes
 - Background → 1 additional modifier class (`.inline-alert--color-bg`)
@@ -99,9 +99,9 @@ The inline-alert root has no interactive states (hover/pressed/focused). Interac
 
 ## Architecture Findings
 
-1. **Vertical accent bar — absolute child:** Figma renders a FRAME named "Vertical line" as a direct child of the root with `position: absolute; width: 8px; height: 132px; opacity: 0.7`. The fixed 132px height is a Figma canvas artifact. Converted to `::before` pseudo-element with `inset: 0; height: 100%` for fluid layout.
+1. **Vertical accent bar — absolute child:** Figma renders a FRAME named "Vertical line" as a direct child of the root with `position: absolute; width: 8px; height: 132px; opacity: 0.7`. The fixed 132px height is a Figma canvas artifact. Converted to `::before` pseudo-element spanning the full height for fluid layout. In Mobile=True the same frame is `width: 343px; height: 8px`: the bar sits on the top edge at full width.
 
-2. **Two-frame mobile structure:** Mobile=True uses two separate "Title" FRAMEs in Figma — one for (icon + absolute close button) and one for (text content). Desktop uses one "Title" FRAME for all three elements side by side. Single HTML markup is used; CSS flex-direction change on `.inline-alert__header` in mobile achieves the visual split.
+2. **Two-frame mobile structure:** Mobile=True uses two separate "Title" FRAMEs in Figma — one for (icon + absolute close button) and one for (text content). Desktop uses one "Title" FRAME for all three elements side by side. Single HTML markup is used; CSS flex-direction change on `.inline-alert__header` in mobile achieves the visual split. The two frames are separated by the root gap (16px) and the icon stays at inline-start.
 
 3. **Mobile close button absolute position:** Figma shows `position: absolute; right: -8px` on the close button inside the mobile header. Implemented as `position: absolute; inset-inline-end: -8px; top: 0` within `.inline-alert__header` (which gets `position: relative` in mobile mode).
 
@@ -137,6 +137,16 @@ The inline-alert root has no interactive states (hover/pressed/focused). Interac
 | Destructive | `--Icon-background-error-light` | `--Background-background-error` | `--Background-background-notification-white` | `--Background-background-error-25` | `--Border-border-neutral-primary` | `--Border-border-error-light` |
 | Warning | `--Icon-background-warning-light` | `--Background-background-warning` | `--Background-background-notification-white` | `--Background-background-warning-25` | `--Border-border-neutral-primary` | `--Border-border-warning-light` |
 | Success | `--Icon-background-success-light` | `--Background-background-success` | `--Background-background-notification-white` | `--Background-background-success-25` | `--Border-border-neutral-primary` | `--Border-border-success-light` |
+
+### Title Color
+
+| Type | White | Color |
+|---|---|---|
+| Neutral | `--gray-800` | `--gray-800` |
+| Info | `--gray-800` | `--info-700` |
+| Destructive | `--gray-800` | `--error-700` |
+| Warning | `--gray-800` | `--warning-700` |
+| Success | `--gray-800` | `--success-700` |
 
 ---
 
@@ -181,6 +191,7 @@ All criteria are internally mapped only. See `compliance.json`.
 | `width: 1024px` (root) | `width: 100%` | Fluid layout for responsive use |
 | `height: 132px` (accent bar) | `height: 100%` via `inset: 0` | Fluid with content height |
 | `right: -8px` (mobile close) | `inset-inline-end: -8px` | Logical property for RTL support |
+| Title `#067647` on RTL · Success · White · Desktop only | `--gray-800` | Single Figma outlier: the other 9 White + desktop variants and all White mobile variants use `--Text-text-display` |
 | `gap: 4px` (mobile text container) | `4px` with TODO comment | Token missing — preserved as hardcoded |
 | Button-Close INSTANCE (Figma) | `.btn .btn--subtle .btn--icon-only .btn--md` | Use Button component as-is — no custom close button CSS |
 | Action Button INSTANCE (Figma, md) | `.btn .btn--primary .btn--md` / `.btn .btn--neutral .btn--md` | Use Button component as-is — no inline-alert-scoped button styles |

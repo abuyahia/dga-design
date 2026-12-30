@@ -111,14 +111,14 @@
           "id": "PLATFORM-CODE-IA-003",
           "title": "RTL support",
           "status": "mapped",
-          "evidence": "CSS logical properties (inset-inline-start, inset-inline-end, padding-inline) used throughout. [dir='rtl'] selectors handle content direction changes.",
+          "evidence": "CSS logical properties (inset-inline-start, inset-inline-end, padding-inline, border-start-start-radius) used throughout; no RTL-specific selectors are needed.",
           "audit_rule_ids": ["IA-RTL-001"]
         },
         {
           "id": "PLATFORM-CODE-IA-004",
           "title": "Mobile responsive layout",
           "status": "mapped",
-          "evidence": "Mobile layout triggered by .inline-alert--mobile modifier and @media (max-width: 768px). Action buttons become full-width at mobile size.",
+          "evidence": "Mobile layout triggered by .inline-alert--mobile modifier and @media (max-width: 767px). Action buttons become full-width at mobile size.",
           "audit_rule_ids": []
         },
         {

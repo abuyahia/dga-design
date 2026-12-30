@@ -85,16 +85,16 @@ Optional:
 | Modifier | Effect |
 |---|---|
 | _(none)_ | White background, neutral border |
-| `.inline-alert--color-bg` | Tinted background + type-colored border |
+| `.inline-alert--color-bg` | Tinted background + type-colored border and title (neutral keeps the default title color) |
 
 ### Layout
 
 | Modifier | Effect |
 |---|---|
 | _(none)_ | Desktop — horizontal header row, compact action buttons |
-| `.inline-alert--mobile` | Mobile — stacked column layout, full-width action buttons |
+| `.inline-alert--mobile` | Mobile — 16px padding, accent bar on the top edge, stacked column layout, full-width action buttons |
 
-Mobile layout also activates automatically via `@media (max-width: 768px)`.
+Mobile layout also activates automatically via `@media (max-width: 767px)`.
 
 ### Directionality
 
@@ -209,7 +209,7 @@ The `.inline-alert__actions` element is **optional**. Omit it entirely when no a
 
 | Token | Fallback | Used For |
 |---|---|---|
-| `--inline-alert-padding-block` | `16px` | Vertical padding |
+| `--inline-alert-padding-block` | `16px` | Vertical padding; all sides on mobile |
 | `--inline-alert-padding-inline` | `24px` | Horizontal padding |
 | `--inline-alert-gap` | `16px` | Gap between header and actions |
 | `--inline-alert-header-gap` | `12px` | Gap between icon, content, close |
@@ -227,14 +227,14 @@ The `.inline-alert__actions` element is **optional**. Omit it entirely when no a
 | `--inline-alert-icon-bg` | `#F9FAFB` | Icon circle background |
 | `--inline-alert-icon-radius` | `9999px` | Icon circle radius |
 | `--inline-alert-accent-bg` | `#E5E7EB` | Accent bar color |
-| `--inline-alert-accent-width` | `8px` | Accent bar width |
+| `--inline-alert-accent-width` | `8px` | Accent bar thickness (width on desktop, height on mobile) |
 | `--inline-alert-accent-opacity` | `0.7` | Accent bar opacity |
 
 ### Typography
 
 | Token | Fallback | Used For |
 |---|---|---|
-| `--inline-alert-title-color` | `#1F2A37` | Title text color |
+| `--inline-alert-title-color` | `#1F2A37` | Title text color; `--color-bg` types select their `-700` step |
 | `--inline-alert-title-font-size` | `16px` | Title font size |
 | `--inline-alert-title-font-weight` | `600` | Title font weight |
 | `--inline-alert-title-line-height` | `24px` | Title line height |
