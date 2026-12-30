@@ -203,9 +203,19 @@ The following behaviors require JavaScript:
 
 ---
 
+## Directionality
+
+The manifest has no RTL variant. When the page is `dir="rtl"`:
+
+- Line numbers, code, copy button and the whole Single-Line variant stay LTR, so symbols, quotes and indentation keep their order.
+- The tab bar follows the page direction. Each label resolves its own direction, so `C++` is not reordered.
+- The Show More label and icon follow the page direction.
+
+---
+
 ## Out of Scope
 
 - Syntax highlighting (not in manifest; future enhancement)
 - Dark theme variant (not in manifest; future enhancement)
 - Line number auto-generation from code content (JS enhancement; template uses static)
-- RTL layout variation (IBM Plex Sans Arabic is referenced but no RTL CSS delta in manifest)
+- Mirrored RTL code layout: source code is always LTR (see Directionality)

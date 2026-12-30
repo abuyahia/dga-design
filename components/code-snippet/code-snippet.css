@@ -14,6 +14,7 @@
   border: var(--border-width-thin) solid var(--code-snippet-border-color);
   background: var(--code-snippet-bg);
   overflow: hidden;
+  box-sizing: border-box;
   width: 100%;
 }
 
@@ -26,9 +27,16 @@
   width: 100%;
 }
 
+/* Keeps labels such as "C++" readable when the page is RTL. */
+.code-snippet .tab__text {
+  unicode-bidi: plaintext;
+}
+
 /* ── Body ─────────────────────────────────────────────────── */
 
+/* Source code is always LTR; only the tab bar and Show More label follow the page. */
 .code-snippet__body {
+  direction: ltr;
   display: flex;
   align-items: flex-start;
 }
@@ -67,6 +75,10 @@
   gap: var(--space-8);
   padding: var(--code-snippet-padding) var(--code-snippet-padding) var(--code-snippet-content-pb) var(--code-snippet-padding);
   flex: 1;
+}
+
+.code-snippet__content[hidden] {
+  display: none;
 }
 
 /* ── Code Row ─────────────────────────────────────────────── */
@@ -131,6 +143,10 @@
   align-self: flex-end;
 }
 
+[dir="rtl"] .code-snippet__show-more {
+  direction: rtl;
+}
+
 .code-snippet--expanded .code-snippet__show-more .btn__icon {
   transform: rotate(180deg);
   transition: transform var(--code-snippet-transition-duration) var(--ease-default);
@@ -139,6 +155,7 @@
 /* ── Single-Line Variant ──────────────────────────────────── */
 
 .code-snippet--single {
+  direction: ltr;
   flex-direction: row;
   align-items: center;
   gap: var(--code-snippet-single-gap);
