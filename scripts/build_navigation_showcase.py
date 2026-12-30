@@ -3,6 +3,10 @@ from pathlib import Path
 from html import escape
 import json
 import re
+try:
+    from .showcase_shell import SHELL_HEAD, shell_body
+except ImportError:
+    from showcase_shell import SHELL_HEAD, shell_body
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'components/navigation-header'
@@ -35,10 +39,11 @@ def submenu(direction, state, on_color=False, boxed=False, helper=True, prefix='
 
 
 def build():
-    parts=['<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Navigation Header — Figma states</title>']
+    parts=['<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Navigation Header — Figma states</title>', SHELL_HEAD]
     for href in ['../../../token.css','../../../styles/base/global.css','../../../styles/base/accessibility.css','../../../styles/base/layout.css','../../../assets/fonts/fonts.css','../../tag/tag.css','../navigation-header.css','showcase.css']:
         parts.append('<link rel="stylesheet" href="'+href+'">')
-    parts.append('<body><main class="nav-showcase"><h1>Navigation Header — الحالات الأصلية من Figma</h1><p>مرجع القياسات: UI Shell / Nav Header. الحالات التالية ثابتة للمقارنة؛ مثال التنقل الحي أسفل الصفحة.</p>')
+    head, parts = parts, []
+    parts.append('<main class="nav-showcase"><h1>Navigation Header — الحالات الأصلية من Figma</h1><p>مرجع القياسات: UI Shell / Nav Header. الحالات التالية ثابتة للمقارنة؛ مثال التنقل الحي أسفل الصفحة.</p>')
     for part,layouts in [('item',['inline']),('action',['inline','stacked','icon-only','text'])]:
         parts.append('<h2>'+('Header Menu Item' if part=='item' else 'Header Action')+'</h2>')
         for direction in ['ltr','rtl']:
@@ -77,7 +82,8 @@ def build():
                     parts.append('</ul></div>')
                 parts.append('</div></div>')
     parts.append('<h2>مثال التنقل الحي</h2>'+(BASE/'template.html').read_text().replace('src="assets/', 'src="../assets/'))
-    parts.append('<section id="example-content"><h2>محتوى المثال</h2></section><section id="home"><h2>الرئيسية</h2></section><section id="service"><h2>الخدمة الأولى</h2></section></main><script src="../../../dist/government/components/navigation-header/navigation-header.runtime.js" defer></script></body></html>')
-    (BASE/'showcases/index.html').write_text('\n'.join(parts))
+    parts.append('<section id="example-content"><h2>محتوى المثال</h2></section><section id="home"><h2>الرئيسية</h2></section><section id="service"><h2>الخدمة الأولى</h2></section></main>')
+    runtime = '<script src="../../../dist/government/components/navigation-header/navigation-header.runtime.js" defer></script></body></html>'
+    (BASE/'showcases/index.html').write_text('\n'.join([*head, shell_body('navigation-header', '\n'.join(parts)), runtime]))
 
 if __name__=='__main__': build()

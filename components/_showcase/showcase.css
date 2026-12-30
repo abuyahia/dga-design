@@ -2,11 +2,14 @@
    showcase.css — Shared Showcase Infrastructure
    Platform Code Design System
    --------------------------------------------------------------------------
-   Owns: page shell, sidebar, header, variant sections, showcase table,
+   Owns: header, variant sections, showcase table,
          on-color modifiers, interactive block, preview/code tabs, code pane,
          copy button, prop tags, responsive layout.
    Does NOT contain: component styles, design tokens, token bridges.
    ========================================================================== */
+
+/* Page shell and sidebar menu (sections 3–5) live in shell.css. */
+@import url("shell.css");
 
 /* ── 1. Reset ──────────────────────────────────────────────────────────── */
 
@@ -29,76 +32,6 @@ body {
   font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
   color: var(--gray-900, #111827);
   min-height: 100dvh;
-}
-
-/* ── 3. Shell layout ───────────────────────────────────────────────────── */
-/*
-   New showcases use data attributes for the shell structure:
-     <body data-showcase data-current-component="button" data-showcase-title="Button Showcase">
-       <div data-showcase-shell>
-         <main data-showcase-content>…</main>
-       </div>
-     </body>
-   showcase.js injects the sidebar into [data-showcase-shell] and the
-   page header into [data-showcase-content].
-*/
-
-[data-showcase-shell] {
-  display: flex;
-  min-height: 100dvh;
-}
-
-/* ── 4. Sidebar ────────────────────────────────────────────────────────── */
-
-[data-showcase-sidebar] {
-  width: 200px;
-  flex-shrink: 0;
-  background: var(--white, #ffffff);
-  border-right: 1px solid var(--gray-200, #e5e7eb);
-  padding: 24px 16px;
-  align-self: flex-start;
-  position: sticky;
-  top: 0;
-  min-height: 100dvh;
-}
-
-.showcase-sidebar__nav {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  position: sticky;
-  top: 24px;
-}
-
-.showcase-sidebar__link {
-  display: block;
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--gray-600, #4b5563);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
-}
-
-.showcase-sidebar__link:hover {
-  background: var(--gray-100, #f3f4f6);
-  color: var(--gray-900, #111827);
-}
-
-.showcase-sidebar__link.is-active {
-  background: var(--gray-900, #111827);
-  color: #ffffff;
-  pointer-events: none;
-}
-
-/* ── 5. Main content ───────────────────────────────────────────────────── */
-
-[data-showcase-content] {
-  flex: 1;
-  min-width: 0;
-  padding: 48px 32px;
 }
 
 /* ── 6. Page container ─────────────────────────────────────────────────── */
@@ -504,35 +437,6 @@ body {
 /* ── 18. Responsive ────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
-  [data-showcase-shell] {
-    flex-direction: column;
-  }
-
-  [data-showcase-sidebar] {
-    width: 100%;
-    min-height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--gray-200, #e5e7eb);
-    padding: 12px 16px;
-    position: static;
-  }
-
-  .showcase-sidebar__nav {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    position: static;
-    overflow-x: auto;
-    gap: 4px;
-  }
-
-  .showcase-sidebar__link {
-    flex-shrink: 0;
-  }
-
-  [data-showcase-content] {
-    padding: 24px 16px;
-  }
-
   .showcase__row {
     gap: var(--space-16, 16px);
   }

@@ -47,22 +47,34 @@
     { id: 'code-snippet', label: 'Code Snippet' },
     { id: 'content-switcher', label: 'Content Switcher' },
     { id: 'dga-links', label: 'DGA Links' },
+    { id: 'digital-stamp', label: 'Digital Stamp' },
     { id: 'divider', label: 'Divider' },
     { id: 'file-upload', label: 'File Upload' },
     { id: 'floating-button', label: 'Floating Button' },
+    { id: 'footer', label: 'Footer' },
     { id: 'inline-alert', label: 'Inline Alert' },
     { id: 'input-affix', label: 'Input Affix' },
     { id: 'label', label: 'Label' },
     { id: 'link', label: 'Link' },
     { id: 'list', label: 'List' },
+    { id: 'navigation-header', label: 'Navigation Header' },
     { id: 'notification-toast', label: 'Notification Toast' },
+    { id: 'page-feedback', label: 'Page Feedback' },
     { id: 'pagination', label: 'Pagination' },
+    { id: 'progress-indicator', label: 'Progress Indicator' },
     { id: 'quote', label: 'Quote' },
+    { id: 'radio', label: 'Radio' },
     { id: 'rating', label: 'Rating' },
+    { id: 'select', label: 'Select' },
+    { id: 'service-card', label: 'Service Card' },
+    { id: 'service-rating', label: 'Service Rating' },
     { id: 'slider', label: 'Slider' },
     { id: 'tab', label: 'Tab' },
+    { id: 'table', label: 'Table' },
+    { id: 'table-of-contents', label: 'Table of Contents' },
     { id: 'tag', label: 'Tag' },
     { id: 'text-input', label: 'Text Input' },
+    { id: 'textarea', label: 'Textarea' },
   ];
 
   /* ── Read body data attributes ───────────────────────────────────────── */
@@ -79,6 +91,7 @@
 
     var sidebar = buildSidebar();
     shell.insertBefore(sidebar, shell.firstChild);
+    revealCurrent(sidebar);
 
     if (showcaseTitle) {
       var content = shell.querySelector('[data-showcase-content]');
@@ -91,6 +104,7 @@
   function buildSidebar() {
     var aside = document.createElement('aside');
     aside.setAttribute('data-showcase-sidebar', '');
+    aside.dir = 'ltr';
 
     var nav = document.createElement('nav');
     nav.className = 'showcase-sidebar__nav';
@@ -112,6 +126,23 @@
 
     aside.appendChild(nav);
     return aside;
+  }
+
+  /* Bring the current entry into view without scrolling the page itself:
+     the sidebar scrolls vertically on desktop, its nav horizontally on mobile. */
+  function revealCurrent(sidebar) {
+    var link = sidebar.querySelector('[aria-current="page"]');
+    if (!link) return;
+    var nav = link.parentNode;
+    var linkBox = link.getBoundingClientRect();
+    var sidebarBox = sidebar.getBoundingClientRect();
+    var navBox = nav.getBoundingClientRect();
+    if (linkBox.bottom > sidebarBox.bottom) {
+      sidebar.scrollTop += linkBox.top - sidebarBox.top - sidebar.clientHeight / 2;
+    }
+    if (linkBox.right > navBox.right) {
+      nav.scrollLeft += linkBox.left - navBox.left - nav.clientWidth / 2;
+    }
   }
 
   /* ── 3. Page header ──────────────────────────────────────────────────── */

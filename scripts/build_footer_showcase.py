@@ -3,9 +3,11 @@ from pathlib import Path
 try:
     from .build_site import render
     from .footer_markup import render_footer
+    from .showcase_shell import SHELL_HEAD, shell_body
 except ImportError:
     from build_site import render
     from footer_markup import render_footer
+    from showcase_shell import SHELL_HEAD, shell_body
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'components/footer/showcases'
@@ -26,9 +28,10 @@ def sample(direction, theme, nav_links=True, mobile=False):
     }
 
 
-def page(body, direction='rtl', title='Footer — Figma'):
+def page(body, direction='rtl', title='Footer — Figma', shell=False):
     styles = ['../../../token.css', '../../../styles/base/global.css', '../../../assets/fonts/fonts.css', '../../link/link.css', '../../button/button.css', '../footer.css', 'showcase.css']
-    return '<!doctype html><html lang="'+('ar' if direction=='rtl' else 'en')+'" dir="'+direction+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title>'+''.join('<link rel="stylesheet" href="'+s+'">' for s in styles)+'</head><body>'+body+'<div id="example-content" tabindex="-1" class="footer-example-target">محتوى المثال / Example destination</div></body></html>'
+    content = body+'<div id="example-content" tabindex="-1" class="footer-example-target">محتوى المثال / Example destination</div>'
+    return '<!doctype html><html lang="'+('ar' if direction=='rtl' else 'en')+'" dir="'+direction+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title>'+(SHELL_HEAD if shell else '')+''.join('<link rel="stylesheet" href="'+s+'">' for s in styles)+'</head>'+(shell_body('footer', content) if shell else '<body>'+content)+'</body></html>'
 
 
 def build():
@@ -43,7 +46,7 @@ def build():
                 gallery.append('<p><a href="'+name+'.html">'+name+'</a></p>')
             gallery.append('<section dir="'+direction+'"><h2>'+direction.upper()+' / '+theme+'</h2>'+render_footer(sample(direction, theme), render, '../assets/')+'</section>')
     gallery.append('<section><h2>Nav links = false</h2>'+render_footer(sample('rtl','default',False), render, '../assets/')+'</section></main>')
-    (BASE/'index.html').write_text(page('\n'.join(gallery)))
+    (BASE/'index.html').write_text(page('\n'.join(gallery), shell=True))
 
 
 if __name__ == '__main__': build()
