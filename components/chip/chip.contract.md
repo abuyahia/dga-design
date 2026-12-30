@@ -156,7 +156,7 @@ The Figma manifest models the focus outline as a fixed-size `RECTANGLE` node wit
   content: "";
   position: absolute;
   inset: -4px;
-  border-radius: var(--chip-radius-default);
+  border-radius: inherit; /* 4px, or full with .chip--rounded */
   border: var(--chip-focus-outline-width) solid var(--chip-focus-outline-color);
   pointer-events: none;
 }
@@ -201,20 +201,14 @@ The following properties are added by chip.css but are not present in the Figma 
 
 ## 10. Token Notes
 
-### Missing chip-scoped tokens
-No `--chip-*` tokens exist in token.css. All chip.css declarations reference pending tokens. The component is non-functional until these tokens are added to token.css. See `analysis.md §Token Findings` for the full list with recommended primitive mappings.
-
-### `#161616` — missing primitive
-The color `#161616` (used for Neutral text and focus outline) has no primitive token in token.css. `--gray-950: #0d121c` is the nearest available but differs visually. A `--near-black` or `--gray-925` primitive must be proposed to the token team before `--chip-text-neutral` and `--chip-focus-outline-color` can be resolved.
+### Chip tokens
+All `--chip-*` tokens are defined in `token.css` with the Figma values, including the Small size (10px / 14px), the `#161616` text and the 3px focus outline.
 
 ### Figma typo — on-color disabled background
 The Figma source token name is `--Chip-chip-background-on-color-diabled` (missing 's'). The generated files use the corrected name `--chip-on-color-bg-disabled`.
 
 ### Cross-component token leak — Primary/Pressed text
 The Figma manifest uses `--Button-button-background-primary-pressed` as the text color for Primary/Pressed chips. This is a Button-namespaced background token repurposed as text — a cross-component token leak. `--chip-text-primary-pressed: var(--sa-900)` is the correct chip-scoped replacement.
-
-### Small font-size gap
-10px (Small chip font-size) has no `--fs-text-2xs` primitive in token.css. The design token team must add a new step to the type scale, or the design team must confirm that 12px (`--fs-text-xs`) is an acceptable visual substitute.
 
 ---
 

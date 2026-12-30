@@ -81,23 +81,8 @@ Reversed weight progression (heavier at smaller size) is atypical. Preserved as-
 
 ## Token Findings
 
-### No chip-scoped tokens exist in token.css
-All `--chip-*` tokens referenced in `chip.css` are pending. Every token reference in chip.css has a corresponding `TODO` comment with the recommended primitive mapping.
-
-### Font-size 10px (Small) — missing primitive
-`token.css` has no `--fs-text-2xs` step. The Small chip font-size (10px) cannot be mapped to an existing primitive. Nearest match is `--fs-text-xs: 12px` (2px difference).
-
-### Line-height 14px (Small) — missing primitive
-`token.css` has no `--lh-text-2xs`. The Small line-height (14px) has no primitive. No token mapping is possible without a new primitive.
-
-### `#161616` — missing primitive
-Used for: Neutral text (off-color), on-color text (all states), focus outline color. `token.css` has no primitive for `#161616`. Nearest: `--gray-950: #0d121c` (darker). This is a token system gap affecting multiple components. Proposed token: `--near-black` or `--gray-925`.
-
-### Focus outline border-width (3px) — missing token
-`token.css` has `--border-width-thick: 2px` and `--border-width-heavy: 4px`. 3px has no token.
-
-### On-color opacity backgrounds — no primitives
-`rgba(255,255,255,0.80)`, `rgba(255,255,255,0.60)`, `rgba(255,255,255,0.70)`, `rgba(255,255,255,0.20)` are used as on-color backgrounds. `token.css` has opacity tokens (`--opacity-default: 0.8`, `--opacity-medium: 0.6`) but not as pre-composited color values.
+### Chip tokens
+All `--chip-*` tokens are defined in `token.css` with the Figma values: Small 10px / 14px, `#161616` text, 3px focus outline and the on-color opacity backgrounds.
 
 ### Cross-component token leak: Primary/Pressed text
 Figma source uses `--Button-button-background-primary-pressed` for Primary Pressed text color. This is a Button-namespaced token used as a text color in a different component. chip.css proposes `--chip-text-primary-pressed` as the correct chip-scoped replacement.
@@ -122,7 +107,7 @@ Two forms of the full-radius token appear: `--radius-radius-full` and `--radius-
 | A6 | `inset: -4px` focus outline is an intentional deviation from Figma fixed pixel widths. |
 | A7 | `cursor: pointer`, `white-space: nowrap`, `user-select: none` are added as structural requirements not present in Figma manifest. |
 | A8 | Primary and Neutral on-color variants share identical tokens — modeled as a single `.chip--on-color` modifier. |
-| A9 | All `--chip-*` token references in chip.css assume those tokens will be added to token.css. Until then, the component will render with unresolved custom properties (visually broken). |
+| A9 | Figma has no hover state for a selected chip. It keeps its selected colors, because white text on the light hover background is unreadable. |
 
 ---
 
@@ -130,9 +115,6 @@ Two forms of the full-radius token appear: `--radius-radius-full` and `--radius-
 
 | # | Severity | Risk |
 |---|---|---|
-| R1 | High | All chip-scoped tokens are missing from token.css. Component is non-functional until token.css is updated. |
-| R2 | High | Small size font-size (10px) and line-height (14px) have no token.css primitive. `--chip-sm-font-size` and `--chip-sm-line-height` cannot be resolved until new primitives are added. |
-| R3 | High | `#161616` has no primitive token. `--chip-text-neutral` and `--chip-focus-outline-color` will be unresolved. |
 | R4 | Medium | Focus outline uses `inset: -4px` deviation. If the implementation is ever auto-tested against Figma pixel values, it will fail the visual diff. |
 | R5 | Medium | SKILL.md is truncated at line 50. File schemas inferred from button component. Undocumented conventions may cause divergence. |
 | R6 | Low | Small chip (20px) is below the 24px minimum touch target. Flagged in audit-rules and compliance.json. |
@@ -145,11 +127,6 @@ Two forms of the full-radius token appear: `--radius-radius-full` and `--radius-
 
 | # | Issue | Action |
 |---|---|---|
-| KI-1 | `--chip-*` tokens absent from token.css | Token team: add all tokens listed in `analysis.md §Token Findings` |
-| KI-2 | `#161616` has no primitive in token.css | Token team: propose `--near-black` or equivalent primitive |
-| KI-3 | 10px font-size and 14px line-height have no primitive | Token team: add `--fs-text-2xs` and `--lh-text-2xs` to token.css |
-| KI-4 | Focus outline 3px width has no token | Token team: add `--border-width-focus` or similar |
-| KI-5 | On-color opacity backgrounds have no chip-scoped tokens | Token team: add `--chip-on-color-bg-*` with rgba values |
 | KI-6 | `--Button-button-background-primary-pressed` cross-component reference in Figma | Design team: confirm `--chip-text-primary-pressed: var(--sa-900)` as canonical value |
 | KI-7 | Figma typo `diabled` in token name | Figma team: rename to `disabled` in design token source |
 | KI-8 | Small size touch target (20px) is below 24px platform minimum | Design team: review or document exception |

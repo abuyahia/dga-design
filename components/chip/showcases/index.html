@@ -14,105 +14,11 @@
     <style>
       /* ════════════════════════════════════════════════
          CHIP SHOWCASE — PAGE-LEVEL STYLES ONLY
-         All --chip-* tokens are PENDING in token.css.
+         All --chip-* tokens come from token.css.
          Shared shell styles (layout, sidebar, header,
          .showcase__row, .prop-tag, etc.) live in
          showcase.css. This block is chip-specific only.
          ════════════════════════════════════════════════ */
-
-      /* ── 1. Chip token fallbacks ──────────────────── */
-      :root {
-        /* Structural */
-        --chip-lg-height: var(--space-32);
-        --chip-md-height: var(--space-24);
-        --chip-sm-height: var(--space-20);
-        --chip-padding-inline: var(--spacing-md);
-        --chip-gap: var(--spacing-xs);
-        --chip-radius-default: var(--radius-sm);
-        --chip-radius-rounded: var(--radius-full);
-        --chip-font-family: var(--font-sans);
-
-        /* Typography — Large (default) */
-        --chip-lg-font-size: var(--fs-text-md);
-        --chip-lg-line-height: var(--lh-text-md);
-        --chip-lg-font-weight: var(--font-weight-medium);
-
-        /* Typography — Medium */
-        --chip-md-font-size: var(--fs-text-xs);
-        --chip-md-line-height: var(--lh-text-xs);
-        --chip-md-font-weight: var(--font-weight-medium);
-
-        /* Typography — Small
-           10px/14px have no matching primitives in token.css.
-           Using nearest available (12px/18px) for showcase only.
-           See analysis.md §KI-3. */
-        --chip-sm-font-size: var(--fs-text-xs);
-        --chip-sm-line-height: var(--lh-text-xs);
-        --chip-sm-font-weight: var(--font-weight-semibold);
-
-        /* Motion */
-        --chip-transition-duration: var(--transition-fast);
-        --chip-transition-easing: var(--ease-in-out);
-
-        /* Focus ring
-           3px border has no matching token; using --border-width-thick (2px).
-           Focus color #161616 has no primitive; using --gray-950 (nearest).
-           See analysis.md §KI-4, §KI-2. */
-        --chip-focus-inset: -4px;
-        --chip-focus-outline-width: var(--border-width-thick);
-        --chip-focus-outline-color: var(--gray-950);
-
-        /* Primary — off-color */
-        --chip-primary-bg-default: var(--sa-50);
-        --chip-primary-bg-hovered: var(--sa-200);
-        --chip-primary-bg-pressed: var(--sa-400);
-        --chip-primary-bg-selected: var(--sa-600);
-        --chip-text-primary: var(--sa-800);
-        --chip-text-primary-pressed: var(--sa-900);
-
-        /* Neutral — off-color */
-        --chip-neutral-bg-default: var(--gray-100);
-        --chip-neutral-bg-hovered: var(--gray-200);
-        --chip-neutral-bg-pressed: var(--gray-300);
-        --chip-neutral-bg-selected: var(--gray-700);
-        --chip-text-neutral: var(--gray-950);
-
-        /* Shared state */
-        --chip-text-on-selected: var(--white);
-        --chip-bg-disabled: var(--gray-200);
-        --chip-text-disabled: var(--gray-400);
-
-        /* On-color surface
-           rgba values have no primitives — literal rgba used here only
-           (page-level showcase style; not in chip.css). */
-        --chip-on-color-bg-default: var(--white);
-        --chip-on-color-bg-focused: var(--white);
-        --chip-on-color-bg-hovered: rgba(255, 255, 255, 0.80);
-        --chip-on-color-bg-pressed: rgba(255, 255, 255, 0.60);
-        --chip-on-color-bg-selected: rgba(255, 255, 255, 0.70);
-        --chip-on-color-bg-disabled: rgba(255, 255, 255, 0.20);
-        --chip-on-color-text: var(--gray-950);
-        --chip-on-color-text-disabled: rgba(255, 255, 255, 0.40);
-      }
-
-      /* ── 2. Token warning banner ──────────────────── */
-      .token-warning {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        background: var(--warning-50);
-        border: 1px solid var(--warning-200);
-        border-left: 4px solid var(--warning-400);
-        border-radius: var(--radius-sm);
-        padding: 12px 16px;
-        font-size: var(--fs-text-xs);
-        color: var(--warning-800);
-      }
-      .token-warning strong {
-        font-weight: var(--font-weight-semibold);
-        display: block;
-        margin-bottom: 2px;
-      }
 
       /* ── 3. Section description ───────────────────── */
       .showcase-section__desc {
@@ -333,14 +239,6 @@
   <body data-showcase data-current-component="chip" data-showcase-title="Chip Showcase">
     <div data-showcase-shell>
       <main data-showcase-content class="page">
-
-        <div class="token-warning">
-          <span>⚠</span>
-          <div>
-            <strong>Token Status — Pending</strong>
-            All <code>--chip-*</code> tokens are not yet defined in token.css. This showcase page defines fallback values in its own <code>&lt;style&gt;</code> block for display purposes only. The component will not render correctly in production until token.css is updated. See <code>analysis.md §Token Findings</code> for the full token list and primitive mappings.
-          </div>
-        </div>
 
         <!-- ═══════════════════════════════════════════════════════════════ SECTION 1 — INTERACTIVE DEMO ═══════════════════════════════════════════════════════════════ -->
         <section class="variant">
@@ -1724,7 +1622,7 @@
                 <code>inset: var(--chip-focus-inset)</code>
                 (resolves to −4px) which grows with the chip's natural width and height, supporting dynamic labels. Visual result is identical to Figma for the "Item" label.
               </div>
-              <div class="deviation-card__code">/* chip.css */ .chip--primary:focus::after { content: ""; position: absolute; inset: var(--chip-focus-inset); /* = -4px; dynamic, not fixed */ border-radius: var(--chip-radius-default); border: var(--chip-focus-outline-width) solid var(--chip-focus-outline-color); pointer-events: none; }</div>
+              <div class="deviation-card__code">/* chip.css */ .chip--primary:focus::after { content: ""; position: absolute; inset: var(--chip-focus-inset); /* = -4px; dynamic, not fixed */ border-radius: inherit; border: var(--chip-focus-outline-width) solid var(--chip-focus-outline-color); pointer-events: none; }</div>
             </div>
 
             <div class="deviation-card">

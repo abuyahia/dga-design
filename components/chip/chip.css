@@ -68,12 +68,6 @@
   border-radius: var(--chip-radius-rounded);
 }
 
-.chip--rounded:focus::after,
-.chip--rounded:focus-visible::after,
-.chip--rounded.is-focused::after {
-  border-radius: var(--chip-radius-rounded);
-}
-
 
 /* =============================================================
    PRIMARY variant
@@ -85,8 +79,8 @@
   color: var(--chip-text-primary);
 }
 
-/* Hovered ---------------------------------------------------- */
-.chip--primary:hover:not(:disabled):not([aria-disabled="true"]) {
+/* Hovered — a selected chip keeps its selected look (white text) -- */
+.chip--primary:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-selected="true"], .is-selected, .chip--selected) {
   background: var(--chip-primary-bg-hovered);
 }
 
@@ -106,7 +100,7 @@
   /* DEVIATION: var(--chip-focus-inset) used instead of Figma fixed pixel widths (55/59/68px).
      Reason: supports dynamic label length and responsive content.
      See chip.contract.md §Focus Behavior. */
-  border-radius: var(--chip-radius-default);
+  border-radius: inherit;
   border: var(--chip-focus-outline-width) solid var(--chip-focus-outline-color);
   pointer-events: none;
 }
@@ -153,8 +147,8 @@
   color: var(--chip-text-neutral);
 }
 
-/* Hovered ---------------------------------------------------- */
-.chip--neutral:hover:not(:disabled):not([aria-disabled="true"]) {
+/* Hovered — a selected chip keeps its selected look (white text) -- */
+.chip--neutral:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-selected="true"], .is-selected, .chip--selected) {
   background: var(--chip-neutral-bg-hovered);
 }
 
@@ -171,7 +165,7 @@
   content: "";
   position: absolute;
   inset: var(--chip-focus-inset);
-  border-radius: var(--chip-radius-default);
+  border-radius: inherit;
   border: var(--chip-focus-outline-width) solid var(--chip-focus-outline-color);
   pointer-events: none;
 }
@@ -180,6 +174,7 @@
 .chip--neutral:active:not(:disabled):not([aria-disabled="true"]),
 .chip--neutral.is-pressed {
   background: var(--chip-neutral-bg-pressed);
+  color: var(--chip-text-neutral);
 }
 
 .chip--neutral:active::after,
@@ -239,7 +234,7 @@
   content: "";
   position: absolute;
   inset: var(--chip-focus-inset);
-  border-radius: var(--chip-radius-default);
+  border-radius: inherit;
   border: var(--chip-focus-outline-width) solid var(--chip-focus-outline-color);
   pointer-events: none;
 }
@@ -248,6 +243,7 @@
 .chip--on-color:active:not(:disabled):not([aria-disabled="true"]),
 .chip--on-color.is-pressed {
   background: var(--chip-on-color-bg-pressed);
+  color: var(--chip-on-color-text);
 }
 
 .chip--on-color:active::after,

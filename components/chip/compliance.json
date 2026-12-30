@@ -17,8 +17,8 @@
         {
           "id": "PLATFORM-CODE-CHIP-001",
           "title": "Component must use design tokens for all visual values",
-          "status": "fail",
-          "evidence": "chip.css references var(--chip-*) component-scoped tokens exclusively. However, no chip-scoped tokens exist in token.css at this time. All token references are pending resolution. The CSS architecture is correct; the token definitions are missing. See analysis.md §Token Findings.",
+          "status": "mapped",
+          "evidence": "chip.css references var(--chip-*) component-scoped tokens exclusively, and all of them are defined in token.css.",
           "audit_rule_ids": ["CHIP-TOKEN-001"]
         },
         {
@@ -76,8 +76,8 @@
         {
           "id": "PLATFORM-CODE-TOKEN-001",
           "title": "No hardcoded color, spacing, or radius values in component CSS",
-          "status": "fail",
-          "evidence": "chip.css contains no hardcoded hex, rgb(), or hsl() values. All visual properties reference var(--chip-*) semantic tokens. However, those tokens are not yet defined in token.css — they are pending. The CSS structure is compliant; the token definitions are the blocking gap. CHIP-TOKEN-001 will pass once token.css is updated.",
+          "status": "mapped",
+          "evidence": "chip.css contains no hardcoded hex, rgb(), or hsl() values. All visual properties reference var(--chip-*) tokens defined in token.css.",
           "audit_rule_ids": ["CHIP-TOKEN-001"]
         }
       ]
