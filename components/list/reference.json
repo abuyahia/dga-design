@@ -96,7 +96,7 @@
     "Container uses display:flex (not inline-flex) for block-level list layout.",
     "role='list' is added to the container to restore VoiceOver/Safari list semantics when list-style:none is applied.",
     "padding-inline-start logical property handles Level Two indent for both LTR and RTL without a separate CSS selector.",
-    "Marker order in RTL (number after Arabic text) is handled by the browser's natural flex + dir=rtl behavior.",
+    "Marker position in RTL (right of the text) is handled by the browser's natural flex + dir=rtl behavior.",
     "Icon SVG must carry aria-hidden='true'. Accessible label is provided by .list__text.",
     "The On-Color style variant requires a dark or brand-color background in the consuming layout.",
     "No interactive states. No focus ring. No hover/active/disabled states."

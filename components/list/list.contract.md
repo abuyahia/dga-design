@@ -20,7 +20,7 @@ The component consists of two reusable parts:
 
 **Markers are CSS-generated. There is no marker element in the HTML.**
 
-Ordered and unordered list markers (numbers, letters, dash, bullet) are produced by CSS counters and `::before` / `::after` pseudo-elements. The `<li>` contains only the text content.
+Ordered and unordered list markers (numbers, letters, dash, bullet) are produced by CSS counters and `::before` pseudo-elements. The `<li>` contains only the text content.
 
 ### Ordered list (LTR and RTL)
 
@@ -35,7 +35,7 @@ Ordered and unordered list markers (numbers, letters, dash, bullet) are produced
   </li>
 </ol>
 
-<!-- RTL: same DOM. CSS ::after generates "-1", "أ-" etc. on the left.
+<!-- RTL: same DOM. CSS ::before generates "1-", "أ-" etc. on the right.
      dir="rtl" on this element or any ancestor activates RTL markers. -->
 <ol class="list list--ordered list--primary" role="list" dir="rtl">
   <li class="list__item list__item--level-one">
@@ -60,7 +60,7 @@ Ordered and unordered list markers (numbers, letters, dash, bullet) are produced
   </li>
 </ul>
 
-<!-- RTL: same DOM. CSS ::after generates the same characters on the left. -->
+<!-- RTL: same DOM. CSS ::before generates the same characters on the right. -->
 <ul class="list list--unordered list--neutral" role="list" dir="rtl">
   <li class="list__item list__item--level-one">
     <span class="list__text">عنصر قائمة</span>
@@ -75,7 +75,7 @@ Ordered and unordered list markers (numbers, letters, dash, bullet) are produced
 
 ```html
 <!-- LTR and RTL: same DOM order [.list__icon][.list__text].
-     CSS `order: 1` on .list__icon in RTL pushes it to the visual LEFT.
+     The icon is on the left in LTR and on the right in RTL.
      No DOM change needed between LTR and RTL. -->
 <ul class="list list--with-icon list--primary" role="list">
   <li class="list__item list__item--level-one">
@@ -129,8 +129,8 @@ Ordered and unordered list markers (numbers, letters, dash, bullet) are produced
 |---------------------|--------|--------------------|----------------------------------------------------|
 | List container      | ol/ul  | `.list`            | `role="list"` required                             |
 | List item row       | li     | `.list__item`      | —                                                  |
-| Marker (ordered)    | —      | `::before` / `::after` | CSS-generated. No HTML element. LTR=`::before`, RTL=`::after` |
-| Marker (unordered)  | —      | `::before` / `::after` | CSS-generated. No HTML element.                |
+| Marker (ordered)    | —      | `::before` | CSS-generated. No HTML element. |
+| Marker (unordered)  | —      | `::before` | CSS-generated. No HTML element. |
 | Icon wrapper        | span   | `.list__icon`      | With Icon type only. `aria-hidden="true"` required |
 | Item text           | span   | `.list__text`      | —                                                  |
 
@@ -177,16 +177,13 @@ None. This component has no interactive states.
 
 ### Ordered and Unordered markers
 
-In LTR flex layout, `::before` is the first flex item and appears on the **LEFT**.
-In RTL flex layout, `::before` (first item) would appear on the **RIGHT** — incorrect for a list marker.
+`::before` is the first flex item, and the row follows the text direction: the marker is on the **LEFT** in LTR and on the **RIGHT** in RTL, as in Figma. No RTL position rule exists; do not add `::after` markers.
 
-Solution: in RTL contexts, `::before` is cleared (`content: none`) and `::after` is used instead. `::after` is the last flex item, which in RTL flex appears on the **LEFT**. ✓
-
-This is activated automatically by `[dir="rtl"]` on the `.list` or any ancestor — no extra classes needed.
+Only the Level Two ordered counter changes in RTL, to Arabic letters. `dir="rtl"` works on the `.list` itself or on any ancestor.
 
 ### With Icon position
 
-DOM order is always `[.list__icon][.list__text]`. In RTL, CSS `order: 1` on `.list__icon` pushes the icon to the visual end (LEFT). No DOM change is needed between LTR and RTL.
+DOM order is always `[.list__icon][.list__text]`. The row follows the text direction, so the icon is on the left in LTR and on the right in RTL. No DOM change and no `order` rule.
 
 ### Level Two indent
 
@@ -194,22 +191,22 @@ DOM order is always `[.list__icon][.list__text]`. In RTL, CSS `order: 1` on `.li
 
 | Element              | LTR                            | RTL                            |
 |----------------------|--------------------------------|--------------------------------|
-| Ordered marker       | `::before` → LEFT              | `::after` → LEFT               |
-| Unordered marker     | `::before` → LEFT              | `::after` → LEFT               |
-| With Icon position   | `[icon][text]` → natural       | `order:1` → icon visual LEFT   |
+| Ordered marker       | `::before` → LEFT              | `::before` → RIGHT             |
+| Unordered marker     | `::before` → LEFT              | `::before` → RIGHT             |
+| With Icon position   | `[icon][text]` → natural       | `[icon][text]` → icon RIGHT    |
 | Level Two indent     | `padding-left: 24px`           | `padding-right: 24px`          |
 
 ---
 
 ## Marker Reference
 
-| Type      | Level | LTR (::before)        | RTL (::after)           |
+| Type      | Level | LTR (::before)        | RTL (::before)          |
 |-----------|----|----------------------|------------------------|
-| Ordered   | One   | `counter() + "-"`  = `1-` | `"-" + counter()` = `-1` |
+| Ordered   | One   | `counter() + "-"`  = `1-` | same content; the dash falls between digit and text |
 | Ordered   | Two   | `lower-alpha + "-"` = `a-` | `arabic-alpha + "-"` = `أ-` |
 | Unordered | One   | `"-"`               | `"-"`                  |
 | Unordered | Two   | `"•"`               | `"•"`                  |
-| With Icon | —     | — (icon via HTML)   | — (icon via HTML, `order:1`) |
+| With Icon | —     | — (icon via HTML)   | — (icon via HTML) |
 
 ---
 
