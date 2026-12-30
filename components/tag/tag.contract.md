@@ -229,7 +229,7 @@ Both components are **non-interactive** in their base form. They carry informati
 | Modifier | Figma status | Effect |
 |---|---|---|
 | _(none)_ | Subtle | Style bg, style dot, style text |
-| `.status-tag--ghost` | Ghost | No background. Style dot retained. Text → neutral. |
+| `.status-tag--ghost` | Ghost | No background and no inline padding, at every size. Style dot retained. Text → neutral. |
 | `.status-tag--inverted` | Inverted | Dark style bg. Dot → semi-transparent white. Text → white. |
 
 ---

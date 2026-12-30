@@ -134,7 +134,7 @@ Tag and Status Tag are non-interactive by default. If made interactive (e.g., di
 
 6. **Outline removes background:** All `Outline=True` variants have `background: none` regardless of style. The border color shifts to the "solid" (darker) token variant. Text color remains the same as the filled variant.
 
-7. **Ghost status removes background:** Status Tag `Ghost` has `background: none`, the dot retains style color, but text shifts to neutral (gray-800) regardless of style. This cross-style text behavior is unique to Ghost.
+7. **Ghost status removes background:** Status Tag `Ghost` has `background: none` and zero inline padding at every size, the dot retains style color, but text shifts to neutral (gray-800) regardless of style. This cross-style text behavior is unique to Ghost.
 
 8. **Component token namespace not yet in token.css:** All `--tag-*` and `--status-tag-*` tokens are proposed in `tag.css` as a `:root` block. These must be moved to `token.css` before the component is production-ready.
 

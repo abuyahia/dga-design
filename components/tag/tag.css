@@ -318,8 +318,9 @@
    Default = subtle (defined on .status-tag base + style)
    ============================================================= */
 
-/* Ghost — removes background, dot keeps style color, text → neutral */
+/* Ghost — removes background and inline padding (all sizes), dot keeps style color, text → neutral */
 .status-tag--ghost {
+  padding-inline: 0;
   background: none;
   color: var(--status-tag-ghost-text);
 }
