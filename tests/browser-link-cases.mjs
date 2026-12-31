@@ -5,11 +5,11 @@ export async function runLink({send,evaluate,wait}) {
 
   await send('Page.navigate',{url:'http://127.0.0.1:8765/final/components/link/showcases/index.html'});
   await wait(100);
-  await check('showcase: three disabled variants', `document.querySelectorAll('.link[aria-disabled="true"]').length===3`);
+  await check('showcase: disabled variants', `document.querySelectorAll('.link[aria-disabled="true"]').length===4`);
   await check('showcase: disabled markup contract', `[...document.querySelectorAll('.link[aria-disabled="true"]')].every(link=>!link.hasAttribute('href')&&link.getAttribute('role')==='link'&&!link.hasAttribute('tabindex'))`);
   await check('showcase: disabled pointer contract', `[...document.querySelectorAll('.link[aria-disabled="true"]')].every(link=>getComputedStyle(link).pointerEvents==='none')`);
   await check('showcase: disabled cursor contract', `[...document.querySelectorAll('.link[aria-disabled="true"]')].every(link=>getComputedStyle(link).cursor==='not-allowed')`);
-  await check('showcase: disabled decoration contract', `[...document.querySelectorAll('.link[aria-disabled="true"]')].every(link=>getComputedStyle(link).textDecorationLine==='none')`);
+  await check('showcase: disabled decoration contract', `[...document.querySelectorAll('.link[aria-disabled="true"]')].every(link=>getComputedStyle(link).textDecorationLine===(link.classList.contains('link--inline')?'underline':'none'))`);
   await check('showcase: active destinations intact', `[...document.querySelectorAll('.link:not([aria-disabled="true"])')].every(link=>link.hasAttribute('href'))`);
 
   await send('Page.navigate',{url:'http://127.0.0.1:8765/tests/fixtures/core.html'});

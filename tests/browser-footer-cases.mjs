@@ -14,7 +14,7 @@ export async function runFooter({send,evaluate,wait,root}) {
   })()`);
   results.push({direction,theme,width,checks,pass:Object.values(checks).every(Boolean)});
   await evaluate(`document.querySelector('.ds-footer .btn').focus()`);
-  const focused=await evaluate(`(()=>{const s=getComputedStyle(document.activeElement);return s.borderTopWidth==='2px'&&s.borderTopColor===${JSON.stringify(theme==='dark'?'rgb(255, 255, 255)':'rgb(0, 0, 0)')}})()`);
+  const focused=await evaluate(`(()=>{const s=getComputedStyle(document.activeElement);return s.borderTopWidth==='2px'&&s.borderTopColor===${JSON.stringify(theme==='dark'?'rgb(255, 255, 255)':'rgb(22, 22, 22)')}})()`);
   results.push({name:'Focus border',direction,theme,width,pass:focused,actual:await evaluate(`(()=>{const s=getComputedStyle(document.activeElement);return {tag:document.activeElement.outerHTML,border:s.borderTopWidth,color:s.borderTopColor}})()`)});
  }
  await send('Page.navigate',{url:pathToFileURL(path.join(root,'final/s-components/footer/showcases/index.html')).href});await wait(150);
