@@ -271,10 +271,13 @@
           <div class="interactive">
             <p class="interactive__title">Click or use arrow keys to switch</p>
             <div class="content-switcher content-switcher--md" role="tablist" aria-label="Interactive example" id="interactive-switcher">
-              <button class="content-switcher__item" role="tab" aria-selected="true" tabindex="0" type="button" aria-controls="panel-a">List</button>
-              <button class="content-switcher__item" role="tab" aria-selected="false" tabindex="-1" type="button" aria-controls="panel-b">Grid</button>
-              <button class="content-switcher__item" role="tab" aria-selected="false" tabindex="-1" type="button" aria-controls="panel-c">Map</button>
+              <button class="content-switcher__item" role="tab" aria-selected="true" tabindex="0" type="button" aria-controls="panel-a" id="switch-a">List</button>
+              <button class="content-switcher__item" role="tab" aria-selected="false" tabindex="-1" type="button" aria-controls="panel-b" id="switch-b">Grid</button>
+              <button class="content-switcher__item" role="tab" aria-selected="false" tabindex="-1" type="button" aria-controls="panel-c" id="switch-c">Map</button>
             </div>
+            <div role="tabpanel" id="panel-a" aria-labelledby="switch-a">List content</div>
+            <div role="tabpanel" id="panel-b" aria-labelledby="switch-b" hidden>Grid content</div>
+            <div role="tabpanel" id="panel-c" aria-labelledby="switch-c" hidden>Map content</div>
           </div>
         </section>
 
@@ -295,6 +298,10 @@
             tab.setAttribute('aria-selected', 'true');
             tab.setAttribute('tabindex', '0');
             tab.focus();
+            tabs.forEach(function (t) {
+              var panel = document.getElementById(t.getAttribute('aria-controls'));
+              if (panel) panel.hidden = t !== tab;
+            });
           });
 
           tab.addEventListener('keydown', function (e) {

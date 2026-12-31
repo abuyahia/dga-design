@@ -66,7 +66,7 @@ def build():
     parts.append('<h2>Header Menu — Opened / Closed</h2><div class="state-row">')
     for opened in [False,True]:
         for state in STATES[:-1]:
-            parts.append('<figure><button class="nav-header__toggle nav-showcase__toggle" type="button" data-preview-state="'+state+'" aria-expanded="'+str(opened).lower()+'" aria-label="القائمة"><span class="nav-header__toggle-face"><span class="nav-header__icon" aria-hidden="true"><img src="../assets/toggle-imgElements.svg" alt=""></span></span></button><figcaption>'+str(opened)+' / '+state+'</figcaption></figure>')
+            parts.append('<figure><button class="nav-header__toggle nav-showcase__toggle" type="button" data-preview-state="'+state+'" aria-expanded="'+str(opened).lower()+'" aria-label="القائمة"><span class="nav-header__toggle-face"><span class="nav-header__icon" aria-hidden="true"><img src="../assets/header-imgElements6.svg" alt=""></span></span></button><figcaption>'+str(opened)+' / '+state+'</figcaption></figure>')
     parts.append('</div><h2>Item Icon</h2><div class="state-row">')
     for on_color in [False,True]:
         for boxed in [False,True]:parts.append('<figure class="'+('on-color' if on_color else '')+'">'+icon('check',on_color=on_color,boxed=boxed)+'<figcaption>Contained='+str(boxed)+' / On-color='+str(on_color)+'</figcaption></figure>')

@@ -38,7 +38,7 @@ def _field(variant, required):
     suffix = 'required' if required else 'optional'
     field_id = f'form-{variant}-{suffix}'
     label = 'إدخال النص الإلزامي' if required else 'إدخال النص الاختياري'
-    mark = ' <span class="label__required" aria-hidden="true">*</span>' if required else ''
+    mark = '<span class="label__required" aria-hidden="true">*</span> ' if required else ''
     root_classes = ['text-input', 'text-input--label-semibold']
     attributes = []
     support = ''
@@ -64,7 +64,7 @@ def _field(variant, required):
         field = affix + inner
     else:
         field = inner
-    return '<div class="{}" data-field="{}"><label class="text-input__label" for="{}">{}{}</label><div class="text-input__field">{}</div>{}</div>'.format(' '.join(root_classes), html.escape(field_id, quote=True), html.escape(field_id, quote=True), html.escape(label), mark, field, support)
+    return '<div class="{}" data-field="{}"><label class="text-input__label" for="{}">{}{}</label><div class="text-input__field">{}</div>{}</div>'.format(' '.join(root_classes), html.escape(field_id, quote=True), html.escape(field_id, quote=True), mark, html.escape(label), field, support)
 
 
 def render_form_template(page, render):

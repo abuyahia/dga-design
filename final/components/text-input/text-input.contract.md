@@ -60,7 +60,8 @@ It is NOT for:
 
 Use `.text-input--label-semibold` on the root when a semibold field label is
 required. Required markers reuse `.label__required` from the Label component;
-do not introduce consumer-specific marker classes.
+do not introduce consumer-specific marker classes. The marker comes before the
+text, as in the Label component.
 
 ---
 
@@ -95,7 +96,7 @@ do not introduce consumer-specific marker classes.
 ```html
 <div class="text-input">
   <label class="text-input__label" for="field-id">
-    Label <span class="label__required" aria-hidden="true">*</span>
+    <span class="label__required" aria-hidden="true">*</span> Label
   </label>
   <div class="text-input__field">
     <div class="text-input__inner">
