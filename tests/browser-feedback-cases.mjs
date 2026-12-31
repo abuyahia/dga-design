@@ -38,29 +38,30 @@ export async function runFeedback({send,evaluate,wait,root}) {
  await check('Confirmed adapter success and subject',`document.querySelector('.feedback-status').textContent==='تم إرسال ردك بنجاح!'&&window.savedPayload.score===5&&window.savedPayload.subject==='new-request'&&window.savedPayload.comment==='تجربة'`);
  for(const name of ['page-feedback','service-rating']) {
   await load('components/'+name+'/showcases/index.html',430);
-  await check(`${name} multiple instances valid`, `[...document.querySelectorAll('[id]')].length===new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size&&document.querySelectorAll('[data-feedback-component]').length===${name==='page-feedback'?18:14}&&[...document.images].every(i=>i.complete&&i.naturalWidth>0)`);
+  await check(`${name} multiple instances valid`, `[...document.querySelectorAll('[id]')].length===new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size&&document.querySelectorAll('[data-feedback-component]').length===${name==='page-feedback'?19:15}&&[...document.images].every(i=>i.complete&&i.naturalWidth>0)`);
   const opened=await evaluate(`document.querySelectorAll('.feedback-form:not([hidden])').length`);
   await click(name==='page-feedback'?'[data-live] [data-feedback=yes]':'[data-live] [data-rating-open]');
   await check(`${name} instances isolated`,`document.querySelectorAll('.feedback-form:not([hidden])').length===${opened}+1&&!document.querySelector('[data-live] .feedback-form').hidden`);
   await check(`${name} drawn states start correctly`,`[...document.querySelectorAll('[data-feedback-component]')].every(c=>{const s=c.dataset.state;return c.querySelector('.feedback-form').hidden===(s!=='open')&&c.querySelector('.feedback-result').hidden===(s!=='submitted')})`);
-  await check(`${name} code tabs`,`(()=>{const codes=[...document.querySelectorAll('.code-pane code')].map(c=>c.textContent);return codes.length===${name==='page-feedback'?18:14}&&codes.every(c=>c.includes('data-feedback-component')&&!c.includes('data-initialized')&&!c.includes('showcase'))})()`);
+  await check(`${name} code tabs`,`(()=>{const codes=[...document.querySelectorAll('.code-pane code')].map(c=>c.textContent);return codes.length===${name==='page-feedback'?19:15}&&codes.every(c=>c.includes('data-feedback-component')&&!c.includes('data-initialized')&&!c.includes('showcase'))})()`);
   await check(`${name} connected note`,name==='page-feedback'?`!document.querySelector('.feedback-note')`:`[...document.querySelectorAll('.feedback-note')].every(n=>!n.textContent.includes('معاينة'))`);
  }
  for(const name of ['page-feedback','service-rating']) {
-  const page=name==='page-feedback',all='[data-all-in-one] ';
+  const page=name==='page-feedback';
   await load('components/'+name+'/showcases/index.html',1440);await wait(100);
-  await check(`${name} all in one is last`,`[...document.querySelectorAll('[data-feedback-component]')].at(-1)===document.querySelector('${all}[data-feedback-component]')&&!document.querySelectorAll('.code-pane')[${page?17:13}].textContent.includes('data-example')`);
-  for(const width of ['desktop','mobile']) {
-   await click(`[data-example-width=${width}]`);await click('[data-example-restart]');
+  await check(`${name} all in one is last`,`(()=>{const last=[...document.querySelectorAll('[data-feedback-component]')].slice(-2),codes=[...document.querySelectorAll('.code-pane')].slice(-2);return last.every((c,i)=>c===document.querySelectorAll('[data-all-in-one] [data-feedback-component]')[i]&&c.lang===['ar','en'][i])&&codes.every(c=>!c.textContent.includes('data-example'))})()`);
+  for(const lang of ['ar','en'])for(const width of ['desktop','mobile']) {
+   const row=`.showcase__row:has([data-all-in-one] [lang=${lang}]) `,all=row+'[data-all-in-one] ',title=`${name} all in one ${lang}`;
+   await click(row+`[data-example-width=${width}]`);await click(row+'[data-example-restart]');
    const state=(value,part)=>`document.querySelector('${all}[data-feedback-component]').dataset.state==='${value}'&&document.querySelector('${all}${part}').offsetHeight>0`;
-   await check(`${name} all in one default ${width}`,state('default','.feedback-summary'));
+   await check(`${title} default ${width}`,state('default','.feedback-summary'));
    for(const answer of page?['yes','no']:['']) {
     await click(all+(page?`[data-feedback=${answer}]`:'[data-rating-open]'));
-    await check(`${name} all in one open ${answer} ${width}`,state('open','.feedback-form')+`&&(()=>{const [a,b]=[...document.querySelector('${all}.feedback-body').children].map(e=>e.getBoundingClientRect());return ${width==='mobile'?'b.top>=a.bottom':'a.top===b.top'}})()`);
+    await check(`${title} open ${answer} ${width}`,state('open','.feedback-form')+`&&(()=>{const [a,b]=[...document.querySelector('${all}.feedback-body').children].map(e=>e.getBoundingClientRect());return ${width==='mobile'?'b.top>=a.bottom':'a.top===b.top'}})()`);
    }
    await click(all+(page?'.feedback-reason:not([hidden]) input':'input[value="4"]'));
    await evaluate(`document.querySelector('${all}form').requestSubmit()`);await wait(50);
-   await check(`${name} all in one submitted ${width}`,state('submitted','.feedback-result'));
+   await check(`${title} submitted ${width}`,state('submitted','.feedback-result')+`&&document.querySelector('${all}.feedback-status [role=status]').textContent.includes('${lang==='en'?'Your feedback is submitted!':'تم إرسال ردك بنجاح'}')`);
   }
  }
  await load('components/page-feedback/showcases/index.html',1440);

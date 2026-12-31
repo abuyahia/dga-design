@@ -4,7 +4,7 @@
 
 - page-feedback في index.html وservices.html وnews.html وabout.html.
 - service-rating في صفحات تفاصيل الخدمات الست.
-- المعاينات: components/page-feedback/showcases/index.html وcomponents/service-rating/showcases/index.html. تعرض مثالًا حيًا وكل الحالات المرسومة للديسكتوب والجوال بالعربية والإنجليزية، والأرقام فيها بيانات توضيحية معلنة. لكل حالة تبويب Code فيه HTML جاهز للنسخ. آخر مثال في كل صفحة قسم واحد بكود واحد يشمل كل الحالات والديسكتوب والجوال.
+- المعاينات: components/page-feedback/showcases/index.html وcomponents/service-rating/showcases/index.html. تعرض مثالًا حيًا وكل الحالات المرسومة للديسكتوب والجوال بالعربية والإنجليزية، والأرقام فيها بيانات توضيحية معلنة. لكل حالة تبويب Code فيه HTML جاهز للنسخ. آخر مثالين في كل صفحة، بالعربية ثم الإنجليزية: قسم واحد بكود واحد يشمل كل الحالات والديسكتوب والجوال.
 
 لإضافة الإحصاءات إلى سجل الصفحة: `feedback_statistics: {"count": 100, "percentage": 80}`؛ ولسجل الخدمة: `feedback_statistics: {"count": 1544, "average": 3.9}`. تُغذّى من مصدر موثوق عند نشر القالب، ولا تُزاد محليًا بعد المعاينة. المثالان ليسا إحصاءات المستخدمين الفعلية.
 

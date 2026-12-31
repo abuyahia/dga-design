@@ -107,10 +107,12 @@ def example(kind, state, label, figma, lang, size):
             + section(kind, state, lang, f'{size}-{lang}-{state}') + '\n              </div>\n            </div>\n          </div>\n')
 
 
-def all_in_one(kind, name, styles):
+def all_in_one(kind, name, styles, lang):
     """One section whose single markup covers every state and width. The buttons stay out of the Code tab."""
     # The copied section carries its own language, because some mobile rules depend on it.
-    source = section(kind, 'default', 'ar', name).replace(' data-feedback-component', ' lang="ar" dir="rtl" data-feedback-component', 1)
+    source = section(kind, 'default', lang, name if lang == 'ar' else f'{name}-{lang}')
+    if lang == 'ar':
+        source = source.replace(' data-feedback-component', ' lang="ar" dir="rtl" data-feedback-component', 1)
     files = ''.join(f'  {path}\n' for path in [*styles, 'styles/composites/feedback.js (before </body>)'])
     controls = ''.join(f'<button class="btn btn--secondary-outline btn--sm" type="button" {attributes}>{label}</button>' for attributes, label in [
         ('data-example-width="desktop" aria-pressed="true"', 'Desktop'), ('data-example-width="mobile" aria-pressed="false"', 'Mobile 362px'),
@@ -133,7 +135,8 @@ for name, title, kind in [('page-feedback', 'Page Feedback', 'page'), ('service-
         for size, width in [('desktop', 1440), ('mobile', 362)]:
             body += variant(f'{size.capitalize()} {width}px — {language}', ''.join(example(kind, *state, lang, size) for state in STATES[kind]))
     styles = [s for s in ASSETS if s in STYLES | OWN_STYLES[name]]
-    body += variant('All in one — every state, desktop and mobile', all_in_one(kind, name, styles))
+    for lang, suffix in [('ar', ''), ('en', ' — English')]:
+        body += variant('All in one — every state, desktop and mobile' + suffix, all_in_one(kind, name, styles, lang))
     links = ''.join(f'    <link rel="stylesheet" href="../../../{html.escape(s)}">\n' for s in styles)
     # Every example gets a handler, so it shows the connected texts. Nothing leaves the page.
     page = f'''<!doctype html>
@@ -151,16 +154,17 @@ for name, title, kind in [('page-feedback', 'Page Feedback', 'page'), ('service-
         script.onload = () => document.querySelectorAll('[data-feedback-component]')
           .forEach(section => PlatformFeedback.setSubmitHandler(section, async () => true));
         document.head.append(script);
-        const all = document.querySelector('[data-all-in-one]'), markup = all.innerHTML;
-        const widths = [...document.querySelectorAll('[data-example-width]')];
-        widths.forEach(button => button.addEventListener('click', () => {{
-          all.classList.toggle('example--mobile', button.dataset.exampleWidth === 'mobile');
-          widths.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-        }}));
-        document.querySelector('[data-example-restart]').addEventListener('click', () => {{
-          all.innerHTML = markup;
-          PlatformFeedback.init(all);
-          PlatformFeedback.setSubmitHandler(all.querySelector('[data-feedback-component]'), async () => true);
+        document.querySelectorAll('[data-all-in-one]').forEach(all => {{
+          const row = all.parentElement, markup = all.innerHTML, widths = [...row.querySelectorAll('[data-example-width]')];
+          widths.forEach(button => button.addEventListener('click', () => {{
+            all.classList.toggle('example--mobile', button.dataset.exampleWidth === 'mobile');
+            widths.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+          }}));
+          row.querySelector('[data-example-restart]').addEventListener('click', () => {{
+            all.innerHTML = markup;
+            PlatformFeedback.init(all);
+            PlatformFeedback.setSubmitHandler(all.querySelector('[data-feedback-component]'), async () => true);
+          }});
         }});
       }});
     </script>

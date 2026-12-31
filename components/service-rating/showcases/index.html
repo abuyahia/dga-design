@@ -36,16 +36,17 @@
         script.onload = () => document.querySelectorAll('[data-feedback-component]')
           .forEach(section => PlatformFeedback.setSubmitHandler(section, async () => true));
         document.head.append(script);
-        const all = document.querySelector('[data-all-in-one]'), markup = all.innerHTML;
-        const widths = [...document.querySelectorAll('[data-example-width]')];
-        widths.forEach(button => button.addEventListener('click', () => {
-          all.classList.toggle('example--mobile', button.dataset.exampleWidth === 'mobile');
-          widths.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-        }));
-        document.querySelector('[data-example-restart]').addEventListener('click', () => {
-          all.innerHTML = markup;
-          PlatformFeedback.init(all);
-          PlatformFeedback.setSubmitHandler(all.querySelector('[data-feedback-component]'), async () => true);
+        document.querySelectorAll('[data-all-in-one]').forEach(all => {
+          const row = all.parentElement, markup = all.innerHTML, widths = [...row.querySelectorAll('[data-example-width]')];
+          widths.forEach(button => button.addEventListener('click', () => {
+            all.classList.toggle('example--mobile', button.dataset.exampleWidth === 'mobile');
+            widths.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+          }));
+          row.querySelector('[data-example-restart]').addEventListener('click', () => {
+            all.innerHTML = markup;
+            PlatformFeedback.init(all);
+            PlatformFeedback.setSubmitHandler(all.querySelector('[data-feedback-component]'), async () => true);
+          });
         });
       });
     </script>
@@ -1739,6 +1740,143 @@
     </div>
     <noscript>
       <p>يتطلب إرسال التقييم تشغيل JavaScript.</p>
+    </noscript>
+  </div>
+</section>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">All in one — every state, desktop and mobile — English</h2>
+          <div class="showcase">
+            <div class="showcase__row">
+              <span class="showcase__label">One section, one code: default, open, submitted, desktop and mobile</span>
+              <div class="example-controls"><button class="btn btn--secondary-outline btn--sm" type="button" data-example-width="desktop" aria-pressed="true">Desktop</button><button class="btn btn--secondary-outline btn--sm" type="button" data-example-width="mobile" aria-pressed="false">Mobile 362px</button><button class="btn btn--secondary-outline btn--sm" type="button" data-example-restart>Start again</button></div>
+              <div class="showcase__item example--all" data-all-in-one>
+<!-- Files:
+  components/textarea/textarea.css
+  styles/composites/feedback.css
+  components/service-rating/service-rating.css
+  components/rating/rating.css
+  token.css
+  styles/base/global.css
+  styles/base/accessibility.css
+  components/link/link.css
+  components/button/button.css
+  components/text-input/text-input.css
+  assets/fonts/fonts.css
+  styles/composites/feedback.js (before </body>)
+  To send: PlatformFeedback.setSubmitHandler(section, async payload => true) -->
+<section class="service-rating feedback" data-feedback-component="service" data-feedback-id="service-rating-en" data-state="default" lang="en" dir="ltr" aria-label="Service rating">
+  <div class="feedback-container">
+    <div class="feedback-summary">
+      <div class="service-rating-summary">
+        <p>This service is rated with an average of <strong>3.9</strong></p>
+        <div class="service-rating-score">
+          <span class="rating rating--md rating--brand" dir="ltr" aria-hidden="true">
+            <span class="rating__star">
+              <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgSizeMediumStateSelectedStyleBrand.svg">
+            </span>
+            <span class="rating__star">
+              <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgSizeMediumStateSelectedStyleBrand.svg">
+            </span>
+            <span class="rating__star">
+              <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgSizeMediumStateSelectedStyleBrand.svg">
+            </span>
+            <span class="rating__star">
+              <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgRatingStar.svg">
+            </span>
+            <span class="rating__star">
+              <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgSizeMediumStateNormalStyleBrand.svg">
+            </span>
+          </span>
+          <p class="feedback-statistics">1544 reviews</p>
+        </div>
+      </div>
+      <button class="btn btn--primary" type="button" data-rating-open aria-expanded="false" aria-controls="service-rating-en-form" hidden>Rate this service</button>
+    </div>
+    <form id="service-rating-en-form" class="feedback-form" hidden>
+      <div class="feedback-heading">
+        <div>
+          <h2>Tell us what you think of this service</h2>
+          <p id="service-rating-en-note" class="feedback-note">Please don’t include personal or financial information. Your review will be submitted and recorded to improve services.</p>
+        </div>
+        <button class="btn btn--subtle feedback-close" type="button" data-feedback-close>Close<img src="../../../components/service-rating/assets/open-imgElements.svg" width="22" height="22" alt=""></button>
+      </div>
+      <div class="feedback-body">
+        <fieldset class="service-rating-input">
+          <legend>How would you rate this service?</legend>
+          <p id="service-rating-en-scale">Rate your experience from (1) poor to (5) excellent</p>
+          <div class="rating rating--md rating--brand" aria-describedby="service-rating-en-scale" dir="ltr">
+            <label class="rating__star">
+              <input type="radio" name="score" value="1" aria-label="1 out of 5" required>
+              <img class="rating__star-icon" src="../../../components/service-rating/assets/default-imgSizeMediumStateNormalStyleBrand.svg" width="32" height="32" alt="">
+            </label>
+            <label class="rating__star">
+              <input type="radio" name="score" value="2" aria-label="2 out of 5" required>
+              <img class="rating__star-icon" src="../../../components/service-rating/assets/default-imgSizeMediumStateNormalStyleBrand.svg" width="32" height="32" alt="">
+            </label>
+            <label class="rating__star">
+              <input type="radio" name="score" value="3" aria-label="3 out of 5" required>
+              <img class="rating__star-icon" src="../../../components/service-rating/assets/default-imgSizeMediumStateNormalStyleBrand.svg" width="32" height="32" alt="">
+            </label>
+            <label class="rating__star">
+              <input type="radio" name="score" value="4" aria-label="4 out of 5" required>
+              <img class="rating__star-icon" src="../../../components/service-rating/assets/default-imgSizeMediumStateNormalStyleBrand.svg" width="32" height="32" alt="">
+            </label>
+            <label class="rating__star">
+              <input type="radio" name="score" value="5" aria-label="5 out of 5" required>
+              <img class="rating__star-icon" src="../../../components/service-rating/assets/default-imgSizeMediumStateNormalStyleBrand.svg" width="32" height="32" alt="">
+            </label>
+          </div>
+        </fieldset>
+        <div class="text-input textarea feedback-comment">
+          <label class="text-input__label" for="service-rating-en-comment">Feedback</label>
+          <div class="text-input__field">
+            <textarea class="text-input__input textarea__control" id="service-rating-en-comment" name="comment" rows="3" maxlength="1000" placeholder=" "></textarea>
+          </div>
+        </div>
+      </div>
+      <p class="feedback-error" role="alert" hidden></p>
+      <div class="feedback-bottom">
+        <p class="feedback-agreement">
+          <span>For more information you may review</span>
+          <a class="link link--md link--inline" href="https://my.gov.sa/en/content/e-participation#section-1">e-participation statement</a>
+          <span>and</span>
+          <a class="link link--md link--inline" href="https://my.gov.sa/en/content/subscribe#section-1">rules of engagement.</a>
+        </p>
+        <button class="btn btn--primary" type="submit" aria-describedby="service-rating-en-note">Submit</button>
+      </div>
+    </form>
+    <div class="feedback-result" tabindex="-1" hidden>
+      <div class="feedback-result-value">
+        <p>You rated this service as <strong data-feedback-score>(5.0)</strong></p>
+        <span class="rating rating--md rating--brand" dir="ltr" aria-hidden="true">
+          <span class="rating__star">
+            <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgSizeMediumStateSelectedStyleBrand.svg">
+          </span>
+          <span class="rating__star">
+            <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgSizeMediumStateSelectedStyleBrand.svg">
+          </span>
+          <span class="rating__star">
+            <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgSizeMediumStateSelectedStyleBrand.svg">
+          </span>
+          <span class="rating__star">
+            <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgSizeMediumStateSelectedStyleBrand.svg">
+          </span>
+          <span class="rating__star">
+            <img class="rating__star-icon" width="32" height="32" alt="" src="../../../components/service-rating/assets/default-imgSizeMediumStateSelectedStyleBrand.svg">
+          </span>
+        </span>
+      </div>
+      <p class="feedback-status">
+        <img src="../../../components/service-rating/assets/submitted-imgElements.svg" width="22" height="22" alt="">
+        <span role="status">Your feedback is submitted!</span>
+      </p>
+    </div>
+    <noscript>
+      <p>Sending feedback needs JavaScript.</p>
     </noscript>
   </div>
 </section>

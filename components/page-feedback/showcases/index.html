@@ -37,16 +37,17 @@
         script.onload = () => document.querySelectorAll('[data-feedback-component]')
           .forEach(section => PlatformFeedback.setSubmitHandler(section, async () => true));
         document.head.append(script);
-        const all = document.querySelector('[data-all-in-one]'), markup = all.innerHTML;
-        const widths = [...document.querySelectorAll('[data-example-width]')];
-        widths.forEach(button => button.addEventListener('click', () => {
-          all.classList.toggle('example--mobile', button.dataset.exampleWidth === 'mobile');
-          widths.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-        }));
-        document.querySelector('[data-example-restart]').addEventListener('click', () => {
-          all.innerHTML = markup;
-          PlatformFeedback.init(all);
-          PlatformFeedback.setSubmitHandler(all.querySelector('[data-feedback-component]'), async () => true);
+        document.querySelectorAll('[data-all-in-one]').forEach(all => {
+          const row = all.parentElement, markup = all.innerHTML, widths = [...row.querySelectorAll('[data-example-width]')];
+          widths.forEach(button => button.addEventListener('click', () => {
+            all.classList.toggle('example--mobile', button.dataset.exampleWidth === 'mobile');
+            widths.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+          }));
+          row.querySelector('[data-example-restart]').addEventListener('click', () => {
+            all.innerHTML = markup;
+            PlatformFeedback.init(all);
+            PlatformFeedback.setSubmitHandler(all.querySelector('[data-feedback-component]'), async () => true);
+          });
         });
       });
     </script>
@@ -3459,6 +3460,213 @@
     </div>
     <noscript>
       <p>يتطلب إرسال التقييم تشغيل JavaScript.</p>
+    </noscript>
+  </div>
+</section>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">All in one — every state, desktop and mobile — English</h2>
+          <div class="showcase">
+            <div class="showcase__row">
+              <span class="showcase__label">One section, one code: default, open, submitted, desktop and mobile</span>
+              <div class="example-controls"><button class="btn btn--secondary-outline btn--sm" type="button" data-example-width="desktop" aria-pressed="true">Desktop</button><button class="btn btn--secondary-outline btn--sm" type="button" data-example-width="mobile" aria-pressed="false">Mobile 362px</button><button class="btn btn--secondary-outline btn--sm" type="button" data-example-restart>Start again</button></div>
+              <div class="showcase__item example--all" data-all-in-one>
+<!-- Files:
+  components/textarea/textarea.css
+  components/radio/radio.css
+  components/checkbox/checkbox-2.css
+  styles/composites/feedback.css
+  components/page-feedback/page-feedback.css
+  token.css
+  styles/base/global.css
+  styles/base/accessibility.css
+  components/link/link.css
+  components/button/button.css
+  components/text-input/text-input.css
+  assets/fonts/fonts.css
+  styles/composites/feedback.js (before </body>)
+  To send: PlatformFeedback.setSubmitHandler(section, async payload => true) -->
+<section class="page-feedback feedback" data-feedback-component="page" data-feedback-id="page-feedback-en" data-state="default" lang="en" dir="ltr" aria-labelledby="page-feedback-en-title">
+  <div class="feedback-container">
+    <div class="feedback-summary">
+      <div class="feedback-question">
+        <h2 id="page-feedback-en-title">Was this page useful?</h2>
+        <div class="feedback-choices">
+          <button class="btn btn--primary" type="button" data-feedback="yes" aria-expanded="false" aria-controls="page-feedback-en-form" hidden>Yes</button>
+          <button class="btn btn--primary" type="button" data-feedback="no" aria-expanded="false" aria-controls="page-feedback-en-form" hidden>No</button>
+        </div>
+      </div>
+      <p class="feedback-statistics">60% of users said Yes from 2843 Feedbacks</p>
+      <button class="btn btn--subtle feedback-close" type="button" data-feedback-close>Close<img src="../../../components/page-feedback/assets/close.svg" width="22" height="22" alt=""></button>
+    </div>
+    <form id="page-feedback-en-form" class="feedback-form" hidden>
+      <div class="feedback-body">
+        <fieldset class="feedback-reasons">
+          <legend>
+            <strong>Please tell us why</strong>
+            <span>(you can select multiple options)</span>
+          </legend>
+          <label class="feedback-reason" data-reason-group="yes" hidden>
+            <span class="checkbox checkbox--md checkbox--primary">
+              <input type="checkbox" class="checkbox__input" name="reason" value="0" disabled>
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="checkbox__indeterminate" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 12H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+            <span>Content is relevant</span>
+          </label>
+          <label class="feedback-reason" data-reason-group="yes" hidden>
+            <span class="checkbox checkbox--md checkbox--primary">
+              <input type="checkbox" class="checkbox__input" name="reason" value="1" disabled>
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="checkbox__indeterminate" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 12H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+            <span>It was well written</span>
+          </label>
+          <label class="feedback-reason" data-reason-group="yes" hidden>
+            <span class="checkbox checkbox--md checkbox--primary">
+              <input type="checkbox" class="checkbox__input" name="reason" value="2" disabled>
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="checkbox__indeterminate" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 12H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+            <span>The layout made it easy to read</span>
+          </label>
+          <label class="feedback-reason" data-reason-group="yes" hidden>
+            <span class="checkbox checkbox--md checkbox--primary">
+              <input type="checkbox" class="checkbox__input" name="reason" value="3" disabled>
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="checkbox__indeterminate" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 12H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+            <span>Something else</span>
+          </label>
+          <label class="feedback-reason" data-reason-group="no" hidden>
+            <span class="checkbox checkbox--md checkbox--primary">
+              <input type="checkbox" class="checkbox__input" name="reason" value="0" disabled>
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="checkbox__indeterminate" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 12H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+            <span>Content is not relevant</span>
+          </label>
+          <label class="feedback-reason" data-reason-group="no" hidden>
+            <span class="checkbox checkbox--md checkbox--primary">
+              <input type="checkbox" class="checkbox__input" name="reason" value="1" disabled>
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="checkbox__indeterminate" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 12H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+            <span>Content is not accurate</span>
+          </label>
+          <label class="feedback-reason" data-reason-group="no" hidden>
+            <span class="checkbox checkbox--md checkbox--primary">
+              <input type="checkbox" class="checkbox__input" name="reason" value="2" disabled>
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="checkbox__indeterminate" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 12H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+            <span>Content is too long</span>
+          </label>
+          <label class="feedback-reason" data-reason-group="no" hidden>
+            <span class="checkbox checkbox--md checkbox--primary">
+              <input type="checkbox" class="checkbox__input" name="reason" value="3" disabled>
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="checkbox__indeterminate" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 12H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+            <span>Something else</span>
+          </label>
+        </fieldset>
+        <div class="text-input textarea feedback-comment">
+          <label class="text-input__label" for="page-feedback-en-comment">Feedback</label>
+          <div class="text-input__field">
+            <textarea class="text-input__input textarea__control" id="page-feedback-en-comment" name="comment" rows="3" maxlength="1000" placeholder=" "></textarea>
+          </div>
+        </div>
+      </div>
+      <fieldset class="feedback-gender">
+        <legend>I’m</legend>
+        <label class="radio radio--brand">
+          <input class="radio__input" type="radio" name="gender" value="male">
+          <span class="radio__control" aria-hidden="true"></span>
+          <span class="radio__label">Male</span>
+        </label>
+        <label class="radio radio--brand">
+          <input class="radio__input" type="radio" name="gender" value="female">
+          <span class="radio__control" aria-hidden="true"></span>
+          <span class="radio__label">Female</span>
+        </label>
+        <label class="radio radio--brand">
+          <input class="radio__input" type="radio" name="gender" value="unspecified">
+          <span class="radio__control" aria-hidden="true"></span>
+          <span class="radio__label">I prefer not to say</span>
+        </label>
+      </fieldset>
+      <p class="feedback-error" role="alert" hidden></p>
+      <div class="feedback-bottom">
+        <p class="feedback-agreement">
+          <span>For more information you may review</span>
+          <a class="link link--md link--inline" href="https://my.gov.sa/en/content/e-participation#section-1">e-participation statement</a>
+          <span>and</span>
+          <a class="link link--md link--inline" href="https://my.gov.sa/en/content/subscribe#section-1">rules of engagement.</a>
+        </p>
+        <button class="btn btn--primary" type="submit">Submit</button>
+      </div>
+    </form>
+    <div class="feedback-result" tabindex="-1" hidden>
+      <p class="feedback-status">
+        <img src="../../../components/service-rating/assets/submitted-imgElements.svg" width="22" height="22" alt="">
+        <span role="status">Your feedback is submitted!</span>
+      </p>
+      <p class="feedback-statistics">60% of users said Yes from 2843 Feedbacks</p>
+    </div>
+    <noscript>
+      <p>Sending feedback needs JavaScript.</p>
     </noscript>
   </div>
 </section>
