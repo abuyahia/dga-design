@@ -2,7 +2,7 @@
 
 سجل تدريجي للمكوّنات التي تمت مراجعتها أثناء بناء القوالب. مسارات CSS هي مصدر التنسيق؛ لا تُنسخ إلى القوالب.
 
-> **الحشو والإطار:** يقيس Figma الحشو من الحافة الخارجية، والإطار جزء منه. لذلك يطرح CSS سُمك الإطار من الحشو في Button وCard وTag وInline Alert وAccordion وFile Upload وCode Snippet وText Input وTextarea وContent Switcher وService Rating وقوائم Breadcrumb وPagination المنسدلة. اتبع القاعدة نفسها في أي مكوّن جديد له إطار.
+> **الحشو والإطار:** يقيس Figma الحشو من الحافة الخارجية، والإطار جزء منه. لذلك يطرح CSS سُمك الإطار من الحشو في Button وCard وTag وInline Alert وAccordion وFile Upload وCode Snippet وText Input وTextarea وContent Switcher وService Rating وPage Feedback وقوائم Breadcrumb وPagination المنسدلة. اتبع القاعدة نفسها في أي مكوّن جديد له إطار.
 
 | المكوّن / القسم | المصدر | CSS / السلوك | الاستخدام والملاحظات |
 |---|---|---|---|
@@ -18,7 +18,8 @@
 | Card | `components/card/template.html`؛ العقد `components/card/card.contract.md` | `components/card/card.css` | سطح تركيبي تستخدمه الخدمات والأخبار وContact CTA وContact وService Detail والشركاء. فتحات content/title/body/actions وmedia/icon اختيارية حسب التركيب؛ Avatar ليس إلزاميًا؛ المظهر الافتراضي بإطار، و`card--shadow` بظل و`card--no-shadow` بلا ظل ولا إطار؛ توكنات `--card-*` مسجلة مركزيًا |
 | Avatar | `components/avatar/template.html`؛ العقد `components/avatar/avatar.contract.md` | `components/avatar/avatar.css`؛ بلا JS | Minister Profile المنتج يستخدم image/square/120 لعرض portrait منتجي مع alt إلزامي؛ CSS الداخلي يبقى مملوكًا للمكوّن ولا يخصصه قالب الوزارة. يُحمَّل عبر `STYLE_SECTIONS` لقسمي `minister-profile` و`executive-profile` |
 | Button / Link | `components/button/template.html`؛ `components/link/template.html` | CSS داخل المجلدين؛ حارس التعطيل الدفاعي في `scripts/core/index.js` | جميع القوالب؛ CTA يستخدم رابطًا بتنسيق btn--primary btn--lg. الرابط المعطل يحذف `href` ويستخدم `role="link"` و`aria-disabled="true"`؛ `tabindex="0"` اختياري فقط للاكتشاف بالتركيز؛ `btn--destructive` للحذف والإلغاء (كل الأشكال عدا neutral)، و`btn--menu` مع `btn__chevron` لفتح قائمة، و`btn-close` للإغلاق بأربعة مقاسات و`--on-color` |
-| Page Feedback | `sections/feedback/template.html`؛ `scripts/feedback_markup.py` | `components/page-feedback/page-feedback.css`؛ `styles/composites/feedback.css` و`.js` | الصفحات العامة ومنها FAQ؛ الإحصاءات اختيارية، تقييم محلي تجريبي |
+| Page Feedback | `sections/feedback/template.html`؛ `scripts/feedback_markup.py` | `components/page-feedback/page-feedback.css`؛ `styles/composites/feedback.css` و`.js` | الصفحات العامة ومنها FAQ. القيم من Figma (`analysis.md`)؛ الإحصاءات اختيارية، والإرسال معاينة محلية حتى `setSubmitHandler`. تخطيط الجوال حسب عرض القسم. |
+| Service Rating | `sections/feedback/template.html`؛ `scripts/feedback_markup.py` | `components/service-rating/service-rating.css`؛ `styles/composites/feedback.css` و`.js` | صفحات الخدمات. الملفات المشتركة والربط كما في Page Feedback؛ القيم من Figma (`analysis.md`). |
 | FAQ section | `sections/faq/template.html`؛ فرع faq في `scripts/build_site.py` | `sections/faq/faq.css`؛ `sections/faq/faq.js` مع core يُركبان في `sections/faq/faq.runtime.js` أثناء البناء | FAQ؛ قائمة questions من إعدادات الصفحة، دون حد ثابت لعدد الأسئلة |
 | Contact CTA section | `sections/contact-cta/template.html` | `sections/contact-cta/contact-cta.css`؛ الأيقونة في `sections/contact-cta/assets/` | FAQ؛ يركب Card وButton؛ title/description/href/label قابلة للتخصيص |
 | Contact section | `sections/contact/`؛ `scripts/contact_markup.py` | `templates/contact/contact.css` و`.js` | صفحة التواصل؛ قنوات ونموذج تجريبي ونصا الخصوصية والمساعدة من بيانات المستهلك، مع حقول Foundation وحالة no-backend واضحة. |

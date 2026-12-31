@@ -25,7 +25,7 @@ export async function runRadio({send,evaluate,root}) {
  }
  await send('Page.navigate',{url:pathToFileURL(path.join(root,'dist/government/about.html')).href});
  await evaluate(`document.querySelector('[data-feedback=yes]').click()`);
- await check('Feedback reuses canonical markup',`document.querySelectorAll('.feedback-gender .radio__input').length===3&&document.querySelector('.feedback-gender input:checked').value==='unspecified'&&getComputedStyle(document.querySelector('.feedback-gender .radio__control')).width==='24px'`);
+ await check('Feedback reuses canonical markup',`document.querySelectorAll('.feedback-gender .radio__input').length===3&&!document.querySelector('.feedback-gender input:checked')&&getComputedStyle(document.querySelector('.feedback-gender .radio__control')).width==='24px'`);
  await evaluate(`document.querySelector('.feedback-gender input[value=male]').click()`);
  await check('Feedback group remains exclusive',`document.querySelectorAll('.feedback-gender input:checked').length===1&&new FormData(document.querySelector('.feedback-form')).get('gender')==='male'`);
  await evaluate(`document.querySelectorAll('.feedback-gender input').forEach(i=>i.disabled=true)`);

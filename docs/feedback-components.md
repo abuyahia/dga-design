@@ -4,7 +4,7 @@
 
 - page-feedback في index.html وservices.html وnews.html وabout.html.
 - service-rating في صفحات تفاصيل الخدمات الست.
-- المعاينات: components/page-feedback/showcases/index.html وcomponents/service-rating/showcases/index.html. تعرض نسختين مستقلتين، والأرقام فيها بيانات توضيحية معلنة.
+- المعاينات: components/page-feedback/showcases/index.html وcomponents/service-rating/showcases/index.html. تعرض مثالًا حيًا وكل الحالات المرسومة للديسكتوب والجوال بالعربية والإنجليزية، والأرقام فيها بيانات توضيحية معلنة. لكل حالة تبويب Code فيه HTML جاهز للنسخ. آخر مثال في كل صفحة قسم واحد بكود واحد يشمل كل الحالات والديسكتوب والجوال.
 
 لإضافة الإحصاءات إلى سجل الصفحة: `feedback_statistics: {"count": 100, "percentage": 80}`؛ ولسجل الخدمة: `feedback_statistics: {"count": 1544, "average": 3.9}`. تُغذّى من مصدر موثوق عند نشر القالب، ولا تُزاد محليًا بعد المعاينة. المثالان ليسا إحصاءات المستخدمين الفعلية.
 
@@ -16,8 +16,8 @@
 
 ## المصادر
 
-- مرجع فائدة الصفحة: https://www.kku.edu.sa/ar/portfolio/leadership-message — راجعت ترجمة RatingForm وتنفيذ المكوّن وCSS من الموقع، بما يشمل اختلاف أسباب نعم/لا وخيارين كحد أقصى. الاختلاف المقصود: الجنس اختياري، والمعاينة لا تدّعي حفظ المشاركة.
-- مرجع تقييم الخدمة: https://www.figma.com/design/p5CNO0xQWQi4GjrRxXoU56/?node-id=1-4 — حالات سطح المكتب 2:111 و2:173 و2:9134 والجوال 2:9190، محفوظة في _figma مع أصول SVG الأصلية وبصماتها.
+- مرجع التغذية الراجعة: https://www.figma.com/design/AKjbakcYwBQsjzG64o5CTT/ — مجموعتا Feedback - Desktop وFeedback - Mobile، 16 حالة. حلّ محل موقع جامعة الملك خالد في الأسباب والشكل.
+- مرجع تقييم الخدمة: https://www.figma.com/design/Yk7084H4fBdTATEY5MeIoC/?node-id=1-4 — 12 حالة. القيم والفروق المقصودة في analysis.md لكل مكوّن.
 - الإرشادات: https://design.dga.gov.sa/guidelines/templates/rating-section — سؤال تقييم الخدمة والنجوم، تأكيد النجاح بعد الإرسال، وترتيب الأزرار أسفل النص على الجوال.
 - قالب المعاينة الرسمي: https://design.dga.gov.sa/templates/rating.
 

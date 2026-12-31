@@ -1,24 +1,22 @@
 {
-  "date": "2026-09-10",
+  "date": "2026-12-31",
   "components": [
     "page-feedback",
     "service-rating"
   ],
-  "unit_tests_passed": 26,
-  "feedback_browser_cases": 64,
+  "unit_tests_passed": 141,
+  "feedback_browser_cases": 91,
   "template_browser_cases": 80,
   "browser_passed": true,
   "strict_audit": {
     "errors": 0,
     "warnings": 0,
-    "historical_rules_not_run": 309
+    "historical_rules_not_run": 431
   },
   "formal_compliance": "pending",
   "submission_mode": "local preview; explicit async adapter required for server submission",
   "visual_review": [
-    "desktop open service rating",
-    "362px mobile open service rating",
-    "desktop open page feedback"
+    "28 Figma states, desktop 1440px and mobile 362px, Arabic and English"
   ],
   "feedback_results": [
     {
@@ -218,7 +216,7 @@
       "pass": true
     },
     {
-      "name": "Two reason limit",
+      "name": "Several reasons allowed",
       "pass": true
     },
     {
@@ -266,11 +264,119 @@
       "pass": true
     },
     {
+      "name": "page-feedback drawn states start correctly",
+      "pass": true
+    },
+    {
+      "name": "page-feedback code tabs",
+      "pass": true
+    },
+    {
+      "name": "page-feedback connected note",
+      "pass": true
+    },
+    {
       "name": "service-rating multiple instances valid",
       "pass": true
     },
     {
       "name": "service-rating instances isolated",
+      "pass": true
+    },
+    {
+      "name": "service-rating drawn states start correctly",
+      "pass": true
+    },
+    {
+      "name": "service-rating code tabs",
+      "pass": true
+    },
+    {
+      "name": "service-rating connected note",
+      "pass": true
+    },
+    {
+      "name": "page-feedback all in one is last",
+      "pass": true
+    },
+    {
+      "name": "page-feedback all in one default desktop",
+      "pass": true
+    },
+    {
+      "name": "page-feedback all in one open yes desktop",
+      "pass": true
+    },
+    {
+      "name": "page-feedback all in one open no desktop",
+      "pass": true
+    },
+    {
+      "name": "page-feedback all in one submitted desktop",
+      "pass": true
+    },
+    {
+      "name": "page-feedback all in one default mobile",
+      "pass": true
+    },
+    {
+      "name": "page-feedback all in one open yes mobile",
+      "pass": true
+    },
+    {
+      "name": "page-feedback all in one open no mobile",
+      "pass": true
+    },
+    {
+      "name": "page-feedback all in one submitted mobile",
+      "pass": true
+    },
+    {
+      "name": "service-rating all in one is last",
+      "pass": true
+    },
+    {
+      "name": "service-rating all in one default desktop",
+      "pass": true
+    },
+    {
+      "name": "service-rating all in one open  desktop",
+      "pass": true
+    },
+    {
+      "name": "service-rating all in one submitted desktop",
+      "pass": true
+    },
+    {
+      "name": "service-rating all in one default mobile",
+      "pass": true
+    },
+    {
+      "name": "service-rating all in one open  mobile",
+      "pass": true
+    },
+    {
+      "name": "service-rating all in one submitted mobile",
+      "pass": true
+    },
+    {
+      "name": "Statistics hide while open",
+      "pass": true
+    },
+    {
+      "name": "Statistics return after submitting",
+      "pass": true
+    },
+    {
+      "name": "Gender options desktop-ar-open-yes",
+      "pass": true
+    },
+    {
+      "name": "Gender options mobile-ar-open-yes",
+      "pass": true
+    },
+    {
+      "name": "English messages",
       "pass": true
     },
     {

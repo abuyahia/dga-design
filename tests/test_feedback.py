@@ -19,3 +19,16 @@ class FeedbackTests(unittest.TestCase):
   self.assertNotIn('name="score"',page)
   self.assertEqual(service.count('name="score"'),5)
   self.assertNotIn('name="reason"',service)
+ def test_states_languages_and_reasons_follow_the_drawn_frames(self):
+  page=render_feedback('page','x',render,state='open-no',connected=True)
+  self.assertIn('data-state="open" data-choice="no"',page)
+  self.assertEqual(page.count('data-reason-group="no"'),4)
+  self.assertNotIn('data-reason-group="no" hidden',page)
+  self.assertEqual(page.count('data-reason-group="yes" hidden'),4)
+  self.assertNotIn('معاينة محلية',page)
+  self.assertIn('معاينة محلية',render_feedback('page','x',render))
+  service=render_feedback('service','x',render,state='submitted',lang='en',score=4)
+  self.assertIn('lang="en" dir="ltr"',service)
+  self.assertIn('(4.0)',service)
+  for options in ({'state':'open-maybe'},{'lang':'fr'},{'score':6}):
+   with self.assertRaises(ValueError):render_feedback('service','x',render,**options)

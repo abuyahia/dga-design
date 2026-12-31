@@ -2,8 +2,33 @@
 (() => {
  const handlers = new WeakMap();
  const assetRoot = new URL('../../components/service-rating/assets/', document.currentScript.src);
- const normal = new URL('default-imgSizeMediumStateNormalStyleBrand.svg', assetRoot).href;
- const filled = new URL('default-imgSizeMediumStateSelectedStyleBrand.svg', assetRoot).href;
+ const star = state => new URL(`default-imgSizeMediumState${state}StyleBrand.svg`, assetRoot).href;
+ const normal = star('Normal'), filled = star('Selected');
+ const MESSAGES = {
+  ar: {
+   note: 'يرجى عدم تضمين معلومات شخصية أو مالية. سيتم إرسال تعليقك وتسجيله لغرض تحسين الخدمات.',
+   service: 'تم إرسال ردك بنجاح!', page: 'تم إرسال ردك بنجاح', preview: 'اكتملت المعاينة محليًا؛ لم تُرسل بيانات.',
+   reason: 'اختر سببًا واحدًا على الأقل.', score: 'اختر تقييمًا من 1 إلى 5.', failed: 'تعذر إرسال التقييم. حاول مرة أخرى.'
+  },
+  en: {
+   note: 'Please don’t include personal or financial information. Your review will be submitted and recorded to improve services.',
+   service: 'Your feedback is submitted!', page: 'Your feedback is submitted!', preview: 'The local preview is complete; nothing was sent.',
+   reason: 'Choose at least one reason.', score: 'Choose a rating from 1 to 5.', failed: 'Your feedback was not sent. Try again.'
+  }
+ };
+ const messages = component => MESSAGES[component.closest('[lang]')?.lang.startsWith('en') ? 'en' : 'ar'];
+ const still = matchMedia('(prefers-reduced-motion: reduce)');
+ // Figma moves between the states in 300ms with ease-in.
+ const move = (component, change) => {
+  const parts = [...component.querySelectorAll('.feedback-summary, .feedback-form, .feedback-result')];
+  const before = component.offsetHeight, wereHidden = parts.filter(part => part.hidden);
+  change();
+  if (still.matches) return;
+  const style = getComputedStyle(component), after = component.offsetHeight;
+  const timing = {duration: parseFloat(style.getPropertyValue('--transition-slow')) || 0, easing: style.getPropertyValue('--ease-in').trim() || 'ease-in'};
+  if (before !== after) component.animate([before, after].map(size => ({blockSize: size + 'px', overflow: 'clip'})), timing);
+  wereHidden.filter(part => !part.hidden).forEach(part => part.animate([{opacity: 0}, {opacity: 1}], timing));
+ };
  function init(root = document) {
   root.querySelectorAll('[data-feedback-component]').forEach(component => {
    if (component.dataset.initialized) return;
@@ -12,71 +37,74 @@
    const result = component.querySelector('.feedback-result'), error = component.querySelector('.feedback-error');
    const triggers = [...component.querySelectorAll('[data-feedback], [data-rating-open]')];
    const isService = component.dataset.feedbackComponent === 'service';
-   let choice = null, opener = null, pending = false;
+   let choice = component.dataset.choice || null, pending = false;
+   let opener = triggers.find(button => button.dataset.feedback === choice) || triggers[0];
+   const text = key => messages(component)[key];
+   const show = state => {
+    component.dataset.state = state;
+    form.hidden = state !== 'open';
+    result.hidden = state !== 'submitted';
+    summary.hidden = isService ? state !== 'default' : state === 'submitted';
+    error.hidden = true;
+   };
    const showError = message => { error.hidden = false; error.textContent = message; };
    const paint = score => component.querySelectorAll('input[name=score]').forEach(input => { input.nextElementSibling.src = +input.value <= score ? filled : normal; });
    const close = () => {
-    if (pending) return;
-    form.hidden = true; summary.hidden = false;
-    triggers.forEach(button => button.setAttribute('aria-expanded', 'false'));
-    error.hidden = true;
-    if (opener) opener.focus();
+    if (pending || component.dataset.state !== 'open') return;
+    move(component, () => {
+     show('default');
+     triggers.forEach(button => button.setAttribute('aria-expanded', 'false'));
+     opener.focus();
+    });
    };
    triggers.forEach(button => {
     button.hidden = false;
-    button.addEventListener('click', () => {
+    button.addEventListener('click', () => move(component, () => {
      opener = button;
      if (!isService && choice !== button.dataset.feedback) {
       form.reset(); choice = button.dataset.feedback;
      }
-     triggers.forEach(trigger => { trigger.setAttribute('aria-expanded', String(trigger === button)); if (!isService) trigger.setAttribute('aria-pressed', String(trigger === button)); });
-     form.hidden = false; result.hidden = true; summary.hidden = isService; error.hidden = true;
+     // Figma keeps both answers the same colour, so no aria-pressed: Button paints it as selected.
+     triggers.forEach(trigger => trigger.setAttribute('aria-expanded', String(trigger === button)));
+     show('open');
      form.querySelectorAll('[data-reason-group]').forEach(label => {
       label.hidden = label.dataset.reasonGroup !== choice;
       label.querySelector('input').disabled = label.hidden;
      });
-     const target = form.querySelector(isService ? 'input[name=score]' : 'input[name=reason]:not(:disabled)');
-     target.focus();
-    });
+     form.querySelector(isService ? 'input[name=score]' : 'input[name=reason]:not(:disabled)').focus();
+    }));
    });
    component.querySelector('[data-feedback-close]').addEventListener('click', close);
-   form.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); close(); } });
+   component.addEventListener('keydown', event => { if (event.key === 'Escape' && component.dataset.state === 'open') { event.preventDefault(); close(); } });
    form.addEventListener('change', event => {
     error.hidden = true;
     if (event.target.name === 'score') paint(+event.target.value);
-    if (event.target.name === 'reason' && form.querySelectorAll('input[name=reason]:checked:not(:disabled)').length > 2) {
-     event.target.checked = false; showError('يمكنك اختيار سببين كحد أقصى.');
-    }
    });
    form.addEventListener('submit', async event => {
     event.preventDefault(); if (pending) return;
     const data = new FormData(form), reasons = data.getAll('reason');
-    if (!isService && (!choice || reasons.length < 1 || reasons.length > 2)) { showError('اختر سببًا واحدًا أو سببين.'); form.querySelector('input[name=reason]:not(:disabled)').focus(); return; }
-    if (isService && !(+data.get('score') >= 1 && +data.get('score') <= 5)) { showError('اختر تقييمًا من 1 إلى 5.'); return; }
-    const payload = {kind: component.dataset.feedbackComponent, subject: component.dataset.feedbackId, comment: data.get('comment'), ...(isService ? {score: +data.get('score')} : {useful: choice === 'yes', reasons, gender: data.get('gender')})};
+    if (!isService && (!choice || !reasons.length)) { showError(text('reason')); form.querySelector('input[name=reason]:not(:disabled)').focus(); return; }
+    if (isService && !(+data.get('score') >= 1 && +data.get('score') <= 5)) { showError(text('score')); return; }
+    const payload = {kind: component.dataset.feedbackComponent, subject: component.dataset.feedbackId, comment: data.get('comment'), ...(isService ? {score: +data.get('score')} : {useful: choice === 'yes', reasons, gender: data.get('gender') || 'unspecified'})};
     const adapter = handlers.get(component);
     pending = true; form.setAttribute('aria-busy', 'true'); error.hidden = true;
     const controls = [...component.querySelectorAll('button,input,textarea')]; const disabled = controls.map(control => control.disabled);
     controls.forEach(control => control.disabled = true);
     try {
      if (adapter && await adapter(payload) !== true) throw new Error('Submission not confirmed');
-     form.hidden = true; summary.hidden = true; result.hidden = false;
-     const value = result.querySelector('.feedback-result-value');
-     value.textContent = isService ? `لقد قيّمت هذه الخدمة بـ (${payload.score}.0)` : 'شكرًا لمشاركتك رأيك في هذه الصفحة.';
      if (isService) {
-      const stars = form.querySelector('.rating').cloneNode(true); stars.setAttribute('aria-hidden', 'true'); stars.removeAttribute('aria-describedby');
-      stars.querySelectorAll('input').forEach(input => input.remove()); value.append(stars);
+      result.querySelector('[data-feedback-score]').textContent = `(${payload.score}.0)`;
+      result.querySelectorAll('.rating__star-icon').forEach((icon, i) => { icon.src = i < payload.score ? filled : normal; });
      }
-     const status = result.querySelector('.feedback-status');
-     status.textContent = adapter ? 'تم إرسال ردك بنجاح!' : 'اكتملت المعاينة محليًا؛ لم تُرسل بيانات.';
-     const successIcon = document.createElement('img');
-     successIcon.src = new URL('submitted-imgElements.svg', assetRoot).href;
-     successIcon.alt = ''; successIcon.width = 24; successIcon.height = 24; status.prepend(successIcon);
-     triggers.forEach(trigger => trigger.setAttribute('aria-expanded', 'false'));
-     result.focus(); form.reset();
+     move(component, () => {
+      show('submitted');
+      result.querySelector('[role=status]').textContent = text(adapter ? payload.kind : 'preview');
+      triggers.forEach(trigger => trigger.setAttribute('aria-expanded', 'false'));
+      result.focus(); form.reset();
+     });
      component.dispatchEvent(new CustomEvent('feedback:complete', {bubbles: true, detail: {kind: payload.kind, subject: payload.subject, preview: !adapter}}));
     } catch {
-     showError('تعذر إرسال التقييم. حاول مرة أخرى.');
+     showError(text('failed'));
     } finally {
      controls.forEach((control,i) => control.disabled = disabled[i]);
      pending = false; form.removeAttribute('aria-busy');
@@ -87,7 +115,12 @@
  window.PlatformFeedback = {init, setSubmitHandler(component, handler) {
   if (typeof handler !== 'function') throw new TypeError('Expected an async submission function');
   handlers.set(component, handler);
-  component.querySelector('.feedback-note').textContent = 'يرجى عدم تضمين معلومات شخصية أو مالية. سيتم إرسال تعليقك وتسجيله لغرض تحسين الخدمات.';
+  const note = component.querySelector('.feedback-note');
+  if (!note) return;
+  // Only Service Rating has a note in Figma; Page Feedback shows one in the local preview.
+  if (component.dataset.feedbackComponent === 'service') { note.textContent = messages(component).note; return; }
+  component.querySelector('[type=submit]').removeAttribute('aria-describedby');
+  note.remove();
  }};
  init();
 })();

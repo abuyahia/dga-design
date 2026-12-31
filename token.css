@@ -1331,6 +1331,16 @@
  --service-description-max: 720px;
 }
 
+/* Feedback sections (Page Feedback, Service Rating) */
+:root {
+  --feedback-rating-width: 382px;
+  --feedback-comment-width: 600px;
+  /* Mobile rows of the agreement sentence, as placed in Figma. */
+  --feedback-agreement-rows-ar: 23px 17px 25px 39px;
+  --feedback-agreement-rows-en: 20px 20px 22px 42px;
+  --feedback-agreement-service-rows-en: 20px 20px 24px 8px;
+}
+
 :root {
   --radio-size: var(--space-24);
   --radio-dot-size: 15px;

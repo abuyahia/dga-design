@@ -5,17 +5,25 @@
     "description": "Reusable feedback composite with default, open, pending, error and submitted states."
   },
   "source": {
-    "url": "https://www.kku.edu.sa/ar/portfolio/leadership-message",
-    "reviewed": "2026-09-10"
+    "type": "figma",
+    "url": "https://www.figma.com/design/AKjbakcYwBQsjzG64o5CTT/?node-id=0-1",
+    "reviewed": "2026-12-31",
+    "component_sets": [
+      "Feedback - Desktop",
+      "Feedback - Mobile"
+    ],
+    "values": "analysis.md"
   },
   "axes": [
     "state",
-    "direction"
+    "direction",
+    "size"
   ],
   "axis_values": {
     "state": [
       "default",
-      "open",
+      "opened-yes",
+      "opened-no",
       "pending",
       "error",
       "submitted"
@@ -23,6 +31,10 @@
     "direction": [
       "rtl",
       "ltr"
+    ],
+    "size": [
+      "desktop",
+      "mobile"
     ]
   },
   "variants": [],
