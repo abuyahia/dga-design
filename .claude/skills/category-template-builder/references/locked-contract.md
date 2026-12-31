@@ -6,9 +6,9 @@ A category product composes the Foundation; it never forks it.
 
 | Element | Source | Product control |
 |---|---|---|
-| Shell: skip link, Digital Stamp, Navigation Header, Footer | `templates/government/page.html`, `partials/site-header/`, `partials/site-footer/`, `components/digital-stamp/`, `components/navigation-header/`, `components/footer/` | `navigation.json`, `footer.json`, `product.json` |
-| Page Intro + Breadcrumb | `sections/page-intro/`, `components/breadcrumb/`, `scripts/page_intro_markup.py`, `scripts/breadcrumb_markup.py` | variant + data |
-| Foundation components | `components/*/` | markup contract + documented variants |
+| Shell: skip link, Digital Stamp, Navigation Header, Footer | `templates/government/page.html`, `partials/site-header/`, `partials/site-footer/`, `final/s-components/digital-stamp/`, `final/s-components/navigation-header/`, `final/s-components/footer/` | `navigation.json`, `footer.json`, `product.json` |
+| Page Intro + Breadcrumb | `sections/page-intro/`, `final/components/breadcrumb/`, `scripts/page_intro_markup.py`, `scripts/breadcrumb_markup.py` | variant + data |
+| Foundation components | `final/components/*/`, `final/s-components/*/` | markup contract + documented variants |
 | Tokens | `token.css`, `templates/government/tokens.css` | none |
 
 ## Rules
@@ -19,7 +19,7 @@ A category product composes the Foundation; it never forks it.
 2. No raw color / spacing / font values in product CSS when a token exists.
 3. No copy of a Foundation component's HTML/CSS/JS inside a product.
 4. No hand-rolled markup for something a component owns: render the component
-   template instead (`<details>` → `components/accordion-new/item.html` inside a
+   template instead (`<details>` → `final/components/accordion-new/item.html` inside a
    `data-faq` wrapper + `sections/faq/faq.runtime.js`; `<table>` →
    `scripts/table_markup.render_table`). Before writing any interactive or
    structured markup, look it up in `docs/component-registry.md`.

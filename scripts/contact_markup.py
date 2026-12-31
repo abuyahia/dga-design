@@ -34,8 +34,8 @@ def contact_page(data, render):
         ('subject','الموضوع','text','اكتب موضوع رسالتك','off',150,False)]:
         fields.append(render('sections/contact/input.html',{'name':name,'id':'contact-'+name,'label':label,'type':typ,'placeholder':placeholder,'autocomplete':autocomplete,'maxlength':maxlength,'attributes':(' required' if required else '')+(' dir="ltr"' if typ in ('email','tel') else ''),'required_mark':' <span class="label__required" aria-hidden="true">*</span>' if required else ''},('attributes','required_mark')))
     options='<option value="">اختر الفئة</option>'+''.join('<option value="'+html.escape(c,quote=True)+'">'+html.escape(c)+'</option>' for c in data['categories'])
-    fields.append(render('components/select/template.html',dict(name='category',id='contact-category',label='الفئة (اختياري)',options=options),('options',)).replace('class="text-input ', 'class="text-input text-input--label-semibold ', 1))
-    fields.append(render('components/textarea/template.html',dict(name='message',id='contact-message',label='كيف يمكننا مساعدتك؟ (مطلوب)',placeholder='اكتب رسالتك',attributes=' required'),('attributes',)).replace('class="text-input ', 'class="text-input text-input--label-semibold ', 1))
+    fields.append(render('final/components/select/template.html',dict(name='category',id='contact-category',label='الفئة (اختياري)',options=options),('options',)).replace('class="text-input ', 'class="text-input text-input--label-semibold ', 1))
+    fields.append(render('final/components/textarea/template.html',dict(name='message',id='contact-message',label='كيف يمكننا مساعدتك؟ (مطلوب)',placeholder='اكتب رسالتك',attributes=' required'),('attributes',)).replace('class="text-input ', 'class="text-input text-input--label-semibold ', 1))
     fields.append(render('sections/contact/upload.html',{}))
     assets={'phone':'3','sms':'4','email':'5','fax':'5','location':'7'}
     channels=[]

@@ -206,7 +206,7 @@ class ProductBoundaryTests(unittest.TestCase):
 
             self.assertTrue(set(legacy_pages).issubset(product_pages))
             self.assertTrue((root / 'product/token.css').is_file())
-            self.assertTrue((root / 'product/components/navigation-header/navigation-header.css').is_file())
+            self.assertTrue((root / 'product/final/s-components/navigation-header/navigation-header.css').is_file())
             self.assertFalse((ROOT / 'products/ministry/token.css').exists())
             self.assertFalse((ROOT / 'products/ministry/components').exists())
             self.assertFalse((ROOT / 'products/ministry/sections').exists())
@@ -302,7 +302,7 @@ class ProductBoundaryTests(unittest.TestCase):
         authority_text = '\n'.join(path.read_text() for path in runtime_files)
         self.assertNotIn('products/ministry/', authority_text)
         self.assertNotIn('../ministry', authority_text)
-        for copied_root in ('components', 'sections', 'partials', 'styles', 'scripts'):
+        for copied_root in ('components', 'final', 'sections', 'partials', 'styles', 'scripts'):
             self.assertFalse((authority_root / copied_root).exists())
 
     def test_authority_build_uses_shared_foundation_and_owned_identity(self):
@@ -318,7 +318,7 @@ class ProductBoundaryTests(unittest.TestCase):
             self.assertIn('لا تمثل جهة حكومية فعلية', index)
             self.assertNotIn('الجهة النموذجية', index)
             self.assertTrue((output / 'token.css').is_file())
-            self.assertTrue((output / 'components/navigation-header/navigation-header.css').is_file())
+            self.assertTrue((output / 'final/s-components/navigation-header/navigation-header.css').is_file())
             self.assertFalse((output / 'assets/products/ministry').exists())
 
     def test_product_overlay_rejects_unknown_and_execution_fields(self):

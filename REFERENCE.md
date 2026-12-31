@@ -12,15 +12,17 @@
 design-system/
 ├── REFERENCE.md                          ← هذا الملف
 ├── token.css                             ← design tokens مشتركة لكل المكونات
-└── components/
-    └── [component-name]/
-        ├── reference.json                ← مرجع المكوّن (axes + variants + properties)
-        ├── [component-name].css          ← CSS نظيف (كلاسات المكوّن فقط)
-        └── _figma/
-            └── [shape]/
-                ├── [shape]--[state]-details.json
-                └── states/
-                    └── [state].png
+└── final/
+    ├── components/                       ← المكونات المفردة
+    │   └── [component-name]/
+    │       ├── reference.json            ← مرجع المكوّن (axes + variants + properties)
+    │       ├── [component-name].css      ← CSS نظيف (كلاسات المكوّن فقط)
+    │       └── _figma/
+    │           └── [shape]/
+    │               ├── [shape]--[state]-details.json
+    │               └── states/
+    │                   └── [state].png
+    └── s-components/                     ← المكونات المركّبة من أكثر من مكوّن، بالبنية نفسها
 ```
 
 ---
@@ -368,7 +370,7 @@ Default → Hovered → Focused → Pressed → Disabled → Selected
 ## سير العمل — إضافة مكوّن جديد
 
 ```
-1. أنشئ مجلد: components/[name]/
+1. أنشئ مجلد: final/components/[name]/ أو final/s-components/[name]/ إذا كان مركّبًا من أكثر من مكوّن
 2. أضف بيانات Figma في _figma/
 3. حدد المحاور في reference.json  →  axes + axis_values
 4. وثّق كل variant في variants[]  →  properties مرتبطة بـ tokens
@@ -382,9 +384,9 @@ Default → Hovered → Focused → Pressed → Disabled → Selected
 
 المكوّن المرجعي للتسمية والبنية، مع بقاء نتيجة المطابقة pending_audit:
 
-- [reference.json](components/button/reference.json) — axes: shape + state
-- [button.css](components/button/button.css) — implementation
-- [_figma/btn-primary/](components/button/_figma/btn-primary/) — Figma source data
+- [reference.json](final/components/button/reference.json) — axes: shape + state
+- [button.css](final/components/button/button.css) — implementation
+- [_figma/btn-primary/](final/components/button/_figma/btn-primary/) — Figma source data
 
 
 ## قواعد إنتاجية محدثة — الدفعة الأولى
@@ -393,7 +395,7 @@ Default → Hovered → Focused → Pressed → Disabled → Selected
 - القيم البنيوية مثل 0 و100% وauto وinherit وcurrentColor وnone لا تتطلب توكنًا لمجرد تحويل كل literal. القيم البصرية ذات المعنى من spacing/color/typography/border/motion تعتمد على tokens. الاستثناءات الهندسية توثق وتراجع.
 - `--bp-*` و`--breakpoint-*` الحاليان لا يستدعيان نظامًا جديدًا. قيم CSS custom properties ليست آلية مباشرة لحدود media queries؛ توثق literals هناك بالقيمة المركزية وتفحص اتساقها في دفعة Base.
 - كل الحزم تستخدم envelope الإصدار 2.1 المشروح في [عقود البيانات](docs/contracts.md). يظل مصدر Figma محفوظًا؛ لا تختلق variants لتعبئة القائمة.
-- JS الإنتاجي في ملف المكوّن المستقل، بلا inline handlers وبلا globals. الكود المضمّن أعلاه في قسم showcase توثيق عرض تاريخي فقط، ولا ينقل إلى المنتج. أداة العرض المشتركة موجودة في `components/_showcase/`.
+- JS الإنتاجي في ملف المكوّن المستقل، بلا inline handlers وبلا globals. الكود المضمّن أعلاه في قسم showcase توثيق عرض تاريخي فقط، ولا ينقل إلى المنتج. أداة العرض المشتركة موجودة في `final/components/_showcase/`.
 - لغة الصفحة وdir مسؤولية document/partial؛ المكوّن يرث الاتجاه ويستخدم logical properties. لا تعكس ترتيب flex آليًا دون اختبار لأن dir قد يكون حقق الانعكاس بالفعل.
 - قيم الحجم داخل SVG viewBox/path بيانات رسم وليست توكنز CSS لتخطيط العنصر.
 - [قرار النسخ المعتمدة](docs/decisions/001-canonical-components.md) يمنع تحميل نسختي Link أوAccordion معًا.

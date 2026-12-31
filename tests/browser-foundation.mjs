@@ -104,8 +104,8 @@ try {
   results.push(...await runCore({send,evaluate,wait}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='snapshot') {
-  for(const dir of fs.readdirSync(path.join(root,'components'))) {
-   const page=path.join(root,'components',dir,'showcases/index.html');
+  for(const base of ['final/components','final/s-components'])for(const dir of fs.readdirSync(path.join(root,base))) {
+   const page=path.join(root,base,dir,'showcases/index.html');
    if(!fs.existsSync(page))continue;
    for(const direction of ['ltr','rtl']) {
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});

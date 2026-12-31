@@ -6,7 +6,7 @@
 
 المحتوى في صفحة faq.html داخل `site/government.json`: questions قائمة غير فارغة من id (slug فريد)، question وanswer (نصان غير فارغين؛ يُهربان عند البناء). contact_cta يتضمن title/description/label وhref لصفحة مولدة. المحتوى تجريبي عام قابل للاستبدال؛ ليس نقلًا لسياسات الجامعة.
 
-الأكورديون يستخدم ملف التركيب `components/accordion-new/item.html` ونفس CSS وسلوك `scripts/core/index.js`. يُركب runtime أثناء البناء لدعم معاينة file://. الأسئلة مغلقة أولًا مع JavaScript، والإجابات ظاهرة بدونه؛ أزرار أصلية وروابط ARIA وعناوين h3.
+الأكورديون يستخدم ملف التركيب `final/components/accordion-new/item.html` ونفس CSS وسلوك `scripts/core/index.js`. يُركب runtime أثناء البناء لدعم معاينة file://. الأسئلة مغلقة أولًا مع JavaScript، والإجابات ظاهرة بدونه؛ أزرار أصلية وروابط ARIA وعناوين h3.
 
 ## المراجع والاختيارات
 

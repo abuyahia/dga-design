@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "service-rating",
+    "description": "Reusable feedback composite with default, open, pending, error and submitted states."
+  },
+  "source": {
+    "type": "figma",
+    "url": "https://www.figma.com/design/Yk7084H4fBdTATEY5MeIoC/?node-id=1-4",
+    "reviewed": "2026-12-31",
+    "guidelines": "https://design.dga.gov.sa/guidelines/templates/rating-section",
+    "template": "https://design.dga.gov.sa/templates/rating",
+    "values": "analysis.md"
+  },
+  "axes": [
+    "state",
+    "direction",
+    "size"
+  ],
+  "axis_values": {
+    "state": [
+      "default",
+      "open",
+      "pending",
+      "error",
+      "submitted"
+    ],
+    "direction": [
+      "rtl",
+      "ltr"
+    ],
+    "size": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "documented_subset",
+  "$schema": "../../../standards/schemas/component-reference.schema.json"
+}

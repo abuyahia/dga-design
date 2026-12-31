@@ -93,7 +93,7 @@ class MinistryStrategyTests(unittest.TestCase):
             self.assertIn('strategy.html', pages)
             self.assertIn('about.html', pages)
             self.assertTrue((output / 'sections/heavy-content/heavy-content.css').is_file())
-            self.assertTrue((output / 'components/table-of-contents/table-of-contents.css').is_file())
+            self.assertTrue((output / 'final/components/table-of-contents/table-of-contents.css').is_file())
 
         document = StrategyDocument()
         document.feed(markup)
@@ -129,7 +129,7 @@ class MinistryStrategyTests(unittest.TestCase):
 
     def test_strategy_introduces_no_template_or_foundation_copy(self):
         self.assertFalse((PRODUCT / 'templates/strategy').exists())
-        for name in ('components', 'sections', 'partials', 'styles', 'scripts', 'token.css'):
+        for name in ('components', 'final', 'sections', 'partials', 'styles', 'scripts', 'token.css'):
             self.assertFalse((PRODUCT / name).exists())
 
 

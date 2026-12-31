@@ -50,8 +50,8 @@ def _how_to_body(block, page):
 
 
 def _how_to_accordion(types, page, render):
-    """One Accordion item (components/accordion-new) per notice type; enhanced by the shared FAQ runtime."""
-    items = ''.join(render('components/accordion-new/item.html', {
+    """One Accordion item (final/components/accordion-new) per notice type; enhanced by the shared FAQ runtime."""
+    items = ''.join(render('final/components/accordion-new/item.html', {
         'id': 'how-to-' + key, 'question': page['how_to'][key]['title'], 'answer': _how_to_body(page['how_to'][key], page),
     }, ('answer',)) for key, _ in types if key in page['how_to'])
     return '<div class="municipality-accordion" data-faq>{}</div><script src="sections/faq/faq.runtime.js" defer></script>'.format(items)

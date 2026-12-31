@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 try:
+    from scripts.component_paths import component_path, runtime_source
     from scripts.breadcrumb_markup import render_two_level
     from scripts.contact_markup import contact_page, validate_contact
     from scripts.feedback_markup import render_feedback
@@ -23,6 +24,7 @@ try:
     from scripts.portfolio_markup import validate_portfolio_records, render_portfolio_listing, render_portfolio_detail
     from scripts.resource_markup import validate_resource_records, render_resource_listing, render_resource_detail
 except ImportError:
+    from component_paths import component_path, runtime_source
     from breadcrumb_markup import render_two_level
     from contact_markup import contact_page, validate_contact
     from feedback_markup import render_feedback
@@ -140,7 +142,7 @@ PRODUCT_RENDERER_REGISTRY['municipality'] = {
     'projects': {'sections': ('projects', 'feedback'), 'module': 'projects.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES, 'scripts': COLLECTION_SCRIPTS},
     'consultations': {'sections': ('consultations', 'feedback'), 'module': 'consultations.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES, 'scripts': COLLECTION_SCRIPTS},
     'report-issue': {'sections': ('report-issue', 'feedback'), 'module': 'report.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES},
-    'transparency': {'sections': ('transparency', 'feedback'), 'module': 'transparency.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES + ('components/table/table.css',)},
+    'transparency': {'sections': ('transparency', 'feedback'), 'module': 'transparency.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES + ('final/components/table/table.css',)},
     'participation-hub': {'sections': ('participation-hub', 'feedback'), 'module': 'participation.py', 'styles': MUNICIPALITY_STYLES, 'shared_styles': MUNICIPALITY_SHARED_STYLES},
 }
 PRODUCT_DATA_ADAPTER_REGISTRY = {
@@ -148,19 +150,19 @@ PRODUCT_DATA_ADAPTER_REGISTRY = {
     'authority': ('editorial/adapter.py', 'portfolio/adapter.py', 'resources/adapter.py', 'regulatory/adapter.py', 'home/adapter.py', 'search/adapter.py'),
 }
 PRODUCT_EXCLUSIVE_PAGE_REGISTRY = {'authority', 'municipality'}
-ASSETS = ['components/accordion-new/accordion-new.css', 'components/select/select.css', 'components/textarea/textarea.css', 'components/file-upload/file-upload.css', 'templates/contact/contact.css', 'components/radio/radio.css', 'components/checkbox/checkbox-2.css', 'styles/composites/feedback.css', 'components/page-feedback/page-feedback.css', 'components/service-rating/service-rating.css', 'components/rating/rating.css', 'token.css', 'styles/base/global.css', 'styles/base/layout.css',
-          'styles/base/accessibility.css', 'components/card/card.css',
-          'components/navigation-header/navigation-header.css', 'components/footer/footer.css', 'components/digital-stamp/digital-stamp.css', 'components/service-card/service-card.css', 'components/avatar/avatar.css', 'components/tab/tab.css', 'components/breadcrumb/breadcrumb.css', 'components/divider/divider.css', 'components/list/list.css', 'components/table-of-contents/table-of-contents.css', 'templates/service/service.css', 'components/link/link.css', 'components/button/button.css', 'components/tag/tag.css',
-          'components/label/label.css', 'components/text-input/text-input.css', 'components/input-affix/input-affix.css', 'components/progress-indicator/progress-indicator.css',
+ASSETS = ['final/components/accordion-new/accordion-new.css', 'final/components/select/select.css', 'final/components/textarea/textarea.css', 'final/components/file-upload/file-upload.css', 'templates/contact/contact.css', 'final/components/radio/radio.css', 'final/components/checkbox/checkbox-2.css', 'styles/composites/feedback.css', 'final/s-components/page-feedback/page-feedback.css', 'final/s-components/service-rating/service-rating.css', 'final/components/rating/rating.css', 'token.css', 'styles/base/global.css', 'styles/base/layout.css',
+          'styles/base/accessibility.css', 'final/s-components/card/card.css',
+          'final/s-components/navigation-header/navigation-header.css', 'final/s-components/footer/footer.css', 'final/s-components/digital-stamp/digital-stamp.css', 'final/s-components/service-card/service-card.css', 'final/components/avatar/avatar.css', 'final/components/tab/tab.css', 'final/components/breadcrumb/breadcrumb.css', 'final/components/divider/divider.css', 'final/components/list/list.css', 'final/components/table-of-contents/table-of-contents.css', 'templates/service/service.css', 'final/components/link/link.css', 'final/components/button/button.css', 'final/components/tag/tag.css',
+          'final/components/label/label.css', 'final/components/text-input/text-input.css', 'final/components/input-affix/input-affix.css', 'final/components/progress-indicator/progress-indicator.css',
           'assets/fonts/fonts.css', 'templates/government/tokens.css', 'templates/government/composition.css', 'sections/page-intro/page-intro.css', 'sections/faq/faq.css', 'sections/contact-cta/contact-cta.css', 'sections/heavy-content/heavy-content.css', 'sections/organization/organization.css', 'sections/search-results/search-results.css', 'styles/composites/content-collections.css', 'templates/content/content.css', 'templates/form/form.css', 'templates/error/error.css']
-SUPPORT_ASSETS = ['sections/faq/faq.js', 'sections/search-results/search-results.js', 'styles/composites/content-collections.js', 'sections/contact-cta/assets/contact.svg', 'components/table-of-contents/table-of-contents.js', 'components/tab/tab.js', 'components/progress-indicator/progress-indicator.js', 'components/file-upload/file-upload.js', 'templates/form/form.js', 'templates/contact/contact.js', 'components/select/select.css', 'components/textarea/textarea.css', 'components/file-upload/file-upload.css', 'components/radio/radio.css', 'components/checkbox/checkbox-2.css', 'styles/composites/feedback.js', 'styles/composites/feedback.css', 'components/page-feedback/page-feedback.css', 'components/service-rating/service-rating.css', 'components/rating/rating.css', 'assets/fonts/OFL.txt', 'assets/fonts/SOURCES.md', 'assets/templates/home/SOURCES.md', 'components/navigation-header/navigation-header.js', 'components/digital-stamp/digital-stamp.js', 'templates/government/home.js', 'templates/service/service.js', 'assets/templates/home/news.png'] + [f'assets/fonts/ibm-plex-arabic-{weight}.woff2' for weight in [400, 500, 600, 700]]
+SUPPORT_ASSETS = ['sections/faq/faq.js', 'sections/search-results/search-results.js', 'styles/composites/content-collections.js', 'sections/contact-cta/assets/contact.svg', 'final/components/table-of-contents/table-of-contents.js', 'final/components/tab/tab.js', 'final/components/progress-indicator/progress-indicator.js', 'final/components/file-upload/file-upload.js', 'templates/form/form.js', 'templates/contact/contact.js', 'final/components/select/select.css', 'final/components/textarea/textarea.css', 'final/components/file-upload/file-upload.css', 'final/components/radio/radio.css', 'final/components/checkbox/checkbox-2.css', 'styles/composites/feedback.js', 'styles/composites/feedback.css', 'final/s-components/page-feedback/page-feedback.css', 'final/s-components/service-rating/service-rating.css', 'final/components/rating/rating.css', 'assets/fonts/OFL.txt', 'assets/fonts/SOURCES.md', 'assets/templates/home/SOURCES.md', 'final/s-components/navigation-header/navigation-header.js', 'final/s-components/digital-stamp/digital-stamp.js', 'templates/government/home.js', 'templates/service/service.js', 'assets/templates/home/news.png'] + [f'assets/fonts/ibm-plex-arabic-{weight}.woff2' for weight in [400, 500, 600, 700]]
 
-ASSETS.append('components/inline-alert/inline-alert.css')
+ASSETS.append('final/s-components/inline-alert/inline-alert.css')
 
 # Keep the established ordered asset list; select only relevant owned sections/pages.
 # Section-specific styles are selected without cross-template presentation dependencies.
 STYLE_SECTIONS = {
-    'components/avatar/avatar.css': {'minister-profile', 'executive-profile'},
+    'final/components/avatar/avatar.css': {'minister-profile', 'executive-profile'},
     'sections/page-intro/page-intro.css': {'page-intro', 'contact', 'heavy-content', 'form-template', 'service-overview'},
     'sections/faq/faq.css': {'faq'},
     'sections/contact-cta/contact-cta.css': {'contact-cta', 'authority-home'},
@@ -173,7 +175,7 @@ STYLE_SECTIONS = {
     'templates/error/error.css': {'error-state'},
     'sections/organization/organization.css': {'organization'},
     'sections/search-results/search-results.css': {'search-results'},
-    'components/inline-alert/inline-alert.css': {'regulatory-listing', 'regulatory-detail', 'municipality-home', 'notices', 'consultations', 'participation-hub', 'report-issue'},
+    'final/s-components/inline-alert/inline-alert.css': {'regulatory-listing', 'regulatory-detail', 'municipality-home', 'notices', 'consultations', 'participation-hub', 'report-issue'},
 }
 
 
@@ -660,12 +662,12 @@ def page_scripts(page, product_renderers=None):
         if product_renderers and section in product_renderers:
             scripts.extend(x for x in product_renderers[section].get('scripts', ()) if x not in scripts)
     if 'contact' in sections:
-        scripts += ['components/file-upload/file-upload.js', 'templates/contact/contact.js']
+        scripts += ['final/components/file-upload/file-upload.js', 'templates/contact/contact.js']
     if 'form-template' in sections:
-        scripts += ['components/progress-indicator/progress-indicator.js', 'templates/form/form.js']
+        scripts += ['final/components/progress-indicator/progress-indicator.js', 'templates/form/form.js']
     if sections & {'service-overview', 'service-catalog'}:
         if 'service-overview' in sections:
-            scripts.append('components/tab/tab.js')
+            scripts.append('final/components/tab/tab.js')
         scripts.append('templates/service/service.js')
     if 'search-results' in sections:
         scripts.append('sections/search-results/search-results.js')
@@ -675,7 +677,7 @@ def page_scripts(page, product_renderers=None):
 
 
 def render(name, values, slots=()):
-    if name == 'components/breadcrumb/two-level.html':
+    if name == 'final/components/breadcrumb/two-level.html':
         values = {'breadcrumb_markup': render_two_level(values, render)}
         slots = ('breadcrumb_markup',)
     source = (ROOT / name).read_text()
@@ -804,10 +806,10 @@ def build(config, output, product_renderers=None):
         for index, item in enumerate(data['navigation']):
             if item.get('children'):
                 children = [dict(label=item['label'], href=item['href']), *item['children']]
-                submenu = ''.join(render('components/navigation-header/submenu-item.html', {**child, 'current': ' aria-current="page"' if child['href'] == page['path'] else ''}, ('current',)) for child in children)
-                navigation_items.append(render('components/navigation-header/dropdown.html', {'label': item['label'], 'panel_id': f'primary-submenu-{index}', 'current_section': str(any(child['href'].partition('#')[0] == current_path for child in children)).lower(), 'items': submenu, 'chevron': render('components/navigation-header/icon.html', {'class_name': 'nav-header__chevron', 'asset_prefix': 'components/navigation-header/assets/', 'default_asset': 'menu-imgElements7.svg', 'white_asset': 'menu-imgElements1.svg', 'disabled_asset': 'menu-imgElements4.svg'})}, ('items', 'chevron')))
+                submenu = ''.join(render('final/s-components/navigation-header/submenu-item.html', {**child, 'current': ' aria-current="page"' if child['href'] == page['path'] else ''}, ('current',)) for child in children)
+                navigation_items.append(render('final/s-components/navigation-header/dropdown.html', {'label': item['label'], 'panel_id': f'primary-submenu-{index}', 'current_section': str(any(child['href'].partition('#')[0] == current_path for child in children)).lower(), 'items': submenu, 'chevron': render('final/s-components/navigation-header/icon.html', {'class_name': 'nav-header__chevron', 'asset_prefix': 'final/s-components/navigation-header/assets/', 'default_asset': 'menu-imgElements7.svg', 'white_asset': 'menu-imgElements1.svg', 'disabled_asset': 'menu-imgElements4.svg'})}, ('items', 'chevron')))
             else:
-                navigation_items.append(render('components/navigation-header/item.html', {**item, 'current': ' aria-current="page"' if item['href'] == current_path else ''}, ('current',)))
+                navigation_items.append(render('final/s-components/navigation-header/item.html', {**item, 'current': ' aria-current="page"' if item['href'] == current_path else ''}, ('current',)))
         navigation = '\n'.join(navigation_items)
         search_links = ''.join('<li><a class="link link--inline" href="{}">{}</a></li>'.format(html.escape(detail_url(service)), html.escape(service['title'])) for service in data['services'])
         if data.get('search_route'):
@@ -863,7 +865,7 @@ def build(config, output, product_renderers=None):
             elif section in product_renderers:
                 sections.append(product_renderers[section]['render'](page, render))
             elif section == 'faq':
-                items = ''.join(render('components/accordion-new/item.html', item) for item in page['questions'])
+                items = ''.join(render('final/components/accordion-new/item.html', item) for item in page['questions'])
                 sections.append(render('sections/faq/template.html', {'items': items}, ('items',)))
             elif section == 'contact-cta':
                 sections.append(render('sections/contact-cta/template.html', page['contact_cta']))
@@ -908,7 +910,7 @@ def build(config, output, product_renderers=None):
                   'scripts': '\n'.join(f'<script src="{asset}" defer></script>' for asset in page_scripts(page, product_renderers))}
         pages[page['path']] = render('templates/government/page.html', values, ('head_metadata', 'digital_stamp', 'header', 'footer', 'content', 'styles', 'scripts'))
     output.mkdir(parents=True, exist_ok=True)
-    for asset in dict.fromkeys(ASSETS + SUPPORT_ASSETS + [str(p.relative_to(ROOT)) for component in ('navigation-header', 'footer', 'digital-stamp', 'service-card', 'service-rating', 'page-feedback', 'select') for p in (ROOT / 'components' / component / 'assets').glob('*.svg')] + [str(p.relative_to(ROOT)) for folder in ('service', 'contact', 'error') for p in (ROOT / 'templates' / folder / 'assets').glob('*') if p.suffix in ('.svg', '.png')]):
+    for asset in dict.fromkeys(ASSETS + SUPPORT_ASSETS + [str(p.relative_to(ROOT)) for component in ('navigation-header', 'footer', 'digital-stamp', 'service-card', 'service-rating', 'page-feedback', 'select') for p in (ROOT / component_path(component) / 'assets').glob('*.svg')] + [str(p.relative_to(ROOT)) for folder in ('service', 'contact', 'error') for p in (ROOT / 'templates' / folder / 'assets').glob('*') if p.suffix in ('.svg', '.png')]):
         target = output / asset
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / asset, target)
@@ -916,9 +918,7 @@ def build(config, output, product_renderers=None):
     (output / 'sections/faq/faq.runtime.js').write_text('(function () {\n' + core + '\n' + (ROOT / 'sections/faq/faq.js').read_text() + '\n})();\n')
     # ES module source remains canonical; this generated IIFE supports file:// previews.
     for component, initializer in [('navigation-header', 'initNavigationHeaders'), ('digital-stamp', 'initDigitalStamps')]:
-        source = (ROOT / 'components' / component / (component + '.js')).read_text()
-        runtime = '(function () {\n' + source.replace('export function ' + initializer, 'function ' + initializer) + '\n' + initializer + '();\n})();\n'
-        (output / 'components' / component / (component + '.runtime.js')).write_text(runtime)
+        (output / component_path(component) / (component + '.runtime.js')).write_text(runtime_source(component, initializer))
     for name, content in pages.items():
         (output / name).write_text(content)
     return list(pages)

@@ -86,7 +86,7 @@ class MinistryAboutTests(unittest.TestCase):
 
             self.assertIn('about.html', pages)
             self.assertTrue((output / 'sections/heavy-content/heavy-content.css').is_file())
-            self.assertTrue((output / 'components/table-of-contents/table-of-contents.css').is_file())
+            self.assertTrue((output / 'final/components/table-of-contents/table-of-contents.css').is_file())
 
         document = AboutDocument()
         document.feed(markup)
@@ -118,7 +118,7 @@ class MinistryAboutTests(unittest.TestCase):
 
     def test_about_introduces_no_product_template_or_foundation_copy(self):
         self.assertFalse((PRODUCT / 'templates/about').exists())
-        for name in ('components', 'sections', 'partials', 'styles', 'scripts', 'token.css'):
+        for name in ('components', 'final', 'sections', 'partials', 'styles', 'scripts', 'token.css'):
             self.assertFalse((PRODUCT / name).exists())
 
 

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Breadcrumb — Showcase</title>
+
+    <!-- 1. Design tokens -->
+    <link rel="stylesheet" href="../../../../token.css"/>
+    <!-- 2. Component styles -->
+    <link rel="stylesheet" href="../breadcrumb.css"/>
+    <!-- 3. Shared showcase infrastructure -->
+    <link rel="stylesheet" href="../../_showcase/showcase.css"/>
+    <script src="../../_showcase/showcase.js" defer></script>
+  </head>
+
+  <body data-showcase data-current-component="breadcrumb" data-showcase-title="Breadcrumb Showcase">
+    <div data-showcase-shell>
+      <main data-showcase-content class="page">
+
+        <!-- ══════════════════════════════════════════════════════════ RTL — المستويات ══════════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">RTL — المستويات</h2>
+
+          <div class="showcase">
+
+            <!-- 2 levels -->
+            <div class="showcase__row" data-props="RTL=True, Levels=2, Overflow=False, State=Default">
+              <span class="showcase__label">مستويان</span>
+              <div class="showcase__item">
+                <nav aria-label="Breadcrumb" class="breadcrumb" dir="rtl">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">الرئيسية</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">الصفحة الحالية</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+            <!-- 3 levels -->
+            <div class="showcase__row" data-props="RTL=True, Levels=3, Overflow=False, State=Default">
+              <span class="showcase__label">ثلاثة مستويات</span>
+              <div class="showcase__item">
+                <nav aria-label="Breadcrumb" class="breadcrumb" dir="rtl">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">الرئيسية</a>
+                    </li>
+                    <li class="breadcrumb__item">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <a href="#" class="breadcrumb__link">القسم</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">الصفحة الحالية</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+            <!-- 4 levels -->
+            <div class="showcase__row" data-props="RTL=True, Levels=4, Overflow=False, State=Default">
+              <span class="showcase__label">أربعة مستويات</span>
+              <div class="showcase__item">
+                <nav aria-label="Breadcrumb" class="breadcrumb" dir="rtl">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">الرئيسية</a>
+                    </li>
+                    <li class="breadcrumb__item">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <a href="#" class="breadcrumb__link">القسم</a>
+                    </li>
+                    <li class="breadcrumb__item">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <a href="#" class="breadcrumb__link">الفئة الفرعية</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">الصفحة الحالية</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+          </div>
+
+          <p class="variant__sub">Overflow — مطوي ومفتوح</p>
+
+          <!--
+            overflow: hidden on .showcase does not clip absolutely-positioned dropdowns
+            (spec: overflow clips in-flow content only on non-positioned elements).
+            padding-bottom on .showcase__item gives the row enough height so the open
+            dropdown renders within the row area rather than overlapping the next section.
+          -->
+          <div class="showcase">
+
+            <!-- Overflow collapsed -->
+            <div class="showcase__row" data-props="RTL=True, Levels=4, Overflow=True, State=Collapsed">
+              <span class="showcase__label">مطوي</span>
+              <div class="showcase__item">
+                <nav aria-label="Breadcrumb" class="breadcrumb" dir="rtl">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">الرئيسية</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--overflow">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <button class="breadcrumb__overflow-btn" type="button" aria-label="عرض المسارات المخفية" aria-expanded="false">...</button>
+                      <div class="breadcrumb__dropdown" role="menu">
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">رابط تنقل</a>
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">رابط تنقل</a>
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">رابط تنقل</a>
+                      </div>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">الصفحة الحالية</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+            <!-- Overflow open (static) — padding-bottom gives room for the dropdown -->
+            <div class="showcase__row" data-props="RTL=True, Levels=4, Overflow=True, State=Open">
+              <span class="showcase__label">مفتوح</span>
+              <div class="showcase__item" style="padding-bottom: 100px;">
+                <nav aria-label="Breadcrumb" class="breadcrumb" dir="rtl">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">الرئيسية</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--overflow is-open">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <button class="breadcrumb__overflow-btn" type="button" aria-label="عرض المسارات المخفية" aria-expanded="true">...</button>
+                      <div class="breadcrumb__dropdown" role="menu">
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">رابط تنقل</a>
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">رابط تنقل</a>
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">رابط تنقل</a>
+                      </div>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">الصفحة الحالية</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════ LTR — Levels ══════════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">LTR — Levels</h2>
+
+          <div class="showcase">
+
+            <!-- 2 levels -->
+            <div class="showcase__row" data-props="RTL=False, Levels=2, Overflow=False, State=Default">
+              <span class="showcase__label">2 Levels</span>
+              <div class="showcase__item" dir="ltr">
+                <nav aria-label="Breadcrumb" class="breadcrumb">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">Home</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">Current Page</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+            <!-- 3 levels -->
+            <div class="showcase__row" data-props="RTL=False, Levels=3, Overflow=False, State=Default">
+              <span class="showcase__label">3 Levels</span>
+              <div class="showcase__item" dir="ltr">
+                <nav aria-label="Breadcrumb" class="breadcrumb">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">Home</a>
+                    </li>
+                    <li class="breadcrumb__item">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <a href="#" class="breadcrumb__link">Section</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">Current Page</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+            <!-- 4 levels -->
+            <div class="showcase__row" data-props="RTL=False, Levels=4, Overflow=False, State=Default">
+              <span class="showcase__label">4 Levels</span>
+              <div class="showcase__item" dir="ltr">
+                <nav aria-label="Breadcrumb" class="breadcrumb">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">Home</a>
+                    </li>
+                    <li class="breadcrumb__item">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <a href="#" class="breadcrumb__link">Section</a>
+                    </li>
+                    <li class="breadcrumb__item">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <a href="#" class="breadcrumb__link">Subcategory</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">Current Page</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+          </div>
+
+          <p class="variant__sub">Overflow — collapsed &amp; open</p>
+
+          <div class="showcase">
+
+            <div class="showcase__row" data-props="RTL=False, Levels=4, Overflow=True, State=Collapsed">
+              <span class="showcase__label">Collapsed</span>
+              <div class="showcase__item" dir="ltr">
+                <nav aria-label="Breadcrumb" class="breadcrumb">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">Home</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--overflow">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <button class="breadcrumb__overflow-btn" type="button" aria-label="Show hidden pages" aria-expanded="false">...</button>
+                      <div class="breadcrumb__dropdown" role="menu">
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">Breadcrumb Link</a>
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">Breadcrumb Link</a>
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">Breadcrumb Link</a>
+                      </div>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">Current Page</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+            <!-- Open (static) — padding-bottom gives room for the dropdown -->
+            <div class="showcase__row" data-props="RTL=False, Levels=4, Overflow=True, State=Open">
+              <span class="showcase__label">Open</span>
+              <div class="showcase__item" dir="ltr" style="padding-bottom: 100px;">
+                <nav aria-label="Breadcrumb" class="breadcrumb">
+                  <ol class="breadcrumb__list">
+                    <li class="breadcrumb__item breadcrumb__item--root">
+                      <a href="#" class="breadcrumb__link">Home</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--overflow is-open">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <button class="breadcrumb__overflow-btn" type="button" aria-label="Show hidden pages" aria-expanded="true">...</button>
+                      <div class="breadcrumb__dropdown" role="menu">
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">Breadcrumb Link</a>
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">Breadcrumb Link</a>
+                        <a href="#" class="breadcrumb__dropdown-link" role="menuitem">Breadcrumb Link</a>
+                      </div>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                      <span class="breadcrumb__separator" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="breadcrumb__link">Current Page</span>
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════ Interactive — Toggle ══════════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Interactive — Toggle</h2>
+
+          <div class="interactive">
+            <p class="interactive__title">RTL — Overflow</p>
+            <nav aria-label="Breadcrumb" class="breadcrumb" dir="rtl">
+              <ol class="breadcrumb__list">
+                <li class="breadcrumb__item breadcrumb__item--root">
+                  <a href="#" class="breadcrumb__link">الرئيسية</a>
+                </li>
+                <li class="breadcrumb__item breadcrumb__item--overflow" id="overflow-rtl">
+                  <span class="breadcrumb__separator" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <button class="breadcrumb__overflow-btn" type="button" aria-label="عرض المسارات المخفية" aria-expanded="false" aria-controls="dropdown-rtl">...</button>
+                  <div class="breadcrumb__dropdown" id="dropdown-rtl" role="menu">
+                    <a href="#" class="breadcrumb__dropdown-link" role="menuitem">القسم الأول</a>
+                    <a href="#" class="breadcrumb__dropdown-link" role="menuitem">القسم الثاني</a>
+                    <a href="#" class="breadcrumb__dropdown-link" role="menuitem">القسم الثالث</a>
+                  </div>
+                </li>
+                <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                  <span class="breadcrumb__separator" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="breadcrumb__link">الصفحة الحالية</span>
+                </li>
+              </ol>
+            </nav>
+          </div>
+
+          <div class="interactive">
+            <p class="interactive__title">LTR — Overflow</p>
+            <div dir="ltr">
+              <nav aria-label="Breadcrumb" class="breadcrumb">
+                <ol class="breadcrumb__list">
+                  <li class="breadcrumb__item breadcrumb__item--root">
+                    <a href="#" class="breadcrumb__link">Home</a>
+                  </li>
+                  <li class="breadcrumb__item breadcrumb__item--overflow" id="overflow-ltr">
+                    <span class="breadcrumb__separator" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <button class="breadcrumb__overflow-btn" type="button" aria-label="Show hidden pages" aria-expanded="false" aria-controls="dropdown-ltr">...</button>
+                    <div class="breadcrumb__dropdown" id="dropdown-ltr" role="menu">
+                      <a href="#" class="breadcrumb__dropdown-link" role="menuitem">Breadcrumb Link</a>
+                      <a href="#" class="breadcrumb__dropdown-link" role="menuitem">Breadcrumb Link</a>
+                      <a href="#" class="breadcrumb__dropdown-link" role="menuitem">Breadcrumb Link</a>
+                    </div>
+                  </li>
+                  <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+                    <span class="breadcrumb__separator" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="breadcrumb__link">Current Page</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ── Overflow toggle (showcase only — component has no bundled JS) ── -->
+    <script>
+      document.querySelectorAll('.breadcrumb__overflow-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var item = btn.closest('.breadcrumb__item--overflow');
+          var open = item.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+
+      document.addEventListener('click', function () {
+        document.querySelectorAll('.breadcrumb__item--overflow.is-open').forEach(function (item) {
+          item.classList.remove('is-open');
+          item.querySelector('.breadcrumb__overflow-btn').setAttribute('aria-expanded', 'false');
+        });
+      });
+    </script>
+  </body>
+</html>

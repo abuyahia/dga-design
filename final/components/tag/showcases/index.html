@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tag — Component Showcase | Platform Code Design System</title>
+    <link rel="stylesheet" href="../../../../token.css"/>
+    <link rel="stylesheet" href="../tag.css"/>
+    <link rel="stylesheet" href="../../_showcase/showcase.css"/>
+    <script src="../../_showcase/showcase.js" defer></script>
+    <style>
+      /* ── Tag showcase-specific styles only ─────────────────────────────── */
+
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 11px;
+        background: var(--gray-100);
+        padding: 1px 4px;
+        border-radius: var(--radius-xs, 2px);
+        color: var(--gray-700);
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-8, 8px);
+      }
+
+      /* On-color showcase modifiers — tag-specific backgrounds */
+      .showcase--tag-dark {
+        background: var(--gray-800);
+      }
+      .showcase--tag-dark .showcase__row {
+        border-bottom-color: rgba(255, 255, 255, 0.10);
+      }
+      .showcase--tag-dark .showcase__label {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      .showcase--tag-colored {
+        background: var(--sa-700);
+      }
+      .showcase--tag-colored .showcase__row {
+        border-bottom-color: rgba(255, 255, 255, 0.10);
+      }
+      .showcase--tag-colored .showcase__label {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      /* Realistic context cards */
+      .entity-cards {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-12, 12px);
+      }
+      .entity-card {
+        display: flex;
+        align-items: center;
+        gap: var(--space-12, 12px);
+        padding: var(--space-16, 16px);
+        background: var(--white, #ffffff);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--gray-200);
+      }
+      .entity-card__title {
+        flex: 1;
+        font-size: var(--fs-text-sm);
+        font-weight: var(--font-weight-semibold);
+        color: var(--gray-800);
+      }
+    </style>
+    <link rel="stylesheet" href="../../../../styles/base/accessibility.css">
+</head>
+  <body data-showcase data-current-component="tag" data-showcase-title="Tag + Status Tag Showcase">
+    <div data-showcase-shell>
+      <main data-showcase-content class="page">
+
+        <!-- ═══════════════════════════════════════ TAG — SIZES ═══════════════════════════════════════ -->
+
+        <section class="variant">
+          <h2 class="variant__title">Tag — Sizes</h2>
+          <div class="showcase">
+
+            <div class="showcase__row">
+              <span class="showcase__label">x Small (20px)</span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs"><span class="tag__text">Label</span></span>
+                  <span class="tag tag--xs">
+                    <span class="tag__icon" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="3.5" fill="currentColor"/></svg>
+                    </span><span class="tag__text">Label</span>
+                  </span>
+                  <span class="tag tag--xs tag--icon-only" aria-label="Icon only xs">
+                    <span class="tag__icon" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="3.5" fill="currentColor"/></svg>
+                    </span>
+                  </span>
+                  <span class="tag tag--xs tag--rounded"><span class="tag__text">Rounded</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label">Small (24px)</span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--sm"><span class="tag__text">Label</span></span>
+                  <span class="tag tag--sm">
+                    <span class="tag__icon" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4.5" fill="currentColor"/></svg>
+                    </span><span class="tag__text">Label</span>
+                  </span>
+                  <span class="tag tag--sm tag--icon-only" aria-label="Icon only sm">
+                    <span class="tag__icon" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4.5" fill="currentColor"/></svg>
+                    </span>
+                  </span>
+                  <span class="tag tag--sm tag--rounded"><span class="tag__text">Rounded</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label">Medium / Default (32px)</span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag"><span class="tag__text">Label</span></span>
+                  <span class="tag">
+                    <span class="tag__icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="5.5" fill="currentColor"/></svg>
+                    </span><span class="tag__text">Label</span>
+                  </span>
+                  <span class="tag tag--icon-only" aria-label="Icon only md">
+                    <span class="tag__icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="5.5" fill="currentColor"/></svg>
+                    </span>
+                  </span>
+                  <span class="tag tag--rounded"><span class="tag__text">Rounded</span></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ TAG — STYLES (FILLED) ═══════════════════════════════════════ -->
+
+        <section class="variant">
+          <h2 class="variant__title">Tag — Styles (Filled)</h2>
+
+          <div class="showcase">
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag</code> neutral</span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs"><span class="tag__text">Neutral</span></span>
+                  <span class="tag tag--sm"><span class="tag__text">Neutral</span></span>
+                  <span class="tag"><span class="tag__text">Neutral</span></span>
+                  <span class="tag tag--rounded"><span class="tag__text">Neutral</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--error</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--error"><span class="tag__text">Error</span></span>
+                  <span class="tag tag--sm tag--error"><span class="tag__text">Error</span></span>
+                  <span class="tag tag--error"><span class="tag__text">Error</span></span>
+                  <span class="tag tag--error tag--rounded"><span class="tag__text">Error</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--info</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--info"><span class="tag__text">Info</span></span>
+                  <span class="tag tag--sm tag--info"><span class="tag__text">Info</span></span>
+                  <span class="tag tag--info"><span class="tag__text">Info</span></span>
+                  <span class="tag tag--info tag--rounded"><span class="tag__text">Info</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--success</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--success"><span class="tag__text">Success</span></span>
+                  <span class="tag tag--sm tag--success"><span class="tag__text">Success</span></span>
+                  <span class="tag tag--success"><span class="tag__text">Success</span></span>
+                  <span class="tag tag--success tag--rounded"><span class="tag__text">Success</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--warning</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--warning"><span class="tag__text">Warning</span></span>
+                  <span class="tag tag--sm tag--warning"><span class="tag__text">Warning</span></span>
+                  <span class="tag tag--warning"><span class="tag__text">Warning</span></span>
+                  <span class="tag tag--warning tag--rounded"><span class="tag__text">Warning</span></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <h3 class="variant__sub">On-Color (on dark background)</h3>
+          <div class="showcase showcase--tag-dark">
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--on-color</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--on-color"><span class="tag__text">On Color</span></span>
+                  <span class="tag tag--sm tag--on-color"><span class="tag__text">On Color</span></span>
+                  <span class="tag tag--on-color"><span class="tag__text">On Color</span></span>
+                  <span class="tag tag--on-color tag--rounded"><span class="tag__text">On Color</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ TAG — OUTLINE ═══════════════════════════════════════ -->
+
+        <section class="variant">
+          <h2 class="variant__title">Tag — Outline Modifier</h2>
+
+          <div class="showcase">
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--outline</code> neutral</span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--outline"><span class="tag__text">Neutral</span></span>
+                  <span class="tag tag--sm tag--outline"><span class="tag__text">Neutral</span></span>
+                  <span class="tag tag--outline"><span class="tag__text">Neutral</span></span>
+                  <span class="tag tag--outline tag--rounded"><span class="tag__text">Neutral</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--outline .tag--error</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--outline tag--error"><span class="tag__text">Error</span></span>
+                  <span class="tag tag--sm tag--outline tag--error"><span class="tag__text">Error</span></span>
+                  <span class="tag tag--outline tag--error"><span class="tag__text">Error</span></span>
+                  <span class="tag tag--outline tag--error tag--rounded"><span class="tag__text">Error</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--outline .tag--info</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--outline tag--info"><span class="tag__text">Info</span></span>
+                  <span class="tag tag--sm tag--outline tag--info"><span class="tag__text">Info</span></span>
+                  <span class="tag tag--outline tag--info"><span class="tag__text">Info</span></span>
+                  <span class="tag tag--outline tag--info tag--rounded"><span class="tag__text">Info</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--outline .tag--success</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--outline tag--success"><span class="tag__text">Success</span></span>
+                  <span class="tag tag--sm tag--outline tag--success"><span class="tag__text">Success</span></span>
+                  <span class="tag tag--outline tag--success"><span class="tag__text">Success</span></span>
+                  <span class="tag tag--outline tag--success tag--rounded"><span class="tag__text">Success</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--outline .tag--warning</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--outline tag--warning"><span class="tag__text">Warning</span></span>
+                  <span class="tag tag--sm tag--outline tag--warning"><span class="tag__text">Warning</span></span>
+                  <span class="tag tag--outline tag--warning"><span class="tag__text">Warning</span></span>
+                  <span class="tag tag--outline tag--warning tag--rounded"><span class="tag__text">Warning</span></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <h3 class="variant__sub">On-Color Outline (on dark / colored backgrounds)</h3>
+          <div class="showcase showcase--tag-colored">
+            <div class="showcase__row">
+              <span class="showcase__label"><code>.tag--outline .tag--on-color</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="tag tag--xs tag--outline tag--on-color"><span class="tag__text">On Color</span></span>
+                  <span class="tag tag--sm tag--outline tag--on-color"><span class="tag__text">On Color</span></span>
+                  <span class="tag tag--outline tag--on-color"><span class="tag__text">On Color</span></span>
+                  <span class="tag tag--outline tag--on-color tag--rounded"><span class="tag__text">On Color</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ TAG — RTL ═══════════════════════════════════════ -->
+
+        <section class="variant">
+          <h2 class="variant__title">Tag — RTL Direction</h2>
+          <div class="interactive">
+            <div class="tag-row" dir="rtl">
+              <span class="tag"><span class="tag__text">تسمية</span></span>
+              <span class="tag">
+                <span class="tag__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="5.5" fill="currentColor"/></svg>
+                </span><span class="tag__text">تسمية</span>
+              </span>
+              <span class="tag tag--error tag--rounded"><span class="tag__text">خطأ</span></span>
+              <span class="tag tag--success tag--outline"><span class="tag__text">ناجح</span></span>
+              <span class="tag tag--warning tag--rounded tag--sm"><span class="tag__text">تحذير</span></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ STATUS TAG — SIZES ═══════════════════════════════════════ -->
+
+        <section class="variant">
+          <h2 class="variant__title">Status Tag — Sizes</h2>
+          <div class="showcase">
+
+            <div class="showcase__row">
+              <span class="showcase__label">x Small</span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="status-tag status-tag--xs">
+                    <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Status</span>
+                  </span>
+                  <span class="status-tag status-tag--xs status-tag--green">
+                    <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Active</span>
+                  </span>
+                  <span class="status-tag status-tag--xs status-tag--red">
+                    <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Failed</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label">Small</span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="status-tag status-tag--sm">
+                    <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Status</span>
+                  </span>
+                  <span class="status-tag status-tag--sm status-tag--blue">
+                    <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">In Progress</span>
+                  </span>
+                  <span class="status-tag status-tag--sm status-tag--yellow">
+                    <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Pending</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label">Medium</span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="status-tag">
+                    <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Status</span>
+                  </span>
+                  <span class="status-tag status-tag--green">
+                    <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Active</span>
+                  </span>
+                  <span class="status-tag status-tag--red">
+                    <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Failed</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ STATUS TAG — STYLE × STATUS MATRIX ═══════════════════════════════════════ -->
+
+        <section class="variant">
+          <h2 class="variant__title">Status Tag — Style × Status Matrix</h2>
+          <p class="variant__sub" style="text-transform: none; letter-spacing: 0; margin-top: 0;">Columns: Subtle (default) · Ghost · Inverted</p>
+          <div class="showcase">
+
+            <div class="showcase__row">
+              <span class="showcase__label">neutral</span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="status-tag"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Neutral</span></span>
+                  <span class="status-tag status-tag--ghost"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Neutral</span></span>
+                  <span class="status-tag status-tag--inverted"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Neutral</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>--blue</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="status-tag status-tag--blue"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">In Progress</span></span>
+                  <span class="status-tag status-tag--blue status-tag--ghost"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">In Progress</span></span>
+                  <span class="status-tag status-tag--blue status-tag--inverted"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">In Progress</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>--green</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="status-tag status-tag--green"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Active</span></span>
+                  <span class="status-tag status-tag--green status-tag--ghost"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Active</span></span>
+                  <span class="status-tag status-tag--green status-tag--inverted"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Active</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>--red</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="status-tag status-tag--red"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Failed</span></span>
+                  <span class="status-tag status-tag--red status-tag--ghost"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Failed</span></span>
+                  <span class="status-tag status-tag--red status-tag--inverted"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Failed</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row">
+              <span class="showcase__label"><code>--yellow</code></span>
+              <div class="showcase__item">
+                <div class="tag-row">
+                  <span class="status-tag status-tag--yellow"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Pending</span></span>
+                  <span class="status-tag status-tag--yellow status-tag--ghost"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Pending</span></span>
+                  <span class="status-tag status-tag--yellow status-tag--inverted"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Pending</span></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ STATUS TAG — RTL ═══════════════════════════════════════ -->
+
+        <section class="variant">
+          <h2 class="variant__title">Status Tag — RTL Direction</h2>
+          <div class="interactive">
+            <div class="tag-row" dir="rtl">
+              <span class="status-tag"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">حالة</span></span>
+              <span class="status-tag status-tag--green"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">نشط</span></span>
+              <span class="status-tag status-tag--red status-tag--inverted"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">فشل</span></span>
+              <span class="status-tag status-tag--blue status-tag--ghost"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">قيد المراجعة</span></span>
+              <span class="status-tag status-tag--yellow status-tag--sm"><span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">معلق</span></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ REALISTIC CONTEXT ═══════════════════════════════════════ -->
+
+        <section class="variant">
+          <h2 class="variant__title">Realistic Context — Entity Card Row</h2>
+          <div class="interactive">
+            <div class="entity-cards">
+              <div class="entity-card">
+                <span class="entity-card__title">Application #10234</span>
+                <span class="tag tag--sm tag--info"><span class="tag__text">Document</span></span>
+                <span class="tag tag--sm tag--warning tag--rounded"><span class="tag__text">Review Required</span></span>
+                <span class="status-tag status-tag--sm status-tag--yellow">
+                  <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Pending</span>
+                </span>
+              </div>
+              <div class="entity-card">
+                <span class="entity-card__title">Permit #98712</span>
+                <span class="tag tag--sm tag--success tag--rounded"><span class="tag__text">Approved</span></span>
+                <span class="status-tag status-tag--sm status-tag--green">
+                  <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Active</span>
+                </span>
+              </div>
+              <div class="entity-card">
+                <span class="entity-card__title">Report #00571</span>
+                <span class="tag tag--sm tag--error"><span class="tag__text">Rejected</span></span>
+                <span class="tag tag--sm tag--outline tag--error"><span class="tag__text">Needs Update</span></span>
+                <span class="status-tag status-tag--sm status-tag--red status-tag--inverted">
+                  <span class="status-tag__dot" aria-hidden="true"></span><span class="status-tag__text">Failed</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </body>
+</html>

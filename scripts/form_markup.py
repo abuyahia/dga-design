@@ -74,12 +74,12 @@ def render_form_template(page, render):
     items = []
     for index, step in enumerate(data['steps'], 1):
         state = 'is-complete' if index < current else 'is-current' if index == current else ''
-        items.append(render('components/progress-indicator/item.html', {
+        items.append(render('final/components/progress-indicator/item.html', {
             'state_class': state, 'index': index, 'title': step['title'], 'description': step['description'],
             'current_attribute': ' aria-current="step"' if index == current else '',
         }, ('current_attribute',)))
     active = data['steps'][current - 1]
-    progress = render('components/progress-indicator/template.html', {
+    progress = render('final/components/progress-indicator/template.html', {
         'items': ''.join(items), 'current_index': current, 'total': len(data['steps']),
         'current_title': active['title'], 'current_description': active['description'],
     }, ('items',))

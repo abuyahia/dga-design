@@ -21,7 +21,7 @@ export async function runNavigation({send,evaluate,wait,root}) {
   await check('outside click closes', `document.querySelector('main').click();navTriggers.every(t=>t.getAttribute('aria-expanded')==='false')`);
   await check('page fits', 'document.documentElement.scrollWidth<=innerWidth');
  }
- const source=fs.readFileSync(path.join(root,'components/navigation-header/navigation-header.js'),'utf8').replace('export function initNavigationHeaders','function initNavigationHeaders');
+ const source=fs.readFileSync(path.join(root,'final/s-components/navigation-header/navigation-header.js'),'utf8').replace('export function initNavigationHeaders','function initNavigationHeaders');
  await evaluate(`window.initNavForTest=(()=>{${source};return initNavigationHeaders})()`);
  await evaluate(`window.navClone=document.querySelector('.nav-header').cloneNode(true);for(const e of navClone.querySelectorAll('[id]'))e.id='clone-'+e.id;for(const e of navClone.querySelectorAll('[aria-controls]'))e.setAttribute('aria-controls','clone-'+e.getAttribute('aria-controls'));document.body.append(navClone);window.disposeNav=initNavForTest(navClone);initNavForTest(navClone);`);
  results.push({name:'navigation: idempotence and instance isolation',pass:await evaluate(`navClone.querySelector('.nav-header__item[aria-controls]').click();navClone.querySelector('.nav-header__item[aria-controls]').getAttribute('aria-expanded')==='true' && document.querySelector('.nav-header__item[aria-controls]').getAttribute('aria-expanded')==='false'`)});

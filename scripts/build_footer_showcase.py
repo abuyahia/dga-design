@@ -10,7 +10,7 @@ except ImportError:
     from showcase_shell import SHELL_HEAD, shell_body
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'components/footer/showcases'
+BASE = ROOT / 'final/s-components/footer/showcases'
 
 
 def sample(direction, theme, nav_links=True, mobile=False):
@@ -29,7 +29,7 @@ def sample(direction, theme, nav_links=True, mobile=False):
 
 
 def page(body, direction='rtl', title='Footer — Figma', shell=False):
-    styles = ['../../../token.css', '../../../styles/base/global.css', '../../../assets/fonts/fonts.css', '../../link/link.css', '../../button/button.css', '../footer.css', 'showcase.css']
+    styles = ['../../../../token.css', '../../../../styles/base/global.css', '../../../../assets/fonts/fonts.css', '../../../components/link/link.css', '../../../components/button/button.css', '../footer.css', 'showcase.css']
     content = body+'<div id="example-content" tabindex="-1" class="footer-example-target">محتوى المثال / Example destination</div>'
     return '<!doctype html><html lang="'+('ar' if direction=='rtl' else 'en')+'" dir="'+direction+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title>'+(SHELL_HEAD if shell else '')+''.join('<link rel="stylesheet" href="'+s+'">' for s in styles)+'</head>'+(shell_body('footer', content) if shell else '<body>'+content)+'</body></html>'
 

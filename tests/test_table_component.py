@@ -35,7 +35,7 @@ class TableComponentTests(unittest.TestCase):
             render_table({**TABLE, 'rows': [['one']]}, render)
 
     def test_css_uses_only_logical_properties(self):
-        css = (ROOT / 'components/table/table.css').read_text()
+        css = (ROOT / 'final/components/table/table.css').read_text()
         for physical in ('margin-left', 'margin-right', 'padding-left', 'padding-right', 'border-left', 'border-right', 'text-align: left', 'text-align: right'):
             self.assertNotIn(physical, css)
 

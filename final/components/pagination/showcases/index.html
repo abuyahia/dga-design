@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pagination — Showcase</title>
+
+    <!-- 1. Design tokens -->
+    <link rel="stylesheet" href="../../../../token.css"/>
+    <!-- 2. Component styles -->
+    <link rel="stylesheet" href="../pagination.css"/>
+    <!-- 3. Shared showcase infrastructure -->
+    <link rel="stylesheet" href="../../_showcase/showcase.css"/>
+    <script src="../../_showcase/showcase.js" defer></script>
+
+    <style>
+      /* Force-state helpers — QA showcase only, not component styles */
+      .showcase-hovered {
+        background: var(--pagination-item-hover-bg, var(--Background-background-neutral-100, #F3F4F6)) !important;
+      }
+      .showcase-focused {
+        outline: var(--pagination-item-focus-border-width, 2px) solid var(--pagination-item-focus-border-color, var(--Border-border-black, #161616)) !important;
+        outline-offset: calc(-1 * var(--pagination-item-focus-border-width, 2px)) !important;
+      }
+      /* Extra vertical room for absolutely-positioned overflow panels */
+      .showcase--overflow-open {
+        overflow: visible;
+      }
+      .showcase--overflow-open .showcase__row {
+        padding-bottom: 300px;
+        position: relative;
+      }
+    </style>
+  </head>
+
+  <body data-showcase data-current-component="pagination" data-showcase-title="Pagination Showcase">
+    <div data-showcase-shell>
+      <main data-showcase-content class="page">
+
+        <!-- ═══════════════════════════════════ Sizes — LTR ═══════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Sizes — LTR</h2>
+
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=Large, RTL=False, Height=40px">
+              <span class="showcase__label">Large</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1" aria-current="page">1</button>
+                  <button class="pagination__item" type="button" aria-label="Page 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="Page 3">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 999">999</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Medium, RTL=False, Height=32px">
+              <span class="showcase__label">Medium</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--md" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1" aria-current="page">1</button>
+                  <button class="pagination__item" type="button" aria-label="Page 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="Page 3">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 999">999</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Small, RTL=False, Height=24px">
+              <span class="showcase__label">Small</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--sm" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1" aria-current="page">1</button>
+                  <button class="pagination__item" type="button" aria-label="Page 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="Page 3">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 999">999</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════ Current Page Positions ═══════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Current Page Positions — Large</h2>
+
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=Large, CurrentPage=First, Prev=Disabled">
+              <span class="showcase__label">First page</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page" aria-disabled="true" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1" aria-current="page">1</button>
+                  <button class="pagination__item" type="button" aria-label="Page 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="Page 3">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 20">20</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Large, CurrentPage=Middle, Overflow=Both sides">
+              <span class="showcase__label">Middle page</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1">1</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 9">9</button>
+                  <button class="pagination__item" type="button" aria-label="Page 10" aria-current="page">10</button>
+                  <button class="pagination__item" type="button" aria-label="Page 11">11</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">12</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">13</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">14</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 20">20</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Large, CurrentPage=Last, Next=Disabled">
+              <span class="showcase__label">Last page</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1">1</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 18">18</button>
+                  <button class="pagination__item" type="button" aria-label="Page 19">19</button>
+                  <button class="pagination__item" type="button" aria-label="Page 20" aria-current="page">20</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page" aria-disabled="true" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════ Item States ═══════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Item States</h2>
+          <p class="variant__sub">Hover and focus are CSS-driven; simulated here for static QA review</p>
+
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=Large, States=Default + Hovered + Focused + Current + Overflow">
+              <span class="showcase__label">Large</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" aria-label="Item states">
+                  <button class="pagination__item" type="button" aria-label="Default">5</button>
+                  <button class="pagination__item showcase-hovered" type="button" aria-label="Hovered">5</button>
+                  <button class="pagination__item showcase-focused" type="button" aria-label="Focused">5</button>
+                  <button class="pagination__item" type="button" aria-label="Current" aria-current="page">5</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                </nav>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Medium, States=Default + Hovered + Focused + Current + Overflow">
+              <span class="showcase__label">Medium</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--md" aria-label="Item states">
+                  <button class="pagination__item" type="button" aria-label="Default">5</button>
+                  <button class="pagination__item showcase-hovered" type="button" aria-label="Hovered">5</button>
+                  <button class="pagination__item showcase-focused" type="button" aria-label="Focused">5</button>
+                  <button class="pagination__item" type="button" aria-label="Current" aria-current="page">5</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                </nav>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Small, States=Default + Hovered + Focused + Current + Overflow">
+              <span class="showcase__label">Small</span>
+              <div class="showcase__item overflow-safe">
+                <nav class="pagination pagination--sm" aria-label="Item states">
+                  <button class="pagination__item" type="button" aria-label="Default">5</button>
+                  <button class="pagination__item showcase-hovered" type="button" aria-label="Hovered">5</button>
+                  <button class="pagination__item showcase-focused" type="button" aria-label="Focused">5</button>
+                  <button class="pagination__item" type="button" aria-label="Current" aria-current="page">5</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════ Disabled Nav Buttons ═══════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Disabled Nav Buttons</h2>
+
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=Large, Prev=Disabled">
+              <span class="showcase__label">Prev disabled</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1" aria-current="page">1</button>
+                  <button class="pagination__item" type="button" aria-label="Page 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="Page 3">3</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Large, Next=Disabled">
+              <span class="showcase__label">Next disabled</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1">1</button>
+                  <button class="pagination__item" type="button" aria-label="Page 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="Page 3" aria-current="page">3</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════ RTL ═══════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">RTL — Right-to-Left</h2>
+
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=Large, RTL=True, CurrentPage=First">
+              <span class="showcase__label">Large</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" dir="rtl" aria-label="ترقيم الصفحات">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="الصفحة السابقة">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 1" aria-current="page">1</button>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 3">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 999">999</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="الصفحة التالية">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Medium, RTL=True">
+              <span class="showcase__label">Medium</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--md" dir="rtl" aria-label="ترقيم الصفحات">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="الصفحة السابقة">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 1" aria-current="page">1</button>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 3">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 999">999</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="الصفحة التالية">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Small, RTL=True">
+              <span class="showcase__label">Small</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--sm" dir="rtl" aria-label="ترقيم الصفحات">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="الصفحة السابقة">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 1" aria-current="page">1</button>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 3">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="الصفحة 999">999</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="الصفحة التالية">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════ Overflow Dropdown ═══════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Overflow Dropdown — Page Jump</h2>
+          <p class="variant__sub">Set aria-expanded="true" via JS to reveal the panel; page jump option selected state shown here</p>
+
+          <div class="showcase showcase--overflow-open">
+            <div class="showcase__row" data-props="Size=Large, OverflowPanel=Open, SelectedOption=4">
+              <span class="showcase__label">Large — open</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1">1</button>
+                  <button class="pagination__item" type="button" aria-label="Page 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="Page 3" aria-current="page">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="true" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li>
+                        <button class="pagination__overflow-option pagination__overflow-option--selected" type="button" role="option" aria-selected="true">
+                          <svg class="pagination__overflow-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5L8 14.5L16 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          4
+                        </button>
+                      </li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">7</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">8</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">9</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">10</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">11</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 12">12</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase showcase--overflow-open">
+            <div class="showcase__row" data-props="Size=Small, OverflowPanel=Open, SelectedOption=4">
+              <span class="showcase__label">Small — open</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--sm" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1">1</button>
+                  <button class="pagination__item" type="button" aria-label="Page 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="Page 3" aria-current="page">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="true" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li>
+                        <button class="pagination__overflow-option pagination__overflow-option--selected" type="button" role="option" aria-selected="true">
+                          <svg class="pagination__overflow-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5L8 14.5L16 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          4
+                        </button>
+                      </li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">7</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">8</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 12">12</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=Large, OverflowPanel=Closed">
+              <span class="showcase__label">Closed (default)</span>
+              <div class="showcase__item">
+                <nav class="pagination pagination--lg" aria-label="Pagination">
+                  <button class="pagination__nav pagination__nav--prev" type="button" aria-label="Previous page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="pagination__item" type="button" aria-label="Page 1">1</button>
+                  <button class="pagination__item" type="button" aria-label="Page 2">2</button>
+                  <button class="pagination__item" type="button" aria-label="Page 3" aria-current="page">3</button>
+                  <span class="pagination__overflow-wrapper">
+                    <button class="pagination__item pagination__item--overflow" type="button" aria-label="More pages" aria-expanded="false" aria-haspopup="listbox">...</button>
+                    <ul class="pagination__overflow-panel" role="listbox" aria-label="Jump to page">
+                      <li><button class="pagination__overflow-option" type="button" role="option">4</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">5</button></li>
+                      <li><button class="pagination__overflow-option" type="button" role="option">6</button></li>
+                    </ul>
+                  </span>
+                  <button class="pagination__item" type="button" aria-label="Page 12">12</button>
+                  <button class="pagination__nav pagination__nav--next" type="button" aria-label="Next page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </body>
+</html>

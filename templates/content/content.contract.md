@@ -23,7 +23,7 @@
 
 ## فهرس المحتويات
 
-يستخدم `components/table-of-contents`. كل عنصر رابط fragment أصلي، ولذلك يبقى التنقل متاحًا دون JavaScript. يحدّث `templates/content/content.js` رابط `aria-current="location"` عند النقر والتمرير، ولا يضيف تمريرًا متحركًا.
+يستخدم `final/components/table-of-contents`. كل عنصر رابط fragment أصلي، ولذلك يبقى التنقل متاحًا دون JavaScript. يحدّث `templates/content/content.js` رابط `aria-current="location"` عند النقر والتمرير، ولا يضيف تمريرًا متحركًا.
 
 ## المراجع
 

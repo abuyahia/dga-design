@@ -137,14 +137,14 @@ def render_heavy_content(page, render):
     rendered_sections = []
     first = True
     for section in content['sections']:
-        toc_items.append(render('components/table-of-contents/item.html', {
+        toc_items.append(render('final/components/table-of-contents/item.html', {
             'id': section['id'], 'label': section['title'], 'nested_class': '',
             'current': ' aria-current="location"' if first else '',
         }, ('nested_class', 'current')))
         first = False
         rendered_subsections = []
         for subsection in section.get('subsections', []):
-            toc_items.append(render('components/table-of-contents/item.html', {
+            toc_items.append(render('final/components/table-of-contents/item.html', {
                 'id': subsection['id'], 'label': subsection['title'],
                 'nested_class': ' table-of-contents__list-item--nested', 'current': '',
             }, ('nested_class', 'current')))
@@ -161,7 +161,7 @@ def render_heavy_content(page, render):
         'description': page['description'], 'supplement': content['overview'],
     })
     page_intro = render_page_intro(page, render, description_markup=description_markup)
-    toc = render('components/table-of-contents/template.html', {
+    toc = render('final/components/table-of-contents/template.html', {
         'page_title': page['title'], 'items': ''.join(toc_items),
     }, ('items',))
     return render('sections/heavy-content/template.html', {

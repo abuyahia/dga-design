@@ -5,7 +5,7 @@ export async function runFooter({send,evaluate,wait,root}) {
  await send('Emulation.setFocusEmulationEnabled',{enabled:true});
  for(const direction of ['rtl','ltr']) for(const theme of ['default','dark']) for(const width of [320,375,599,600,768,1327,1600]) {
   await send('Emulation.setDeviceMetricsOverride',{width,height:1200,deviceScaleFactor:1,mobile:false});
-  await send('Page.navigate',{url:pathToFileURL(path.join(root,'components/footer/showcases',direction+'-'+theme+(width<600?'-mobile':'')+'.html')).href});await wait(120);
+  await send('Page.navigate',{url:pathToFileURL(path.join(root,'final/s-components/footer/showcases',direction+'-'+theme+(width<600?'-mobile':'')+'.html')).href});await wait(120);
   await evaluate('document.fonts.ready.then(()=>true)');
   const checks=await evaluate(`(() => {
    const footer=document.querySelector('.ds-footer'),content=footer.querySelector('.ds-footer__content'),nav=footer.querySelector('.ds-footer__navigation'),groups=[...nav.children],tools=footer.querySelector('.ds-footer__tools'),legal=footer.querySelector('.ds-footer__legal'),logos=footer.querySelector('.ds-footer__logos'),button=footer.querySelector('.btn'),heading=footer.querySelector('h2'),link=footer.querySelector('.link');
@@ -17,7 +17,7 @@ export async function runFooter({send,evaluate,wait,root}) {
   const focused=await evaluate(`(()=>{const s=getComputedStyle(document.activeElement);return s.borderTopWidth==='2px'&&s.borderTopColor===${JSON.stringify(theme==='dark'?'rgb(255, 255, 255)':'rgb(0, 0, 0)')}})()`);
   results.push({name:'Focus border',direction,theme,width,pass:focused,actual:await evaluate(`(()=>{const s=getComputedStyle(document.activeElement);return {tag:document.activeElement.outerHTML,border:s.borderTopWidth,color:s.borderTopColor}})()`)});
  }
- await send('Page.navigate',{url:pathToFileURL(path.join(root,'components/footer/showcases/index.html')).href});await wait(150);
+ await send('Page.navigate',{url:pathToFileURL(path.join(root,'final/s-components/footer/showcases/index.html')).href});await wait(150);
  results.push({name:'Nav links false preserves legal content',pass:await evaluate(`(()=>{const f=[...document.querySelectorAll('.ds-footer')].at(-1);return !f.querySelector('.ds-footer__navigation')&&!!f.querySelector('.ds-footer__copyright')&&!!f.querySelector('.ds-footer__logos')})()`)});
  return results;
 }

@@ -57,7 +57,7 @@ class MunicipalityV1Tests(unittest.TestCase):
         self.assertGreaterEqual(len(self.pages), 60)
 
     def test_pages_that_can_show_an_inline_alert_load_its_stylesheet(self):
-        stylesheet = 'components/inline-alert/inline-alert.css'
+        stylesheet = 'final/s-components/inline-alert/inline-alert.css'
         templates = ROOT / 'products' / 'municipality' / 'templates'
         registered = BUILDER.STYLE_SECTIONS[stylesheet]
         for renderer_id, spec in BUILDER.PRODUCT_RENDERER_REGISTRY['municipality'].items():
@@ -70,7 +70,7 @@ class MunicipalityV1Tests(unittest.TestCase):
 
     def test_mayor_portrait_loads_the_avatar_stylesheet(self):
         self.assertIn('class="avatar ', self.html['mayor.html'])
-        self.assertIn('href="components/avatar/avatar.css"', self.html['mayor.html'])
+        self.assertIn('href="final/components/avatar/avatar.css"', self.html['mayor.html'])
 
     def test_single_h1_and_closed_link_graph(self):
         outlines = {}
@@ -143,7 +143,7 @@ class MunicipalityV1Tests(unittest.TestCase):
         page = self.html['transparency.html']
         self.assertIn('class="table-wrapper"', page)
         self.assertIn('<caption', page)
-        self.assertIn('components/table/table.css', page)
+        self.assertIn('final/components/table/table.css', page)
         csv = self.out / 'assets/products/municipality/downloads/indicators.csv'
         self.assertTrue(csv.is_file())
         indicators = json.loads((ROOT / 'products/municipality/content/demo/transparency.json').read_text())['indicators']

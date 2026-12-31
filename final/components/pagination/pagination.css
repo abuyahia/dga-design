@@ -1,0 +1,312 @@
+/* ============================================================
+   pagination.css — Pagination component
+   Platform Code Design System
+   Source: final/components/pagination/manifest.json +
+           final/components/pagination/manifest-complete.json
+   ============================================================ */
+
+/* ─── Root container ────────────────────────────────────────── */
+
+.pagination {
+  display: inline-flex;
+  align-items: flex-start;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  gap: var(--pagination-items-gap);
+}
+
+/* ─── Navigation buttons (prev / next) ──────────────────────── */
+
+.pagination__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--pagination-item-radius);
+  color: currentColor;
+  padding: 0;
+}
+
+.pagination__nav:hover {
+  background: var(--pagination-item-hover-bg);
+}
+.pagination__nav:active {
+  background: var(--pagination-item-pressed-bg);
+}
+
+.pagination__nav:focus-visible,
+.pagination__nav:focus {
+  outline: var(--pagination-item-focus-border-width) solid var(--pagination-item-focus-border-color);
+  outline-offset: 0;
+}
+
+.pagination__nav:disabled,
+.pagination__nav[aria-disabled="true"] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─── Page items ─────────────────────────────────────────────── */
+
+.pagination__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--pagination-item-radius);
+  color: var(--pagination-item-text-color);
+  font-family: var(--pagination-font-family);
+  font-weight: var(--font-weight-body);
+  font-style: normal;
+  padding: 0;
+}
+
+/* ─── Size: Large (default assembly size) ────────────────────── */
+
+.pagination--lg .pagination__nav {
+  width: var(--pagination-nav-lg-size);
+  height: var(--pagination-nav-lg-size);
+  min-width: var(--pagination-nav-lg-size);
+  min-height: var(--pagination-nav-lg-size);
+}
+
+.pagination--lg .pagination__item {
+  padding: var(--pagination-item-lg-padding);
+  height: var(--pagination-item-lg-size);
+  min-width: var(--pagination-item-lg-size);
+  font-size: var(--pagination-item-lg-font-size);
+  line-height: var(--pagination-item-lg-line-height);
+}
+
+/* ─── Size: Medium ───────────────────────────────────────────── */
+
+.pagination--md .pagination__nav {
+  width: var(--pagination-nav-md-size);
+  height: var(--pagination-nav-md-size);
+  min-width: var(--pagination-nav-md-size);
+  min-height: var(--pagination-nav-md-size);
+}
+
+.pagination--md .pagination__item {
+  padding: var(--pagination-item-md-padding);
+  width: var(--pagination-item-md-size);
+  min-width: var(--pagination-item-md-size);
+  height: var(--pagination-item-md-size);
+  font-size: var(--pagination-item-md-font-size);
+  line-height: var(--pagination-item-md-line-height);
+}
+
+/* ─── Size: Small ────────────────────────────────────────────── */
+
+.pagination--sm .pagination__nav {
+  width: var(--pagination-nav-sm-size);
+  height: var(--pagination-nav-sm-size);
+  min-width: var(--pagination-nav-sm-size);
+  min-height: var(--pagination-nav-sm-size);
+}
+
+.pagination--sm .pagination__item {
+  padding: var(--pagination-item-sm-padding);
+  height: var(--pagination-item-sm-size);
+  min-width: var(--pagination-item-sm-size);
+  font-size: var(--pagination-item-sm-font-size);
+  line-height: var(--pagination-item-sm-line-height);
+}
+
+/* ─── State: Hovered ─────────────────────────────────────────── */
+
+.pagination__item:hover {
+  background: var(--pagination-item-hover-bg);
+}
+
+/* ─── State: Pressed (not in Figma — best-practice) ─────────── */
+
+.pagination__item:active {
+  background: var(--pagination-item-pressed-bg);
+}
+
+/* ─── State: Focused ─────────────────────────────────────────── */
+
+.pagination__item:focus-visible,
+.pagination__item:focus {
+  outline: var(--pagination-item-focus-border-width) solid var(--pagination-item-focus-border-color);
+  /* Figma draws the 2px focus border inside the item box */
+  outline-offset: calc(-1 * var(--pagination-item-focus-border-width));
+}
+
+/* ─── State: Disabled (not in Figma — best-practice) ────────── */
+
+.pagination__item:disabled,
+.pagination__item[aria-disabled="true"] {
+  color: var(--pagination-item-disabled-text);
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pagination__item:disabled:hover,
+.pagination__item[aria-disabled="true"]:hover {
+  background: transparent;
+}
+
+/* ─── State: Current Page ─────────────────────────────────────── */
+
+.pagination__item[aria-current="page"],
+.pagination__item--current {
+  overflow: visible;
+}
+
+/* Selector — 3px bottom indicator bar (converted from Figma RECTANGLE "Selector") */
+.pagination__item[aria-current="page"]::after,
+.pagination__item--current::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: var(--pagination-item-after-height);
+  background: var(--pagination-item-current-indicator-bg);
+  border-radius: var(--pagination-item-current-indicator-radius);
+}
+
+.pagination--lg .pagination__item[aria-current="page"]::after,
+.pagination--lg .pagination__item--current::after {
+  inset-inline-start: var(--pagination-item-lg-padding);
+  width: calc(100% - var(--pagination-item-lg-padding) * 2);
+}
+
+.pagination--md .pagination__item[aria-current="page"]::after,
+.pagination--md .pagination__item--current::after {
+  /* Figma: 24px bar, 4px from each side (narrower than the 6px item padding) */
+  inset-inline-start: var(--space-4);
+  width: calc(100% - var(--space-4) * 2);
+  /* Deviation: Figma shows bottom=2.5px — corrected to 0 to avoid sub-pixel inconsistency. See analysis.md. */
+  bottom: 0;
+}
+
+.pagination--sm .pagination__item[aria-current="page"]::after,
+.pagination--sm .pagination__item--current::after {
+  inset-inline-start: var(--pagination-item-sm-padding);
+  width: calc(100% - var(--pagination-item-sm-padding) * 2);
+  bottom: calc(-1 * var(--pagination-item-after-bottom));
+}
+
+/* ─── Overflow wrapper (maps to _PaginationItem Figma component root) ─── */
+
+/* Wrapper holds trigger + panel as siblings — required because HTML forbids <button> inside <button> */
+.pagination__overflow-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── State: Overflow / Ellipsis trigger ─────────────────────── */
+
+.pagination__item--overflow {
+  border: var(--border-width-thin) solid var(--pagination-item-overflow-border-color);
+  cursor: pointer;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.pagination__item--overflow:hover,
+.pagination__item--overflow:focus-visible,
+.pagination__item--overflow:focus {
+  background: var(--pagination-item-hover-bg);
+}
+
+/* Opened state — 2px border + neutral background */
+.pagination__item--overflow[aria-expanded="true"] {
+  border-width: var(--border-width-thick);
+  background: var(--pagination-item-overflow-open-bg);
+}
+
+/* ─── Overflow dropdown panel ────────────────────────────────── */
+
+.pagination__overflow-panel {
+  display: none;
+  position: absolute;
+  /* Panel left=8px from trigger in all sizes: Figma right=-28px (lg) / -44px (sm) both resolve to left=8px */
+  top: calc(100% + var(--space-4));
+  inset-inline-start: var(--space-8);
+  z-index: var(--pagination-overflow-panel-z-index);
+  flex-direction: column;
+  padding: calc(var(--pagination-overflow-panel-padding) - var(--border-width-thin)); /* Figma: 4px from the outer edge */
+  border-radius: var(--pagination-item-radius);
+  border: var(--border-width-thin) solid var(--pagination-overflow-panel-border-color);
+  background: var(--pagination-overflow-panel-bg);
+  box-shadow: var(--pagination-overflow-panel-shadow);
+  list-style: none;
+  margin: 0;
+}
+
+/* Panel becomes visible when trigger has aria-expanded="true".
+   Uses :has() to select from wrapper — panel is a sibling of the trigger, not a child. */
+.pagination__overflow-wrapper:has(.pagination__item--overflow[aria-expanded="true"]) .pagination__overflow-panel {
+  display: flex;
+}
+
+.pagination__overflow-panel > li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ─── Overflow dropdown option ────────────────────────────────── */
+
+.pagination__overflow-option {
+  display: flex;
+  width: var(--pagination-overflow-option-width);
+  padding: var(--pagination-overflow-option-padding);
+  align-items: center;
+  gap: var(--pagination-overflow-option-gap);
+  border-radius: var(--pagination-item-radius);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--pagination-font-family);
+  font-size: var(--pagination-overflow-option-font-size);
+  line-height: var(--pagination-overflow-option-line-height);
+  color: var(--pagination-item-text-color);
+  font-weight: var(--font-weight-body);
+  font-style: normal;
+  text-align: start;
+}
+
+.pagination__overflow-option:hover {
+  background: var(--pagination-item-hover-bg);
+}
+
+.pagination__overflow-option:focus-visible,
+.pagination__overflow-option:focus {
+  outline: var(--pagination-item-focus-border-width) solid var(--pagination-item-focus-border-color);
+  outline-offset: 0;
+}
+
+/* Figma keeps the selected option at weight 400; the check icon marks it */
+.pagination__overflow-option--selected {
+  font-weight: var(--font-weight-body);
+}
+
+/* Check icon — visible only on selected option */
+.pagination__overflow-check {
+  flex-shrink: 0;
+  width: var(--space-20);
+  height: var(--space-20);
+}
+
+/* ─── RTL support ────────────────────────────────────────────── */
+
+/* Arrow icons flip in RTL: left-arrow becomes right-arrow (semantic reversal) */
+[dir="rtl"] .pagination__nav svg {
+  transform: scaleX(-1);
+}

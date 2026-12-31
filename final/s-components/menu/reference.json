@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "menu",
+    "description": "List of actions or choices opened from a button."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Menu list item",
+      "Menu"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "menu-anchor",
+    "menu",
+    "menu__section",
+    "menu__label",
+    "menu__group",
+    "menu__row",
+    "menu__item",
+    "menu__icon",
+    "menu__text",
+    "menu__trail",
+    "menu__action"
+  ],
+  "axes": [
+    "trail_element",
+    "state"
+  ],
+  "axis_values": {
+    "trail_element": [
+      "none",
+      "text",
+      "icon",
+      "button",
+      "tag",
+      "switch"
+    ],
+    "state": [
+      "default",
+      "hovered",
+      "pressed",
+      "focused",
+      "selected",
+      "disabled"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "State=Hovered": ":hover",
+    "State=Pressed": ":active",
+    "State=Focused": ":focus-visible",
+    "State=Selected": "aria-checked=\"true\" or aria-current",
+    "State=Disabled": "aria-disabled=\"true\" or disabled",
+    "Trail element=Text": ".menu__trail--text",
+    "Trail element=Icon": ".menu__trail, .menu__trail--check",
+    "Trail element=Button": ".menu__row with .menu__action",
+    "Trail element=Tag": ".tag.tag--sm",
+    "Trail element=Switch": "role=\"menuitemcheckbox\" with .switch",
+    "Lead Icon=False": "omit .menu__icon",
+    "RTL=True": "dir=\"rtl\" on a parent"
+  },
+  "figma_exceptions": [
+    "The default switch row is 50px high in LTR only; every row is 40px here.",
+    "Section line #cbd5e1 has no token in the project."
+  ]
+}

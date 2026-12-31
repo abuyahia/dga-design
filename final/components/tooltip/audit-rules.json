@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "tooltip",
+  "rule_types_registry": "../../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "TOOLTIP-001",
+      "rule_type": "semantic_element_required",
+      "severity": "error",
+      "title": "Focusable trigger",
+      "check": "The trigger inside .tooltip-anchor is a native button, link or form control.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "TOOLTIP-002",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Description is linked",
+      "check": "The trigger has aria-describedby with the id of the role=tooltip element.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "TOOLTIP-003",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Help icon has a name",
+      "check": ".help-icon has aria-label in the page language.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "TOOLTIP-004",
+      "rule_type": "element_nesting_forbidden",
+      "severity": "error",
+      "title": "No controls in the hint",
+      "check": ".tooltip contains no link, button or form control.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "TOOLTIP-005",
+      "rule_type": "focus_indicator_required",
+      "severity": "error",
+      "title": "Visible focus ring",
+      "check": ".help-icon:focus-visible shows a 2px outline.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "TOOLTIP-006",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "tooltip.css reads --tooltip-* and --help-icon-* tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

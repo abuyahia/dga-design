@@ -110,7 +110,7 @@
 
 ### M06 — E6 Progress Indicator status
 
-- **الملفات:** `components/progress-indicator/` (variant + contract).
+- **الملفات:** `final/components/progress-indicator/` (variant + contract).
 - **التحقق:** نموذج Form الحالي مطابق؛ المتغير الجديد بلا `nav` ولا JS، و
   `aria-current="step"` واحد، ويعمل RTL/LTR وعموديًا على الجوال.
 
@@ -156,10 +156,10 @@
 ### M19 — Table
 
 - **مسار A (مفضل):** مرجع Figma لجدول Platforms Code → مكوّن
-  `components/table/` (template، CSS، contract، غلاف تمرير محلي، `caption`).
+  `final/components/table/` (template، CSS، contract، غلاف تمرير محلي، `caption`).
 - **مسار B (بديل):** metadata list لكل قناة؛ يُسجل كدين تصميمي.
 - **الخروج:** القرار موثق في السجل.
-- **الحالة:** ✅ المسار A (جزئي) — المتغير الافتراضي من Figma node 5698-36892 في `components/table/`؛ `tests/test_table_component.py`؛ التغيير المشترك الوحيد إضافة توكنات `--table-*` إلى `token.css`. المتغيرات الأخرى تنتظر تصديرًا كاملًا (اللصق قُطع عند 50,000 حرف).
+- **الحالة:** ✅ المسار A (جزئي) — المتغير الافتراضي من Figma node 5698-36892 في `final/components/table/`؛ `tests/test_table_component.py`؛ التغيير المشترك الوحيد إضافة توكنات `--table-*` إلى `token.css`. المتغيرات الأخرى تنتظر تصديرًا كاملًا (اللصق قُطع عند 50,000 حرف).
 
 ## 6. حزم التكامل والجودة
 

@@ -160,12 +160,12 @@ def phase_indicator(label, steps, current_index, render):
     items = []
     for index, (title, description) in enumerate(steps, start=1):
         state = 'is-complete' if index - 1 < current_index else 'is-current' if index - 1 == current_index else ''
-        items.append(render('components/progress-indicator/item.html', {
+        items.append(render('final/components/progress-indicator/item.html', {
             'state_class': state, 'index': str(index),
             'current_attribute': ' aria-current="step"' if state == 'is-current' else '',
             'title': title, 'description': description,
         }, ('current_attribute',)))
-    return render('components/progress-indicator/status.html', {'label': label, 'items': '\n'.join(items)}, ('items',))
+    return render('final/components/progress-indicator/status.html', {'label': label, 'items': '\n'.join(items)}, ('items',))
 
 
 def require(page, fields, label):

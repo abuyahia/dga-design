@@ -68,7 +68,7 @@ class BreadcrumbTests(unittest.TestCase):
                 render_breadcrumb(items, render)
 
     def test_two_level_compatibility_and_page_intro(self):
-        markup = render('components/breadcrumb/two-level.html', {
+        markup = render('final/components/breadcrumb/two-level.html', {
             'root_href': 'home.html', 'root_label': 'Home', 'current_label': 'Current',
         })
         self.assert_breadcrumb(markup, 2)

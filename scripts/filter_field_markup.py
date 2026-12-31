@@ -15,6 +15,6 @@ def filter_select(label, attribute, options, field_id=None, all_label='الكل'
     items = ([] if all_label is None else [('', all_label)]) + list(options)
     return ('<div class="text-input select-input"><label class="text-input__label" for="{id}">{label}</label>'
             '<div class="text-input__field"><div class="text-input__inner"><select class="text-input__input select-input__control" id="{id}" {attribute}>{options}</select>'
-            '<img class="select-input__chevron" src="components/select/assets/chevron.svg" alt="" width="14" height="8"></div></div></div>').format(
+            '<img class="select-input__chevron" src="final/components/select/assets/chevron.svg" alt="" width="14" height="8"></div></div></div>').format(
         id=html.escape(field_id, quote=True), label=html.escape(label), attribute=attribute,
         options=''.join('<option value="{}">{}</option>'.format(html.escape(value, quote=True), html.escape(text)) for value, text in items))

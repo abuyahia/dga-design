@@ -4,7 +4,7 @@
 
 - page-feedback في index.html وservices.html وnews.html وabout.html.
 - service-rating في صفحات تفاصيل الخدمات الست.
-- المعاينات: components/page-feedback/showcases/index.html وcomponents/service-rating/showcases/index.html. تعرض مثالًا حيًا وكل الحالات المرسومة للديسكتوب والجوال بالعربية والإنجليزية، والأرقام فيها بيانات توضيحية معلنة. لكل حالة تبويب Code فيه HTML جاهز للنسخ. آخر مثالين في كل صفحة، بالعربية ثم الإنجليزية: قسم واحد بكود واحد يشمل كل الحالات والديسكتوب والجوال.
+- المعاينات: final/s-components/page-feedback/showcases/index.html وfinal/s-components/service-rating/showcases/index.html. تعرض مثالًا حيًا وكل الحالات المرسومة للديسكتوب والجوال بالعربية والإنجليزية، والأرقام فيها بيانات توضيحية معلنة. لكل حالة تبويب Code فيه HTML جاهز للنسخ. آخر مثالين في كل صفحة، بالعربية ثم الإنجليزية: قسم واحد بكود واحد يشمل كل الحالات والديسكتوب والجوال.
 
 لإضافة الإحصاءات إلى سجل الصفحة: `feedback_statistics: {"count": 100, "percentage": 80}`؛ ولسجل الخدمة: `feedback_statistics: {"count": 1544, "average": 3.9}`. تُغذّى من مصدر موثوق عند نشر القالب، ولا تُزاد محليًا بعد المعاينة. المثالان ليسا إحصاءات المستخدمين الفعلية.
 
@@ -28,4 +28,4 @@ tests/browser-feedback-cases.mjs يغطي 320 و430 و768 و1440 في RTL وLTR�
 
 ## تصحيح حالات عناصر الإدخال
 
-Radio أصبح مكوّنًا أساسيًا منفذًا في components/radio، ويُستخدم في خيارات الجنس داخل Page Feedback. أزيل accent-color والتنسيق المحلي الذي كان يتجاوز مكونات Radio وCheckbox. اختبار tests/browser-radio-cases.mjs يفحص الألوان والأبعاد والتحويم والضغط والتركيز والتعطيل والاختيار الحصري بالمؤشر ولوحة المفاتيح في RTL وLTR.
+Radio أصبح مكوّنًا أساسيًا منفذًا في final/components/radio، ويُستخدم في خيارات الجنس داخل Page Feedback. أزيل accent-color والتنسيق المحلي الذي كان يتجاوز مكونات Radio وCheckbox. اختبار tests/browser-radio-cases.mjs يفحص الألوان والأبعاد والتحويم والضغط والتركيز والتعطيل والاختيار الحصري بالمؤشر ولوحة المفاتيح في RTL وLTR.

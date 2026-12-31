@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "menu",
+  "rule_types_registry": "../../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "MENU-001",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Menu has a name",
+      "check": ".menu[role=menu] has aria-label or aria-labelledby.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "MENU-002",
+      "rule_type": "state_required",
+      "severity": "error",
+      "title": "Button state",
+      "check": "The menu button has aria-haspopup=menu and aria-expanded.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "MENU-003",
+      "rule_type": "structure_required",
+      "severity": "error",
+      "title": "Allowed children",
+      "check": "role=menu holds only group, none, menuitem, menuitemcheckbox and menuitemradio.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "MENU-004",
+      "rule_type": "state_required",
+      "severity": "error",
+      "title": "Checked state",
+      "check": "menuitemcheckbox and menuitemradio have aria-checked.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "MENU-005",
+      "rule_type": "element_nesting_forbidden",
+      "severity": "error",
+      "title": "No control inside an item",
+      "check": "A .menu__item holds no focusable control; the switch in it is inert.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "MENU-006",
+      "rule_type": "focus_indicator_required",
+      "severity": "error",
+      "title": "Visible focus ring",
+      "check": ".menu__item:focus-visible shows a 2px ring inside the row.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "MENU-007",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "menu.css reads --menu-* tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

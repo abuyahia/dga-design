@@ -49,7 +49,7 @@ def tags(service):
 
 def service_card(service,render,prefix=''):
     task_attribute=' data-task="'+service['task']+'"' if service.get('task') in TASK_LABELS else ''
-    return render('components/service-card/template.html',{**service,'task_attribute':task_attribute,'card_id':prefix+service['id'],'category':service.get('category',''),'audience_keys':'|'.join(service['audiences']),'search_text':service['title']+' '+service['description'],'tags':tags(service),'detail_url':detail_url(service),'start_url':start_url(service)},('tags','task_attribute'))
+    return render('final/s-components/service-card/template.html',{**service,'task_attribute':task_attribute,'card_id':prefix+service['id'],'category':service.get('category',''),'audience_keys':'|'.join(service['audiences']),'search_text':service['title']+' '+service['description'],'tags':tags(service),'detail_url':detail_url(service),'start_url':start_url(service)},('tags','task_attribute'))
 
 
 def catalogue(services,render):

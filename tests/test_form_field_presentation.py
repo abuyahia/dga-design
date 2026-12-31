@@ -49,23 +49,23 @@ class FormFieldPresentationTests(unittest.TestCase):
                     associated = [target for target in dom.labels if target is not None]
                     self.assertTrue(associated)
                     self.assertTrue(all(target in dom.ids for target in associated))
-                    self.assertIn('components/text-input/text-input.css', markup)
+                    self.assertIn('final/components/text-input/text-input.css', markup)
                     self.assertNotIn('contact-required', markup)
 
             self.assertEqual(FieldDOM(form).affixes, 4)
-            self.assertIn('components/input-affix/input-affix.css', form)
-            self.assertIn('components/file-upload/file-upload.css', contact)
+            self.assertIn('final/components/input-affix/input-affix.css', form)
+            self.assertIn('final/components/file-upload/file-upload.css', contact)
             self.assertNotIn('templates/contact/contact.css', form)
             self.assertIn('templates/contact/contact.css', contact)
 
     def test_shared_selectors_have_one_canonical_owner(self):
-        text_input = Path('components/text-input/text-input.css').read_text()
-        affix = Path('components/input-affix/input-affix.css').read_text()
-        upload = Path('components/file-upload/file-upload.css').read_text()
+        text_input = Path('final/components/text-input/text-input.css').read_text()
+        affix = Path('final/components/input-affix/input-affix.css').read_text()
+        upload = Path('final/components/file-upload/file-upload.css').read_text()
         contact = Path('templates/contact/contact.css').read_text()
         form = Path('templates/form/form.css').read_text()
 
-        self.assertIn('.label__required', Path('components/label/label.css').read_text())
+        self.assertIn('.label__required', Path('final/components/label/label.css').read_text())
         self.assertIn('.text-input--label-semibold .text-input__label', text_input)
         self.assertIn('.text-input__field > .input-affix', affix)
         for selector in ('.file-upload__file', '.file-item__name', '.file-item__row'):

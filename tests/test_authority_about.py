@@ -99,7 +99,7 @@ class AuthorityAboutTests(unittest.TestCase):
 
             self.assertIn('about.html', pages)
             self.assertTrue((output / 'sections/heavy-content/heavy-content.css').is_file())
-            self.assertTrue((output / 'components/table-of-contents/table-of-contents.css').is_file())
+            self.assertTrue((output / 'final/components/table-of-contents/table-of-contents.css').is_file())
 
         document = AboutDocument()
         document.feed(markup)
@@ -146,7 +146,7 @@ class AuthorityAboutTests(unittest.TestCase):
     def test_about_adds_no_product_template_css_or_ministry_dependency(self):
         self.assertFalse((PRODUCT / 'templates/about').exists())
         self.assertFalse((PRODUCT / 'assets/about.css').exists())
-        for name in ('components', 'sections', 'partials', 'styles', 'scripts', 'token.css'):
+        for name in ('components', 'final', 'sections', 'partials', 'styles', 'scripts', 'token.css'):
             self.assertFalse((PRODUCT / name).exists())
 
         runtime_files = [

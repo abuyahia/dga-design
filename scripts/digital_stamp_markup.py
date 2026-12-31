@@ -26,7 +26,7 @@ def validate_stamp(data):
             raise ValueError('Digital Stamp registration must link to the DGA registry over HTTPS')
 
 
-def render_stamp(data, render, direction='rtl', asset_prefix='components/digital-stamp/assets/', reference=False):
+def render_stamp(data, render, direction='rtl', asset_prefix='final/s-components/digital-stamp/assets/', reference=False):
     validate_stamp(data)
     ar = direction == 'rtl'
     extension = data.get('extension','gov.sa')
@@ -45,7 +45,7 @@ def render_stamp(data, render, direction='rtl', asset_prefix='components/digital
         registration = '<a class="link link--md link--inline" dir="ltr" href="'+html.escape(href,quote=True)+'">'+html.escape(number)+'</a>'
     else:
         registration = '<span>'+('تُضاف عند تخصيص القالب للجهة' if ar else 'Provided when configuring the owning entity')+'</span>'
-    return render('components/digital-stamp/template.html', {
+    return render('final/s-components/digital-stamp/template.html', {
         'open_attribute': 'open' if data.get('opened',False) else '', 'asset_prefix': asset_prefix,
         'caption': caption, 'toggle_label': 'كيف تتحقق؟' if ar else 'How you know?',
         'domain_heading': heading, 'mobile_domain_heading': mobile_heading, 'domain_description': description,

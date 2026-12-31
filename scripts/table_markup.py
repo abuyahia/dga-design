@@ -42,7 +42,7 @@ def render_table(table, render):
             else:
                 cells.append('<td class="table__cell"><bdi>{}</bdi></td>'.format(text))
         rows.append('      <tr class="table__row">{}</tr>'.format(''.join(cells)))
-    return render('components/table/template.html', {
+    return render('final/components/table/template.html', {
         'caption_id': table['id'] + '-caption',
         'caption': table['caption'],
         'modifiers': '',

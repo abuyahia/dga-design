@@ -72,7 +72,9 @@ The implemented boundary is additive. Existing top-level paths remain canonical,
 ├── styles/
 │   ├── base/                         # Foundation
 │   └── composites/                   # Existing shared capability
-├── components/                       # Foundation components
+├── final/
+│   ├── components/                   # Foundation single components
+│   └── s-components/                 # Foundation composites built from other components
 ├── sections/                         # Foundation/shared sections
 ├── partials/                         # Shared shell partials
 ├── templates/                        # Shared page capabilities

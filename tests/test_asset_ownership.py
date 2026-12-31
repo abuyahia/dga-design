@@ -21,10 +21,10 @@ class OwnershipTests(unittest.TestCase):
     def test_canonical_assets_exist_once_in_dependency_order(self):
         expected = {
             'faq.html': ['sections/page-intro/page-intro.css', 'sections/faq/faq.css', 'sections/contact-cta/contact-cta.css', 'sections/faq/faq.runtime.js'],
-            'content.html': ['sections/heavy-content/heavy-content.css', 'components/table-of-contents/table-of-contents.js'],
-            'service-new-request.html': ['components/tab/tab.js', 'templates/service/service.js'],
-            'form.html': ['components/progress-indicator/progress-indicator.js', 'templates/form/form.js'],
-            'contact.html': ['components/file-upload/file-upload.js', 'templates/contact/contact.js'],
+            'content.html': ['sections/heavy-content/heavy-content.css', 'final/components/table-of-contents/table-of-contents.js'],
+            'service-new-request.html': ['final/components/tab/tab.js', 'templates/service/service.js'],
+            'form.html': ['final/components/progress-indicator/progress-indicator.js', 'templates/form/form.js'],
+            'contact.html': ['final/components/file-upload/file-upload.js', 'templates/contact/contact.js'],
             'about.html': ['sections/page-intro/page-intro.css'],
             'news.html': ['sections/page-intro/page-intro.css'],
             'services.html': ['sections/page-intro/page-intro.css', 'templates/service/service.js'],
@@ -45,7 +45,7 @@ class OwnershipTests(unittest.TestCase):
                     self.assertNotIn('{{', text)
                     if page != 'contact.html':
                         self.assertNotIn('templates/contact/contact.css', refs)
-                    for owner, consumer in [('components/tab/tab.js', 'templates/service/service.js'), ('components/file-upload/file-upload.js', 'templates/contact/contact.js'), ('components/progress-indicator/progress-indicator.js', 'templates/form/form.js')]:
+                    for owner, consumer in [('final/components/tab/tab.js', 'templates/service/service.js'), ('final/components/file-upload/file-upload.js', 'templates/contact/contact.js'), ('final/components/progress-indicator/progress-indicator.js', 'templates/form/form.js')]:
                         if owner in assets.js: self.assertLess(assets.js.index(owner), assets.js.index(consumer))
             faq = (output / 'faq.html').read_text()
             self.assertIn('sections/contact-cta/assets/contact.svg', faq)

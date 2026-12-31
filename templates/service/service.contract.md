@@ -10,7 +10,7 @@ start_url رابط HTTPS لتشغيل الخدمة الفعلية؛ عند غي�
 
 ## التركيب والسلوك
 
-scripts/service_markup.py يركب HTML من sections/service-catalog وsections/service-overview وcomponents/service-card. CSS في templates/service يضبط تركيب الصفحة؛ أيقونة البطاقة داخل المكوّن نفسه، والأصول الأصلية الأخرى من Figma مع سجل مصادر وبصمات داخل assets.
+scripts/service_markup.py يركب HTML من sections/service-catalog وsections/service-overview وfinal/s-components/service-card. CSS في templates/service يضبط تركيب الصفحة؛ أيقونة البطاقة داخل المكوّن نفسه، والأصول الأصلية الأخرى من Figma مع سجل مصادر وبصمات داخل assets.
 
 الدليل يدعم البحث العربي والتصفية حسب الجمهور وحالة عدم وجود نتائج وحفظ q وaudience في الرابط. التفاصيل تدعم التبويبات ولوحة المفاتيح والروابط المباشرة للأقسام. دون JavaScript تبقى جميع البطاقات والأقسام قابلة للقراءة والتنقل. التبويبات تستخدم ترتيب DOM المنطقي مع ضبط الأسهم حسب الاتجاه.
 

@@ -28,11 +28,11 @@ LOCKED_CLASSES = (
 LOCKED_SELECTOR = re.compile(r'\.(?:' + '|'.join(re.escape(x) for x in sorted(LOCKED_CLASSES, key=len, reverse=True)) + r')(?:__[a-z0-9-]+|--[a-z0-9-]+)*(?![a-z0-9_-])')
 RAW_COLOR = re.compile(r'#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(')
 RAW_PX = re.compile(r'(?<![\w-])(?!0px)\d+(?:\.\d+)?px\b')
-FOUNDATION_DIRS = ('components', 'sections', 'styles', 'templates', 'partials', 'scripts')
+FOUNDATION_DIRS = ('final', 'sections', 'styles', 'templates', 'partials', 'scripts')
 LOCKED_SHELL = (
     'templates/government/page.html', 'partials/site-header', 'partials/site-footer',
-    'components/digital-stamp', 'components/navigation-header', 'components/footer',
-    'sections/page-intro', 'components/breadcrumb',
+    'final/s-components/digital-stamp', 'final/s-components/navigation-header', 'final/s-components/footer',
+    'sections/page-intro', 'final/components/breadcrumb',
 )
 
 
@@ -87,8 +87,8 @@ def check_copies(product_root):
 
 
 RAW_COMPONENT_MARKUP = {
-    re.compile(r'<details\b|<summary\b'): 'components/accordion-new (render components/accordion-new/item.html)',
-    re.compile(r'<table\b'): 'components/table (scripts/table_markup.render_table)',
+    re.compile(r'<details\b|<summary\b'): 'final/components/accordion-new (render final/components/accordion-new/item.html)',
+    re.compile(r'<table\b'): 'final/components/table (scripts/table_markup.render_table)',
 }
 
 

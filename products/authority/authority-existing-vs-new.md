@@ -62,17 +62,17 @@
 ### مقدمات الصفحات والمحتوى
 
 - `sections/page-intro/` و`scripts/page_intro_markup.py` لكل صفحة داخلية.
-- `components/breadcrumb/` و`scripts/breadcrumb_markup.py` للمسار متغير العمق.
+- `final/components/breadcrumb/` و`scripts/breadcrumb_markup.py` للمسار متغير العمق.
 - `sections/heavy-content/` و`scripts/content_markup.py` لصفحات About وMandate
   وStrategy ولكتل التفاصيل الطويلة.
-- `components/table-of-contents/` و`components/list/` و`components/divider/`.
+- `final/components/table-of-contents/` و`final/components/list/` و`final/components/divider/`.
 
 ### الخدمات والتفاعل
 
-- `sections/service-catalog/` و`components/service-card/` لكتالوج الخدمات.
+- `sections/service-catalog/` و`final/s-components/service-card/` لكتالوج الخدمات.
 - `sections/service-overview/` و`templates/service/` لتفاصيل الخدمة.
 - `sections/contact/` و`templates/contact/` للتواصل.
-- `sections/faq/` و`components/accordion-new/` للأسئلة.
+- `sections/faq/` و`final/components/accordion-new/` للأسئلة.
 - `sections/feedback/` ومكوّنات التقييم لنهايات الصفحات.
 
 لا تُنسخ هذه المسارات تحت `products/authority/`.

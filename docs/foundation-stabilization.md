@@ -13,8 +13,8 @@ renderer. The historical foundation audit is unchanged.
 
 Files changed:
 
-- `components/breadcrumb/{template,item,link,current,separator,two-level}.html`
-- `components/breadcrumb/breadcrumb.contract.md`
+- `final/components/breadcrumb/{template,item,link,current,separator,two-level}.html`
+- `final/components/breadcrumb/breadcrumb.contract.md`
 - `scripts/breadcrumb_markup.py`
 - `scripts/build_site.py`
 - `scripts/service_markup.py`
@@ -104,9 +104,9 @@ Moved/extracted files:
 - `sections/contact-cta/contact-cta.css` and `sections/contact-cta/assets/contact.svg`;
   CTA no longer uses the government home-feature-icon helper.
 - `sections/heavy-content/heavy-content.css` from content template block rules.
-- `components/table-of-contents/table-of-contents.js` from content template runtime.
-- `components/tab/tab.js`, `components/progress-indicator/progress-indicator.js`,
-  `components/file-upload/file-upload.js` extracted from consumer runtimes.
+- `final/components/table-of-contents/table-of-contents.js` from content template runtime.
+- `final/components/tab/tab.js`, `final/components/progress-indicator/progress-indicator.js`,
+  `final/components/file-upload/file-upload.js` extracted from consumer runtimes.
 
 Other changed files:
 
@@ -149,11 +149,11 @@ long-name wrapping and name/action distribution.
 
 Files changed for F10:
 
-- `components/text-input/text-input.css`, `template.html`, `text-input.contract.md`
-- Existing `components/label/label.css` remains the canonical marker owner; its
+- `final/components/text-input/text-input.css`, `template.html`, `text-input.contract.md`
+- Existing `final/components/label/label.css` remains the canonical marker owner; its
   implementation did not require a change
-- `components/input-affix/input-affix.css`, `input-affix.contract.md`
-- `components/file-upload/file-upload.css`, `file-upload.contract.md`
+- `final/components/input-affix/input-affix.css`, `input-affix.contract.md`
+- `final/components/file-upload/file-upload.css`, `file-upload.contract.md`
 - `sections/contact/input.html`
 - `scripts/contact_markup.py`, `scripts/form_markup.py`, `scripts/build_site.py`
 - `templates/contact/contact.css`, `templates/form/form.css`

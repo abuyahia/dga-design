@@ -6,7 +6,7 @@ export async function runTemplate({send,evaluate,wait,root}) {
   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
   await send('Page.navigate',{url:pathToFileURL(path.join(root,'dist/government',page)).href});await wait(150);
   await evaluate(`document.documentElement.dir='${dir}'`);
-  const checks=await evaluate(`({fits:document.documentElement.scrollWidth<=innerWidth,heading:document.querySelectorAll('h1').length===1,cards:[...document.querySelectorAll('.card')].every(e=>e.getBoundingClientRect().width<=innerWidth),styles:[...document.querySelectorAll('link[rel=stylesheet]')].every(e=>e.sheet) && !!document.querySelector('link[href="components/footer/footer.css"]')})`);
+  const checks=await evaluate(`({fits:document.documentElement.scrollWidth<=innerWidth,heading:document.querySelectorAll('h1').length===1,cards:[...document.querySelectorAll('.card')].every(e=>e.getBoundingClientRect().width<=innerWidth),styles:[...document.querySelectorAll('link[rel=stylesheet]')].every(e=>e.sheet) && !!document.querySelector('link[href="final/s-components/footer/footer.css"]')})`);
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
   checks.skip=await evaluate(`document.activeElement.classList.contains('skip-link')`);

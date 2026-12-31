@@ -96,12 +96,12 @@ class MinistryMinisterTests(unittest.TestCase):
             self.assertIn('minister.html', pages)
             self.assertIn('about.html', pages)
             self.assertIn('strategy.html', pages)
-            self.assertTrue((output / 'components/avatar/avatar.css').is_file())
+            self.assertTrue((output / 'final/components/avatar/avatar.css').is_file())
             self.assertTrue((output / 'assets/products/ministry/minister-profile/minister-profile.css').is_file())
             self.assertTrue((output / 'assets/products/ministry/minister-profile/portrait-placeholder.svg').is_file())
             self.assertTrue((output / 'assets/products/ministry/minister-profile/SOURCES.md').is_file())
             for existing_markup in (about_markup, strategy_markup):
-                self.assertNotIn('components/avatar/avatar.css', existing_markup)
+                self.assertNotIn('final/components/avatar/avatar.css', existing_markup)
                 self.assertNotIn('minister-profile/minister-profile.css', existing_markup)
 
         document = MinisterDocument()
@@ -206,7 +206,7 @@ class MinistryMinisterTests(unittest.TestCase):
         self.assertIn('@media (max-width: 767px)', css)
         self.assertIn('grid-template-columns: minmax(0, 1fr)', css)
         self.assertIsNone(re.search(r'\b(?:left|right)\b', css))
-        for name in ('components', 'sections', 'partials', 'styles', 'scripts', 'token.css'):
+        for name in ('components', 'final', 'sections', 'partials', 'styles', 'scripts', 'token.css'):
             self.assertFalse((PRODUCT / name).exists())
 
 

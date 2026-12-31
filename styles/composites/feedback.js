@@ -1,7 +1,7 @@
 /* Component-scoped progressive enhancement. No network request without an explicit adapter. */
 (() => {
  const handlers = new WeakMap();
- const assetRoot = new URL('../../components/service-rating/assets/', document.currentScript.src);
+ const assetRoot = new URL('../../final/s-components/service-rating/assets/', document.currentScript.src);
  const star = state => new URL(`default-imgSizeMediumState${state}StyleBrand.svg`, assetRoot).href;
  const normal = star('Normal'), filled = star('Selected');
  const MESSAGES = {

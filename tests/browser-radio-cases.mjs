@@ -6,7 +6,7 @@ export async function runRadio({send,evaluate,root}) {
  await send('Emulation.setFocusEmulationEnabled',{enabled:true});
  for(const dir of ['rtl','ltr']) {
   await send('Emulation.setDeviceMetricsOverride',{width:430,height:900,deviceScaleFactor:1,mobile:false});
-  await send('Page.navigate',{url:pathToFileURL(path.join(root,'components/radio/showcases/index.html')).href});
+  await send('Page.navigate',{url:pathToFileURL(path.join(root,'final/components/radio/showcases/index.html')).href});
   await evaluate(`document.documentElement.dir='${dir}'`);
   await check('Control geometry and default '+dir,`(()=>{const c=document.querySelector('.radio__control');return getComputedStyle(c).width==='24px'&&getComputedStyle(c).height==='24px'&&getComputedStyle(c,'::before').transform==='matrix(0, 0, 0, 0, 0, 0)'&&document.documentElement.scrollWidth<=innerWidth})()`);
   await check('Brand checked '+dir,`(()=>{const i=document.querySelector('.radio--brand input:checked:not(:disabled)'),c=i.nextElementSibling;return getComputedStyle(c,'::before').backgroundColor==='rgb(27, 131, 84)'&&getComputedStyle(c,'::before').width==='15px'&&getComputedStyle(c,'::before').transform==='matrix(1, 0, 0, 1, 0, 0)'})()`);

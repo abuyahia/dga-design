@@ -2,7 +2,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 export async function runFigma({send,evaluate,wait,root}) {
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
- await send('Page.navigate',{url:pathToFileURL(path.join(root,'components/navigation-header/showcases/index.html')).href});await wait(300);
+ await send('Page.navigate',{url:pathToFileURL(path.join(root,'final/s-components/navigation-header/showcases/index.html')).href});await wait(300);
  await evaluate('document.fonts.ready.then(()=>true)');
  return evaluate(`(() => {
  const out=[], transparent='rgba(0, 0, 0, 0)';

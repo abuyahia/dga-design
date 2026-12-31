@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "progress-bar",
+  "rule_types_registry": "../../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "PROGRESS-BAR-001",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Progressbar role and values",
+      "check": "The track or ring has role=progressbar, aria-valuemin, aria-valuemax and aria-valuenow.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "PROGRESS-BAR-002",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Accessible name",
+      "check": "Every progressbar has aria-labelledby or aria-label.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "PROGRESS-BAR-003",
+      "rule_type": "content_check",
+      "severity": "error",
+      "title": "Drawn and announced value agree",
+      "check": "--progress-bar-value equals aria-valuenow as a percentage of its range.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "PROGRESS-BAR-004",
+      "rule_type": "content_check",
+      "severity": "warning",
+      "title": "State is not colour only",
+      "check": "Success and error have an icon and a helper text or aria-valuetext.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "PROGRESS-BAR-005",
+      "rule_type": "css_rule_required",
+      "severity": "error",
+      "title": "Reduced motion",
+      "check": "Transitions stop under prefers-reduced-motion.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "PROGRESS-BAR-006",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "progress-bar.css reads --progress-bar-* and --progress-circle-* tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

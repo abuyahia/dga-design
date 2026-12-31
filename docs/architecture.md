@@ -21,7 +21,7 @@ Global Partials تأتي مبكرًا في تخطيط المنتج، لكنها 
 
 ## المسارات
 
-نحافظ على `token.css` و`REFERENCE.md` و`standards/` و`components/` ومسارات CSS الحالية. `docs/inventory.json` يحدد الطبقة المنطقية؛ ليس كل ما داخل `components/` من نوع Core. Card وAlert وToast وFile Upload وCode Snippet وRating وPagination مصنفة Composites حسب عقودها أو مراجعها الحالية.
+نحافظ على `token.css` و`REFERENCE.md` و`standards/`. حزم المكونات في `final/`: المكوّن المفرد في `final/components/`، والمكوّن الذي يحتوي مكونات أخرى في `final/s-components/`، وأداة العرض في `final/components/_showcase/`. لا توجد نسخة أخرى خارج `final/`، والمواقع المبنية تستخدم المسارات نفسها. `docs/inventory.json` يحدد الطبقة المنطقية؛ ليس كل ما داخل `final/components/` من نوع Core: Rating وPagination وFile Upload وProgress Indicator وTable of Contents مصنفة Composite في السجل، ومكانها `final/components/` لأنها لا تحتوي مكونات أخرى. Card وAlert وToast وFile Upload وCode Snippet وRating وPagination مصنفة Composites حسب عقودها أو مراجعها الحالية.
 
 المجلدات القادمة لا تنشأ فارغة:
 

@@ -1,14 +1,14 @@
 """Shared showcase shell (sidebar menu) for generated component index pages.
 
-The menu itself lives in components/_showcase/showcase.js. Reference fixtures
+The menu itself lives in final/components/_showcase/showcase.js. Reference fixtures
 that tests measure at exact viewport widths must stay outside this shell.
 """
 
-SHELL_SCRIPT = '<script src="../../_showcase/showcase.js" defer></script>'
+SHELL_SCRIPT = '<script src="../../../components/_showcase/showcase.js" defer></script>'
 # Shell and menu only: the page keeps its own base styles.
-SHELL_HEAD = '<link rel="stylesheet" href="../../_showcase/shell.css">' + SHELL_SCRIPT
+SHELL_HEAD = '<link rel="stylesheet" href="../../../components/_showcase/shell.css">' + SHELL_SCRIPT
 # Adds the reset and the .variant/.showcase helpers; link before component styles.
-SHOWCASE_HEAD = '<link rel="stylesheet" href="../../_showcase/showcase.css">' + SHELL_SCRIPT
+SHOWCASE_HEAD = '<link rel="stylesheet" href="../../../components/_showcase/showcase.css">' + SHELL_SCRIPT
 
 
 def shell_body(component, content, title=''):

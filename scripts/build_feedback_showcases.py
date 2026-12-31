@@ -3,6 +3,7 @@ import html
 from html.parser import HTMLParser
 from pathlib import Path
 from build_site import render, ASSETS
+from component_paths import component_path
 from feedback_markup import render_feedback
 from showcase_shell import SHOWCASE_HEAD, shell_body
 
@@ -10,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 VOID = {'img', 'input', 'path'}
 # Only the styles these sections need, in the order of the built sites.
 STYLES = {'assets/fonts/fonts.css', 'token.css', 'styles/base/global.css', 'styles/base/accessibility.css', 'styles/composites/feedback.css',
-          'components/button/button.css', 'components/link/link.css', 'components/text-input/text-input.css', 'components/textarea/textarea.css'}
+          'final/components/button/button.css', 'final/components/link/link.css', 'final/components/text-input/text-input.css', 'final/components/textarea/textarea.css'}
 OWN_STYLES = {
-    'page-feedback': {'components/page-feedback/page-feedback.css', 'components/checkbox/checkbox-2.css', 'components/radio/radio.css'},
-    'service-rating': {'components/service-rating/service-rating.css', 'components/rating/rating.css'},
+    'page-feedback': {'final/s-components/page-feedback/page-feedback.css', 'final/components/checkbox/checkbox-2.css', 'final/components/radio/radio.css'},
+    'service-rating': {'final/s-components/service-rating/service-rating.css', 'final/components/rating/rating.css'},
 }
 # Frame widths are the Figma frames. The sections respond to the frame, not the window.
 PAGE_STYLE = '''    <style>
@@ -93,7 +94,7 @@ def section(kind, state, lang, name):
         kind, name, render, STATISTICS[kind], prefix=name, state=state, lang=lang, connected=True,
         score={'open': 1, 'submitted': 5}.get(state) if kind == 'service' else None,
         comment=('النص المُدخل' if lang == 'ar' else 'Entered text') if is_open else '')
-    source = source.replace('src="components/', 'src="../../../components/')
+    source = source.replace('src="final/', 'src="../../../../final/')
     # Written from column 0, so the Code tab shows no extra indentation.
     return pretty(Tree(source).root[1][0])
 
@@ -137,7 +138,7 @@ for name, title, kind in [('page-feedback', 'Page Feedback', 'page'), ('service-
     styles = [s for s in ASSETS if s in STYLES | OWN_STYLES[name]]
     for lang, suffix in [('ar', ''), ('en', ' — English')]:
         body += variant('All in one — every state, desktop and mobile' + suffix, all_in_one(kind, name, styles, lang))
-    links = ''.join(f'    <link rel="stylesheet" href="../../../{html.escape(s)}">\n' for s in styles)
+    links = ''.join(f'    <link rel="stylesheet" href="../../../../{html.escape(s)}">\n' for s in styles)
     # Every example gets a handler, so it shows the connected texts. Nothing leaves the page.
     page = f'''<!doctype html>
 <html lang="en" dir="ltr">
@@ -150,7 +151,7 @@ for name, title, kind in [('page-feedback', 'Page Feedback', 'page'), ('service-
       // showcase.js reads the Code tabs on document; window runs after it, so the code stays as written.
       window.addEventListener('DOMContentLoaded', () => {{
         const script = document.createElement('script');
-        script.src = '../../../styles/composites/feedback.js';
+        script.src = '../../../../styles/composites/feedback.js';
         script.onload = () => document.querySelectorAll('[data-feedback-component]')
           .forEach(section => PlatformFeedback.setSubmitHandler(section, async () => true));
         document.head.append(script);
@@ -172,6 +173,6 @@ for name, title, kind in [('page-feedback', 'Page Feedback', 'page'), ('service-
   {shell_body(name, chr(10) + body + '      ', title + ' Showcase')}</body>
 </html>
 '''
-    folder = ROOT / 'components' / name / 'showcases'
+    folder = ROOT / component_path(name) / 'showcases'
     folder.mkdir(exist_ok=True)
     (folder / 'index.html').write_text(page)

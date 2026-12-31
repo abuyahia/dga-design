@@ -23,7 +23,7 @@ python3 scripts/build_site.py
 
 ## تحديث Navigation Header
 
-استُبدلت روابط الترويسة العامة بمكوّن `components/navigation-header` مع عناصر القائمة والإجراءات والقوائم الفرعية. أُضيفت قائمتا «عن الجهة» و«الخدمات» من children في إعدادات الموقع. الحالة الحالية خضراء بمؤشر سفلي، مستقلة عن فتح القائمة. مصدر السلوك ES module، وينتج البناء ملف runtime مستقلًا للمعاينة الثابتة. التفاصيل في [عقد المكوّن](../components/navigation-header/navigation-header.contract.md)، والنتائج في navigation-header-result.json. نجحت الآن 80 حالة متصفح و18 اختبارًا.
+استُبدلت روابط الترويسة العامة بمكوّن `final/s-components/navigation-header` مع عناصر القائمة والإجراءات والقوائم الفرعية. أُضيفت قائمتا «عن الجهة» و«الخدمات» من children في إعدادات الموقع. الحالة الحالية خضراء بمؤشر سفلي، مستقلة عن فتح القائمة. مصدر السلوك ES module، وينتج البناء ملف runtime مستقلًا للمعاينة الثابتة. التفاصيل في [عقد المكوّن](../final/s-components/navigation-header/navigation-header.contract.md)، والنتائج في navigation-header-result.json. نجحت الآن 80 حالة متصفح و18 اختبارًا.
 
 ## التركيب وإعادة الاستخدام
 
@@ -79,13 +79,13 @@ node tests/browser-foundation.mjs template . /tmp/dga-home-browser.json
 
 ## الفوتر من Figma
 
-تستخدم صفحات القالب مكوّن components/footer عبر partial مستقل وscripts/footer_markup.py. الروابط والأزرار من المكوّنات الأساسية، والخلفية الداكنة والمقاسات والتخطيط من صفحة Figma 4205:18569. بيانات الجهة وروابطها تبقى من إعدادات القالب؛ لا تُنشأ حسابات تواصل أو شعارات جهات غير مزودة. معاينات النسخ الثماني في components/footer/showcases/index.html، ونتائج القبول في docs/footer-result.json.
+تستخدم صفحات القالب مكوّن final/s-components/footer عبر partial مستقل وscripts/footer_markup.py. الروابط والأزرار من المكوّنات الأساسية، والخلفية الداكنة والمقاسات والتخطيط من صفحة Figma 4205:18569. بيانات الجهة وروابطها تبقى من إعدادات القالب؛ لا تُنشأ حسابات تواصل أو شعارات جهات غير مزودة. معاينات النسخ الثماني في final/s-components/footer/showcases/index.html، ونتائج القبول في docs/footer-result.json.
 
 تُضبط مجموعات الروابط عبر footer_groups وأدوات الوصول عبر footer_tools في site/government.json؛ يتحقق البناء من أن وجهاتها ضمن صفحات القالب.
 
 ## الختم الرقمي أعلى الصفحة
 
-يُركّب Digital Stamp قبل الترويسة من components/digital-stamp. يضبط digital_stamp في site/government.json وضع preview/registered والامتداد ورقم التسجيل ورابطه. الوضع الافتراضي معاينة واضحة؛ رقم الجامعة وبيانات تسجيلها لا تُنسخ إلى القالب. تفاصيل الاستخدام في عقد المكوّن ومعاينته، والفحوص في docs/digital-stamp-result.json.
+يُركّب Digital Stamp قبل الترويسة من final/s-components/digital-stamp. يضبط digital_stamp في site/government.json وضع preview/registered والامتداد ورقم التسجيل ورابطه. الوضع الافتراضي معاينة واضحة؛ رقم الجامعة وبيانات تسجيلها لا تُنسخ إلى القالب. تفاصيل الاستخدام في عقد المكوّن ومعاينته، والفحوص في docs/digital-stamp-result.json.
 
 
 ## قالب الخدمات
@@ -97,7 +97,7 @@ node tests/browser-foundation.mjs template . /tmp/dga-home-browser.json
 
 مكوّن page-feedback مستخدم في الصفحات العامة الأربع، وservice-rating في صفحات الخدمات الست؛ كلاهما في نهاية المحتوى قبل Footer. sections/feedback يركب التاريخ والمكوّن المناسب، والبيانات اختيارية لكل صفحة أو خدمة عبر feedback_statistics.
 
-راجع [فائدة الصفحة](../components/page-feedback/page-feedback.contract.md) و[تقييم الخدمة](../components/service-rating/service-rating.contract.md) لواجهات الربط والإحصاءات. المعاينة لا ترسل البيانات ولا تفترض وجود مشاركات فعلية.
+راجع [فائدة الصفحة](../final/s-components/page-feedback/page-feedback.contract.md) و[تقييم الخدمة](../final/s-components/service-rating/service-rating.contract.md) لواجهات الربط والإحصاءات. المعاينة لا ترسل البيانات ولا تفترض وجود مشاركات فعلية.
 
 
 ## قالب التواصل

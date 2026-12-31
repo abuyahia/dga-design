@@ -9,6 +9,11 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 
+try:
+    from scripts.component_paths import COMPONENT_ROOTS
+except ImportError:
+    from component_paths import COMPONENT_ROOTS
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -88,7 +93,7 @@ def audit(root):
         issues.append(item)
 
     # Only source directories: no .git, user settings, generated reports or dependencies.
-    for folder in ['components', 'standards', 'docs']:
+    for folder in [*COMPONENT_ROOTS, 'standards', 'docs']:
         for path in sorted((root / folder).rglob('*.json')):
             if 'reports' in path.relative_to(root).parts:
                 continue
@@ -106,7 +111,7 @@ def audit(root):
         if schema is None:
             issue('error', 'schema_missing', root / 'standards/schemas', pattern)
             continue
-        for path in sorted((root / 'components').glob(pattern)):
+        for path in sorted(p for folder in COMPONENT_ROOTS for p in (root / folder).glob(pattern)):
             data = documents.get(path)
             if data is None:
                 continue
@@ -189,8 +194,8 @@ def audit(root):
         visited.add(key)
     for key in index:
         visit(key)
-    actual = {str(p.relative_to(root)) for p in (root / 'components').iterdir() if p.is_dir() and p.name != '_showcase'}
-    recorded = {e['path'] for e in entries if e.get('path', '').startswith('components/')}
+    actual = {str(p.relative_to(root)) for folder in COMPONENT_ROOTS for p in (root / folder).glob('*') if p.is_dir() and p.name != '_showcase'}
+    recorded = {e['path'] for e in entries if e.get('path', '').startswith(tuple(f'{folder}/' for folder in COMPONENT_ROOTS))}
     for missing in actual - recorded:
         issue('error', 'inventory_package_missing', inv_path, missing)
 
@@ -240,11 +245,11 @@ def audit(root):
         comparison = bp.get('comparison', 'min-width')
         if not path.is_file() or condition not in path.read_text() or condition != f'({comparison}: {value})':
             issue('error', 'breakpoint_mismatch', path, f'{condition} must match {bp["token"]}')
-    for path in sorted([*(root / 'components').glob('*/*.css'), *(root / 'styles/base').glob('*.css')]):
+    for path in sorted([*(p for folder in COMPONENT_ROOTS for p in (root / folder).glob('*/*.css')), *(root / 'styles/base').glob('*.css')]):
         if path.parent.name == '_showcase':
             continue
         css = strip_comments(path.read_text())
-        if 'components' in path.relative_to(root).parts:
+        if path.relative_to(root).parts[0] == 'final':
             for name in set(re.findall(r'(?<![\w.-])(--[\w-]+)\s*:', css)):
                 if (str(path.relative_to(root)), name) not in local_properties:
                     issue('warning', 'unregistered_local_definition', path, name)
@@ -262,7 +267,7 @@ def audit(root):
             if ':' in line and not line.lstrip().startswith('@') and re.search(r'#[\da-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(|(?<![\w-])\d*\.?\d+(?:px|rem|ms|s)\b|font-weight\s*:\s*[1-9]\d*', line) and not exempt(path, line):
                 issue('warning', 'visual_literal_review', path, line.strip(), line_no)
 
-    for path in sorted([*(root / 'components').rglob('*.html'), *(root / 'tests/fixtures').rglob('*.html')]):
+    for path in sorted([*(root / 'final').rglob('*.html'), *(root / 'tests/fixtures').rglob('*.html')]):
         parser = Assets()
         parser.feed(path.read_text())
         for url, line in parser.assets:

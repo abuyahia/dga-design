@@ -2,17 +2,17 @@
 import html
 
 
-def render_footer(data, render, asset_prefix='components/footer/assets/'):
+def render_footer(data, render, asset_prefix='final/s-components/footer/assets/'):
     dark = data.get('theme', 'default') == 'dark'
     link_theme = 'link--on-color' if dark else 'link--neutral'
 
     def links(items, inline=False):
-        return ''.join(render('components/footer/link.html', {**item, 'link_theme': link_theme, 'inline_class': 'link--inline' if inline else ''}) for item in items)
+        return ''.join(render('final/s-components/footer/link.html', {**item, 'link_theme': link_theme, 'inline_class': 'link--inline' if inline else ''}) for item in items)
 
-    groups = ''.join(render('components/footer/group.html', {'title': group['title'], 'links': links(group['links'])}, ('links',)) for group in data.get('groups', []))
+    groups = ''.join(render('final/s-components/footer/group.html', {'title': group['title'], 'links': links(group['links'])}, ('links',)) for group in data.get('groups', []))
     tools = []
     for group in data.get('tools', []):
-        controls = ''.join(render('components/footer/control.html', {**item, 'asset': asset_prefix + ('dark' if dark else 'rtl') + '-imgElements.svg', 'button_theme': 'btn--secondary-outline-on-color' if dark else 'btn--secondary-outline'}) for item in group['links'])
+        controls = ''.join(render('final/s-components/footer/control.html', {**item, 'asset': asset_prefix + ('dark' if dark else 'rtl') + '-imgElements.svg', 'button_theme': 'btn--secondary-outline-on-color' if dark else 'btn--secondary-outline'}) for item in group['links'])
         if controls:
             tools.append('<div class="ds-footer__tool-group"><h2 class="ds-footer__heading">'+html.escape(group['title'])+'</h2><div class="ds-footer__controls">'+controls+'</div></div>')
     if tools:
@@ -22,7 +22,7 @@ def render_footer(data, render, asset_prefix='components/footer/assets/'):
     legal = links(data.get('legal_links', []), True)
     extra = links(data.get('extra_links', []))
     updated = '<p class="ds-footer__updated">'+html.escape(data['updated'])+'</p>' if data.get('updated') else ''
-    return render('components/footer/template.html', {
+    return render('final/s-components/footer/template.html', {
         'theme_class': 'ds-footer--dark' if dark else '', 'navigation': navigation,
         'legal_links': '<ul class="ds-footer__legal-links">'+legal+'</ul>' if legal else '',
         'extra_links': '<ul class="ds-footer__legal-links">'+extra+'</ul>' if extra else '',

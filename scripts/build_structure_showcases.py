@@ -2,10 +2,12 @@
 from pathlib import Path
 try:
     from .build_site import render
+    from .component_paths import component_path
     from .table_markup import render_table
     from .showcase_shell import SHOWCASE_HEAD, shell_body
 except ImportError:
     from build_site import render
+    from component_paths import component_path
     from table_markup import render_table
     from showcase_shell import SHOWCASE_HEAD, shell_body
 
@@ -44,7 +46,7 @@ def table_page():
 def progress_items(current):
     items = []
     for index, step in enumerate(STEPS, 1):
-        items.append(render('components/progress-indicator/item.html', {
+        items.append(render('final/components/progress-indicator/item.html', {
             **step, 'index': index,
             'state_class': 'is-complete' if index < current else 'is-current' if index == current else '',
             'current_attribute': ' aria-current="step"' if index == current else '',
@@ -54,7 +56,7 @@ def progress_items(current):
 
 def progress(current):
     active = STEPS[current-1]
-    return render('components/progress-indicator/template.html', {
+    return render('final/components/progress-indicator/template.html', {
         'items': progress_items(current), 'current_index': current, 'total': len(STEPS),
         'current_title': active['title'], 'current_description': active['description'],
     }, ('items',)).replace('aria-label="تقدم النموذج"', 'aria-label="تقدم النموذج — الخطوة '+str(current)+'"')
@@ -65,7 +67,7 @@ def progress_page():
         (1, 'بداية المسار. تحت عرض 768px يتحول المكوّن تلقائيًا إلى الملخص الدائري.'),
         (2, 'خطوة مكتملة ثم الخطوة الحالية.'),
         (3, 'الخطوة الأخيرة.')]]
-    status = render('components/progress-indicator/status.html', {'label': 'مراحل المشروع', 'items': progress_items(2)}, ('items',))
+    status = render('final/components/progress-indicator/status.html', {'label': 'مراحل المشروع', 'items': progress_items(2)}, ('items',))
     parts.append(variant('Status', 'عرض مراحل للقراءة فقط؛ تبقى القائمة كاملة على كل الشاشات.', preview(status)))
     return ''.join(parts)
 
@@ -86,11 +88,11 @@ def toc(nested, label):
         items.append((identifier, title, ''))
         if nested:
             items.extend((child[0], child[1], ' table-of-contents__list-item--nested') for child in children)
-    markup = ''.join(render('components/table-of-contents/item.html', {
+    markup = ''.join(render('final/components/table-of-contents/item.html', {
         'id': identifier, 'label': title, 'nested_class': nested_class,
         'current': ' aria-current="location"' if index == 0 else '',
     }, ('nested_class', 'current')) for index, (identifier, title, nested_class) in enumerate(items))
-    return render('components/table-of-contents/template.html', {'page_title': 'فهرس المحتويات', 'items': markup}, ('items',)).replace('aria-label="فهرس محتويات الصفحة"', 'aria-label="'+label+'"')
+    return render('final/components/table-of-contents/template.html', {'page_title': 'فهرس المحتويات', 'items': markup}, ('items',)).replace('aria-label="فهرس محتويات الصفحة"', 'aria-label="'+label+'"')
 
 
 def toc_page():
@@ -118,9 +120,9 @@ TOC_LAYOUT = '''<style>
 
 
 def page(component, title, content, head='', script=''):
-    styles = [*BASE_STYLES, 'components/'+component+'/'+component+'.css']
+    styles = [*BASE_STYLES, component_path(component)+'/'+component+'.css']
     return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title>'
-            + SHOWCASE_HEAD+''.join('<link rel="stylesheet" href="../../../'+style+'">' for style in styles)+head+'</head>'
+            + SHOWCASE_HEAD+''.join('<link rel="stylesheet" href="../../../../'+style+'">' for style in styles)+head+'</head>'
             + shell_body(component, content, title+' Showcase')+script+'</body></html>')
 
 
@@ -130,7 +132,7 @@ def build():
         ('progress-indicator', 'Progress Indicator', progress_page(), '', ''),
         ('table-of-contents', 'Table of Contents', toc_page(), TOC_LAYOUT, '<script src="../table-of-contents.js"></script>'),
     ]:
-        folder = ROOT/'components'/component/'showcases'
+        folder = ROOT/component_path(component)/'showcases'
         folder.mkdir(exist_ok=True)
         (folder/'index.html').write_text(page(component, title, content, head, script))
 

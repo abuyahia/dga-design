@@ -34,14 +34,14 @@ def render_breadcrumb(items, render, *, navigation_label='مسار التنقل'
             raise ValueError('Only the final breadcrumb item can be current')
         if not current or item.get('href') is not None:
             _validate_href(item.get('href'))
-        content = render('components/breadcrumb/current.html' if current else 'components/breadcrumb/link.html', item)
-        rendered.append(render('components/breadcrumb/item.html', {
+        content = render('final/components/breadcrumb/current.html' if current else 'final/components/breadcrumb/link.html', item)
+        rendered.append(render('final/components/breadcrumb/item.html', {
             'modifier': (' breadcrumb__item--root' if index == 0 else '') + (' breadcrumb__item--current' if current else ''),
             'current_attribute': ' aria-current="page"' if current else '',
-            'separator': render('components/breadcrumb/separator.html', {}) if index else '',
+            'separator': render('final/components/breadcrumb/separator.html', {}) if index else '',
             'content': content,
         }, ('current_attribute', 'separator', 'content')))
-    return render('components/breadcrumb/template.html', {
+    return render('final/components/breadcrumb/template.html', {
         'navigation_label': navigation_label, 'items': ''.join(rendered),
     }, ('items',))
 

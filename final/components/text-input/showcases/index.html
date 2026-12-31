@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text Input — Platform Code Design System</title>
+
+    <link rel="stylesheet" href="../../../../token.css" />
+    <link rel="stylesheet" href="../text-input.css" />
+    <link rel="stylesheet" href="../../_showcase/showcase.css" />
+    <script src="../../_showcase/showcase.js" defer></script>
+
+    <style>
+      /* ── Text Input showcase helpers (component-specific only) ────────── */
+
+      .showcase__items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-24, 24px);
+        flex: 1;
+        min-width: 0;
+        align-items: flex-start;
+      }
+
+      .showcase__item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 240px;
+        flex: none;
+      }
+
+      .showcase__item-label {
+        font-size: 11px;
+        color: var(--gray-400, #9DA4AE);
+        letter-spacing: 0.04em;
+      }
+
+      .showcase__label {
+        min-width: 120px;
+        padding-top: 2px;
+      }
+
+      .showcase--rtl {
+        background: var(--gray-50, #F9FAFB);
+      }
+
+      /* Simulated state helpers for static QA previews */
+      .state-hovered .text-input__field {
+        border-color: var(--text-input-border-hovered, #384250) !important;
+      }
+
+      .state-focused .text-input__field {
+        border-color: var(--text-input-border-default, #9DA4AE) !important;
+        box-shadow: var(--text-input-shadow-focused) !important;
+      }
+
+      .state-focused.text-input--error .text-input__field {
+        border-color: var(--text-input-border-error) !important;
+      }
+
+      .state-focused .text-input__field::after {
+        transform: scaleX(1) !important;
+      }
+
+      .state-focused .text-input__input {
+        color: var(--text-input-text-focused, #384250) !important;
+      }
+
+      .state-pressed .text-input__field {
+        background: var(--text-input-bg-pressed, #F3F4F6) !important;
+        border-color: var(--text-input-border-default, #9DA4AE) !important;
+      }
+
+      .state-pressed .text-input__field::after {
+        transform: scaleX(var(--text-input-underline-pressed-scale)) !important;
+      }
+    </style>
+  </head>
+
+  <body data-showcase data-current-component="text-input" data-showcase-title="Text Input">
+    <div data-showcase-shell>
+      <main data-showcase-content>
+        <div class="page">
+
+          <!-- ── Section: States (Large, Default style) ─────────────────── -->
+          <section class="variant">
+            <h2 class="variant__title">States — Large / Default style</h2>
+            <div class="showcase">
+
+              <div class="showcase__row">
+                <span class="showcase__label">Default</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input">
+                      <label class="text-input__label" for="sc-lg-default">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-lg-default" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Unfilled</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input">
+                      <label class="text-input__label" for="sc-lg-default-filled">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-lg-default-filled" value="Entered text" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Filled</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Hovered</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input state-hovered">
+                      <label class="text-input__label" for="sc-lg-hov">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-lg-hov" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Simulated hover</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Focused</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input state-focused">
+                      <label class="text-input__label" for="sc-lg-foc">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-lg-foc" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Simulated focus (click to trigger native)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Pressed</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input state-pressed">
+                      <label class="text-input__label" for="sc-lg-press">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-lg-press" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Simulated press</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Disabled</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--disabled">
+                      <label class="text-input__label" for="sc-lg-dis">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-lg-dis" placeholder="Placeholder text" disabled />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Unfilled</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--disabled">
+                      <label class="text-input__label" for="sc-lg-dis-f">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-lg-dis-f" value="Entered text" disabled />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Filled</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Read-only</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--readonly">
+                      <label class="text-input__label" for="sc-lg-ro">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-lg-ro" value="Read-only value" readonly />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">With value</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+
+          <!-- ── Section: Error States ───────────────────────────────────── -->
+          <section class="variant">
+            <h2 class="variant__title">Error States</h2>
+            <div class="showcase">
+
+              <div class="showcase__row">
+                <span class="showcase__label">Error / Default</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--error">
+                      <label class="text-input__label" for="sc-err-def">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-err-def" placeholder="Placeholder text" aria-invalid="true" aria-describedby="sc-err-def-msg" />
+                        </div>
+                      </div>
+                    </div>
+                    <span id="sc-err-def-msg" class="showcase__item-label" style="color: var(--text-input-border-error, #B42318);">Error message text</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Error / Focused</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--error state-focused">
+                      <label class="text-input__label" for="sc-err-foc">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-err-foc" placeholder="Placeholder text" aria-invalid="true" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Error border and underline</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Error / Disabled</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--error text-input--disabled">
+                      <label class="text-input__label" for="sc-err-dis">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-err-dis" placeholder="Placeholder text" disabled />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Disabled takes visual priority</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Error / Read-only</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--error text-input--readonly">
+                      <label class="text-input__label" for="sc-err-ro">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-err-ro" value="Entered text" readonly aria-invalid="true" aria-describedby="sc-err-ro-msg" />
+                        </div>
+                      </div>
+                    </div>
+                    <span id="sc-err-ro-msg" class="showcase__item-label" style="color: var(--text-input-border-error, #B42318);">Error message text</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+
+          <!-- ── Section: Sizes ──────────────────────────────────────────── -->
+          <section class="variant">
+            <h2 class="variant__title">Sizes</h2>
+            <div class="showcase">
+
+              <div class="showcase__row">
+                <span class="showcase__label">Large (40px)</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input">
+                      <label class="text-input__label" for="sc-sz-lg">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-sz-lg" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Medium (32px)</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--md">
+                      <label class="text-input__label" for="sc-sz-md">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-sz-md" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+
+          <!-- ── Section: Background Styles ─────────────────────────────── -->
+          <section class="variant">
+            <h2 class="variant__title">Background Styles</h2>
+            <div class="showcase">
+
+              <div class="showcase__row">
+                <span class="showcase__label">Default</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input">
+                      <label class="text-input__label" for="sc-st-def">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-def" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">White bg, grey border</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Filled Darker</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-darker">
+                      <label class="text-input__label" for="sc-st-dk">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-dk" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">#F3F4F6 bg, no border</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-darker text-input--error">
+                      <label class="text-input__label" for="sc-st-dk-err">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-dk-err" placeholder="Placeholder text" aria-invalid="true" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">+ Error border override</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-darker text-input--disabled">
+                      <label class="text-input__label" for="sc-st-dk-dis">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-dk-dis" value="Entered text" disabled />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Disabled: no fill, grey border</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-darker text-input--readonly">
+                      <label class="text-input__label" for="sc-st-dk-ro">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-dk-ro" value="Entered text" readonly />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Read-only: no fill, grey border</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Filled Lighter</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-lighter">
+                      <label class="text-input__label" for="sc-st-lt">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-lt" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">#FCFCFD bg, no border</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-lighter text-input--error">
+                      <label class="text-input__label" for="sc-st-lt-err">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-lt-err" placeholder="Placeholder text" aria-invalid="true" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">+ Error border override</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-lighter text-input--disabled">
+                      <label class="text-input__label" for="sc-st-lt-dis">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-lt-dis" value="Entered text" disabled />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Disabled: no fill, grey border</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--filled-lighter text-input--readonly">
+                      <label class="text-input__label" for="sc-st-lt-ro">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-st-lt-ro" value="Entered text" readonly />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Read-only: no fill, grey border</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+
+          <!-- ── Section: Required Field ─────────────────────────────────── -->
+          <section class="variant">
+            <h2 class="variant__title">Required Field</h2>
+            <div class="showcase">
+
+              <div class="showcase__row">
+                <span class="showcase__label">With asterisk</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input">
+                      <label class="text-input__label" for="sc-req">
+                        Label <span aria-hidden="true" style="color: var(--text-input-border-error, #B42318);">*</span>
+                      </label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-req" placeholder="Required field" required aria-required="true" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">aria-required="true", asterisk aria-hidden</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+
+          <!-- ── Section: RTL ────────────────────────────────────────────── -->
+          <section class="variant">
+            <h2 class="variant__title">RTL</h2>
+            <div class="showcase showcase--rtl">
+
+              <div class="showcase__row" dir="rtl">
+                <span class="showcase__label" style="text-align: right;">الافتراضي</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input" dir="rtl">
+                      <label class="text-input__label" for="sc-rtl-def">التسمية</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-rtl-def" placeholder="نص توضيحي" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Default (RTL)</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--error" dir="rtl">
+                      <label class="text-input__label" for="sc-rtl-err">التسمية</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-rtl-err" placeholder="نص توضيحي" aria-invalid="true" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Error (RTL)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row" dir="rtl">
+                <span class="showcase__label" style="text-align: right;">متوسط</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--md" dir="rtl">
+                      <label class="text-input__label" for="sc-rtl-md">التسمية</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-rtl-md" placeholder="نص توضيحي" />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Medium (RTL)</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+
+          <!-- ── Section: Medium / All States ──────────────────────────────── -->
+          <section class="variant">
+            <h2 class="variant__title">Medium — All States</h2>
+            <div class="showcase">
+
+              <div class="showcase__row">
+                <span class="showcase__label">Default</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--md">
+                      <label class="text-input__label" for="sc-md-def">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-md-def" placeholder="Placeholder text" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Error</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--md text-input--error">
+                      <label class="text-input__label" for="sc-md-err">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-md-err" placeholder="Placeholder text" aria-invalid="true" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Disabled</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--md text-input--disabled">
+                      <label class="text-input__label" for="sc-md-dis">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-md-dis" placeholder="Placeholder text" disabled />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase__row">
+                <span class="showcase__label">Read-only</span>
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input text-input--md text-input--readonly">
+                      <label class="text-input__label" for="sc-md-ro">Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-md-ro" value="Read-only value" readonly />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+
+        <script>
+          document.querySelectorAll('.text-input__input').forEach(function (input) {
+            input.addEventListener('focus', function () {
+              input.closest('.text-input__field').setAttribute('data-focused', 'true');
+            });
+            input.addEventListener('blur', function () {
+              input.closest('.text-input__field').removeAttribute('data-focused');
+            });
+          });
+        </script>
+      </main>
+    </div>
+  </body>
+</html>

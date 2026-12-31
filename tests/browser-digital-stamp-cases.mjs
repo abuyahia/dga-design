@@ -6,7 +6,7 @@ export async function runDigitalStamp({send,evaluate,wait,root}) {
  const key=async(key,code,n)=>{await send('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:n,...(key==='Enter'?{text:'\r'}:key===' '?{text:' '}: {})});await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:n});await wait(30);};
  for(const direction of ['rtl','ltr']) for(const width of [320,390,767,768,1728]) {
   await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
-  await send('Page.navigate',{url:pathToFileURL(path.join(root,'components/digital-stamp/showcases',direction+'-closed.html')).href});await wait(120);await send('Page.bringToFront');
+  await send('Page.navigate',{url:pathToFileURL(path.join(root,'final/s-components/digital-stamp/showcases',direction+'-closed.html')).href});await wait(120);await send('Page.bringToFront');
   await evaluate('document.fonts.ready.then(()=>true)');
   const check=async(name,expression)=>{const value=await evaluate(expression);results.push({name,direction,width,pass:value});};
   await check('Closed geometry and hidden content', `(()=>{const d=document.querySelector('details'),s=getComputedStyle(d);return !d.open&&s.backgroundColor==='rgb(243, 244, 246)'&&getComputedStyle(d.querySelector('.digital-stamp__body')).display==='none'&&(innerWidth!==390||d.getBoundingClientRect().height===(document.documentElement.dir==='rtl'?60:80))&&(innerWidth!==1728||d.getBoundingClientRect().height===32)})()`);
@@ -27,11 +27,11 @@ export async function runDigitalStamp({send,evaluate,wait,root}) {
   await check('Closed registration is skipped by Tab', `!document.activeElement.matches('.digital-stamp__registration a')`);
  }
  await send('Emulation.setScriptExecutionDisabled',{value:true});
- await send('Page.navigate',{url:pathToFileURL(path.join(root,'components/digital-stamp/showcases/rtl-closed.html')).href});await wait(120);await send('Page.bringToFront');
+ await send('Page.navigate',{url:pathToFileURL(path.join(root,'final/s-components/digital-stamp/showcases/rtl-closed.html')).href});await wait(120);await send('Page.bringToFront');
  await evaluate("document.querySelector('summary').focus()");await key('Enter','Enter',13);
  results.push({name:'Native disclosure works without JavaScript',pass:await evaluate("document.querySelector('details').open")});
  await send('Emulation.setScriptExecutionDisabled',{value:false});
- await send('Page.navigate',{url:pathToFileURL(path.join(root,'components/digital-stamp/showcases/index.html')).href});await wait(150);
+ await send('Page.navigate',{url:pathToFileURL(path.join(root,'final/s-components/digital-stamp/showcases/index.html')).href});await wait(150);
  results.push({name:'Instances toggle independently',pass:await evaluate(`(()=>{const d=[...document.querySelectorAll('details')];const before=d[1].open;d[0].querySelector('summary').click();return d[0].open&&d[1].open===before})()`)});
  await send('Page.navigate',{url:pathToFileURL(path.join(root,'dist/government/index.html')).href});await wait(150);
  results.push({name:'First page element after skip link, before header; explicit preview data',pass:await evaluate(`(()=>{const d=document.querySelector('.digital-stamp');return document.body.children[0].classList.contains('skip-link')&&document.body.children[1]===d&&d.nextElementSibling.tagName==='HEADER'&&d.querySelector('summary').textContent.includes('معاينة')&&!d.querySelector('.digital-stamp__registration a')})()`)});

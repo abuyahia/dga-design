@@ -4,7 +4,7 @@ import re
 from math import isfinite
 from pathlib import Path
 
-ASSETS = 'components/service-rating/assets/'
+ASSETS = 'final/s-components/service-rating/assets/'
 STATES = {'service': ('default', 'open', 'submitted'), 'page': ('default', 'open-yes', 'open-no', 'submitted')}
 # The note shown while no server is connected. styles/composites/feedback.js replaces it.
 PREVIEW_NOTE = {'ar': 'معاينة محلية: لا يُرسل التقييم أو يُحفظ على خادم.',
@@ -77,10 +77,10 @@ def render_feedback(kind, subject, render, stats=None, prefix=None, state='defau
             note=copy['note'] if connected else PREVIEW_NOTE[lang], statistics=_service_statistics(stats, copy),
             stars=''.join(_star_input(i, copy, score) for i in range(1, 6)),
             score=f'({score or 5}.0)', result_stars=display_stars(score or 5))
-        return render('components/service-rating/template.html', values, (*slots, 'stars', 'result_stars'))
+        return render('final/s-components/service-rating/template.html', values, (*slots, 'stars', 'result_stars'))
     choice = state[5:] if is_open else ''
     note_id = html.escape(ident, quote=True) + '-note'
-    genders = ''.join(render('components/radio/template.html', {'name': 'gender', 'value': value, 'label': label, 'attributes': ''}, ('attributes',))
+    genders = ''.join(render('final/components/radio/template.html', {'name': 'gender', 'value': value, 'label': label, 'attributes': ''}, ('attributes',))
                       for value, label in zip(('male', 'female', 'unspecified'), copy['gender']))
     values.update(
         summary_hidden=' hidden' if state == 'submitted' else '', choice=f' data-choice="{choice}"' if choice else '',
@@ -88,7 +88,7 @@ def render_feedback(kind, subject, render, stats=None, prefix=None, state='defau
         note='' if connected else f'<p class="feedback-note" id="{note_id}">{PREVIEW_NOTE[lang]}</p>',
         describedby='' if connected else f' aria-describedby="{note_id}"',
         statistics=_page_statistics(stats, copy), reasons=_reasons(copy, choice), gender_options=genders)
-    return render('components/page-feedback/template.html', values, (*slots, 'choice', 'note', 'describedby', 'reasons', 'gender_options'))
+    return render('final/s-components/page-feedback/template.html', values, (*slots, 'choice', 'note', 'describedby', 'reasons', 'gender_options'))
 
 
 def _checked_statistics(stats, key, maximum):
@@ -125,7 +125,7 @@ def _agreement(parts, lang):
 
 
 def _reasons(copy, choice):
-    source = (Path(__file__).resolve().parents[1] / 'components/checkbox/template.html').read_text()
+    source = (Path(__file__).resolve().parents[1] / 'final/components/checkbox/template.html').read_text()
     box = re.search(r'<label class="checkbox checkbox--md checkbox--primary">(.*?)</label>', source, re.S)[1]
 
     def reason(group, i, label):

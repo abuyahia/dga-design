@@ -69,7 +69,7 @@ class SiteTests(unittest.TestCase):
 
     def test_composition_token_references_resolve(self):
         definitions = set(re.findall(r'(--[\w-]+)\s*:', (ROOT / 'token.css').read_text() + (ROOT / 'templates/government/tokens.css').read_text()))
-        references = set(re.findall(r'var\((--[\w-]+)', (ROOT / 'templates/government/composition.css').read_text() + (ROOT / 'templates/content/content.css').read_text() + (ROOT / 'components/table-of-contents/table-of-contents.css').read_text() + (ROOT / 'templates/form/form.css').read_text() + (ROOT / 'components/progress-indicator/progress-indicator.css').read_text() + (ROOT / 'templates/error/error.css').read_text()))
+        references = set(re.findall(r'var\((--[\w-]+)', (ROOT / 'templates/government/composition.css').read_text() + (ROOT / 'templates/content/content.css').read_text() + (ROOT / 'final/components/table-of-contents/table-of-contents.css').read_text() + (ROOT / 'templates/form/form.css').read_text() + (ROOT / 'final/components/progress-indicator/progress-indicator.css').read_text() + (ROOT / 'templates/error/error.css').read_text()))
         self.assertFalse(references - definitions)
 
     def test_page_intro_variants_optional_content_and_existing_faq(self):
@@ -149,7 +149,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn('&lt;script&gt;alert', content)
             self.assertEqual(content.count('data-content-section'), 9)
             self.assertEqual(content.count('class="table-of-contents__link"'), 9)
-            self.assertIn('components/table-of-contents/table-of-contents.js', content)
+            self.assertIn('final/components/table-of-contents/table-of-contents.js', content)
 
         for mutate in [
             lambda item: item['heavy_content']['sections'][1].update(id='section-1'),

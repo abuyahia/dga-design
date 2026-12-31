@@ -3,7 +3,7 @@ export async function runLink({send,evaluate,wait}) {
   const check=async(name,expression)=>results.push({name,pass:await evaluate(expression)});
   const key=async(key,code,n)=>{for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:n});};
 
-  await send('Page.navigate',{url:'http://127.0.0.1:8765/components/link/showcases/index.html'});
+  await send('Page.navigate',{url:'http://127.0.0.1:8765/final/components/link/showcases/index.html'});
   await wait(100);
   await check('showcase: three disabled variants', `document.querySelectorAll('.link[aria-disabled="true"]').length===3`);
   await check('showcase: disabled markup contract', `[...document.querySelectorAll('.link[aria-disabled="true"]')].every(link=>!link.hasAttribute('href')&&link.getAttribute('role')==='link'&&!link.hasAttribute('tabindex'))`);

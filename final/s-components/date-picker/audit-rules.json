@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "date-picker",
+  "rule_types_registry": "../../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "DATE-PICKER-001",
+      "rule_type": "semantic_element_required",
+      "severity": "error",
+      "title": "Native elements",
+      "check": "Dates, arrows and the year control are buttons; the field is input[type=text] with a label.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "DATE-PICKER-002",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Dialog and grid",
+      "check": "The popup is role=dialog with a name; the table is role=grid with a name; each date button has its full date as aria-label.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "DATE-PICKER-003",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "States for assistive technology",
+      "check": "Selected dates have aria-selected=true, today aria-current=date, closed dates aria-disabled=true, invalid fields aria-invalid=true.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "DATE-PICKER-004",
+      "rule_type": "keyboard_support_required",
+      "severity": "error",
+      "title": "Keyboard",
+      "check": "Arrow keys, Home, End, Page Up, Page Down move the date; Enter or Space chooses; Escape closes and returns focus to the field.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "DATE-PICKER-005",
+      "rule_type": "focus_indicator_required",
+      "severity": "error",
+      "title": "Visible focus",
+      "check": "The field shows shadow and underline, a read-only field a 2px ring; dates and years show a 2px ring.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "DATE-PICKER-006",
+      "rule_type": "disabled_behavior_required",
+      "severity": "error",
+      "title": "Disabled dates",
+      "check": "Dates outside min and max and closed days cannot be chosen or typed.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "DATE-PICKER-007",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens",
+      "check": "Visual values come from --date-picker-* tokens.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "DATE-PICKER-008",
+      "rule_type": "forbidden_css_properties",
+      "severity": "error",
+      "title": "One markup for both directions",
+      "check": "No physical left or right properties; arrows mirror with :dir(rtl).",
+      "validation_status": "not_run"
+    }
+  ]
+}

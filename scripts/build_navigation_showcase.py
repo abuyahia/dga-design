@@ -4,12 +4,14 @@ from html import escape
 import json
 import re
 try:
+    from .component_paths import runtime_source
     from .showcase_shell import SHELL_HEAD, shell_body
 except ImportError:
+    from component_paths import runtime_source
     from showcase_shell import SHELL_HEAD, shell_body
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'components/navigation-header'
+BASE = ROOT / 'final/s-components/navigation-header'
 STATES = ['default', 'hovered', 'pressed', 'focused', 'disabled']
 
 
@@ -40,7 +42,7 @@ def submenu(direction, state, on_color=False, boxed=False, helper=True, prefix='
 
 def build():
     parts=['<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Navigation Header — Figma states</title>', SHELL_HEAD]
-    for href in ['../../../token.css','../../../styles/base/global.css','../../../styles/base/accessibility.css','../../../styles/base/layout.css','../../../assets/fonts/fonts.css','../../tag/tag.css','../navigation-header.css','showcase.css']:
+    for href in ['../../../../token.css','../../../../styles/base/global.css','../../../../styles/base/accessibility.css','../../../../styles/base/layout.css','../../../../assets/fonts/fonts.css','../../../components/tag/tag.css','../navigation-header.css','showcase.css']:
         parts.append('<link rel="stylesheet" href="'+href+'">')
     head, parts = parts, []
     parts.append('<main class="nav-showcase"><h1>Navigation Header — الحالات الأصلية من Figma</h1><p>مرجع القياسات: UI Shell / Nav Header. الحالات التالية ثابتة للمقارنة؛ مثال التنقل الحي أسفل الصفحة.</p>')
@@ -83,7 +85,8 @@ def build():
                 parts.append('</div></div>')
     parts.append('<h2>مثال التنقل الحي</h2>'+(BASE/'template.html').read_text().replace('src="assets/', 'src="../assets/'))
     parts.append('<section id="example-content"><h2>محتوى المثال</h2></section><section id="home"><h2>الرئيسية</h2></section><section id="service"><h2>الخدمة الأولى</h2></section></main>')
-    runtime = '<script src="../../../dist/government/components/navigation-header/navigation-header.runtime.js" defer></script></body></html>'
+    runtime = '<script src="navigation-header.runtime.js" defer></script></body></html>'
+    (BASE/'showcases/navigation-header.runtime.js').write_text(runtime_source('navigation-header', 'initNavigationHeaders'))
     (BASE/'showcases/index.html').write_text('\n'.join([*head, shell_body('navigation-header', '\n'.join(parts)), runtime]))
 
 if __name__=='__main__': build()
