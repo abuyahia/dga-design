@@ -21,6 +21,7 @@
 .text-input                       ← root wrapper (flex-column, label-gap)
   .text-input__label              ← label area (<label> element)
   .text-input__field              ← input field border box (relative, overflow:hidden for ::after)
+    .text-input__field::before    ← 1px border layer; its colour comes from `border-color` on the field
     .text-input__field::after     ← bottom underline accent (focused / pressed states)
     .text-input__inner            ← inner padding container (Icon-Text-stack in Figma)
       .text-input__input          ← native <input type="text"> element
@@ -193,10 +194,10 @@ Currently used as inline `var()` fallbacks in `text-input.css`.
 
 1. **RTL has no modifier class** — LTR uses `padding-inline-start: 8px; padding-inline-end: 16px`; `.text-input__inner:dir(rtl)` swaps the two values to match Figma.
 2. **Filled axis as ::placeholder** — `Filled=True/False` is a JS runtime state mapped to CSS `::placeholder`. No class modifier.
-3. **Thin underline as ::after** — `position: absolute; bottom: 0; left: 0; right: 0; height: 2px`. No DOM element added.
+3. **Thin underline as ::after** — `position: absolute; bottom: 0; left: 0; right: 0; height: 2px`. No DOM element added. In Figma its distance to the outer bottom edge is 0 in all Focused and Pressed variants, so the border is drawn by `::before` and the underline covers it.
 4. **Type Cursor not implemented** — Browser native cursor. No implementation.
 5. **Focused state** — Implemented as `:focus-within` on `.text-input__field`. Default gray border, `::after` underline, and a shadow. Figma sets the shadow on the unfilled root frame, so it is cast by the field box; CSS puts it on `.text-input__field`.
-6. **Pressed state** — Implemented as `:active` on `.text-input__field`. Darker background + partial-width underline (50%) kept as visual approximation since exact pixel value (112px/320px = 35%) is layout-dependent.
+6. **Pressed state** — Implemented as `:active` on `.text-input__field`. Darker background + centred underline at 35% of the width (Figma: 112px of 320px, 104px left on each side).
 7. **Style=Filled darker/lighter** — In Figma, these styles have no border in the default non-error state. Border is only shown when error=true. Implemented as: `.text-input--filled-darker .text-input__field { border-color: transparent; background: --text-input-bg-darker }`.
 
 ---
@@ -208,7 +209,7 @@ Currently used as inline `var()` fallbacks in `text-input.css`.
 | RTL axis has no modifier class | Direction comes from `dir`. Only the inner padding needs a `:dir(rtl)` rule. |
 | Type Cursor element removed | Browser renders native text cursor. Not implementable in CSS without suppressing native behavior. |
 | Thin underline as `::after` instead of DOM element | Avoids non-semantic `<span>` or `<div>` in markup. Equivalent visual output. |
-| Pressed underline width set to 50% instead of 112px | Figma uses fixed 112px on a 320px-wide component. Responsive implementation needs relative width. 35% approximation; 50% used for visual clarity. |
+| Pressed underline width set to 35% instead of 112px | Figma uses 112px on a 320px-wide component. The ratio is kept so that it works at any width. |
 | Input Field `flex-direction: column` removed from Focused state | Figma restructures layout on focus; HTML does not need this since the `::after` underline overlay achieves the same visual. |
 
 ---
@@ -216,7 +217,7 @@ Currently used as inline `var()` fallbacks in `text-input.css`.
 ## Risks
 
 1. **`:focus-within` browser support** — Supported in all modern browsers (Chrome 60+, Firefox 52+, Safari 10.1+). IE not supported. Risk: none for modern platform.
-2. **Pressed underline width** — Fixed-pixel width in Figma is non-responsive. Responsive approximation (50%) diverges from exact Figma spec.
+2. **Pressed underline width** — Fixed-pixel width in Figma is non-responsive. The same ratio (35%) is used.
 3. **Error state on Pressed/Disabled** — Figma shows `Error=True` variants for Disabled, but with the same border as non-error disabled. This is correct: when disabled, error styling is suppressed. The rules live after the style modifiers in `text-input.css` so that they also apply to the filled styles.
 4. **input-affix assembly** — The `text-input` component does not include prefix/suffix affixes. If assembled without `input-affix`, consumers may assume icon support is built-in.
 
@@ -234,7 +235,7 @@ Currently used as inline `var()` fallbacks in `text-input.css`.
 ## Known Issues
 
 1. **Missing tokens in token.css** — All `--text-input-*` tokens are undefined globally. They are scoped with fallback values in `text-input.css`. This is a temporary measure pending token.css update.
-2. **Pressed underline width not pixel-exact** — See Intentional Deviations.
+2. **Pressed underline width is a ratio** — Exact at 320px only. See Intentional Deviations.
 3. **Error message slot not in scope** — Error helper text (red message below the field) is a form-field assembly concern, not a text-input concern.
 
 ---

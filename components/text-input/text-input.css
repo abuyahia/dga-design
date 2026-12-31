@@ -41,13 +41,26 @@
   width: 100%;
   height: var(--text-input-lg-height);
   border-radius: var(--text-input-radius);
-  border: var(--border-width-thin) solid var(--text-input-border-default);
+  /* ::before draws the border. This rule and the states below only set its colour. */
+  border: 0 solid var(--text-input-border-default);
   background: var(--text-input-bg-default);
   overflow: hidden;
   transition: border-color var(--transition-fast) var(--ease-default), background-color var(--transition-fast) var(--ease-default), box-shadow var(--transition-fast) var(--ease-default);
 }
 
-/* Focus underline via ::after */
+/* The border is a layer, so the underline can cover it down to the outer edge, as in Figma. */
+.text-input__field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: var(--border-width-thin) solid;
+  border-color: inherit;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Focus underline via ::after. It sits on the outer bottom edge. */
 .text-input__field::after {
   content: '';
   position: absolute;
@@ -75,10 +88,6 @@
   padding-inline-start: var(--text-input-padding-inline-start);
   padding-inline-end: var(--text-input-padding-inline-end);
 }
-
-/* Figma measures the inner padding from the field's outer edge, border included. */
-.text-input__field > :is(.text-input__inner, .input-affix, .text-input__input):first-child { margin-inline-start: calc(-1 * var(--border-width-thin)); }
-.text-input__field > :is(.text-input__inner, .input-affix, .text-input__input):last-of-type { margin-inline-end: calc(-1 * var(--border-width-thin)); }
 
 /* Figma keeps 8px on the left and 16px on the right in both directions, so the
    two values swap sides here instead of mirroring. */
@@ -207,14 +216,9 @@
   color: var(--text-input-text-focused);
 }
 
-/* Partial underline on active (press moment) */
+/* Short centred underline on active (press moment) */
 .text-input:not(.text-input--disabled):not(.text-input--readonly) .text-input__field:active::after {
-  transform: scaleX(0.5);
-  transform-origin: left; /* Physical axis: transform-origin has no logical keyword. */
-}
-
-.text-input:dir(rtl):not(.text-input--disabled):not(.text-input--readonly) .text-input__field:active::after {
-  transform-origin: right;
+  transform: scaleX(var(--text-input-underline-pressed-scale));
 }
 
 

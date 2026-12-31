@@ -1,6 +1,6 @@
 /* Native select behavior; core Text Input owns hover, active, error and disabled states. */
 .select-input__control { appearance: none; min-block-size: var(--space-40); cursor: pointer; padding-inline-end: var(--space-32); }
-.select-input__chevron { position: absolute; inset-inline-end: var(--space-16); inline-size: var(--select-chevron-width); block-size: var(--space-8); pointer-events: none; }
+.select-input__chevron { position: absolute; inset-inline-end: calc(var(--space-16) + var(--border-width-thin)); inline-size: var(--select-chevron-width); block-size: var(--space-8); pointer-events: none; }
 .select-input__control:disabled { cursor: not-allowed; }
 .select-input:has(select:disabled) .select-input__chevron { opacity: var(--opacity-disabled); }
 .select-input select option { background: var(--white); color: var(--color-text-strong); }

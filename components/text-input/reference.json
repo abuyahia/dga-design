@@ -197,8 +197,8 @@
         "underline": {
           "position": "absolute",
           "bottom": "0",
-          "left": "0",
-          "width": "50%",
+          "left": "32.5%",
+          "width": "35%",
           "height": "var(--text-input-underline-height, 2px)",
           "background": "var(--text-input-underline-default, #0D121C)"
         }
@@ -385,7 +385,8 @@
     "RTL: Use dir='rtl' on the <html> or wrapper element. The inner padding swaps under :dir(rtl): 16px at the right, 8px at the left, as in Figma.",
     "Filled state: The browser manages filled vs placeholder text display natively via <input> and ::placeholder.",
     "Focused state: Implemented via :focus-within on .text-input__field. Default gray border, 2px ::after underline and --text-input-shadow-focused; filled-darker turns white.",
-    "Pressed underline width: Figma uses fixed 112px on a 320px component (35%). Responsive implementation uses 50% approximation.",
+    "Pressed underline width: Figma uses 112px centred on a 320px component. The implementation uses the same ratio, 35%, centred.",
+    "Border: drawn by .text-input__field::before so that the underline sits on the outer bottom edge, as in Figma. The colour comes from border-color on .text-input__field.",
     "Error state on disabled: Disabled and read-only take visual priority over the .text-input--error border, in all three styles.",
     "Assembly: text-input is a standalone base. Compose with input-affix for prefix/suffix icons. Compose with form-field for error messages."
   ],

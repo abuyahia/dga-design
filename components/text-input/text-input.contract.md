@@ -210,7 +210,7 @@ do not introduce consumer-specific marker classes.
 | Default | base | Resting state |
 | Hovered | `:hover` on `.text-input__field` | Default style: border darkens. Filled styles: default gray border appears |
 | Focused | `:focus-within` on `.text-input__field` | Default gray border + 2px underline + shadow. Filled darker turns white |
-| Pressed | `:active` on `.text-input__field` | Darker background + light gray border + partial underline |
+| Pressed | `:active` on `.text-input__field` | Darker background + light gray border + centred underline, 35% of the width |
 | Disabled | `.text-input--disabled` | Light gray border, no fill in any style, no interactions |
 | Read-only | `.text-input--readonly` | Light gray border, no fill in any style. No hover, press, underline or shadow; the keyboard outline stays |
 
@@ -295,5 +295,6 @@ AI rule: disabled uses .text-input--disabled on root + disabled attribute on inp
 AI rule: read-only uses .text-input--readonly on root + readonly attribute on input.
 AI rule: RTL uses dir="rtl" on root or ancestor. text-input.css already swaps the inner padding (16px at the right, 8px at the left, as in Figma); do not override it.
 AI rule: Do not add inline styles to any .text-input* element.
+AI rule: To change the border colour, set border-color on .text-input__field. Do not set its border width; ::before draws the border.
 AI rule: The .text-input__field::after underline must not be removed or overridden to display:none.
 ```

@@ -66,7 +66,7 @@
 
 - حولت مواضع Pagination وTab وQuote وSlider وحدود gutter إلى logical properties مع الحفاظ على overrides البصرية ذات السياق.
 - Slider range يستخدم inset-inline-start لنسبة البداية، فلا تمحو قاعدة RTL النسبة وتعيدها إلى صفر. اختبر بدء التعبئة عند 25% وطولها 50% في الاتجاهين.
-- أصلح transform-origin غير الصالح inline-start إلى left مع :dir(rtl) للـpressed underline؛ الموضع نفسه خاصية ذات محور physical وليس logical.
+- الـpressed underline في Text Input متمركز بنسبة 35% كما في Figma، فلا يحتاج transform-origin ولا قاعدة RTL.
 - احتفظ Checkbox بتمركز ripple عبر left:50% مع translate(-50%,-50%). واحتفظت أسماء المؤلف في Quote بمحاذاة right المقصودة في المصدر. استثناءات دقيقة وموثقة، لا سماح عام بالخصائص الفيزيائية.
 - sr-only أصبح في Base بدل نسخه داخل Tab وTag؛ صفحات عرضهما تحمل accessibility.css. قيم clipping ذات البكسل الواحد استثناء تقنية إتاحة، لا قيمة بصرية مفقودة.
 - رابط skip-link يظهر على focus وينقل التركيز إلى main ذي tabindex=-1. focus fallback منخفض specificity لا يغير ملكية المكوّن لنمطه الخاص.
