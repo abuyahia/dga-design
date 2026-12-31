@@ -3,8 +3,10 @@ import html
 from datetime import date
 
 try:
+    from scripts.filter_field_markup import filter_query, filter_select
     from scripts.page_intro_markup import render_page_intro, detail_breadcrumb_items
 except ImportError:
+    from filter_field_markup import filter_query, filter_select
     from page_intro_markup import render_page_intro, detail_breadcrumb_items
 
 GREGORIAN_MONTHS = ('يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر')
@@ -142,11 +144,6 @@ def intro(page, render, parent=None, title=None):
     if parent is None:
         return render_page_intro(page, render)
     return render_page_intro(page, render, breadcrumb_items=detail_breadcrumb_items(page, title or page['title'], {'label': parent[0], 'href': parent[1]}))
-
-
-def filter_select(label, attribute, options):
-    opts = ''.join('<option value="{}">{}</option>'.format(esc(value), esc(text)) for value, text in options)
-    return '<label>{} <select {}><option value="">الكل</option>{}</select></label>'.format(esc(label), attribute, opts)
 
 
 def collection(page_intro, controls, count_label, grid, empty, extra=''):

@@ -5,9 +5,11 @@ from datetime import date
 from urllib.parse import urlsplit
 try:
     from scripts.content_markup import validate_content_blocks, render_content_blocks
+    from scripts.filter_field_markup import filter_query, filter_select
     from scripts.page_intro_markup import render_page_intro, detail_breadcrumb_items
 except ImportError:
     from content_markup import validate_content_blocks, render_content_blocks
+    from filter_field_markup import filter_query, filter_select
     from page_intro_markup import render_page_intro, detail_breadcrumb_items
 
 SLUG=re.compile(r'[a-z][a-z0-9-]*')
@@ -48,8 +50,8 @@ def _card(item):
 
 def render_resource_listing(page,render):
     records=sorted(page['records'],key=lambda x:x['published'],reverse=True); intro=render_page_intro(page,render)
-    kinds=''.join('<option value="{}">{}</option>'.format(k,v) for k,v in KINDS.items() if k in page.get('kinds',DEFAULT_LISTING_KINDS)); topics=''.join('<option value="{}">{}</option>'.format(html.escape(x,quote=True),html.escape(x)) for x in dict.fromkeys(r['topic'] for r in records))
-    controls='<div class="record-collection__controls" hidden><label>بحث <input type="search" data-filter-query></label><label>النوع <select data-filter-kind><option value="">الكل</option>{}</select></label><label>الموضوع <select data-filter-topic><option value="">الكل</option>{}</select></label><button class="btn btn--secondary-outline" type="button" data-filter-reset>مسح</button></div>'.format(kinds,topics)
+    kinds=[(k,v) for k,v in KINDS.items() if k in page.get('kinds',DEFAULT_LISTING_KINDS)]; topics=[(x,x) for x in dict.fromkeys(r['topic'] for r in records)]
+    controls='<div class="record-collection__controls" hidden>{}{}{}<button class="btn btn--secondary-outline" type="button" data-filter-reset>مسح</button></div>'.format(filter_query('بحث'),filter_select('النوع','data-filter-kind',kinds),filter_select('الموضوع','data-filter-topic',topics))
     return render('sections/resource-listing/template.html',{'page_intro':intro,'controls':controls,'count':len(records),'cards':''.join(_card(x) for x in records)},('page_intro','controls','cards'))
 
 def render_resource_detail(page,render):

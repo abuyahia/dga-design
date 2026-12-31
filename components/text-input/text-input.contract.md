@@ -187,7 +187,7 @@ do not introduce consumer-specific marker classes.
 | `.text-input--md` | Medium size (32px height, 14px font) |
 | `.text-input--error` | Error state (error border in default, hover and focus; error underline on focus and press) |
 | `.text-input--disabled` | Disabled state (muted border, muted text, no interactions) |
-| `.text-input--readonly` | Read-only state (neutral border, focus ring suppressed) |
+| `.text-input--readonly` | Read-only state (neutral border, no underline; keyboard focus shows the 2px ring) |
 | `.text-input--filled-darker` | Filled darker background style (no default border) |
 | `.text-input--filled-lighter` | Filled lighter background style (no default border) |
 
@@ -233,7 +233,7 @@ do not introduce consumer-specific marker classes.
 The text-input component provides only the visual error state (`.text-input--error`). The error message text element and its `id` are the responsibility of the consuming assembly (form-field, form).
 
 ### Focus indicator
-The focus underline (2px, `#0D121C` on white) provides a WCAG 2.4.11 compliant focus indicator (~21:1 contrast). Do not suppress the `::after` indicator.
+The focus underline (2px, `#0D121C` on white) provides a WCAG 2.4.11 compliant focus indicator (~21:1 contrast). Do not suppress the `::after` indicator. The field shows no outer ring, as in Figma; only a read-only field shows the shared 2px ring, because it has no underline.
 
 ### Placeholder contrast
 `--text-input-text-placeholder` (#6C737F) on `#FFF` = ~4.8:1. Passes WCAG 1.4.3 for normal-size text.

@@ -61,7 +61,7 @@ def _listing(page, render):
     records = sorted(page['records'], key=lambda x: (ORDER[x['status']], _end(x)))
     types = [(k, v) for k, v in TYPES.items() if any(x['type'] == k for x in records)]
     areas = [(k, v) for k, v in page['names'].items() if any(k in x['municipality_ids'] for x in records)]
-    controls = '<label>ابحث بالعنوان أو الرقم المرجعي <input type="search" data-filter-query></label>' + mc.filter_select('النوع', 'data-filter-kind', types) + mc.filter_select(
+    controls = mc.filter_query('ابحث بالعنوان أو الرقم المرجعي') + mc.filter_select('النوع', 'data-filter-kind', types) + mc.filter_select(
         'الحالة', 'data-filter-status', list(STATUS.items())) + mc.filter_select('البلدية', 'data-filter-municipality', areas)
     grid = '<div class="record-collection__list">{}</div>'.format(''.join(_card(x, page['hijri'], page['names']) for x in records))
     how = '<section class="municipality-section" aria-labelledby="how-to-participate"><h2 id="how-to-participate">كيف تشارك</h2>{}</section>'.format(

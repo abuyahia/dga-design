@@ -3,9 +3,8 @@
 .service-catalog__search { display: flex; flex-wrap: wrap; gap: var(--space-16); margin-block-end: var(--space-48); }
 .service-catalog__search .text-input { inline-size: var(--service-search-width); max-inline-size: 100%; }
 .service-catalog__filters { display: flex; flex-wrap: wrap; gap: var(--space-8); border-block-end: var(--border-width-thin) solid var(--gray-300); }
-.service-catalog__category { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); margin-block-end: var(--space-16); }
-.service-catalog__category label { font-weight: var(--font-weight-semibold); }
-.service-catalog__category select { min-block-size: var(--space-40); padding-inline: var(--space-12); border: var(--border-width-thin) solid var(--gray-400); border-radius: var(--radius-sm); background: var(--white); color: inherit; font: inherit; }
+.service-catalog__category { margin-block-end: var(--space-16); }
+.service-catalog__category .text-input { inline-size: var(--service-search-width); max-inline-size: 100%; }
 .service-catalog__filters .tab[aria-pressed="true"] { font-weight: var(--font-weight-heading); }
 .service-catalog__filters .tab[aria-pressed="true"]::before { display: block; }
 .service-catalog__status { margin-block: var(--space-16); font-size: var(--fs-text-sm); color: var(--gray-700); }

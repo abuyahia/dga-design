@@ -49,7 +49,7 @@ Label (Label component), field with a plus button, value and minus button, optio
 ## Intentional Deviations From Figma
 
 - The field grows when the value is longer than five digits. Figma has a fixed 183px width that would clip it.
-- The field also shows the shared 2px focus ring, like Text Input, Textarea and Select.
+- The focused field shows no ring, as in Figma. Only a read-only field shows the shared 2px ring, because it has no underline.
 - The shadow is on the field. In Figma it is an effect of the whole component frame.
 - The Selected state of `Input Prefix-Suffix` (`#384250` with a white icon) is not built: a step button is never selected.
 - Transitions are added; Figma has no motion data. They stop under `prefers-reduced-motion`.

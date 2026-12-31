@@ -32,7 +32,7 @@ def _card(item):
 
 
 def _directory(page, render):
-    controls = '<label>ابحث باسم البلدية أو الحي <input type="search" data-filter-query></label>' + mc.filter_select(
+    controls = mc.filter_query('ابحث باسم البلدية أو الحي') + mc.filter_select(
         'النوع', 'data-filter-kind', [(k, v) for k, v in KINDS.items() if any(x['kind'] == k for x in page['records'])])
     grid = mc.cards_grid([_card(x) for x in page['records']])
     note = '<p class="municipality-source">الأرقام السكانية والمساحات: {}</p>'.format(mc.esc(page['facts_source']))

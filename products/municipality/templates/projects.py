@@ -53,7 +53,7 @@ def _listing(page, render):
     records = sorted(page['records'], key=lambda x: (x['stage'] == 'completed', order.index(x['stage'])))
     domains = list(dict.fromkeys(x['domain'] for x in records))
     areas = [(k, v) for k, v in page['names'].items() if any(k in x['municipality_ids'] for x in records)]
-    controls = '<label>ابحث في المشاريع <input type="search" data-filter-query></label>' + mc.filter_select(
+    controls = mc.filter_query('ابحث في المشاريع') + mc.filter_select(
         'المرحلة', 'data-filter-status', [(s, l) for s, l in mc.PROJECT_STAGES if any(x['stage'] == s for x in records)]) + mc.filter_select(
         'المجال', 'data-filter-topic', [(d, d) for d in domains]) + mc.filter_select('البلدية', 'data-filter-municipality', areas)
     grid = mc.cards_grid([_card(x, page['names']) for x in records])

@@ -254,12 +254,16 @@
 }
 
 
-/* Native readonly inputs remain focusable. */
-.text-input__field:has(input:focus-visible) {
+/* The underline marks focus. A read-only field has none, so it shows the keyboard ring. */
+.text-input__field:has(.text-input__input[readonly]:focus-visible) {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
 }
 .text-input__inner { min-inline-size: 0; }
+
+@media (forced-colors: active) {
+  .text-input__field::after { background: Highlight; }
+}
 
 /* Optional decorative icon slot used by form assemblies. */
 .text-input__icon {

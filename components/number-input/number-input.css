@@ -215,8 +215,8 @@
   color: var(--number-input-text-active);
 }
 
-/* Same keyboard ring as the other form fields. */
-.number-input__field:has(.number-input__input:focus-visible) {
+/* The underline marks focus. A read-only field has none, so it shows the keyboard ring. */
+.number-input__field:has(.number-input__input[readonly]:focus-visible) {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
 }

@@ -169,8 +169,8 @@
   transform: scaleX(1);
 }
 
-/* Same keyboard ring as the other form fields. */
-.date-picker__field:has(.date-picker__input:focus-visible) {
+/* The underline marks focus. A read-only field has none, so it shows the keyboard ring. */
+.date-picker__field:has(.date-picker__input[readonly]:focus-visible) {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
 }

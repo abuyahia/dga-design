@@ -43,7 +43,7 @@ Label (Label component), field with search icon, text, clear icon, divider (Divi
 
 ## Intentional Deviations From Figma
 
-- The field also shows the shared 2px focus ring, like Text Input, Textarea and Select. Both buttons use it too; Figma has no focused icon button.
+- The focused field shows no ring, as in Figma. Only a read-only field shows the shared 2px ring, because it has no underline. Both buttons use the ring too; Figma has no focused icon button.
 - The shadow is on the field. In Figma it is an effect of the whole component frame.
 - The tooltip is centred under the voice icon, as in Figma. When that would leave the window, the Tooltip component moves it 8px inside the edge, or above the field when there is no room below.
 - The voice button is disabled when the field is read-only or disabled. Its look does not change.

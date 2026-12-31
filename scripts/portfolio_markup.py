@@ -4,9 +4,11 @@ import re
 from datetime import date
 try:
     from scripts.content_markup import validate_content_blocks, render_content_blocks
+    from scripts.filter_field_markup import filter_select
     from scripts.page_intro_markup import render_page_intro, detail_breadcrumb_items
 except ImportError:
     from content_markup import validate_content_blocks, render_content_blocks
+    from filter_field_markup import filter_select
     from page_intro_markup import render_page_intro, detail_breadcrumb_items
 
 SLUG=re.compile(r'[a-z][a-z0-9-]*')
@@ -48,8 +50,7 @@ def _card(item):
 
 def render_portfolio_listing(page,render):
     intro=render_page_intro(page,render); cards=''.join(_card(x) for x in page['records'])
-    options_kind=''.join('<option value="{}">{}</option>'.format(k,v) for k,v in KINDS.items()); options_status=''.join('<option value="{}">{}</option>'.format(k,v) for k,v in STATUSES.items())
-    controls='<div class="record-collection__controls" hidden><label>النوع <select data-filter-kind><option value="">الكل</option>{}</select></label><label>الحالة <select data-filter-status><option value="">الكل</option>{}</select></label><label>الترتيب <select data-sort><option value="default">الافتراضي</option><option value="alpha">أبجديًا</option></select></label></div>'.format(options_kind,options_status)
+    controls='<div class="record-collection__controls" hidden>{}{}{}</div>'.format(filter_select('النوع','data-filter-kind',KINDS.items()),filter_select('الحالة','data-filter-status',STATUSES.items()),filter_select('الترتيب','data-sort',[('default','الافتراضي'),('alpha','أبجديًا')],all_label=None))
     return render('sections/portfolio-listing/template.html',{'page_intro':intro,'controls':controls,'count':len(page['records']),'cards':cards},('page_intro','controls','cards'))
 
 def render_portfolio_detail(page,render):

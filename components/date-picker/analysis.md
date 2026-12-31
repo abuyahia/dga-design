@@ -50,7 +50,7 @@ Focus is a 56px square with radius 4 and a 2px outside ring. Today and selected 
 
 ## Intentional Deviations From Figma
 
-- Read-only, disabled and field error colours follow Figma, but the field also shows the shared 2px focus ring of the other form fields.
+- Read-only, disabled and field error colours follow Figma. The focused field shows no ring; only a read-only field shows the shared 2px ring, because it has no underline.
 - The range band ends exactly in the middle of the first and last date. In Figma it goes 4px further, hidden under the circle.
 - Each range cell reaches 1px under the next one, so no line shows between cells at 110% or 150% zoom. The visible band is the same.
 - The second ring of a date that is both today and selected is 2px from the circle. Figma has 2.4px, which Chrome rounds to 2px.

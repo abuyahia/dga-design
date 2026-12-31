@@ -43,7 +43,8 @@ export async function runContact({send,evaluate,wait,root}) {
   await evaluate(`document.querySelector('#${id}').focus()`);
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
   await evaluate(`document.querySelector('#${id}').focus()`);
-  await check('Keyboard focus '+id,`getComputedStyle(document.querySelector('#${id}').closest('.text-input__field')).outlineStyle==='solid'`);
+  await wait(250);
+  await check('Keyboard focus '+id,`(()=>{const f=document.querySelector('#${id}').closest('.text-input__field'),line=getComputedStyle(f,'::after');return new DOMMatrix(line.transform).a===1&&line.height==='2px'&&line.bottom==='0px'&&getComputedStyle(f).outlineStyle==='none'})()`);
  }
  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
  await evaluate(`document.querySelector('#contact-category').focus()`);
