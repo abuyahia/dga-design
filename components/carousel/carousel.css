@@ -1,0 +1,275 @@
+/* =============================================================
+   Carousel  ·  Figma: Components Library (Platforms Code)
+   Slides are a scroll-snap row, so swiping and scrolling work
+   without JavaScript. carousel.js adds the dots and the arrows.
+   ============================================================= */
+
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--carousel-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--carousel-padding-block) var(--carousel-padding-inline);
+  box-sizing: border-box;
+}
+
+.carousel--dots-only {
+  padding: var(--space-0);
+}
+
+.carousel__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.carousel--arrows .carousel__stage {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--carousel-arrow-gap);
+}
+
+/* ---- Slides ---- */
+/* The track is a little larger than the content, so focus rings inside a slide are not cut. */
+.carousel__track {
+  position: relative;
+  display: flex;
+  margin: calc(var(--carousel-ring-space) * -1);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.carousel--arrows .carousel__track {
+  grid-column: 2;
+}
+
+.carousel--ready .carousel__track {
+  scrollbar-width: none;
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  padding: var(--carousel-ring-space);
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.carousel__slide > * {
+  max-inline-size: 100%;
+}
+
+.carousel__track:focus-visible {
+  outline: var(--carousel-ring-width) solid var(--carousel-ring-color);
+  outline-offset: var(--carousel-ring-offset);
+  border-radius: var(--carousel-track-radius);
+}
+
+/* ---- Arrows ---- */
+.carousel__arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--carousel-arrow-size);
+  block-size: var(--carousel-arrow-size);
+  padding: var(--space-0);
+  border: none;
+  border-radius: var(--carousel-arrow-radius);
+  background: var(--carousel-arrow-bg);
+  color: var(--carousel-arrow-icon);
+  cursor: pointer;
+  transition: background-color var(--carousel-transition) var(--ease-in-out);
+}
+
+.carousel__arrow[hidden],
+.carousel__controls[hidden] {
+  display: none;
+}
+
+.carousel__arrow--previous { grid-column: 1; }
+.carousel__arrow--next { grid-column: 3; }
+
+.carousel__arrow svg {
+  flex: none;
+  inline-size: var(--carousel-arrow-icon-size);
+  block-size: var(--carousel-arrow-icon-size);
+}
+
+.carousel__arrow--md {
+  inline-size: var(--carousel-arrow-size-md);
+  block-size: var(--carousel-arrow-size-md);
+}
+
+.carousel__arrow--sm {
+  inline-size: var(--carousel-arrow-size-sm);
+  block-size: var(--carousel-arrow-size-sm);
+}
+
+.carousel__arrow--md svg,
+.carousel__arrow--sm svg {
+  inline-size: var(--carousel-arrow-icon-size-md);
+  block-size: var(--carousel-arrow-icon-size-md);
+}
+
+.carousel__arrow:hover {
+  background: var(--carousel-arrow-bg-hover);
+}
+
+.carousel__arrow:active {
+  background: var(--carousel-arrow-bg-pressed);
+}
+
+.carousel__arrow--subtle {
+  background: transparent;
+  color: var(--carousel-arrow-subtle-icon);
+}
+
+.carousel__arrow--subtle:hover {
+  background: var(--carousel-arrow-subtle-bg-hover);
+}
+
+.carousel__arrow--subtle:active {
+  background: var(--carousel-arrow-subtle-bg-pressed);
+}
+
+.carousel__arrow:focus-visible,
+.carousel__dot:focus-visible {
+  outline: var(--carousel-ring-width) solid var(--carousel-ring-color);
+  outline-offset: var(--carousel-ring-offset);
+}
+
+.carousel__arrow:is(:disabled, [aria-disabled="true"]) {
+  background: var(--carousel-arrow-bg-disabled);
+  color: var(--carousel-arrow-icon-disabled);
+  cursor: not-allowed;
+}
+
+.carousel__arrow--subtle:is(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+}
+
+.carousel__arrow:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+
+/* ---- Dots ---- */
+.carousel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: center;
+  justify-content: center;
+  gap: var(--carousel-dot-gap);
+  min-block-size: var(--carousel-dot-size);
+  padding: var(--carousel-controls-padding);
+}
+
+.carousel--dots-only .carousel__controls {
+  padding-block: var(--carousel-controls-padding-compact);
+}
+
+.carousel__dot {
+  position: relative;
+  flex: none;
+  inline-size: var(--carousel-dot-size);
+  block-size: var(--carousel-dot-size);
+  padding: var(--space-0);
+  border: none;
+  border-radius: var(--carousel-arrow-radius);
+  background: var(--carousel-dot-bg);
+  cursor: pointer;
+  transition: background-color var(--carousel-transition) var(--ease-in-out);
+}
+
+/* Larger target: up to the middle of the gap between two dots. */
+.carousel__dot::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--carousel-dot-gap) * -1);
+  inset-inline: calc(var(--carousel-dot-gap) / -2);
+}
+
+.carousel__dot[aria-current="true"] {
+  background: var(--carousel-dot-bg-current);
+}
+
+.carousel__controls--lg .carousel__dot {
+  inline-size: var(--carousel-dot-size-lg);
+  block-size: var(--carousel-dot-size-lg);
+}
+
+.carousel__controls--sm .carousel__dot {
+  inline-size: var(--carousel-dot-size-sm);
+  block-size: var(--carousel-dot-size-sm);
+}
+
+/* ---- Announcement ---- */
+.carousel__status {
+  position: absolute;
+  inline-size: var(--carousel-status-size);
+  block-size: var(--carousel-status-size);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Narrow screens: the arrows move below the slides ---- */
+@media (max-width: 767px) {
+  .carousel--arrows .carousel__stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--carousel-gap) var(--carousel-dot-gap);
+  }
+
+  .carousel--arrows .carousel__track {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .carousel--arrows .carousel__arrow {
+    grid-row: 2;
+  }
+
+  .carousel__arrow--previous {
+    grid-column: 1;
+    justify-self: end;
+  }
+
+  .carousel__arrow--next {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel--ready .carousel__track {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__arrow,
+  .carousel__dot {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .carousel__arrow {
+    border: var(--border-width-thin) solid ButtonText;
+  }
+
+  .carousel__arrow:is(:disabled, [aria-disabled="true"]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .carousel__dot {
+    border: var(--border-width-thin) solid ButtonText;
+  }
+
+  .carousel__dot[aria-current="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

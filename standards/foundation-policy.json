@@ -372,6 +372,204 @@
       "name": "--button-secondary-outline-on-color-border",
       "kind": "variant_binding",
       "reason": "Footer Figma instance binds outlined button border to white 30%; reuse Button interaction styles."
+    },
+    {
+      "path": "components/loading/loading.css",
+      "name": "--_size",
+      "kind": "variant_binding",
+      "reason": "Box size chosen by the size modifier; the ring geometry is calculated from it."
+    },
+    {
+      "path": "components/loading/loading.css",
+      "name": "--_stroke",
+      "kind": "variant_binding",
+      "reason": "Ring width chosen by the size modifier."
+    },
+    {
+      "path": "components/tooltip/tooltip.css",
+      "name": "--_tooltip-bg",
+      "kind": "variant_binding",
+      "reason": "Shared by the box and the beak; switched once by the inverted variant."
+    },
+    {
+      "path": "components/tooltip/tooltip.css",
+      "name": "--_tooltip-title",
+      "kind": "variant_binding",
+      "reason": "Switched once by the inverted variant."
+    },
+    {
+      "path": "components/tooltip/tooltip.css",
+      "name": "--_tooltip-text",
+      "kind": "variant_binding",
+      "reason": "Switched once by the inverted variant."
+    },
+    {
+      "path": "components/tooltip/tooltip.css",
+      "name": "--_tooltip-beak",
+      "kind": "variant_binding",
+      "reason": "Beak position along the side; set by the alignment attribute or measured by tooltip.js."
+    },
+    {
+      "path": "components/tooltip/tooltip.css",
+      "name": "--_tooltip-x",
+      "kind": "variant_binding",
+      "reason": "Popup position measured by tooltip.js."
+    },
+    {
+      "path": "components/tooltip/tooltip.css",
+      "name": "--_tooltip-y",
+      "kind": "variant_binding",
+      "reason": "Popup position measured by tooltip.js."
+    },
+    {
+      "path": "components/progress-bar/progress-bar.css",
+      "name": "--progress-bar-value",
+      "kind": "variant_binding",
+      "reason": "Progress in percent supplied on the instance; not a design value."
+    },
+    {
+      "path": "components/progress-bar/progress-bar.css",
+      "name": "--_size",
+      "kind": "variant_binding",
+      "reason": "Ring diameter chosen by the size modifier."
+    },
+    {
+      "path": "components/progress-bar/progress-bar.css",
+      "name": "--_stroke",
+      "kind": "variant_binding",
+      "reason": "Ring width chosen by the size modifier."
+    },
+    {
+      "path": "components/progress-bar/progress-bar.css",
+      "name": "--_icon",
+      "kind": "variant_binding",
+      "reason": "State icon size chosen by the size modifier."
+    },
+    {
+      "path": "components/progress-bar/progress-bar.css",
+      "name": "--_length",
+      "kind": "variant_binding",
+      "reason": "Circumference calculated from the ring size."
+    },
+    {
+      "path": "components/progress-bar/progress-bar.css",
+      "name": "--_caps",
+      "kind": "variant_binding",
+      "reason": "Length of the round ends, zero when the ring is closed."
+    },
+    {
+      "path": "components/radial-stepper/radial-stepper.css",
+      "name": "--radial-stepper-value",
+      "kind": "variant_binding",
+      "reason": "Current step number supplied on the instance; not a design value."
+    },
+    {
+      "path": "components/radial-stepper/radial-stepper.css",
+      "name": "--radial-stepper-total",
+      "kind": "variant_binding",
+      "reason": "Number of steps supplied on the instance; not a design value."
+    },
+    {
+      "path": "components/radial-stepper/radial-stepper.css",
+      "name": "--_size",
+      "kind": "variant_binding",
+      "reason": "Ring diameter chosen by the size modifier."
+    },
+    {
+      "path": "components/radial-stepper/radial-stepper.css",
+      "name": "--_stroke",
+      "kind": "variant_binding",
+      "reason": "Ring width chosen by the size modifier."
+    },
+    {
+      "path": "components/radial-stepper/radial-stepper.css",
+      "name": "--_length",
+      "kind": "variant_binding",
+      "reason": "Circumference calculated from the ring size."
+    },
+    {
+      "path": "components/radial-stepper/radial-stepper.css",
+      "name": "--_caps",
+      "kind": "variant_binding",
+      "reason": "Length of the round ends, zero when the ring is closed."
+    },
+    {
+      "path": "components/menu/menu.css",
+      "name": "--_menu-x",
+      "kind": "variant_binding",
+      "reason": "Popup position measured by menu.js."
+    },
+    {
+      "path": "components/menu/menu.css",
+      "name": "--_menu-y",
+      "kind": "variant_binding",
+      "reason": "Popup position measured by menu.js."
+    },
+    {
+      "path": "components/slideout-menu/slideout-menu.css",
+      "name": "--_slideout-menu-from",
+      "kind": "variant_binding",
+      "reason": "Start of the slide; the sign follows the direction because translate is physical."
+    },
+    {
+      "path": "components/charts/charts.css",
+      "name": "--_charts-1",
+      "kind": "variant_binding",
+      "reason": "binds the series palette to the chart type"
+    },
+    {
+      "path": "components/charts/charts.css",
+      "name": "--_charts-2",
+      "kind": "variant_binding",
+      "reason": "binds the series palette to the chart type"
+    },
+    {
+      "path": "components/charts/charts.css",
+      "name": "--_charts-3",
+      "kind": "variant_binding",
+      "reason": "binds the series palette to the chart type"
+    },
+    {
+      "path": "components/charts/charts.css",
+      "name": "--_charts-4",
+      "kind": "variant_binding",
+      "reason": "binds the series palette to the chart type"
+    },
+    {
+      "path": "components/charts/charts.css",
+      "name": "--_charts-5",
+      "kind": "variant_binding",
+      "reason": "binds the series palette to the chart type"
+    },
+    {
+      "path": "components/charts/charts.css",
+      "name": "--_charts-6",
+      "kind": "variant_binding",
+      "reason": "binds the series palette to the chart type"
+    },
+    {
+      "path": "components/charts/charts.css",
+      "name": "--_charts-series",
+      "kind": "variant_binding",
+      "reason": "gives one series class its palette colour"
+    },
+    {
+      "path": "components/date-picker/date-picker.css",
+      "name": "--_cell",
+      "kind": "variant_binding",
+      "reason": "Date cell size: the Figma 56px, or one seventh of a narrower calendar."
+    },
+    {
+      "path": "components/date-picker/date-picker.css",
+      "name": "--_popup-x",
+      "kind": "variant_binding",
+      "reason": "Inline position of the popup, measured by date-picker.js."
+    },
+    {
+      "path": "components/date-picker/date-picker.css",
+      "name": "--_popup-y",
+      "kind": "variant_binding",
+      "reason": "Block position of the popup, measured by date-picker.js."
     }
   ],
   "css_exceptions": [
@@ -479,6 +677,34 @@
     },
     {
       "path": "templates/service/service.css",
+      "condition": "(max-width: 767px)",
+      "token": "--bp-tablet",
+      "comparison": "max-width",
+      "adjustment_px": -1
+    },
+    {
+      "path": "components/second-nav-header/second-nav-header.css",
+      "condition": "(max-width: 767px)",
+      "token": "--bp-tablet",
+      "comparison": "max-width",
+      "adjustment_px": -1
+    },
+    {
+      "path": "components/modal/modal.css",
+      "condition": "(max-width: 767px)",
+      "token": "--bp-tablet",
+      "comparison": "max-width",
+      "adjustment_px": -1
+    },
+    {
+      "path": "components/date-picker/date-picker.css",
+      "condition": "(max-width: 767px)",
+      "token": "--bp-tablet",
+      "comparison": "max-width",
+      "adjustment_px": -1
+    },
+    {
+      "path": "components/carousel/carousel.css",
       "condition": "(max-width: 767px)",
       "token": "--bp-tablet",
       "comparison": "max-width",

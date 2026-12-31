@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Tooltip — short hint shown on hover and keyboard focus
+   Figma: Tooltip (52 variants) + Help Icon (48 variants). See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Box ────────────────────────────────────────────────────────────── */
+
+/* The beak lies outside the box, as in Figma (6px frame next to the content). */
+.tooltip {
+  --_tooltip-bg: var(--tooltip-bg);
+  --_tooltip-title: var(--tooltip-title-color);
+  --_tooltip-text: var(--tooltip-text-color);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--tooltip-gap);
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(var(--tooltip-max-width), 100%);
+  padding: var(--tooltip-padding);
+  border-radius: var(--tooltip-radius);
+  background: var(--_tooltip-bg);
+  box-shadow: var(--tooltip-shadow);
+  font-family: var(--tooltip-font-family);
+  font-size: var(--tooltip-font-size);
+  line-height: var(--tooltip-line-height);
+  text-align: start;
+}
+
+.tooltip--inverted {
+  --_tooltip-bg: var(--tooltip-inverted-bg);
+  --_tooltip-title: var(--tooltip-inverted-title-color);
+  --_tooltip-text: var(--tooltip-inverted-text-color);
+}
+
+.tooltip__icon {
+  flex: none;
+  inline-size: var(--tooltip-icon-size);
+  block-size: var(--tooltip-icon-size);
+  color: var(--tooltip-icon-color);
+}
+
+.tooltip__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--tooltip-body-gap);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.tooltip__title {
+  color: var(--_tooltip-title);
+  font-weight: var(--tooltip-title-font-weight);
+}
+
+.tooltip__text {
+  color: var(--_tooltip-text);
+  font-weight: var(--tooltip-text-font-weight);
+}
+
+/* ── 2. Beak ───────────────────────────────────────────────────────────── */
+
+/* One layer in the tooltip colour, cut to the Figma beak shape. A mask position
+   is always counted from the physical left, and Figma keeps the beak on the same
+   side in RTL, so both directions share these rules. */
+.tooltip[data-beak]::before {
+  content: '';
+  position: absolute;
+  background: var(--_tooltip-bg);
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.tooltip[data-beak="top"]::before,
+.tooltip[data-beak="bottom"]::before {
+  inset-block: calc(-1 * var(--tooltip-beak-depth));
+  inset-inline: 0;
+}
+
+.tooltip[data-beak="left"]::before,
+.tooltip[data-beak="right"]::before {
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--tooltip-beak-depth));
+}
+
+/* Figma counts the side beak in the 240px, so the box is 234px. */
+.tooltip[data-beak="left"],
+.tooltip[data-beak="right"] {
+  max-inline-size: min(calc(var(--tooltip-max-width) - var(--tooltip-beak-depth)), 100%);
+}
+
+.tooltip[data-beak="top"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M4.58579 1.41421C5.36684 0.633165 6.63317 0.633165 7.41421 1.41421L12 6H0Z'/%3E%3C/svg%3E");
+  mask-position: var(--_tooltip-beak, 50%) 0;
+}
+
+.tooltip[data-beak="bottom"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M7.41421 4.58579C6.6332 5.36683 5.3668 5.36683 4.58579 4.58579L0 0H12Z'/%3E%3C/svg%3E");
+  mask-position: var(--_tooltip-beak, 50%) 100%;
+}
+
+.tooltip[data-beak="left"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='12'%3E%3Cpath d='M1.41421 7.41421C0.633166 6.6332 0.633165 5.3668 1.41421 4.58579L6 0V12Z'/%3E%3C/svg%3E");
+  mask-position: 0 var(--_tooltip-beak, 50%);
+}
+
+.tooltip[data-beak="right"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='12'%3E%3Cpath d='M4.58579 4.58579C5.36683 5.36683 5.36683 6.6332 4.58579 7.41421L0 12V0Z'/%3E%3C/svg%3E");
+  mask-position: 100% var(--_tooltip-beak, 50%);
+}
+
+.tooltip[data-beak-align="start"] { --_tooltip-beak: var(--tooltip-beak-offset); }
+.tooltip[data-beak-align="end"] { --_tooltip-beak: calc(100% - var(--tooltip-beak-offset)); }
+
+/* ── 3. Trigger and popup ──────────────────────────────────────────────── */
+
+.tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+
+/* Without JavaScript the hint opens under its trigger. */
+.tooltip-anchor > .tooltip:not([popover]) {
+  position: absolute;
+  inset-block-start: calc(100% + var(--tooltip-trigger-gap));
+  inset-inline-start: 0;
+  z-index: var(--z-dropdown);
+  max-inline-size: var(--tooltip-max-width);
+  visibility: hidden;
+}
+
+.tooltip-anchor:hover > .tooltip:not([popover]),
+.tooltip-anchor:focus-within > .tooltip:not([popover]) {
+  visibility: visible;
+}
+
+/* tooltip.js moves the hint to the top layer and measures its place. */
+.tooltip[popover] {
+  --_tooltip-x: 0;
+  --_tooltip-y: 0;
+  position: fixed;
+  inset-block: 0 auto;
+  inset-inline: 0 auto;
+  block-size: auto;
+  max-inline-size: min(var(--tooltip-max-width), calc(100vw - 2 * var(--tooltip-viewport-gap)));
+  margin: 0;
+  border: 0;
+  overflow: visible;
+  translate: var(--_tooltip-x) var(--_tooltip-y);
+}
+
+.tooltip[popover][data-beak="left"],
+.tooltip[popover][data-beak="right"] {
+  max-inline-size: calc(var(--tooltip-max-width) - var(--tooltip-beak-depth));
+}
+
+.tooltip[popover]:not(:popover-open) {
+  display: none;
+}
+
+/* ── 4. Help icon ──────────────────────────────────────────────────────── */
+
+.help-icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--help-icon-size);
+  block-size: var(--help-icon-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--help-icon-radius);
+  background: transparent;
+  color: var(--help-icon-color);
+  cursor: help;
+}
+
+/* The 28px Figma frame around the icon is the pointer target. */
+.help-icon::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--help-icon-target-extra));
+}
+
+.help-icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tooltip-anchor:hover > .help-icon,
+.tooltip-anchor:focus-within > .help-icon,
+.tooltip-anchor[data-open] > .help-icon {
+  color: var(--help-icon-color-open);
+}
+
+.help-icon:focus-visible {
+  outline: var(--help-icon-focus-width) solid var(--help-icon-focus-color);
+  outline-offset: var(--help-icon-focus-offset);
+}
+
+/* ── 5. User preferences ───────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .tooltip { outline: var(--border-width-thin) solid CanvasText; }
+  .tooltip[data-beak]::before { background: CanvasText; forced-color-adjust: none; }
+  .help-icon { color: ButtonText; }
+}

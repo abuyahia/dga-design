@@ -503,3 +503,23 @@ These are the most frequent errors found during design system audits. Listed in 
   <span class="btn__text">Submit</span>
 </button>
 ```
+
+---
+
+## 21. Destructive, Menu and Close Buttons
+
+Values: `_figma/button-destructive.json`, `_figma/button-menu.json`, `_figma/button-close.json`.
+
+| Class | Use |
+|---|---|
+| `.btn--destructive` | Next to a style class, for an action that deletes or cancels: `btn btn--primary btn--destructive`. Works with Primary, Secondary Solid, Secondary Outline, Subtle and Transparent, and their `-on-color` classes. Figma has no Neutral version. |
+| `.btn--menu` + `.btn__chevron` | Opens a menu. Set `aria-haspopup="menu"` and keep `aria-expanded` current; `"true"` shows the Selected look. The chevron does not turn. |
+| `.btn-close` | Closes a dialog, panel or message. Sizes `--xs` 20, `--sm` 24, default 32, `--lg` 40. Add `--on-color` on dark surfaces. Always give it `aria-label` in the page language. |
+
+Notes:
+
+- Figma has no Selected or Disabled state for Destructive. A disabled destructive button uses the normal disabled look.
+- Figma has no Disabled state for the Close button. It uses the shared disabled text colour.
+- On hover, a Secondary Solid menu button keeps its colour and a Secondary Outline one keeps its border, unlike the plain Button. Figma draws them this way.
+- The extra small Close button is 20px, below the 24px minimum target. Use it only with 4px of free space around it.
+- The destructive colour does not explain the action. The label must say what will be removed.

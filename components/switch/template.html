@@ -1,0 +1,66 @@
+<!-- ============================================================
+  Switch — Reference Template
+  Contract: switch.contract.md
+  CSS:      switch.css (no JavaScript: a native checkbox)
+  ============================================================ -->
+
+<!-- ── Switch only (needs its own accessible name) ─────────── -->
+<span class="switch">
+  <input class="switch__input" type="checkbox" role="switch" aria-label="Notifications">
+  <span class="switch__track" aria-hidden="true"></span>
+</span>
+
+<!-- ── On ──────────────────────────────────────────────────── -->
+<span class="switch">
+  <input class="switch__input" type="checkbox" role="switch" aria-label="Notifications" checked>
+  <span class="switch__track" aria-hidden="true"></span>
+</span>
+
+<!-- ── Disabled ────────────────────────────────────────────── -->
+<span class="switch">
+  <input class="switch__input" type="checkbox" role="switch" aria-label="Notifications" disabled>
+  <span class="switch__track" aria-hidden="true"></span>
+</span>
+
+<!-- ── With label ──────────────────────────────────────────── -->
+<div class="switch-field">
+  <label class="switch-field__row">
+    <span class="switch">
+      <input class="switch__input" type="checkbox" role="switch">
+      <span class="switch__track" aria-hidden="true"></span>
+    </span>
+    <span class="switch-field__label">Switch Label</span>
+  </label>
+</div>
+
+<!-- ── With label, helper text and error ───────────────────── -->
+<div class="switch-field">
+  <label class="switch-field__row">
+    <span class="switch">
+      <input class="switch__input" type="checkbox" role="switch" aria-describedby="sw-full-helper sw-full-error" aria-invalid="true">
+      <span class="switch__track" aria-hidden="true"></span>
+    </span>
+    <span class="switch-field__label">Switch Label</span>
+  </label>
+  <p class="switch-field__helper" id="sw-full-helper">When a selection needs a further detailed explanation, it goes here.</p>
+  <p class="switch-field__error" id="sw-full-error">
+    <svg class="switch-field__error-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M8 5.33333V8M8 10.6667H8.00667M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Error/Warning message</span>
+  </p>
+</div>
+
+<!-- ── Trailing switch: the label comes first ──────────────── -->
+<div class="switch-field switch-field--trailing">
+  <label class="switch-field__row">
+    <span class="switch-field__label">Switch Label</span>
+    <span class="switch">
+      <input class="switch__input" type="checkbox" role="switch" aria-describedby="sw-trailing-helper sw-trailing-error" aria-invalid="true">
+      <span class="switch__track" aria-hidden="true"></span>
+    </span>
+  </label>
+  <p class="switch-field__helper" id="sw-trailing-helper">When a selection needs a further detailed explanation, it goes here.</p>
+  <p class="switch-field__error" id="sw-trailing-error">
+    <svg class="switch-field__error-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M8 5.33333V8M8 10.6667H8.00667M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Error/Warning message</span>
+  </p>
+</div>

@@ -1,0 +1,40 @@
+{
+  "$schema": "../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "second-nav-header",
+  "rule_types_registry": "../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "SECOND-NAV-HEADER-001",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Named bar",
+      "check": ".second-nav-header is a section with an aria-label.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SECOND-NAV-HEADER-002",
+      "rule_type": "structure_required",
+      "severity": "error",
+      "title": "List of items",
+      "check": ".second-nav-header__content is a ul and its items are li.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SECOND-NAV-HEADER-003",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Named icons and tools",
+      "check": "Item icons have role=img and aria-label; icon buttons have aria-label.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SECOND-NAV-HEADER-004",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "second-nav-header.css reads --second-nav-header-* tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

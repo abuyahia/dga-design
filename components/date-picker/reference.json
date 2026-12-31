@@ -1,0 +1,111 @@
+{
+  "$schema": "../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "date-picker",
+    "description": "Date field with a calendar for one date or a range."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Date Picker",
+      "Date cell",
+      "_Date field",
+      "_Year Dropdown"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "date-picker",
+    "label",
+    "date-picker__field",
+    "date-picker__toggle",
+    "date-picker__input",
+    "date-picker__helper",
+    "date-picker__popup",
+    "date-picker__presets",
+    "date-picker__calendar",
+    "date-picker__nav",
+    "date-picker__month",
+    "date-picker__years",
+    "date-picker__grid",
+    "date-picker__day",
+    "date-picker__actions"
+  ],
+  "axes": [
+    "style",
+    "field-state",
+    "error",
+    "range",
+    "date-state",
+    "selected",
+    "today",
+    "outside-month"
+  ],
+  "axis_values": {
+    "style": [
+      "default",
+      "filled-darker",
+      "filled-lighter"
+    ],
+    "field-state": [
+      "default",
+      "hovered",
+      "pressed",
+      "focused",
+      "read-only",
+      "disabled"
+    ],
+    "error": [
+      "false",
+      "true"
+    ],
+    "range": [
+      "false",
+      "true"
+    ],
+    "date-state": [
+      "default",
+      "hovered",
+      "pressed",
+      "focused",
+      "disabled"
+    ],
+    "selected": [
+      "false",
+      "true"
+    ],
+    "today": [
+      "false",
+      "true"
+    ],
+    "outside-month": [
+      "false",
+      "true"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Style=Filled Darker": ".date-picker--filled-darker",
+    "Style=Filled Lighter": ".date-picker--filled-lighter",
+    "State=Hovered": ":hover",
+    "State=Pressed": ":active",
+    "State=Focused": ":focus and :focus-visible",
+    "State=Read-only": "readonly",
+    "State=Disabled": ":disabled, aria-disabled=\"true\" on a date",
+    "Error=True": "aria-invalid=\"true\"",
+    "Range=True": "data-range",
+    "Selected=True": "[data-selected]",
+    "Today=True": "aria-current=\"date\"",
+    "Nex/Prev Month=True": "[data-outside]",
+    "Picker=True": ".date-picker__popup",
+    "RTL=True": "dir=\"rtl\" on a parent"
+  },
+  "figma_exceptions": [
+    "Figma mentions Hijri dates in the helper text and has a hidden second date in each cell; only the Gregorian calendar is drawn, so only that is built.",
+    "The hidden Input row inside the calendar is not built; the fields above the calendar do the same work.",
+    "The Null date cell is never needed: every calendar shows six full weeks."
+  ]
+}

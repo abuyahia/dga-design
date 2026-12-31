@@ -1,0 +1,83 @@
+{
+  "$schema": "../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "tooltip",
+    "description": "Short hint for a control, shown on hover and keyboard focus."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Tooltip",
+      "Help Icon"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "tooltip-anchor",
+    "help-icon",
+    "tooltip",
+    "tooltip__icon",
+    "tooltip__body",
+    "tooltip__title",
+    "tooltip__text"
+  ],
+  "axes": [
+    "inverted",
+    "beak_placement",
+    "beak_alignment",
+    "open",
+    "placement",
+    "alignment"
+  ],
+  "axis_values": {
+    "inverted": [
+      "false",
+      "true"
+    ],
+    "beak_placement": [
+      "none",
+      "top",
+      "bottom",
+      "left",
+      "right"
+    ],
+    "beak_alignment": [
+      "start",
+      "center",
+      "end"
+    ],
+    "open": [
+      "false",
+      "true"
+    ],
+    "placement": [
+      "top",
+      "bottom",
+      "left",
+      "right"
+    ],
+    "alignment": [
+      "start",
+      "center",
+      "end"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Inverted=True": ".tooltip--inverted",
+    "Beak placement": "data-beak",
+    "Beak Alignment": "data-beak-align",
+    "Placement": "data-placement on .tooltip-anchor",
+    "Alignment": "data-align on .tooltip-anchor",
+    "Open=True": ":popover-open",
+    "Title=False": "omit .tooltip__title",
+    "Icon=False": "omit .tooltip__icon",
+    "RTL=True": "dir=\"rtl\" on a parent"
+  },
+  "figma_exceptions": [
+    "In RTL Figma mirrors the content only: Left, Right, Start and End stay on the same physical side."
+  ]
+}

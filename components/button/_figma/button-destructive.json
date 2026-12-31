@@ -1,0 +1,131 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "\"prop ~Axis\": {value: axis values}; ELSE = every other value. lay = direction,gap,paddingTop,Right,Bottom,Left; str = stroke width align; wh = width x height.",
+ "component_sets": {
+  "Button": {
+   "id": "407:510376",
+   "filter": "RTL=False.*Destructive=yes",
+   "variants": 240,
+   "axes": [
+    "Size",
+    "State",
+    "Style",
+    "Icon only",
+    "On-color"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size·Icon only": {
+      "110x40": "Large·False",
+      "92x32": "Medium·False",
+      "74x24": "Small·False",
+      "40x40": "Large·True",
+      "32x32": "Medium·True",
+      "24x24": "Small·True"
+     },
+     "sz ~Icon only": {
+      "HF": "False",
+      "-": "True"
+     },
+     "lay ~Size": {
+      "H,4,0,16,0,16 CENTER/CENTER": "Large",
+      "H,4,0,12,0,12 CENTER/CENTER": "Medium",
+      "H,4,0,8,0,8 CENTER/CENTER": "Small"
+     },
+     "fill ~State·Style": {
+      "#d92d20|Button/button-background-danger-primary-default": "Default·Primary",
+      "#fef3f2|Button/button-background-danger-secondary-default": "Default·Secondary-Solid",
+      "#b42318|Button/button-background-danger-primary-hovered": "Hovered·Primary",
+      "#7a271a|Button/button-background-danger-primary-pressed": "Pressed·Primary",
+      "#d92d20|Button/button-background-danger-primary-focused": "Focused·Primary",
+      "#fef3f2|Button/button-background-danger-secondary-focused": "Focused·Secondary-Solid",
+      "#fee4e2|Button/button-background-danger-secondary-hovered": "Hovered·Secondary-Solid | Hovered·Secondary-Outline | Hovered·Subtle",
+      "#fecdca|Button/button-background-danger-secondary-pressed": "Pressed·Secondary-Solid | Pressed·Secondary-Outline | Pressed·Subtle",
+      "-": "ELSE"
+     },
+     "rad": "4",
+     "str ~State·Style·On-color": {
+      "#161616|Border/border-black 2 I": "Focused·Primary·False | Focused·Secondary-Solid·False | Focused·Secondary-Outline·False | Focused·Subtle·False | Focused·Transparent·False",
+      "#ffffff|Border/border-white 2 I": "Focused·Primary·True | Focused·Secondary-Solid·True | Focused·Secondary-Outline·True | Focused·Subtle·True | Focused·Transparent·True",
+      "#fecdca|Border/border-error-light 1 I": "Default·Secondary-Outline·False | Default·Secondary-Outline·True | Hovered·Secondary-Outline·False | Hovered·Secondary-Outline·True | Pressed·Secondary-Outline·False | Pressed·Secondary-Outline·True",
+      "-": "ELSE"
+     }
+    },
+    "Leading Icon": {
+     "t": "INSTA",
+     "wh ~Size": {
+      "24x24": "Large",
+      "20x20": "Medium",
+      "16x16": "Small"
+     },
+     "ico ~State·Style·On-color": {
+      "Leading Icon F #d92d20|Button/button-background-danger-primary-default": "Default·Transparent·False",
+      "Leading Icon F #b42318|Button/button-background-danger-primary-hovered": "Hovered·Transparent·False",
+      "Leading Icon F #fda29b|Button/button-label-danger-primary-hovered-oncolor": "Hovered·Transparent·True",
+      "Leading Icon F #7a271a|Button/button-background-danger-primary-pressed": "Pressed·Transparent·False",
+      "Leading Icon F #912018|Button/button-background-danger-primary-selected": "Focused·Transparent·False",
+      "Leading Icon F #f97066|Button/button-label-danger-primary-pressed-oncolor": "Pressed·Transparent·True | Focused·Transparent·True",
+      "Leading Icon F #fecdca|Button/button-label-danger-primary-default-oncolor": "Default·Secondary-Outline·True | Default·Subtle·True | Default·Transparent·True | Focused·Secondary-Outline·True | Focused·Subtle·True",
+      "Leading Icon F #ffffff|Icon/icon-oncolor": "Default·Primary·False | Default·Primary·True | Hovered·Primary·False | Hovered·Primary·True | Pressed·Primary·False | Pressed·Primary·True | Focused·Primary·False | Focused·Primary·True",
+      "Leading Icon F #b42318|Icon/icon-error": "ELSE"
+     }
+    },
+    "Text wrapper": {
+     "only Icon only": "False",
+     "wh ~Size": {
+      "50x24": "Large",
+      "44x20": "Medium",
+      "38x18": "Small"
+     },
+     "sz": "HH",
+     "lay": "H,0,0,0,0,0 CENTER/CENTER"
+    },
+    "Text wrapper/Text": {
+     "only Icon only": "False",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~State·Style·On-color": {
+      "#d92d20|Button/button-background-danger-primary-default": "Default·Transparent·False",
+      "#b42318|Button/button-background-danger-primary-hovered": "Hovered·Transparent·False",
+      "#fda29b|Button/button-label-danger-primary-hovered-oncolor": "Hovered·Transparent·True",
+      "#7a271a|Button/button-background-danger-primary-pressed": "Pressed·Transparent·False",
+      "#912018|Button/button-background-danger-primary-selected": "Focused·Transparent·False",
+      "#f97066|Button/button-label-danger-primary-pressed-oncolor": "Pressed·Transparent·True | Focused·Transparent·True",
+      "#fecdca|Button/button-label-danger-primary-default-oncolor": "Default·Secondary-Outline·True | Default·Subtle·True | Default·Transparent·True | Focused·Secondary-Outline·True | Focused·Subtle·True",
+      "#ffffff|Text/text-oncolor-primary": "Default·Primary·False | Default·Primary·True | Hovered·Primary·False | Hovered·Primary·True | Pressed·Primary·False | Pressed·Primary·True | Focused·Primary·False | Focused·Primary·True",
+      "#b42318|Text/text-error": "ELSE"
+     },
+     "txt": "Button",
+     "font ~Size": {
+      "Plex/Medium/16/24/": "Large",
+      "Plex/Medium/14/20/": "Medium",
+      "Plex/Medium/12/18/": "Small"
+     }
+    },
+    "Trailing icon": {
+     "only Icon only": "False",
+     "hidden": "1"
+    },
+    "Focus outline": {
+     "only State·Style": "Focused·Primary",
+     "t": "RECTA",
+     "xy": "0,0",
+     "wh ~Size·Icon only": {
+      "110x40": "Large·False",
+      "92x32": "Medium·False",
+      "74x24": "Small·False",
+      "40x40": "Large·True",
+      "32x32": "Medium·True",
+      "24x24": "Small·True"
+     },
+     "abs": "1",
+     "str ~On-color": {
+      "#ffffff|Icon/icon-oncolor 3 I": "False",
+      "#161616|Icon/icon-default 3 I": "True"
+     },
+     "rad": "4"
+    }
+   }
+  }
+ }
+}

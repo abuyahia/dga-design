@@ -786,3 +786,255 @@
 }
 /* Long labels wrap: the button grows in height instead of clipping the text. */
 .btn:not(.btn--icon-only) { height: auto; max-height: none; max-inline-size: 100%; overflow-wrap: anywhere; white-space: normal; }
+
+/* =============================================================
+   Destructive  ·  .btn--destructive next to a style class
+   Figma draws it for Primary, Secondary-Solid, Secondary-Outline,
+   Subtle and Transparent. Disabled keeps the style's own look:
+   Figma has no destructive disabled or selected state.
+   ============================================================= */
+
+/* Primary — the same colours on a coloured surface ---------- */
+.btn--primary.btn--destructive:not(:disabled):not([aria-disabled="true"]),
+.btn--primary-on-color.btn--destructive:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-destructive-bg-default);
+  color: var(--button-destructive-text);
+}
+
+.btn--primary.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]),
+.btn--primary-on-color.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-destructive-bg-hover);
+}
+
+.btn--primary.btn--destructive:active:not(:disabled):not([aria-disabled="true"]),
+.btn--primary-on-color.btn--destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-destructive-bg-pressed);
+}
+
+/* Focus on a coloured surface: white outside, dark inside */
+.btn--primary-on-color.btn--destructive:focus-visible:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--button-destructive-on-color-focus-outer);
+}
+
+.btn--primary-on-color.btn--destructive:focus-visible:not(:disabled):not([aria-disabled="true"])::after {
+  border-color: var(--button-destructive-on-color-focus-inner);
+}
+
+/* Secondary solid ------------------------------------------- */
+.btn--secondary-solid.btn--destructive:not(:disabled):not([aria-disabled="true"]),
+.btn--secondary-solid-on-color.btn--destructive:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-destructive-soft-bg-default);
+  color: var(--button-destructive-soft-text);
+}
+
+/* Secondary outline and subtle ------------------------------ */
+.btn--secondary-outline.btn--destructive:not(:disabled):not([aria-disabled="true"]),
+.btn--subtle.btn--destructive:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-destructive-soft-text);
+}
+
+.btn--secondary-outline-on-color.btn--destructive:not(:disabled):not([aria-disabled="true"]),
+.btn--subtle-on-color.btn--destructive:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-destructive-on-color-text);
+}
+
+.btn--secondary-outline.btn--destructive:not(:disabled):not([aria-disabled="true"]):not(:focus-visible),
+.btn--secondary-outline-on-color.btn--destructive:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
+  border-color: var(--button-destructive-soft-border);
+}
+
+/* Hovered and pressed share one light red surface ----------- */
+.btn--secondary-solid.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]),
+.btn--secondary-solid-on-color.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]),
+.btn--secondary-outline.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]),
+.btn--secondary-outline-on-color.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]),
+.btn--subtle.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]),
+.btn--subtle-on-color.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-destructive-soft-bg-hover);
+  color: var(--button-destructive-soft-text);
+}
+
+.btn--secondary-solid.btn--destructive:active:not(:disabled):not([aria-disabled="true"]),
+.btn--secondary-solid-on-color.btn--destructive:active:not(:disabled):not([aria-disabled="true"]),
+.btn--secondary-outline.btn--destructive:active:not(:disabled):not([aria-disabled="true"]),
+.btn--secondary-outline-on-color.btn--destructive:active:not(:disabled):not([aria-disabled="true"]),
+.btn--subtle.btn--destructive:active:not(:disabled):not([aria-disabled="true"]),
+.btn--subtle-on-color.btn--destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-destructive-soft-bg-pressed);
+  color: var(--button-destructive-soft-text);
+}
+
+/* Transparent ----------------------------------------------- */
+.btn--transparent.btn--destructive:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-destructive-transparent-text);
+}
+
+.btn--transparent.btn--destructive:focus-visible:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-destructive-transparent-text-focus);
+}
+
+.btn--transparent.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-destructive-transparent-text-hover);
+}
+
+.btn--transparent.btn--destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-destructive-transparent-text-pressed);
+}
+
+.btn--transparent-on-color.btn--destructive:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-destructive-on-color-text);
+}
+
+.btn--transparent-on-color.btn--destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-destructive-on-color-text-hover);
+}
+
+.btn--transparent-on-color.btn--destructive:focus-visible:not(:disabled):not([aria-disabled="true"]),
+.btn--transparent-on-color.btn--destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-destructive-on-color-text-pressed);
+}
+
+/* =============================================================
+   Menu button  ·  .btn--menu adds a chevron after the label.
+   aria-expanded="true" shows the Selected look while it is open.
+   ============================================================= */
+
+.btn__chevron {
+  flex: none;
+  inline-size: var(--button-menu-chevron-lg);
+  block-size: var(--button-menu-chevron-lg);
+}
+
+.btn--md .btn__chevron {
+  inline-size: var(--button-menu-chevron-md);
+  block-size: var(--button-menu-chevron-md);
+}
+
+.btn--sm .btn__chevron {
+  inline-size: var(--button-menu-chevron-sm);
+  block-size: var(--button-menu-chevron-sm);
+}
+
+/* Figma keeps these two calmer on hover than the plain Button. */
+.btn--menu.btn--secondary-solid:hover:not(:active):not([aria-expanded="true"]):not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-secondary-solid-bg-default);
+}
+
+.btn--menu.btn--secondary-outline:hover:not(:focus-visible):not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--button-secondary-outline-border);
+}
+
+.btn--menu.btn--primary[aria-expanded="true"]:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-primary-bg-selected);
+}
+
+.btn--menu.btn--neutral[aria-expanded="true"]:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-neutral-bg-selected);
+}
+
+.btn--menu.btn--secondary-solid[aria-expanded="true"]:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-secondary-solid-bg-selected);
+}
+
+.btn--menu.btn--secondary-outline[aria-expanded="true"]:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-secondary-outline-bg-selected);
+}
+
+.btn--menu.btn--subtle[aria-expanded="true"]:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-subtle-bg-selected);
+}
+
+.btn--menu.btn--transparent[aria-expanded="true"]:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--button-transparent-text-selected);
+}
+
+/* =============================================================
+   Close button  ·  .btn-close, four sizes, default = Medium
+   ============================================================= */
+
+.btn-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--button-close-size-md);
+  block-size: var(--button-close-size-md);
+  padding: 0;
+  border: var(--button-focus-border-width) solid transparent;
+  border-radius: var(--button-radius);
+  background: transparent;
+  color: var(--button-close-color);
+  cursor: pointer;
+  transition: background-color var(--transition-fast) var(--ease-in-out);
+}
+
+.btn-close__icon {
+  flex: none;
+  inline-size: var(--button-close-icon-md);
+  block-size: var(--button-close-icon-md);
+}
+
+.btn-close--xs {
+  inline-size: var(--button-close-size-xs);
+  block-size: var(--button-close-size-xs);
+}
+
+.btn-close--xs .btn-close__icon {
+  inline-size: var(--button-close-icon-xs);
+  block-size: var(--button-close-icon-xs);
+}
+
+.btn-close--sm {
+  inline-size: var(--button-close-size-sm);
+  block-size: var(--button-close-size-sm);
+}
+
+.btn-close--lg {
+  inline-size: var(--button-close-size-lg);
+  block-size: var(--button-close-size-lg);
+}
+
+.btn-close--lg .btn-close__icon {
+  inline-size: var(--button-close-icon-lg);
+  block-size: var(--button-close-icon-lg);
+}
+
+.btn-close:focus-visible {
+  outline: none;
+  border-color: var(--button-close-color);
+}
+
+.btn-close:hover:not(:disabled) {
+  background: var(--button-close-bg-hover);
+}
+
+.btn-close:active:not(:disabled) {
+  background: var(--button-close-bg-pressed);
+}
+
+.btn-close--on-color {
+  color: var(--button-close-on-color);
+}
+
+.btn-close--on-color:focus-visible {
+  border-color: var(--button-close-on-color);
+}
+
+.btn-close--on-color:hover:not(:disabled) {
+  background: var(--button-close-on-color-bg-hover);
+}
+
+.btn-close--on-color:active:not(:disabled) {
+  background: var(--button-close-on-color-bg-pressed);
+}
+
+/* Not in Figma: the shared disabled text colour. */
+.btn-close:disabled {
+  color: var(--button-disabled-text);
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .btn-close:focus-visible { border-color: Highlight; }
+}

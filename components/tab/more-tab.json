@@ -1,0 +1,142 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "\"prop ~Axis\": {value: axis values}; ELSE = every other value. lay = direction,gap,paddingTop,Right,Bottom,Left; str = stroke width align; wh = width x height.",
+ "component_sets": {
+  "Horizontal Tab": {
+   "id": "30150:125017",
+   "filter": "RTL=False",
+   "variants": 32,
+   "axes": [
+    "State",
+    "Size",
+    "Selected",
+    "More Tab"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~State·Size·Selected": {
+      "64x44": "Closed·Medium·False | Open·Medium·True",
+      "81x44": "Default·Medium·True | Disabled·Medium·True | Focused·Medium·True | Hovered·Medium·True | Pressed·Medium·True",
+      "81x52": "Default·Large·True | Disabled·Large·True | Focused·Large·True | Hovered·Large·True | Pressed·Large·True",
+      "73x36": "Default·Small·True | Disabled·Small·True | Focused·Small·True | Hovered·Small·True | Pressed·Small·True",
+      "80x44": "Default·Medium·False | Disabled·Medium·False | Focused·Medium·False | Hovered·Medium·False | Pressed·Medium·False",
+      "80x52": "Default·Large·False | Disabled·Large·False | Focused·Large·False | Hovered·Large·False | Pressed·Large·False",
+      "72x36": "ELSE"
+     },
+     "sz ~State": {
+      "HF": "Closed | Open",
+      "HH": "ELSE"
+     },
+     "lay ~Size": {
+      "H,4,12,16,12,16 CENTER/CENTER": "Medium",
+      "H,4,16,16,16,16 CENTER/CENTER": "Large",
+      "H,4,8,12,8,12 CENTER/CENTER": "Small"
+     },
+     "rad ~State": {
+      "2": "Focused",
+      "4": "ELSE"
+     },
+     "str ~State": {
+      "#161616|Border/border-black 3 O": "Focused",
+      "-": "ELSE"
+     },
+     "fill ~State·Selected": {
+      "#f3f4f6|Button/button-background-neutral-hovered": "Hovered·False",
+      "#e5e7eb|Button/button-background-neutral-pressed": "Pressed·False",
+      "-": "ELSE"
+     }
+    },
+    "Leading Icon": {
+     "only State": "Default | Disabled | Focused | Hovered | Pressed",
+     "t": "INSTA",
+     "wh": "16x16",
+     "ico ~State": {
+      "Leading Icon F #9da4ae|Global/icon-default-disabled": "Disabled",
+      "Leading Icon F #161616|Icon/icon-default": "ELSE"
+     }
+    },
+    "Tab title": {
+     "only State": "Default | Disabled | Focused | Hovered | Pressed",
+     "wh ~Selected": {
+      "29x20": "True",
+      "28x20": "False"
+     },
+     "sz": "HH",
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Tab title/text": {
+     "only State": "Default | Disabled | Focused | Hovered | Pressed",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~State·Selected": {
+      "#384250|Text/text-primary-paragraph": "Default·False",
+      "#9da4ae|Global/text-default-disabled": "Disabled·True | Disabled·False",
+      "#161616|Text/text-default": "ELSE"
+     },
+     "txt": "Text",
+     "font ~Selected": {
+      "Plex/Bold/14/20/": "True",
+      "Plex/Medium/14/20/": "False"
+     }
+    },
+    "Selection indicator": {
+     "only State·Selected": "Default·True | Disabled·True | Focused·True | Hovered·True | Hovered·False | Pressed·False | Pressed·True",
+     "xy ~Size": {
+      "0,41": "Medium",
+      "0,49": "Large",
+      "0,33": "Small"
+     },
+     "wh ~Size·Selected": {
+      "73x3": "Small·True",
+      "72x3": "Small·False",
+      "81x3": "Medium·True | Large·True",
+      "80x3": "Medium·False | Large·False"
+     },
+     "sz": "FH",
+     "abs": "1",
+     "lay ~Size": {
+      "V,8,0,12,0,12 CENTER/CENTER": "Small",
+      "V,8,0,16,0,16 CENTER/CENTER": "Medium | Large"
+     }
+    },
+    "Selection indicator/Selector": {
+     "only State·Selected": "Default·True | Disabled·True | Focused·True | Hovered·True | Hovered·False | Pressed·False | Pressed·True",
+     "t": "RECTA",
+     "wh ~Selected": {
+      "49x3": "True",
+      "48x3": "False"
+     },
+     "fill ~State·Size·Selected": {
+      "#1b8354|Icon/icon-primary": "Hovered·Small·True",
+      "#9da4ae|Global/border-disabled": "Disabled·Medium·True | Disabled·Large·True | Disabled·Small·True",
+      "#161616|Border/border-black": "Hovered·Medium·False | Hovered·Large·False | Hovered·Small·False | Pressed·Medium·False | Pressed·Large·False | Pressed·Small·False",
+      "#1b8354|Border/border-primary": "ELSE"
+     },
+     "rad": "9999"
+    },
+    "Focus outline": {
+     "only State": "Focused",
+     "t": "RECTA",
+     "xy": "-1,-1",
+     "wh ~Size·Selected": {
+      "83x46": "Medium·True",
+      "83x54": "Large·True",
+      "75x38": "Small·True",
+      "82x46": "Medium·False",
+      "82x54": "Large·False",
+      "74x38": "Small·False"
+     },
+     "abs": "1",
+     "str": "#ffffff|Border/border-white 1 I",
+     "rad": "4"
+    },
+    "Button": {
+     "only State": "Closed | Open",
+     "t": "INSTA",
+     "wh": "32x32",
+     "ico": "Button/more-horizontal F #161616|Icon/icon-default"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "number-input",
+    "description": "Number field with increase and decrease buttons."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Number Input",
+      "Input Prefix-Suffix"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "number-input",
+    "label",
+    "number-input__field",
+    "number-input__button",
+    "number-input__icon",
+    "number-input__input",
+    "number-input__helper"
+  ],
+  "axes": [
+    "style",
+    "size",
+    "state",
+    "filled",
+    "error"
+  ],
+  "axis_values": {
+    "style": [
+      "default",
+      "filled-darker",
+      "filled-lighter"
+    ],
+    "size": [
+      "large",
+      "medium"
+    ],
+    "state": [
+      "default",
+      "hovered",
+      "pressed",
+      "focused",
+      "read-only",
+      "disabled"
+    ],
+    "filled": [
+      "false",
+      "true"
+    ],
+    "error": [
+      "false",
+      "true"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Style=Filled darker": ".number-input--filled-darker",
+    "Style=Filled lighter": ".number-input--filled-lighter",
+    "Size=Medium": ".number-input--md",
+    "State=Hovered": ":hover",
+    "State=Pressed": ":active",
+    "State=Focused": ":focus",
+    "State=Read-only": "readonly",
+    "State=Disabled": ":disabled",
+    "Error=True": "aria-invalid=\"true\"",
+    "Type=Plus": "[data-number-step=\"up\"]",
+    "Type=Minus": "[data-number-step=\"down\"]",
+    "RTL=True": "dir=\"rtl\" on a parent"
+  },
+  "figma_exceptions": [
+    "Medium fields use 56px buttons with 24px icons; the 44px button with a 20px icon exists only in the separate Input Prefix-Suffix set.",
+    "Disabled, Large, Filled darker keeps the normal button colours in Figma; built like the other disabled variants.",
+    "Input Prefix-Suffix has a Selected state that a step button cannot have; not built."
+  ]
+}

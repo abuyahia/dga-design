@@ -338,6 +338,36 @@
 
 
 /* =============================================================
+   TAB BAR (.tab-bar) — horizontal list + More Tab
+   The More button opens a menu, so it sits next to the tablist, not
+   inside it. The divider then spans both, as in Figma.
+   ============================================================= */
+
+.tab-bar {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+}
+
+.tab-bar > .tab-list--h {
+  position: static;
+  min-inline-size: 0;
+}
+
+.tab-more {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--tab-more-width);
+  block-size: var(--tab-more-height);
+}
+
+
+/* =============================================================
    VERTICAL TAB LIST (.tab-list--v)
    ============================================================= */
 

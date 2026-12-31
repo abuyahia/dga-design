@@ -1,0 +1,48 @@
+{
+  "$schema": "../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "loading",
+  "rule_types_registry": "../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "LOADING-001",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Status role",
+      "check": ".loading has role=status, or aria-hidden=true when its parent has the status role.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "LOADING-002",
+      "rule_type": "content_check",
+      "severity": "error",
+      "title": "Status text",
+      "check": "A role=status loading contains non-empty text in .sr-only.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "LOADING-003",
+      "rule_type": "attribute_required",
+      "severity": "error",
+      "title": "Decorative SVG",
+      "check": ".loading__spinner is hidden from assistive technology.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "LOADING-004",
+      "rule_type": "css_rule_required",
+      "severity": "error",
+      "title": "Reduced motion",
+      "check": "loading.css stops the animation under prefers-reduced-motion.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "LOADING-005",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "loading.css reads --loading-* tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

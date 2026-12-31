@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Modal — native dialog opened with showModal()
+   Figma: Modal, _Modal Header, _Modal Body, _Modal Actions, _Swap Placeholder.
+   See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Box ────────────────────────────────────────────────────────────── */
+
+.modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--modal-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--modal-max-width);
+  padding: var(--modal-padding);
+  border: 0;
+  border-radius: var(--modal-radius);
+  background: var(--modal-bg);
+  box-shadow: var(--modal-shadow);
+  color: var(--modal-text-color);
+  font-family: var(--modal-font-family);
+}
+
+dialog.modal {
+  position: fixed;
+  inset: 0;
+  block-size: fit-content;
+  inline-size: calc(100% - 2 * var(--modal-viewport-gap));
+  max-block-size: calc(100dvh - 2 * var(--modal-viewport-gap));
+  margin: auto;
+  overflow: hidden;
+}
+
+dialog.modal:not([open]) {
+  display: none;
+}
+
+.modal::backdrop {
+  background: var(--modal-backdrop-bg);
+}
+
+/* The page behind an open modal does not scroll. */
+:root:has(dialog.modal:modal) {
+  overflow: hidden;
+}
+
+/* ── 2. Header ─────────────────────────────────────────────────────────── */
+
+.modal__header {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--modal-gap);
+}
+
+.modal__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--modal-icon-box-size);
+  block-size: var(--modal-icon-box-size);
+  border-radius: var(--modal-icon-radius);
+  background: var(--modal-icon-bg);
+  color: var(--modal-icon-color);
+}
+
+.modal__icon svg {
+  inline-size: var(--modal-icon-size);
+  block-size: var(--modal-icon-size);
+}
+
+.modal__title {
+  margin: 0;
+  color: var(--modal-title-color);
+  font-size: var(--modal-title-font-size);
+  font-weight: var(--modal-title-font-weight);
+  line-height: var(--modal-title-line-height);
+  overflow-wrap: anywhere;
+}
+
+.modal__close {
+  position: absolute;
+  inset-block-start: var(--modal-close-offset);
+  inset-inline-end: var(--modal-close-offset);
+}
+
+/* Without an icon the title shares its row with the close button. */
+.modal__header:has(.modal__close):not(:has(.modal__icon)) .modal__title {
+  padding-inline-end: var(--modal-title-close-space);
+}
+
+/* ── 3. Body ───────────────────────────────────────────────────────────── */
+
+/* The body takes the free height and scrolls; header and actions stay. */
+.modal__body {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  padding-block-end: var(--modal-body-padding-end);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--modal-text-color);
+  font-size: var(--modal-text-font-size);
+  font-weight: var(--modal-text-font-weight);
+  line-height: var(--modal-text-line-height);
+  overflow-wrap: anywhere;
+}
+
+.modal__body > p {
+  margin: 0;
+}
+
+.modal__body--custom {
+  padding-block-end: 0;
+}
+
+.modal__body:focus-visible {
+  outline: var(--modal-focus-width) solid var(--modal-focus-color);
+  outline-offset: calc(-1 * var(--modal-focus-width));
+}
+
+/* ── 4. Actions ────────────────────────────────────────────────────────── */
+
+/* Markup order: tertiary, secondary, primary. */
+.modal__actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--modal-gap);
+}
+
+.modal__tertiary {
+  margin-inline-end: auto;
+}
+
+.modal__actions--center {
+  justify-content: center;
+}
+
+.modal__actions--center > .modal__tertiary {
+  margin-inline-end: 0;
+}
+
+.modal__actions--fill > * {
+  flex: 1;
+}
+
+.modal__actions--stack {
+  flex-direction: column-reverse;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+
+.modal__actions--stack > .btn {
+  inline-size: 100%;
+}
+
+/* Figma swaps the outlined tertiary button for a Subtle one when stacked. */
+.modal__actions--stack > .modal__tertiary {
+  margin-inline-end: 0;
+}
+
+.modal__actions--stack > .modal__tertiary.btn:not(:disabled):not(:focus-visible) {
+  border-color: transparent;
+}
+
+/* ── 5. Center Align ───────────────────────────────────────────────────── */
+
+.modal--center .modal__header {
+  align-items: center;
+  text-align: center;
+}
+
+.modal--center .modal__body {
+  text-align: center;
+}
+
+/* ── 6. Mobile ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .modal {
+    max-inline-size: var(--modal-max-width-mobile);
+  }
+
+  .modal__actions {
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .modal__actions > * {
+    flex: none;
+  }
+
+  .modal__actions > .btn {
+    inline-size: 100%;
+  }
+
+  .modal__actions > .modal__tertiary {
+    margin-inline-end: 0;
+  }
+
+  .modal__actions > .modal__tertiary.btn:not(:disabled):not(:focus-visible) {
+    border-color: transparent;
+  }
+}
+
+/* ── 7. Swap placeholder (documentation aid) ───────────────────────────── */
+
+.swap-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--swap-placeholder-gap);
+  box-sizing: border-box;
+  padding: calc(var(--swap-placeholder-padding) - var(--swap-placeholder-border-width));
+  border: var(--swap-placeholder-border-width) dashed var(--swap-placeholder-color);
+  border-radius: var(--swap-placeholder-radius);
+  background: var(--swap-placeholder-bg);
+  color: var(--swap-placeholder-color);
+  font-family: var(--modal-font-family);
+  font-size: var(--swap-placeholder-font-size);
+  font-weight: var(--swap-placeholder-font-weight);
+  line-height: var(--swap-placeholder-line-height);
+  text-align: center;
+}
+
+.swap-placeholder--sm {
+  gap: var(--swap-placeholder-sm-gap);
+  font-size: var(--swap-placeholder-sm-font-size);
+  font-weight: var(--swap-placeholder-sm-font-weight);
+  line-height: var(--swap-placeholder-sm-line-height);
+}
+
+/* ── 8. User preferences ───────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .modal { border: var(--border-width-thin) solid CanvasText; }
+}

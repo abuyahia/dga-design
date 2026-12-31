@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Loading — ring with a rotating quarter arc
+   Figma: Loading (84 variants; Indicator 1–4 are the frames of one turn).
+   See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Base (Medium, Neutral) ─────────────────────────────────────────── */
+
+.loading {
+  --_size: var(--loading-size-md);
+  --_stroke: var(--loading-stroke-md);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  color: var(--loading-color-neutral);
+}
+
+.loading__spinner {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.loading__track,
+.loading__indicator {
+  cx: 50%;
+  cy: 50%;
+  r: calc((var(--_size) - var(--_stroke)) / 2);
+  fill: none;
+  stroke-width: var(--_stroke);
+}
+
+.loading__track {
+  stroke: var(--loading-track-color);
+}
+
+/* A quarter of the ring (pi / 4 of the diameter). The round ends lie inside
+   that quarter, so the dash is one stroke shorter and starts half a stroke in.
+   It starts at 12 o'clock (Figma frame 1) and turns clockwise in both
+   directions. The arc turns, not the svg, so nothing leaves the box. */
+.loading__indicator {
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loading-spin var(--loading-duration) var(--loading-easing) infinite;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: calc((var(--_size) - var(--_stroke)) * 0.785398 - var(--_stroke)) calc(var(--_size) * 4);
+  stroke-dashoffset: calc(var(--_stroke) / -2);
+}
+
+@keyframes loading-spin {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(270deg); }
+}
+
+/* ── 2. Sizes ──────────────────────────────────────────────────────────── */
+
+.loading--2xs { --_size: var(--loading-size-2xs); --_stroke: var(--loading-stroke-2xs); }
+.loading--xs { --_size: var(--loading-size-xs); --_stroke: var(--loading-stroke-xs); }
+.loading--sm { --_size: var(--loading-size-sm); --_stroke: var(--loading-stroke-sm); }
+.loading--lg { --_size: var(--loading-size-lg); --_stroke: var(--loading-stroke-lg); }
+.loading--xl { --_size: var(--loading-size-xl); --_stroke: var(--loading-stroke-xl); }
+.loading--2xl { --_size: var(--loading-size-2xl); --_stroke: var(--loading-stroke-2xl); }
+
+/* ── 3. Styles ─────────────────────────────────────────────────────────── */
+
+.loading--primary { color: var(--loading-color-primary); }
+.loading--on-color { color: var(--loading-color-on-color); }
+.loading--on-color .loading__track { stroke: var(--loading-track-color-on-color); }
+
+/* ── 4. User preferences ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .loading__indicator { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .loading { color: CanvasText; }
+  .loading__track { stroke: GrayText; }
+}

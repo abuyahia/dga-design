@@ -1,0 +1,610 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Input Prefix-Suffix": {
+   "variants": 48,
+   "axes": [
+    "Type",
+    "State",
+    "Style",
+    "Size"
+   ],
+   "nodes": {
+    "(root)": {
+     "t": "COMPO",
+     "wh ~Size": {
+      "56x40": "Large",
+      "44x32": "Medium"
+     },
+     "sz": "HF",
+     "lay ~Size": {
+      "H,4,2,16,2,16 CENTER/CENTER": "Large",
+      "H,4,2,12,2,12 CENTER/CENTER": "Medium"
+     },
+     "fill ~State·Style": {
+      "#f3f4f6|Button/button-background-neutral-default": "Default·Solid",
+      "-": "Default·Subtle | Focused·Subtle | Disabled·Subtle",
+      "#f3f4f6|Button/button-background-neutral-hovered": "Hovered·Solid | Hovered·Subtle",
+      "#e5e7eb|Button/button-background-neutral-pressed": "Pressed·Solid | Pressed·Subtle",
+      "#384250|Button/button-background-black-selected": "Selected·Solid | Selected·Subtle",
+      "#f3f4f6|Button/button-background-neutral-focused": "Focused·Solid",
+      "#e5e7eb|Global/background-disabled": "Disabled·Solid"
+     },
+     "str ~State": {
+      "-": "Default | Hovered | Pressed | Selected | Disabled",
+      "#161616|Border/border-black 4 I": "Focused"
+     }
+    },
+    "plus-sign": {
+     "_": "0",
+     "_ !1/48": [
+      "Plus·Default·Solid·Large = 1"
+     ],
+     "t": "INSTA",
+     "wh": "24x24",
+     "ico": "plus-sign F #161616|Icon/icon-default"
+    },
+    "Icon": {
+     "_ !1/48": [
+      "Plus·Default·Solid·Large = 0"
+     ],
+     "t": "INSTA",
+     "wh ~Size": {
+      "24x24": "Large",
+      "20x20": "Medium"
+     },
+     "ico ~State": {
+      "Icon S #161616|Icon/icon-default 0": "Default | Hovered | Pressed | Focused",
+      "Icon F #ffffff|Icon/icon-oncolor": "Selected",
+      "Icon F #9da4ae|Global/icon-default-disabled": "Disabled"
+     }
+    }
+   }
+  },
+  "Number Input": {
+   "variants": 144,
+   "axes": [
+    "State",
+    "Filled",
+    "Error",
+    "Size",
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "t": "COMPO",
+     "wh ~Size": {
+      "183x68": "Large",
+      "183x60": "Medium"
+     },
+     "sz": "FH",
+     "lay": "V,8,0,0,0,0 MIN/MIN",
+     "fx ~State": {
+      "-": "Default | Hovered | Pressed | Read-only | Disabled",
+      "DROP_SHADOW #101828@0.06 0,2 r4 s-2 ; DROP_SHADOW #101828@0.1 0,4 r8 s-2": "Focused"
+     }
+    },
+    "Label": {
+     "wh": "183x20",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Label/Label": {
+     "t": "INSTA",
+     "wh": "35x20",
+     "sz": "HH",
+     "lay": "H,4,0,0,0,0 MIN/MAX"
+    },
+    "Label/Label/Text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~State": {
+      "#161616|Form/field-text-label": "Default | Hovered | Pressed | Focused | Read-only",
+      "#9da4ae|Global/input-text-disabled": "Disabled"
+     },
+     "txt": "Label",
+     "font": "Plex/Regular/14/20/"
+    },
+    "Input Field": {
+     "wh ~Size": {
+      "183x40": "Large",
+      "183x32": "Medium"
+     },
+     "lay ~State": {
+      "H,0,0,0,0,0 MIN/CENTER": "Default | Hovered | Pressed | Read-only | Disabled",
+      "V,10,0,0,0,0 MIN/MIN": "Focused"
+     },
+     "fill ~State·Style": {
+      "#ffffff|Form/field-background-default": "Default·Default | Hovered·Default",
+      "#f3f4f6|Form/field-background-darker": "Pressed·Default | Default·Filled darker | Hovered·Filled darker",
+      "-": "Focused·Default | Read-only·Default | Disabled·Default | Focused·Filled darker | Read-only·Filled darker | Disabled·Filled darker | Focused·Filled lighter | Read-only·Filled lighter | Disabled·Filled lighter",
+      "#f3f4f6|Form/field-background-pressed": "Pressed·Filled darker | Pressed·Filled lighter",
+      "#fcfcfd|Form/field-background-lighter": "Default·Filled lighter | Hovered·Filled lighter"
+     },
+     "str ~State·Error·Style": {
+      "#9da4ae|Form/field-border-default 1 I": "Default·False·Default | Pressed·False·Default | Pressed·True·Default | Hovered·False·Filled darker | Pressed·False·Filled darker | Pressed·True·Filled darker | Hovered·False·Filled lighter",
+      "#b42318|Form/field-border-error 1 I": "Default·True·Default | Hovered·True·Default | Default·True·Filled darker | Hovered·True·Filled darker | Default·True·Filled lighter | Hovered·True·Filled lighter",
+      "#384250|Form/field-border-hovered 1 I": "Hovered·False·Default",
+      "-": "Focused·False·Default | Focused·True·Default | Default·False·Filled darker | Focused·False·Filled darker | Focused·True·Filled darker | Default·False·Filled lighter | Focused·False·Filled lighter | Focused·True·Filled lighter",
+      "#d2d6db|Border/border-neutral-primary 1 I": "Read-only·False·Default | Read-only·True·Default | Read-only·False·Filled darker | Read-only·True·Filled darker | Pressed·False·Filled lighter | Pressed·True·Filled lighter | Read-only·False·Filled lighter | Read-only·True·Filled lighter",
+      "#d2d6db|Border/border-disabled 1 I": "Disabled·False·Default | Disabled·True·Default | Disabled·False·Filled darker | Disabled·True·Filled darker | Disabled·False·Filled lighter | Disabled·True·Filled lighter"
+     },
+     "rad": "4",
+     "sz ~State": {
+      "-": "Default | Hovered | Read-only | Disabled",
+      "FH": "Pressed | Focused"
+     }
+    },
+    "Input Field/Prefix": {
+     "_ ~State": {
+      "0": "Focused",
+      "1": "Default | Hovered | Pressed | Read-only | Disabled"
+     },
+     "t": "INSTA",
+     "wh ~Size": {
+      "56x40": "Large",
+      "56x32": "Medium"
+     },
+     "sz": "HF",
+     "lay": "H,4,2,16,2,16 CENTER/CENTER",
+     "fill ~State·Size·Style": {
+      "#f3f4f6|Button/button-background-neutral-default": "Default·Large·Default | Hovered·Large·Default | Pressed·Large·Default | Read-only·Large·Default | Default·Medium·Default | Hovered·Medium·Default | Pressed·Medium·Default | Read-only·Medium·Default | Default·Large·Filled darker | Hovered·Large·Filled darker | Pressed·Large·Filled darker | Read-only·Large·Filled darker | Disabled·Large·Filled darker | Default·Medium·Filled darker | Hovered·Medium·Filled darker | Pressed·Medium·Filled darker | Read-only·Medium·Filled darker",
+      "#e5e7eb|Global/background-disabled": "Disabled·Large·Default | Disabled·Medium·Default | Disabled·Medium·Filled darker",
+      "-": "Default·Large·Filled lighter | Hovered·Large·Filled lighter | Pressed·Large·Filled lighter | Read-only·Large·Filled lighter | Disabled·Large·Filled lighter | Default·Medium·Filled lighter | Hovered·Medium·Filled lighter | Pressed·Medium·Filled lighter | Read-only·Medium·Filled lighter | Disabled·Medium·Filled lighter"
+     },
+     "str ~State·Style": {
+      "-": "Default·Default | Hovered·Default | Read-only·Default | Disabled·Default | Default·Filled darker | Hovered·Filled darker | Read-only·Filled darker | Disabled·Filled darker | Default·Filled lighter | Hovered·Filled lighter | Pressed·Filled lighter | Read-only·Filled lighter | Disabled·Filled lighter",
+      "#9da4ae|Form/field-border-default 1,0,1,1 I": "Pressed·Default | Pressed·Filled darker"
+     },
+     "rad ~State·Style": {
+      "-": "Default·Default | Hovered·Default | Read-only·Default | Disabled·Default | Default·Filled darker | Hovered·Filled darker | Read-only·Filled darker | Disabled·Filled darker | Default·Filled lighter | Hovered·Filled lighter | Pressed·Filled lighter | Read-only·Filled lighter | Disabled·Filled lighter",
+      "4,0,0,4": "Pressed·Default | Pressed·Filled darker"
+     }
+    },
+    "Input Field/Prefix/plus-sign": {
+     "_ ~State·Size·Style": {
+      "0": "Focused·Large·Default | Disabled·Large·Default | Focused·Medium·Default | Disabled·Medium·Default | Focused·Large·Filled darker | Focused·Medium·Filled darker | Disabled·Medium·Filled darker | Default·Large·Filled lighter | Hovered·Large·Filled lighter | Pressed·Large·Filled lighter | Focused·Large·Filled lighter | Read-only·Large·Filled lighter | Disabled·Large·Filled lighter | Default·Medium·Filled lighter | Hovered·Medium·Filled lighter | Pressed·Medium·Filled lighter | Focused·Medium·Filled lighter | Read-only·Medium·Filled lighter | Disabled·Medium·Filled lighter",
+      "1": "Default·Large·Default | Hovered·Large·Default | Pressed·Large·Default | Read-only·Large·Default | Default·Medium·Default | Hovered·Medium·Default | Pressed·Medium·Default | Read-only·Medium·Default | Default·Large·Filled darker | Hovered·Large·Filled darker | Pressed·Large·Filled darker | Read-only·Large·Filled darker | Disabled·Large·Filled darker | Default·Medium·Filled darker | Hovered·Medium·Filled darker | Pressed·Medium·Filled darker | Read-only·Medium·Filled darker"
+     },
+     "t": "INSTA",
+     "wh": "24x24",
+     "ico": "plus-sign F #161616|Icon/icon-default"
+    },
+    "Input Field/Icon-Text-stack": {
+     "_ ~State": {
+      "0": "Focused",
+      "1": "Default | Hovered | Pressed | Read-only | Disabled"
+     },
+     "wh ~Size": {
+      "71x40": "Large",
+      "71x32": "Medium"
+     },
+     "lay": "H,8,0,8,0,8 MIN/CENTER"
+    },
+    "Input Field/Icon-Text-stack/Text": {
+     "_ ~State": {
+      "0": "Focused",
+      "1": "Default | Hovered | Pressed | Read-only | Disabled"
+     },
+     "wh ~Size": {
+      "55x40": "Large",
+      "55x32": "Medium"
+     },
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Input Field/Icon-Text-stack/Text/Entered Text": {
+     "_ ~State·Filled": {
+      "0": "Default·False | Hovered·False | Pressed·False | Focused·True | Focused·False | Read-only·False | Disabled·False",
+      "1": "Default·True | Hovered·True | Pressed·True | Read-only·True | Disabled·True"
+     },
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~State·Size·Style": {
+      "#384250|Form/field-text-focused": "Default·Large·Default",
+      "#161616|Form/field-text-hovered": "Hovered·Large·Default | Hovered·Medium·Default | Hovered·Large·Filled darker | Hovered·Medium·Filled darker | Hovered·Large·Filled lighter | Hovered·Medium·Filled lighter",
+      "#384250|Form/field-text-pressed": "Pressed·Large·Default | Pressed·Medium·Default | Pressed·Large·Filled darker | Pressed·Medium·Filled darker | Pressed·Large·Filled lighter | Pressed·Medium·Filled lighter",
+      "#161616|Form/field-text-readonly": "Read-only·Large·Default | Read-only·Medium·Default | Read-only·Large·Filled darker | Read-only·Medium·Filled darker | Read-only·Large·Filled lighter | Read-only·Medium·Filled lighter",
+      "#9da4ae|Global/text-default-disabled": "Disabled·Large·Default | Disabled·Medium·Default | Disabled·Large·Filled darker | Disabled·Medium·Filled darker | Disabled·Large·Filled lighter | Disabled·Medium·Filled lighter",
+      "#161616|Form/field-text-filled": "Default·Medium·Default | Default·Large·Filled darker | Default·Medium·Filled darker | Default·Large·Filled lighter | Default·Medium·Filled lighter"
+     },
+     "txt": "00000",
+     "font ~Size": {
+      "Plex/Regular/16/24/": "Large",
+      "Plex/Regular/14/20/": "Medium"
+     }
+    },
+    "Input Field/Suffix": {
+     "_ ~State": {
+      "0": "Focused",
+      "1": "Default | Hovered | Pressed | Read-only | Disabled"
+     },
+     "t": "INSTA",
+     "wh ~Size": {
+      "56x40": "Large",
+      "56x32": "Medium"
+     },
+     "sz": "HF",
+     "lay": "H,4,2,16,2,16 CENTER/CENTER",
+     "fill ~State·Size·Style": {
+      "#f3f4f6|Button/button-background-neutral-default": "Default·Large·Default | Hovered·Large·Default | Pressed·Large·Default | Read-only·Large·Default | Default·Medium·Default | Hovered·Medium·Default | Pressed·Medium·Default | Read-only·Medium·Default | Default·Large·Filled darker | Hovered·Large·Filled darker | Pressed·Large·Filled darker | Read-only·Large·Filled darker | Disabled·Large·Filled darker | Default·Medium·Filled darker | Hovered·Medium·Filled darker | Pressed·Medium·Filled darker | Read-only·Medium·Filled darker",
+      "#e5e7eb|Global/background-disabled": "Disabled·Large·Default | Disabled·Medium·Default | Disabled·Medium·Filled darker",
+      "-": "Default·Large·Filled lighter | Hovered·Large·Filled lighter | Pressed·Large·Filled lighter | Read-only·Large·Filled lighter | Disabled·Large·Filled lighter | Default·Medium·Filled lighter | Hovered·Medium·Filled lighter | Pressed·Medium·Filled lighter | Read-only·Medium·Filled lighter | Disabled·Medium·Filled lighter"
+     },
+     "str ~State·Style": {
+      "-": "Default·Default | Hovered·Default | Read-only·Default | Disabled·Default | Default·Filled darker | Hovered·Filled darker | Read-only·Filled darker | Disabled·Filled darker | Default·Filled lighter | Hovered·Filled lighter | Pressed·Filled lighter | Read-only·Filled lighter | Disabled·Filled lighter",
+      "#9da4ae|Form/field-border-default 1,1,1,0 I": "Pressed·Default | Pressed·Filled darker"
+     },
+     "rad ~State·Style": {
+      "-": "Default·Default | Hovered·Default | Read-only·Default | Disabled·Default | Default·Filled darker | Hovered·Filled darker | Read-only·Filled darker | Disabled·Filled darker | Default·Filled lighter | Hovered·Filled lighter | Pressed·Filled lighter | Read-only·Filled lighter | Disabled·Filled lighter",
+      "0,4,4,0": "Pressed·Default | Pressed·Filled darker"
+     }
+    },
+    "Input Field/Suffix/Icon": {
+     "_ ~State": {
+      "0": "Focused",
+      "1": "Default | Hovered | Pressed | Read-only | Disabled"
+     },
+     "t": "INSTA",
+     "wh": "24x24",
+     "ico ~State·Size·Style": {
+      "Icon S #161616|Icon/icon-default 0": "Default·Large·Default | Hovered·Large·Default | Pressed·Large·Default | Read-only·Large·Default | Default·Medium·Default | Hovered·Medium·Default | Pressed·Medium·Default | Read-only·Medium·Default | Default·Large·Filled darker | Hovered·Large·Filled darker | Pressed·Large·Filled darker | Read-only·Large·Filled darker | Disabled·Large·Filled darker | Default·Medium·Filled darker | Hovered·Medium·Filled darker | Pressed·Medium·Filled darker | Read-only·Medium·Filled darker | Default·Large·Filled lighter | Hovered·Large·Filled lighter | Pressed·Large·Filled lighter | Read-only·Large·Filled lighter | Default·Medium·Filled lighter | Hovered·Medium·Filled lighter | Pressed·Medium·Filled lighter | Read-only·Medium·Filled lighter",
+      "Icon F #9da4ae|Global/icon-default-disabled": "Disabled·Large·Default | Disabled·Medium·Default | Disabled·Medium·Filled darker | Disabled·Large·Filled lighter | Disabled·Medium·Filled lighter"
+     }
+    },
+    "Helper text": {
+     "hidden": "1"
+    },
+    "Input Field/Icon-Text-stack/Text/Placeholder Text": {
+     "_ ~State·Filled": {
+      "0": "Default·True | Hovered·True | Pressed·True | Focused·True | Focused·False | Read-only·True | Disabled·True",
+      "1": "Default·False | Hovered·False | Pressed·False | Read-only·False | Disabled·False"
+     },
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~State": {
+      "#6c737f|Form/field-text-placeholder": "Default | Hovered | Pressed | Read-only",
+      "#9da4ae|Global/text-default-disabled": "Disabled"
+     },
+     "fill !1/60": [
+      "Read-only·False·True·Medium·Default = #384250|Form/field-text-focused"
+     ],
+     "txt": "00000",
+     "font ~Size": {
+      "Plex/Regular/16/24/": "Large",
+      "Plex/Regular/14/20/": "Medium"
+     }
+    },
+    "Input Field/Thin underline": {
+     "_ ~State": {
+      "0": "Default | Hovered | Read-only | Disabled",
+      "1": "Pressed | Focused"
+     },
+     "t": "RECTA",
+     "xy ~State·Size": {
+      "104,38": "Pressed·Large",
+      "0,38": "Focused·Large",
+      "79,30": "Pressed·Medium",
+      "0,30": "Focused·Medium"
+     },
+     "xy !1/48": [
+      "Pressed·True·False·Medium·Default = 104,30"
+     ],
+     "wh ~State": {
+      "25x2": "Pressed",
+      "183x2": "Focused"
+     },
+     "rot ~State·Size": {
+      "-180": "Pressed·Large",
+      "-": "Focused·Large | Pressed·Medium | Focused·Medium"
+     },
+     "rot !1/48": [
+      "Pressed·True·False·Medium·Default = -180"
+     ],
+     "abs": "1",
+     "fill ~Error": {
+      "#0d121c|Form/field-border-pressed": "False",
+      "#b42318|Form/field-border-error": "True"
+     }
+    },
+    "Input Field/Content": {
+     "_ ~State": {
+      "0": "Default | Hovered | Pressed | Read-only | Disabled",
+      "1": "Focused"
+     },
+     "wh ~Size": {
+      "183x40": "Large",
+      "183x32": "Medium"
+     },
+     "lay": "H,0,0,0,0,0 MIN/CENTER",
+     "lay !1/24": [
+      "Focused·False·False·Large·Default = V,10,0,0,0,0 MIN/MIN"
+     ],
+     "fill ~Style": {
+      "#ffffff|Form/field-background-default": "Default | Filled darker",
+      "#fcfcfd|Form/field-background-lighter": "Filled lighter"
+     },
+     "fill !1/24": [
+      "Focused·False·False·Large·Default = -"
+     ],
+     "str ~Error": {
+      "#9da4ae|Form/field-border-default 1 I": "False",
+      "#b42318|Form/field-border-error 1 I": "True"
+     },
+     "str !1/24": [
+      "Focused·False·False·Large·Default = -"
+     ],
+     "rad": "4",
+     "sz": "-",
+     "sz !1/24": [
+      "Focused·False·False·Large·Default = FH"
+     ]
+    },
+    "Input Field/Content/Prefix": {
+     "_ ~State": {
+      "0": "Default | Hovered | Pressed | Read-only | Disabled",
+      "1": "Focused"
+     },
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 0"
+     ],
+     "t": "INSTA",
+     "wh ~Size": {
+      "56x40": "Large",
+      "56x32": "Medium"
+     },
+     "sz": "HF",
+     "lay": "H,4,2,16,2,16 CENTER/CENTER",
+     "fill ~Style": {
+      "#f3f4f6|Button/button-background-neutral-default": "Default | Filled darker",
+      "-": "Filled lighter"
+     },
+     "str ~Error·Size·Style": {
+      "-": "False·Large·Default | False·Large·Filled lighter | True·Large·Filled lighter | False·Medium·Filled lighter | True·Medium·Filled lighter",
+      "#b42318|Form/field-border-error 1,0,1,1 I": "True·Large·Default | True·Medium·Default | True·Large·Filled darker | True·Medium·Filled darker",
+      "#9da4ae|Form/field-border-default 1,0,1,1 I": "False·Medium·Default | False·Large·Filled darker | False·Medium·Filled darker"
+     },
+     "rad ~Error·Size·Style": {
+      "-": "False·Large·Default | False·Large·Filled lighter | True·Large·Filled lighter | False·Medium·Filled lighter | True·Medium·Filled lighter",
+      "4,0,0,4": "True·Large·Default | False·Medium·Default | True·Medium·Default | False·Large·Filled darker | True·Large·Filled darker | False·Medium·Filled darker | True·Medium·Filled darker"
+     }
+    },
+    "Input Field/Content/Prefix/plus-sign": {
+     "_ ~State·Style": {
+      "0": "Default·Default | Hovered·Default | Pressed·Default | Read-only·Default | Disabled·Default | Default·Filled darker | Hovered·Filled darker | Pressed·Filled darker | Read-only·Filled darker | Disabled·Filled darker | Default·Filled lighter | Hovered·Filled lighter | Pressed·Filled lighter | Focused·Filled lighter | Read-only·Filled lighter | Disabled·Filled lighter",
+      "1": "Focused·Default | Focused·Filled darker"
+     },
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 0"
+     ],
+     "t": "INSTA",
+     "wh": "24x24",
+     "ico": "plus-sign F #161616|Icon/icon-default"
+    },
+    "Input Field/Content/Icon-Text-stack": {
+     "_ ~State": {
+      "0": "Default | Hovered | Pressed | Read-only | Disabled",
+      "1": "Focused"
+     },
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 0"
+     ],
+     "wh ~Size": {
+      "71x40": "Large",
+      "71x32": "Medium"
+     },
+     "lay": "H,8,0,8,0,8 MIN/CENTER"
+    },
+    "Input Field/Content/Icon-Text-stack/Text": {
+     "_ ~State": {
+      "0": "Default | Hovered | Pressed | Read-only | Disabled",
+      "1": "Focused"
+     },
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 0"
+     ],
+     "wh ~Size": {
+      "55x40": "Large",
+      "55x32": "Medium"
+     },
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Input Field/Content/Icon-Text-stack/Text/Entered Text": {
+     "_ ~State·Filled": {
+      "0": "Default·True | Default·False | Hovered·True | Hovered·False | Pressed·True | Pressed·False | Focused·False | Read-only·True | Read-only·False | Disabled·True | Disabled·False",
+      "1": "Focused·True"
+     },
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Form/field-text-focused",
+     "txt": "00000",
+     "font ~Size": {
+      "Plex/Regular/16/24/": "Large",
+      "Plex/Regular/14/20/": "Medium"
+     }
+    },
+    "Input Field/Content/Icon-Text-stack/Text/Type Cursor": {
+     "_ ~State": {
+      "0": "Default | Hovered | Pressed | Read-only | Disabled",
+      "1": "Focused"
+     },
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 0"
+     ],
+     "t": "RECTA",
+     "wh ~Size": {
+      "1x24": "Large",
+      "1x20": "Medium"
+     },
+     "fill": "#0d121c|Form/field-border-pressed"
+    },
+    "Input Field/Content/Suffix": {
+     "_ ~State": {
+      "0": "Default | Hovered | Pressed | Read-only | Disabled",
+      "1": "Focused"
+     },
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 0"
+     ],
+     "t": "INSTA",
+     "wh ~Size": {
+      "56x40": "Large",
+      "56x32": "Medium"
+     },
+     "sz": "HF",
+     "lay": "H,4,2,16,2,16 CENTER/CENTER",
+     "fill ~Style": {
+      "#f3f4f6|Button/button-background-neutral-default": "Default | Filled darker",
+      "-": "Filled lighter"
+     },
+     "str ~Error·Size·Style": {
+      "-": "False·Large·Default | False·Large·Filled lighter | True·Large·Filled lighter | False·Medium·Filled lighter | True·Medium·Filled lighter",
+      "#b42318|Form/field-border-error 1,1,1,0 I": "True·Large·Default | True·Medium·Default | True·Large·Filled darker | True·Medium·Filled darker",
+      "#9da4ae|Form/field-border-default 1,1,1,0 I": "False·Medium·Default | False·Large·Filled darker | False·Medium·Filled darker"
+     },
+     "rad ~Error·Size·Style": {
+      "-": "False·Large·Default | False·Large·Filled lighter | True·Large·Filled lighter | False·Medium·Filled lighter | True·Medium·Filled lighter",
+      "0,4,4,0": "True·Large·Default | False·Medium·Default | True·Medium·Default | False·Large·Filled darker | True·Large·Filled darker | False·Medium·Filled darker | True·Medium·Filled darker"
+     }
+    },
+    "Input Field/Content/Suffix/Icon": {
+     "_ ~State": {
+      "0": "Default | Hovered | Pressed | Read-only | Disabled",
+      "1": "Focused"
+     },
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 0"
+     ],
+     "t": "INSTA",
+     "wh": "24x24",
+     "ico": "Icon S #161616|Icon/icon-default 0"
+    },
+    "Input Field/Content/Contents": {
+     "_": "0",
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 1"
+     ],
+     "wh": "183x40",
+     "lay": "H,0,0,0,0,0 MIN/CENTER",
+     "fill": "#ffffff|Form/field-background-default",
+     "str": "#9da4ae|Form/field-border-default 1 I",
+     "rad": "4"
+    },
+    "Input Field/Content/Contents/Prefix": {
+     "_": "0",
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 1"
+     ],
+     "t": "INSTA",
+     "wh": "56x40",
+     "sz": "HF",
+     "lay": "H,4,2,16,2,16 CENTER/CENTER",
+     "fill": "#f3f4f6|Button/button-background-neutral-default"
+    },
+    "Input Field/Content/Contents/Prefix/plus-sign": {
+     "_": "0",
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 1"
+     ],
+     "t": "INSTA",
+     "wh": "24x24",
+     "ico": "plus-sign F #161616|Icon/icon-default"
+    },
+    "Input Field/Content/Contents/Icon-Text-stack": {
+     "_": "0",
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 1"
+     ],
+     "wh": "71x40",
+     "lay": "H,8,0,8,0,8 MIN/CENTER"
+    },
+    "Input Field/Content/Contents/Icon-Text-stack/Text": {
+     "_": "0",
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 1"
+     ],
+     "wh": "55x40",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Input Field/Content/Contents/Icon-Text-stack/Text/Type Cursor": {
+     "_": "0",
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 1"
+     ],
+     "t": "RECTA",
+     "wh": "1x24",
+     "fill": "#0d121c|Form/field-border-pressed"
+    },
+    "Input Field/Content/Contents/Icon-Text-stack/Text/Placeholder Text": {
+     "_": "0",
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 1"
+     ],
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#6c737f|Form/field-text-placeholder",
+     "txt": "00000",
+     "font": "Plex/Regular/16/24/"
+    },
+    "Input Field/Content/Contents/Suffix": {
+     "_": "0",
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 1"
+     ],
+     "t": "INSTA",
+     "wh": "56x40",
+     "sz": "HF",
+     "lay": "H,4,2,16,2,16 CENTER/CENTER",
+     "fill": "#f3f4f6|Button/button-background-neutral-default"
+    },
+    "Input Field/Content/Contents/Suffix/Icon": {
+     "_": "0",
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 1"
+     ],
+     "t": "INSTA",
+     "wh": "24x24",
+     "ico": "Icon S #161616|Icon/icon-default 0"
+    },
+    "Input Field/Content/Icon-Text-stack/Text/Placeholder Text": {
+     "_ ~State·Filled": {
+      "0": "Default·True | Default·False | Hovered·True | Hovered·False | Pressed·True | Pressed·False | Focused·True | Read-only·True | Read-only·False | Disabled·True | Disabled·False",
+      "1": "Focused·False"
+     },
+     "_ !1/144": [
+      "Focused·False·False·Large·Default = 0"
+     ],
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#6c737f|Form/field-text-placeholder",
+     "txt": "00000",
+     "font ~Size": {
+      "Plex/Regular/16/24/": "Large",
+      "Plex/Regular/14/20/": "Medium"
+     }
+    },
+    "Input Field/Prefix/Icon": {
+     "_ ~State·Size·Style": {
+      "0": "Default·Large·Default | Hovered·Large·Default | Pressed·Large·Default | Focused·Large·Default | Read-only·Large·Default | Default·Medium·Default | Hovered·Medium·Default | Pressed·Medium·Default | Focused·Medium·Default | Read-only·Medium·Default | Default·Large·Filled darker | Hovered·Large·Filled darker | Pressed·Large·Filled darker | Focused·Large·Filled darker | Read-only·Large·Filled darker | Disabled·Large·Filled darker | Default·Medium·Filled darker | Hovered·Medium·Filled darker | Pressed·Medium·Filled darker | Focused·Medium·Filled darker | Read-only·Medium·Filled darker | Focused·Large·Filled lighter | Focused·Medium·Filled lighter",
+      "1": "Disabled·Large·Default | Disabled·Medium·Default | Disabled·Medium·Filled darker | Default·Large·Filled lighter | Hovered·Large·Filled lighter | Pressed·Large·Filled lighter | Read-only·Large·Filled lighter | Disabled·Large·Filled lighter | Default·Medium·Filled lighter | Hovered·Medium·Filled lighter | Pressed·Medium·Filled lighter | Read-only·Medium·Filled lighter | Disabled·Medium·Filled lighter"
+     },
+     "t": "INSTA",
+     "wh": "24x24",
+     "ico ~State": {
+      "Icon F #9da4ae|Global/icon-default-disabled": "Disabled",
+      "Icon S #161616|Icon/icon-default 0": "Default | Hovered | Pressed | Read-only"
+     }
+    },
+    "Input Field/Content/Prefix/Icon": {
+     "_ ~State·Style": {
+      "0": "Default·Default | Hovered·Default | Pressed·Default | Focused·Default | Read-only·Default | Disabled·Default | Default·Filled darker | Hovered·Filled darker | Pressed·Filled darker | Focused·Filled darker | Read-only·Filled darker | Disabled·Filled darker | Default·Filled lighter | Hovered·Filled lighter | Pressed·Filled lighter | Read-only·Filled lighter | Disabled·Filled lighter",
+      "1": "Focused·Filled lighter"
+     },
+     "t": "INSTA",
+     "wh": "24x24",
+     "ico": "Icon S #161616|Icon/icon-default 0"
+    }
+   }
+  }
+ }
+}

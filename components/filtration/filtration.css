@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Filtration — filter button, applied filters and a filter panel (a GET form)
+   Figma: Filtration, _Filtration list, _Multi Select Checkbox Filter,
+   _Text Range. See analysis.md.
+   Uses: button, label, divider, search-box, checkbox, radio, chip, slider,
+   text-input, input-affix and date-picker. Load this file after them.
+   ========================================================================== */
+
+/* ── 1. Layout ─────────────────────────────────────────────────────────── */
+
+.filtration {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--filtration-gap);
+  inline-size: 100%;
+  max-inline-size: var(--filtration-max-width);
+  min-inline-size: 0;
+  font-family: var(--filtration-font-family);
+}
+
+.filtration--center { align-items: center; }
+.filtration--end { align-items: flex-end; }
+
+.filtration [hidden] { display: none; }
+
+.filtration__results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--filtration-results-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filtration--center .filtration__results { justify-content: center; }
+.filtration--end .filtration__results { justify-content: flex-end; }
+
+.filtration__result-icon {
+  flex: none;
+  inline-size: var(--filtration-result-icon-size);
+  block-size: var(--filtration-result-icon-size);
+}
+
+/* ── 2. Panel ──────────────────────────────────────────────────────────── */
+
+.filtration__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--filtration-panel-gap);
+  inline-size: 100%;
+  max-block-size: var(--filtration-panel-max-height);
+  margin: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--filtration-scrollbar-color) transparent;
+  border: var(--filtration-border-width) solid var(--filtration-border-color);
+  border-radius: var(--filtration-radius);
+  background: var(--filtration-bg);
+  color: var(--filtration-color);
+}
+
+/* Floating version. Without JavaScript the button stays hidden and the panel
+   stays in the page, so it never covers other content. */
+.filtration--overlay .filtration__panel {
+  box-shadow: var(--filtration-shadow);
+}
+
+.filtration--overlay .filtration__trigger:not([hidden]) ~ .filtration__panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + var(--filtration-gap));
+  z-index: var(--filtration-z-index);
+  max-block-size: var(--filtration-overlay-max-height);
+}
+
+/* ── 3. Sections ───────────────────────────────────────────────────────── */
+
+/* Figma measures the padding from the outer edge of the panel, border included. */
+.filtration__section {
+  isolation: isolate;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--filtration-section-gap);
+  min-inline-size: 0;
+  padding-block: var(--filtration-section-padding-block);
+  padding-inline: calc(var(--filtration-section-padding-inline) - var(--filtration-border-width));
+}
+
+.filtration__section--compact { gap: var(--filtration-section-gap-compact); }
+
+.filtration__section:first-child {
+  padding-block-start: calc(var(--filtration-section-padding-block) - var(--filtration-border-width));
+}
+
+.filtration__divider {
+  inline-size: auto;
+  margin-inline: calc(var(--filtration-section-padding-inline) - var(--filtration-border-width));
+}
+
+.filtration__custom {
+  margin-inline: calc(var(--filtration-section-padding-inline) - var(--filtration-border-width));
+}
+
+.filtration__count { color: var(--filtration-count-color); }
+
+.filtration__empty {
+  margin: 0;
+  color: var(--filtration-count-color);
+  font-size: var(--filtration-font-size);
+  line-height: var(--filtration-line-height);
+}
+
+/* ── 4. Option rows: checkbox and single choice ────────────────────────── */
+
+.filtration__options,
+.filtration__chips {
+  align-self: stretch;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filtration__options {
+  flex-direction: column;
+  gap: var(--filtration-options-gap);
+}
+
+.filtration__chips {
+  flex-wrap: wrap;
+  gap: var(--filtration-chips-gap);
+}
+
+.filtration__results > li,
+.filtration__chips > li { display: flex; }
+
+.filtration__option {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--filtration-option-gap);
+  min-block-size: var(--filtration-option-height);
+  padding: var(--filtration-option-padding);
+  border-radius: var(--filtration-radius);
+  color: var(--filtration-color);
+  font-size: var(--filtration-font-size);
+  font-weight: var(--filtration-font-weight);
+  line-height: var(--filtration-line-height);
+  cursor: pointer;
+  transition: background-color var(--filtration-transition);
+}
+
+.filtration__option-text {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The native control covers its row or chip and stays available to keyboards
+   and screen readers. */
+.filtration__native {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.filtration__check {
+  flex: none;
+  inline-size: var(--filtration-check-size);
+  block-size: var(--filtration-check-size);
+  visibility: hidden;
+}
+
+.filtration__native:checked ~ .filtration__check { visibility: visible; }
+
+/* The whole row is the target and shows the states, so the checkbox keeps its
+   Figma size and shows no circle or ring of its own. */
+.filtration__option .checkbox {
+  min-inline-size: 0;
+  min-block-size: 0;
+  pointer-events: none;
+}
+
+.filtration__option .checkbox::before,
+.filtration__option .checkbox__box::after { display: none; }
+
+.filtration__option:hover { background: var(--filtration-option-bg-hover); }
+.filtration__option:active { background: var(--filtration-option-bg-pressed); }
+
+.filtration__option:has(:focus-visible) {
+  outline: var(--filtration-focus-width) solid var(--filtration-focus-color);
+  outline-offset: calc(-1 * var(--filtration-focus-width));
+}
+
+.filtration__option:has(:disabled) {
+  background: transparent;
+  color: var(--filtration-disabled-color);
+  cursor: not-allowed;
+}
+
+.filtration__option:has(:disabled) .filtration__count { color: inherit; }
+
+/* ── 5. Radio ──────────────────────────────────────────────────────────── */
+
+.filtration__radio {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--filtration-radio-gap);
+  padding: var(--filtration-radio-padding);
+  font-size: var(--filtration-font-size);
+  line-height: var(--filtration-line-height);
+}
+
+/* Figma keeps the label of the selected radio dark. */
+.filtration__radio .radio__input:not(:disabled) ~ .radio__label.radio__label { color: var(--filtration-radio-color); }
+
+/* ── 6. Chips as checkboxes ────────────────────────────────────────────── */
+
+.filtration__chip-icon {
+  flex: none;
+  inline-size: var(--filtration-chip-icon-size);
+  block-size: var(--filtration-chip-icon-size);
+  color: var(--filtration-chip-icon-color);
+}
+
+.filtration__native:checked ~ .filtration__chip-icon--add,
+.filtration__native:not(:checked) ~ .filtration__chip-icon--remove { display: none; }
+
+.filtration__chip:has(:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: var(--filtration-chip-focus-inset);
+  border: var(--filtration-chip-focus-width) solid var(--filtration-focus-color);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.filtration__chip:has(:disabled) .filtration__chip-icon { color: inherit; }
+
+/* ── 7. Slider and range fields ────────────────────────────────────────── */
+
+.filtration__slider { inline-size: 100%; }
+
+.filtration__range {
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--filtration-range-gap);
+}
+
+.filtration__range .text-input { flex: 1 1 0; }
+
+.filtration__range-separator {
+  flex: none;
+  inline-size: var(--filtration-separator-size);
+  block-size: var(--filtration-separator-size);
+  color: var(--filtration-separator-color);
+}
+
+/* ── 8. Actions ────────────────────────────────────────────────────────── */
+
+/* The line sits outside the 56px row, in the gap above it. */
+.filtration__actions {
+  position: sticky;
+  inset-block-end: 0;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--filtration-actions-gap);
+  margin-block-start: calc(-1 * var(--filtration-border-width));
+  padding: var(--filtration-actions-padding);
+  padding-block-end: calc(var(--filtration-actions-padding) - var(--filtration-border-width));
+  padding-inline: calc(var(--filtration-actions-padding) - var(--filtration-border-width));
+  border-block-start: var(--filtration-border-width) solid var(--filtration-border-color);
+  background: var(--filtration-bg);
+}
+
+/* ── 9. Preferences ────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .filtration__option { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .filtration__option:has(:focus-visible) { outline-color: Highlight; }
+  .filtration__chip:has(:focus-visible)::after { border-color: Highlight; }
+  .filtration__option:has(:disabled) { color: GrayText; }
+}

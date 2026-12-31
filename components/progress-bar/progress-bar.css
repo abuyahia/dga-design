@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Progress Bar — linear bar and circular ring for a known amount of progress
+   Figma: Progress Bar (48 variants) + Circular Progress Bar (40 variants).
+   The value comes from --progress-bar-value (0–100) on the root element.
+   See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Linear (Medium, Primary) ───────────────────────────────────────── */
+
+.progress-bar {
+  --progress-bar-value: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--progress-bar-gap);
+  inline-size: 100%;
+  font-family: var(--progress-bar-font-family);
+}
+
+.progress-bar__track {
+  inline-size: 100%;
+  block-size: var(--progress-bar-height-md);
+  border-radius: var(--progress-bar-radius);
+  background: var(--progress-bar-track-color);
+}
+
+.progress-bar__fill {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  inline-size: calc(var(--progress-bar-value) * 1%);
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--progress-bar-color-primary);
+  transition: inline-size var(--progress-bar-transition), background-color var(--progress-bar-transition);
+}
+
+.progress-bar__helper {
+  display: flex;
+  align-items: center;
+  gap: var(--progress-bar-helper-gap);
+  margin: 0;
+  color: var(--progress-bar-text-color);
+  font-size: var(--progress-bar-helper-font-size);
+  font-weight: var(--progress-bar-helper-font-weight);
+  line-height: var(--progress-bar-helper-line-height);
+}
+
+.progress-bar__helper > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── 2. Linear sizes ───────────────────────────────────────────────────── */
+
+.progress-bar--sm .progress-bar__track { block-size: var(--progress-bar-height-sm); }
+
+.progress-bar--sm .progress-bar__helper {
+  font-size: var(--progress-bar-helper-font-size-sm);
+  line-height: var(--progress-bar-helper-line-height-sm);
+}
+
+.progress-bar--lg .progress-bar__track {
+  block-size: var(--progress-bar-height-lg);
+  border-radius: var(--progress-bar-radius-lg);
+}
+
+/* Large shows the percentage inside the fill; the fill never gets narrower
+   than its text. */
+.progress-bar--lg .progress-bar__fill {
+  box-sizing: border-box;
+  min-inline-size: fit-content;
+  padding-inline: var(--progress-bar-value-padding);
+}
+
+.progress-bar__value {
+  color: var(--progress-bar-value-color);
+  font-size: var(--progress-bar-value-font-size);
+  font-weight: var(--progress-bar-value-font-weight);
+  line-height: var(--progress-bar-value-line-height);
+  white-space: nowrap;
+}
+
+/* ── 3. Circular ring (120, Primary) ───────────────────────────────────── */
+
+.progress-circle {
+  --progress-bar-value: 0;
+  --_size: var(--progress-circle-size-md);
+  --_stroke: var(--progress-circle-stroke-md);
+  --_icon: var(--progress-circle-icon-md);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  padding: var(--_stroke);
+  color: var(--progress-bar-text-color);
+  font-family: var(--progress-bar-font-family);
+  text-align: center;
+}
+
+.progress-circle__ring {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.progress-circle__track,
+.progress-circle__arc {
+  cx: 50%;
+  cy: 50%;
+  r: calc((var(--_size) - var(--_stroke)) / 2);
+  fill: none;
+  stroke-width: var(--_stroke);
+}
+
+.progress-circle__track { stroke: var(--progress-bar-track-color); }
+
+/* The arc runs from the right over the top to the left in LTR and RTL, like
+   the arc angles of the Figma layer.
+   --_length is the full circumference (pi × diameter). The round ends lie inside
+   the arc, so the dash is one stroke shorter; at 100% the ring is closed and
+   nothing is taken off. Below 1% the arc fades out, so 0% shows no dot. */
+.progress-circle__arc {
+  --_length: calc((var(--_size) - var(--_stroke)) * 3.141593);
+  --_caps: calc(var(--_stroke) * min(1, 100 - var(--progress-bar-value)));
+  opacity: var(--progress-bar-value);
+  stroke: var(--progress-bar-color-primary);
+  stroke-linecap: round;
+  stroke-dasharray: max(var(--space-0), var(--_length) * var(--progress-bar-value) / 100 - var(--_caps)) var(--_length);
+  stroke-dashoffset: calc(var(--_caps) / -2);
+  transform: scaleY(-1);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: stroke-dasharray var(--progress-bar-transition), stroke var(--progress-bar-transition);
+}
+
+.progress-circle__value,
+.progress-circle__label {
+  position: relative;
+  max-inline-size: 100%;
+}
+
+.progress-circle__value {
+  font-size: var(--progress-circle-value-font-size-md);
+  font-weight: var(--progress-circle-value-font-weight);
+  line-height: var(--progress-circle-value-line-height-md);
+}
+
+.progress-circle__label {
+  font-size: var(--progress-circle-label-font-size-md);
+  font-weight: var(--progress-bar-helper-font-weight);
+  line-height: var(--progress-circle-label-line-height-md);
+  overflow-wrap: anywhere;
+}
+
+/* ── 4. Circular sizes ─────────────────────────────────────────────────── */
+
+.progress-circle--xs { --_size: var(--progress-circle-size-xs); --_stroke: var(--progress-circle-stroke-xs); --_icon: var(--progress-circle-icon-xs); }
+.progress-circle--sm { --_size: var(--progress-circle-size-sm); --_stroke: var(--progress-circle-stroke-sm); --_icon: var(--progress-circle-icon-sm); }
+.progress-circle--lg { --_size: var(--progress-circle-size-lg); --_stroke: var(--progress-circle-stroke-lg); --_icon: var(--progress-circle-icon-lg); }
+.progress-circle--xl { --_size: var(--progress-circle-size-xl); --_stroke: var(--progress-circle-stroke-xl); --_icon: var(--progress-circle-icon-xl); }
+
+.progress-circle--xs .progress-circle__value { font-size: var(--progress-circle-value-font-size-xs); line-height: var(--progress-circle-value-line-height-xs); }
+.progress-circle--sm .progress-circle__value { font-size: var(--progress-circle-value-font-size-sm); line-height: var(--progress-circle-value-line-height-sm); }
+.progress-circle--lg .progress-circle__value { font-size: var(--progress-circle-value-font-size-lg); line-height: var(--progress-circle-value-line-height-lg); }
+.progress-circle--xl .progress-circle__value { font-size: var(--progress-circle-value-font-size-xl); line-height: var(--progress-circle-value-line-height-xl); }
+.progress-circle--lg .progress-circle__label { font-size: var(--progress-circle-label-font-size-lg); line-height: var(--progress-circle-label-line-height-lg); }
+.progress-circle--xl .progress-circle__label { font-size: var(--progress-circle-label-font-size-xl); line-height: var(--progress-circle-label-line-height-xl); }
+
+/* ── 5. Neutral ────────────────────────────────────────────────────────── */
+
+.progress-bar--neutral .progress-bar__fill { background: var(--progress-bar-color-neutral); }
+.progress-circle--neutral .progress-circle__arc { stroke: var(--progress-bar-color-neutral); }
+
+/* ── 6. Icons: the state decides which one shows ───────────────────────── */
+
+.progress-bar__icon {
+  flex: none;
+  inline-size: var(--progress-bar-icon-size);
+  block-size: var(--progress-bar-icon-size);
+}
+
+.progress-circle__icon {
+  position: relative;
+  flex: none;
+  inline-size: var(--_icon);
+  block-size: var(--_icon);
+}
+
+.progress-bar__icon-mark { fill: var(--progress-bar-icon-mark-color); }
+
+.progress-bar__icon--success,
+.progress-bar__icon--error,
+.progress-circle__icon,
+.progress-bar--success .progress-bar__icon--default,
+.progress-bar--error .progress-bar__icon--default,
+.progress-circle--success .progress-circle__value,
+.progress-circle--error .progress-circle__value {
+  display: none;
+}
+
+.progress-bar--success .progress-bar__icon--success,
+.progress-bar--error .progress-bar__icon--error,
+.progress-circle--success .progress-circle__icon--success,
+.progress-circle--error .progress-circle__icon--error {
+  display: block;
+}
+
+/* ── 7. Success and error: the whole bar or ring takes the colour ──────── */
+
+.progress-bar--success .progress-bar__fill,
+.progress-bar--error .progress-bar__fill {
+  inline-size: 100%;
+}
+
+.progress-bar--success .progress-bar__fill { background: var(--progress-bar-color-success); }
+.progress-bar--error .progress-bar__fill { background: var(--progress-bar-color-error); }
+
+.progress-bar--success .progress-bar__helper,
+.progress-circle--success {
+  color: var(--progress-bar-text-color-success);
+}
+
+.progress-bar--error .progress-bar__helper,
+.progress-circle--error {
+  color: var(--progress-bar-text-color-error);
+}
+
+.progress-circle--success .progress-circle__arc,
+.progress-circle--error .progress-circle__arc {
+  opacity: 1;
+  stroke-dasharray: none;
+}
+
+.progress-circle--success .progress-circle__arc { stroke: var(--progress-bar-color-success); }
+.progress-circle--error .progress-circle__arc { stroke: var(--progress-bar-color-error); }
+
+/* ── 8. User preferences ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar__fill,
+  .progress-circle__arc {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .progress-bar__track { outline: var(--progress-bar-outline-width) solid CanvasText; }
+  .progress-bar__fill { background: Highlight; forced-color-adjust: none; }
+  .progress-bar__value { color: HighlightText; }
+  .progress-circle__track { stroke: GrayText; }
+  .progress-circle__arc { stroke: Highlight; }
+  .progress-bar__icon-mark { fill: Canvas; }
+}

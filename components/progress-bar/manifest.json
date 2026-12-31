@@ -1,0 +1,530 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Progress Bar": {
+   "id": "17686:3283",
+   "filter": "RTL=No",
+   "variants": 24,
+   "axes": [
+    "Size",
+    "Style",
+    "Percentage",
+    "Error",
+    "Success"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size·Style·Percentage": {
+      "320x60": "Medium·Primary·20% | Medium·Primary·50%",
+      "320x56": "Medium·Primary·100% - Success | Medium·Neutral·100% - Success | Medium·Neutral·0% - Error | Medium·Primary·0% - Error",
+      "320x50": "Small·Primary·100% - Success | Small·Neutral·100% - Success | Small·Neutral·0% - Error | Small·Primary·0% - Error | Small·Primary·20% | Small·Primary·50% | Small·Neutral·20% | Small·Neutral·50%",
+      "320x68": "ELSE"
+     },
+     "sz ~Size·Percentage": {
+      "FH": "Medium·20% | Medium·50% | Large·20% | Large·50%",
+      "HH": "ELSE"
+     },
+     "lay ~Size·Style·Percentage": {
+      "V,8,0,0,0,0 MIN/MIN": "Medium·Neutral·20% | Medium·Neutral·50%",
+      "V,4,0,0,0,0 MIN/MIN": "ELSE"
+     }
+    },
+    "Label": {
+     "wh ~Size·Percentage": {
+      "320x20": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error | Small·20% | Small·50%",
+      "320x24": "ELSE"
+     },
+     "sz": "FH",
+     "lay ~Size·Percentage": {
+      "H,0,0,0,0,0 MIN/MAX": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error",
+      "V,0,0,0,0,0 MIN/MIN": "ELSE"
+     }
+    },
+    "Label/Label": {
+     "t": "INSTA",
+     "wh ~Size·Percentage": {
+      "35x20": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error | Small·20% | Small·50%",
+      "39x24": "ELSE"
+     },
+     "sz": "HH",
+     "inst ~Size·Percentage": {
+      "Label [RTL=False, Type=Regular (Default), Size=Medium, Disabled=False] \"Label\"": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error | Small·20% | Small·50%",
+      "Label [RTL=False, Type=Regular (Default), Size=Large, Disabled=False] \"Label\"": "ELSE"
+     }
+    },
+    "Frame 4": {
+     "only Size·Percentage": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error",
+     "wh ~Size": {
+      "320x4": "Small",
+      "320x8": "Medium"
+     },
+     "sz": "FH",
+     "lay": "H,4,0,0,0,0 CENTER/CENTER"
+    },
+    "Frame 4/Progress Bar": {
+     "only Size·Percentage": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error",
+     "wh ~Size": {
+      "320x4": "Small",
+      "320x8": "Medium"
+     },
+     "lay": "V,8,0,0,0,0 MIN/MIN",
+     "fill": "#d2d6db|Background/background-neutral-300",
+     "rad": "4"
+    },
+    "Frame 4/Progress Bar/Progress": {
+     "only Size·Percentage": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error",
+     "wh ~Size": {
+      "320x4": "Small",
+      "320x8": "Medium"
+     },
+     "fill ~Percentage": {
+      "#079455|Background/background-success": "100% - Success",
+      "#d92d20|Background/background-error": "0% - Error"
+     },
+     "rad": "4"
+    },
+    "Helper Text": {
+     "only Percentage": "100% - Success | 0% - Error",
+     "wh ~Size": {
+      "320x18": "Small",
+      "320x20": "Medium | Large"
+     },
+     "sz": "FH",
+     "lay ~Size·Percentage": {
+      "V,8,0,0,0,0 MIN/MIN": "Large·0% - Error",
+      "H,8,0,0,0,0 MIN/CENTER": "ELSE"
+     }
+    },
+    "Helper Text/Feedback Icon": {
+     "only Size·Percentage": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error | Large·100% - Success",
+     "t": "INSTA",
+     "wh": "16x16",
+     "inst ~Percentage": {
+      "Feedback Icon [Type=Success-check, Style=Container, Size=16, Ring=No]": "100% - Success",
+      "Feedback Icon [Type=Error-x, Style=Container, Size=16, Ring=No]": "0% - Error"
+     }
+    },
+    "Helper Text/Text wrapper": {
+     "only Size·Percentage": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error | Large·100% - Success",
+     "wh ~Size": {
+      "296x18": "Small",
+      "296x20": "Medium | Large"
+     },
+     "sz": "FH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Helper Text/Text wrapper/text": {
+     "only Size·Percentage": "Small·100% - Success | Small·0% - Error | Medium·100% - Success | Medium·0% - Error | Large·100% - Success",
+     "t": "TEXT",
+     "wh ~Size": {
+      "296x18": "Small",
+      "296x20": "Medium | Large"
+     },
+     "sz": "FH",
+     "fill ~Percentage": {
+      "#067647|Text/text-success": "100% - Success",
+      "#b42318|Text/text-error": "0% - Error"
+     },
+     "txt ~Percentage": {
+      "Success": "100% - Success",
+      "Error": "0% - Error"
+     },
+     "font ~Size": {
+      "Plex/Regular/12/18/": "Small",
+      "Plex/Regular/14/20/": "Medium | Large"
+     }
+    },
+    "Progress Bar": {
+     "only Size·Percentage": "Large·100% - Success | Large·0% - Error | Small·20% | Small·50% | Medium·20% | Medium·50% | Large·20% | Large·50%",
+     "wh ~Size": {
+      "320x16": "Large",
+      "320x4": "Small",
+      "320x8": "Medium"
+     },
+     "lay ~Size": {
+      "-": "Small",
+      "V,8,0,0,0,0 MIN/MIN": "Large | Medium"
+     },
+     "fill ~Size·Percentage": {
+      "#e5e7eb|Background/background-neutral-200": "Large·100% - Success | Large·0% - Error",
+      "-": "Small·20% | Small·50%",
+      "#f3f4f6|Background/background-neutral-100": "ELSE"
+     },
+     "rad ~Size": {
+      "4": "Small | Medium",
+      "8": "Large"
+     }
+    },
+    "Progress Bar/Progress": {
+     "only Size·Percentage": "Large·100% - Success | Large·0% - Error | Small·20% | Small·50% | Medium·20% | Medium·50% | Large·20% | Large·50%",
+     "wh ~Size·Percentage": {
+      "60x4": "Small·20%",
+      "160x4": "Small·50%",
+      "60x8": "Medium·20%",
+      "160x8": "Medium·50%",
+      "60x16": "Large·20%",
+      "160x16": "Large·50%",
+      "320x16": "Large·100% - Success | Large·0% - Error"
+     },
+     "lay ~Size": {
+      "H,8,0,8,0,8 MAX/CENTER": "Large",
+      "-": "Small | Medium"
+     },
+     "fill ~Style·Percentage": {
+      "#079455|Background/background-success": "Primary·100% - Success | Neutral·100% - Success",
+      "#d92d20|Background/background-error": "Neutral·0% - Error | Primary·0% - Error",
+      "#1b8354|Background/background-primary": "Primary·20% | Primary·50%",
+      "#384250|Button/button-background-black-selected": "Neutral·20% | Neutral·50%"
+     },
+     "rad ~Size": {
+      "4": "Small | Medium",
+      "8": "Large"
+     },
+     "xy ~Size": {
+      "0,0": "Small",
+      "-": "Large | Medium"
+     }
+    },
+    "Progress Bar/Progress/text": {
+     "only Size": "Large",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~Percentage": {
+      "#ffffff": "100% - Success | 0% - Error",
+      "#ffffff|Text/text-oncolor-primary": "20% | 50%"
+     },
+     "txt ~Percentage": {
+      "100%": "100% - Success",
+      "0%": "0% - Error",
+      "20%": "20%",
+      "50%": "50%"
+     },
+     "font": "Plex/Regular/12/18/"
+    },
+    "Helper Text/Helper Text": {
+     "only Size·Percentage": "Large·0% - Error",
+     "wh": "320x20",
+     "sz": "FH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Helper Text/Helper Text/Feedback Icon": {
+     "only Size·Percentage": "Large·0% - Error",
+     "t": "INSTA",
+     "wh": "16x16",
+     "inst": "Feedback Icon [Type=Error-x, Style=Container, Size=16, Ring=No]"
+    },
+    "Helper Text/Helper Text/Text wrapper": {
+     "only Size·Percentage": "Large·0% - Error",
+     "wh": "296x20",
+     "sz": "FH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Helper Text/Helper Text/Text wrapper/text": {
+     "only Size·Percentage": "Large·0% - Error",
+     "t": "TEXT",
+     "wh": "296x20",
+     "sz": "FH",
+     "fill": "#b42318|Text/text-error",
+     "txt": "Error",
+     "font": "Plex/Regular/14/20/"
+    },
+    "Progress Bar/Background": {
+     "only Size·Percentage": "Small·20% | Small·50%",
+     "xy": "0,0",
+     "wh": "320x4",
+     "fill": "#f3f4f6|Background/background-neutral-100",
+     "rad": "4"
+    },
+    "Helper text": {
+     "only Percentage": "20% | 50%",
+     "wh ~Size": {
+      "75x18": "Small",
+      "84x20": "Medium | Large"
+     },
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 CENTER/CENTER"
+    },
+    "Helper text/Feedback Icon": {
+     "only Percentage": "20% | 50%",
+     "t": "INSTA",
+     "wh": "16x16",
+     "inst": "Feedback Icon [Type=Neutral-?, Style=Icon only, Size=16, Ring=No]"
+    },
+    "Helper text/Helper Text": {
+     "only Percentage": "20% | 50%",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "Help Text",
+     "font ~Size": {
+      "Plex/Regular/12/18/": "Small",
+      "Plex/Regular/14/20/": "Medium | Large"
+     }
+    }
+   }
+  },
+  "Circular Progress Bar": {
+   "id": "17732:3370",
+   "filter": "RTL=No",
+   "variants": 20,
+   "axes": [
+    "Size",
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "64x64": "64px",
+      "80x80": "80px",
+      "120x120": "120px",
+      "160x160": "160px",
+      "200x200": "200px"
+     }
+    },
+    "Track": {
+     "t": "ELLIP",
+     "xy": "0,0",
+     "wh ~Size": {
+      "64x64": "64px",
+      "80x80": "80px",
+      "120x120": "120px",
+      "160x160": "160px",
+      "200x200": "200px"
+     },
+     "fill": "#f3f4f6|Background/background-neutral-100",
+     "arc ~Size": {
+      "0.43,6.72,0.88": "64px",
+      "0.43,6.72,0.84": "120px",
+      "0.43,6.72,0.8": "200px",
+      "0.43,6.72,0.82": "80px | 160px"
+     }
+    },
+    "Tail": {
+     "t": "ELLIP",
+     "xy ~Size": {
+      "0,64": "64px",
+      "0,80": "80px",
+      "0,120": "120px",
+      "0,160": "160px",
+      "0,200": "200px"
+     },
+     "wh ~Size": {
+      "64x64": "64px",
+      "80x80": "80px",
+      "120x120": "120px",
+      "160x160": "160px",
+      "200x200": "200px"
+     },
+     "rot": "90",
+     "fill ~Style": {
+      "#1b8354|Background/background-primary": "Primary",
+      "#384250|Button/button-background-black-selected": "Neutral",
+      "#079455|Background/background-success": "Success",
+      "#d92d20|Background/background-error": "Error"
+     },
+     "arc ~Size·Style": {
+      "1.57,-1.57,0.88": "64px·Primary | 64px·Neutral",
+      "1.57,7.85,0.88": "64px·Success | 64px·Error",
+      "1.57,-1.57,0.84": "120px·Primary | 120px·Neutral",
+      "1.57,7.85,0.84": "120px·Success | 120px·Error",
+      "1.57,-1.57,0.8": "200px·Primary | 200px·Neutral",
+      "1.57,7.85,0.8": "200px·Success | 200px·Error",
+      "1.57,-1.57,0.82": "80px·Primary | 80px·Neutral | 160px·Primary | 160px·Neutral",
+      "1.57,7.85,0.82": "ELSE"
+     }
+    },
+    "text": {
+     "only Size·Style": "64px·Primary | 64px·Neutral",
+     "t": "TEXT",
+     "xy": "17,22",
+     "wh": "31x20",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "50%",
+     "font": "Plex/Bold/14/20/"
+    },
+    "Feedback Icon": {
+     "only Size·Style": "64px·Success | 64px·Error",
+     "t": "INSTA",
+     "xy": "20,20",
+     "wh": "24x24",
+     "inst ~Style": {
+      "Feedback Icon [Type=Success-check, Style=Container, Size=16, Ring=No]": "Success",
+      "Feedback Icon [Type=Error-x, Style=Container, Size=16, Ring=No]": "Error"
+     }
+    },
+    "Frame 11": {
+     "only Size": "80px",
+     "xy ~Style": {
+      "20,26": "Primary | Neutral",
+      "24,24": "Success | Error"
+     },
+     "wh ~Style": {
+      "40x28": "Primary | Neutral",
+      "32x32": "Success | Error"
+     },
+     "sz": "HH",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER"
+    },
+    "Frame 11/text": {
+     "only Size·Style": "80px·Primary | 80px·Neutral",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "50%",
+     "font": "Plex/Bold/18/28/"
+    },
+    "Frame 11/Feedback Icon": {
+     "only Size·Style": "80px·Success | 80px·Error",
+     "t": "INSTA",
+     "wh": "32x32",
+     "inst ~Style": {
+      "Feedback Icon [Type=Success-check, Style=Container, Size=16, Ring=No]": "Success",
+      "Feedback Icon [Type=Error-x, Style=Container, Size=16, Ring=No]": "Error"
+     }
+    },
+    "Frame 10": {
+     "only Size": "120px",
+     "xy ~Style": {
+      "21.5,34": "Primary",
+      "21,34": "Neutral",
+      "21,30": "Success | Error"
+     },
+     "wh ~Style": {
+      "77x52": "Primary | Neutral",
+      "77x60": "Success | Error"
+     },
+     "sz": "HH",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER"
+    },
+    "Frame 10/text": {
+     "only Size·Style": "120px·Primary | 120px·Neutral",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "50%",
+     "font": "Plex/Bold/24/32/"
+    },
+    "Frame 10/Active users": {
+     "only Size": "120px",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~Style": {
+      "#067647|Text/text-success": "Success",
+      "#b42318|Text/text-error": "Error",
+      "#384250|Text/text-primary-paragraph": "Primary | Neutral"
+     },
+     "txt": "Active users ",
+     "font": "Plex/Regular/14/20/ CENTER"
+    },
+    "Frame 10/Feedback Icon": {
+     "only Size·Style": "120px·Success | 120px·Error",
+     "t": "INSTA",
+     "wh": "40x40",
+     "inst ~Style": {
+      "Feedback Icon [Type=Success-check, Style=Container, Size=16, Ring=No]": "Success",
+      "Feedback Icon [Type=Error-x, Style=Container, Size=16, Ring=No]": "Error"
+     }
+    },
+    "Frame 9": {
+     "only Size": "160px",
+     "xy ~Style": {
+      "35,49": "Primary | Neutral",
+      "35,44": "Success | Error"
+     },
+     "wh ~Style": {
+      "89x62": "Primary | Neutral",
+      "89x72": "Success | Error"
+     },
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "sz ~Style": {
+      "-": "Primary | Neutral",
+      "FH": "Success | Error"
+     }
+    },
+    "Frame 9/text": {
+     "only Size·Style": "160px·Primary | 160px·Neutral",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "50%",
+     "font": "Plex/Bold/30/38/"
+    },
+    "Frame 9/Active users": {
+     "only Size": "160px",
+     "t": "TEXT",
+     "wh ~Style": {
+      "89x24": "Primary | Neutral",
+      "-": "Success | Error"
+     },
+     "sz ~Style": {
+      "FH": "Primary | Neutral",
+      "HH": "Success | Error"
+     },
+     "fill ~Style": {
+      "#067647|Text/text-success": "Success",
+      "#b42318|Text/text-error": "Error",
+      "#384250|Text/text-primary-paragraph": "Primary | Neutral"
+     },
+     "txt": "Active users ",
+     "font": "Plex/Regular/16/24/ CENTER"
+    },
+    "Frame 9/Feedback Icon": {
+     "only Size·Style": "160px·Success | 160px·Error",
+     "t": "INSTA",
+     "wh": "48x48",
+     "inst ~Style": {
+      "Feedback Icon [Type=Success-check, Style=Container, Size=16, Ring=No]": "Success",
+      "Feedback Icon [Type=Error-x, Style=Container, Size=16, Ring=No]": "Error"
+     }
+    },
+    "Frame 8": {
+     "only Size": "200px",
+     "xy ~Style": {
+      "44,63": "Primary | Neutral",
+      "44,53": "Success | Error"
+     },
+     "wh ~Style": {
+      "111x74": "Primary | Neutral",
+      "111x94": "Success | Error"
+     },
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "sz ~Style": {
+      "-": "Primary | Neutral",
+      "FH": "Success | Error"
+     }
+    },
+    "Frame 8/text": {
+     "only Size·Style": "200px·Primary | 200px·Neutral",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "50%",
+     "font": "Plex/Bold/36/44/"
+    },
+    "Frame 8/Active users": {
+     "only Size": "200px",
+     "t": "TEXT",
+     "wh": "111x30",
+     "sz": "FH",
+     "fill ~Style": {
+      "#067647|Text/text-success": "Success",
+      "#b42318|Text/text-error": "Error",
+      "#384250|Text/text-primary-paragraph": "Primary | Neutral"
+     },
+     "txt": "Active users ",
+     "font": "Plex/Regular/20/30/ CENTER"
+    },
+    "Frame 8/Feedback Icon": {
+     "only Size·Style": "200px·Success | 200px·Error",
+     "t": "INSTA",
+     "wh": "64x64",
+     "inst ~Style": {
+      "Feedback Icon [Type=Success-check, Style=Container, Size=16, Ring=No]": "Success",
+      "Feedback Icon [Type=Error-x, Style=Container, Size=16, Ring=No]": "Error"
+     }
+    }
+   }
+  }
+ }
+}

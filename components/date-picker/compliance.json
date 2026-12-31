@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "date-picker",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-DATE-PICKER",
+      "name": "Platform Design System — Date Picker",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-DATE-PICKER-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "date-picker.css reads --date-picker-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "DATE-PICKER-007"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-DATE-PICKER-002",
+          "title": "Semantic elements and names",
+          "status": "mapped",
+          "evidence": "Buttons, table grid and named dialog built by date-picker.js.",
+          "audit_rule_ids": [
+            "DATE-PICKER-001",
+            "DATE-PICKER-002",
+            "DATE-PICKER-003"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-DATE-PICKER-003",
+          "title": "Keyboard, focus and disabled behaviour",
+          "status": "mapped",
+          "evidence": "Checked in Chrome with real key events in both directions.",
+          "audit_rule_ids": [
+            "DATE-PICKER-004",
+            "DATE-PICKER-005",
+            "DATE-PICKER-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-DATE-PICKER-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; arrow keys follow the reading direction.",
+          "audit_rule_ids": [
+            "DATE-PICKER-008"
+          ]
+        }
+      ]
+    }
+  ]
+}

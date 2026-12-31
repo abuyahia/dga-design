@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Slideout Menu — panel that slides in from the reading start
+   Figma: Slideout Menu (8 variants) + Slideout Menu Header (2). See analysis.md.
+   The rows are .menu__item from Menu; opening and closing is modal.js.
+   ========================================================================== */
+
+/* ── 1. Panel ──────────────────────────────────────────────────────────── */
+
+.slideout-menu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--slideout-menu-width);
+  padding: 0;
+  border: 0;
+  background: var(--slideout-menu-bg);
+  color: var(--slideout-menu-title-color);
+  font-family: var(--slideout-menu-font-family);
+}
+
+.slideout-menu--gray {
+  background: var(--slideout-menu-bg-gray);
+}
+
+/* Figma lays the line over the content, so it takes no width. */
+.slideout-menu::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--slideout-menu-border-width);
+  background: var(--slideout-menu-border-color);
+  pointer-events: none;
+}
+
+/* ── 2. Header ─────────────────────────────────────────────────────────── */
+
+.slideout-menu__header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--slideout-menu-header-gap);
+  padding: var(--slideout-menu-padding);
+  background: var(--slideout-menu-header-bg);
+}
+
+.slideout-menu__heading {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--slideout-menu-header-gap);
+  min-inline-size: 0;
+}
+
+.slideout-menu__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--slideout-menu-icon-box-size);
+  block-size: var(--slideout-menu-icon-box-size);
+  border-radius: var(--slideout-menu-icon-radius);
+  background: var(--slideout-menu-icon-bg);
+  color: var(--slideout-menu-icon-color);
+}
+
+.slideout-menu__icon svg {
+  inline-size: var(--slideout-menu-icon-size);
+  block-size: var(--slideout-menu-icon-size);
+}
+
+.slideout-menu__titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--slideout-menu-title-gap);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.slideout-menu__title {
+  margin: 0;
+  color: var(--slideout-menu-title-color);
+  font-size: var(--slideout-menu-title-font-size);
+  font-weight: var(--slideout-menu-title-font-weight);
+  line-height: var(--slideout-menu-title-line-height);
+}
+
+.slideout-menu__description {
+  margin: 0;
+  color: var(--slideout-menu-description-color);
+  font-size: var(--slideout-menu-description-font-size);
+  font-weight: var(--slideout-menu-description-font-weight);
+  line-height: var(--slideout-menu-description-line-height);
+}
+
+/* ── 3. Body ───────────────────────────────────────────────────────────── */
+
+.slideout-menu__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--slideout-menu-gap);
+  box-sizing: border-box;
+  min-block-size: 0;
+  padding: var(--slideout-menu-padding);
+  padding-block-end: var(--slideout-menu-padding-end);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.slideout-menu__body > * {
+  flex: none;
+}
+
+/* Custom content fills the space above the actions. */
+.slideout-menu__content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.slideout-menu__content > * {
+  flex: 1;
+}
+
+.slideout-menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--slideout-menu-gap);
+}
+
+.slideout-menu__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--slideout-menu-section-gap);
+}
+
+.slideout-menu__label {
+  margin: 0;
+  color: var(--slideout-menu-label-color);
+  font-size: var(--slideout-menu-label-font-size);
+  font-weight: var(--slideout-menu-label-font-weight);
+  line-height: var(--slideout-menu-label-line-height);
+}
+
+.slideout-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slideout-menu__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--slideout-menu-actions-gap);
+}
+
+/* ── 4. Dialog ─────────────────────────────────────────────────────────── */
+
+dialog.slideout-menu {
+  --_slideout-menu-from: -100%;
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  overflow: hidden;
+}
+
+dialog.slideout-menu:dir(rtl) {
+  --_slideout-menu-from: 100%;
+}
+
+dialog.slideout-menu:not([open]) {
+  display: none;
+  translate: var(--_slideout-menu-from) 0;
+}
+
+.slideout-menu::backdrop {
+  background: var(--slideout-menu-backdrop-bg);
+}
+
+/* The page behind the open panel does not scroll. */
+:root:has(dialog.slideout-menu:modal) {
+  overflow: hidden;
+}
+
+/* ── 5. Motion ─────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.slideout-menu {
+    transition: translate var(--slideout-menu-transition), display var(--slideout-menu-transition) allow-discrete, overlay var(--slideout-menu-transition) allow-discrete;
+  }
+
+  .slideout-menu::backdrop {
+    opacity: 0;
+    transition: opacity var(--slideout-menu-transition), display var(--slideout-menu-transition) allow-discrete, overlay var(--slideout-menu-transition) allow-discrete;
+  }
+
+  .slideout-menu[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.slideout-menu[open] {
+      translate: var(--_slideout-menu-from) 0;
+    }
+
+    .slideout-menu[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* ── 6. Scroll bar ─────────────────────────────────────────────────────── */
+
+/* Figma: 8px thumb inside the 16px end padding. Browsers with a styled scroll
+   bar reserve that space for it; the others show their own thin bar. */
+@supports selector(::-webkit-scrollbar) {
+  dialog.slideout-menu .slideout-menu__body {
+    padding-inline-end: 0;
+    overflow-y: scroll;
+  }
+
+  .slideout-menu__body::-webkit-scrollbar {
+    inline-size: var(--slideout-menu-padding);
+  }
+
+  .slideout-menu__body::-webkit-scrollbar-thumb {
+    border: var(--slideout-menu-scrollbar-inset) solid transparent;
+    border-radius: var(--slideout-menu-scrollbar-radius);
+    background: var(--slideout-menu-border-color) padding-box;
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .slideout-menu__body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--slideout-menu-border-color) transparent;
+  }
+}
+
+/* ── 7. User preferences ───────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .slideout-menu::after { background: CanvasText; }
+}

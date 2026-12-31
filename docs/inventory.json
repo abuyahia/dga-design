@@ -728,56 +728,79 @@
       "notes": ""
     },
     {
-      "id": "side-navigation",
+      "id": "nav-drawer",
       "semantic_id": "side-navigation",
-      "layer": "core",
-      "path": "",
-      "status": "planned",
-      "selection": "planned",
+      "layer": "composite",
+      "path": "components/nav-drawer",
+      "status": "needs_improvement",
+      "selection": "canonical",
       "replacement": null,
       "production_ready": false,
-      "dependencies": [],
-      "files": {},
-      "notes": ""
+      "dependencies": [
+        "tag",
+        "button"
+      ],
+      "files": {
+        "css": "components/nav-drawer/nav-drawer.css",
+        "js": "components/nav-drawer/nav-drawer.js",
+        "reference": "components/nav-drawer/reference.json",
+        "template": "components/nav-drawer/template.html",
+        "contract": "components/nav-drawer/nav-drawer.contract.md",
+        "audit": "components/nav-drawer/audit-rules.json",
+        "compliance": "components/nav-drawer/compliance.json",
+        "showcase": "components/nav-drawer/showcases/index.html"
+      },
+      "notes": "Side navigation in the page or as a native modal dialog; three backgrounds, two link levels, disclosure groups; badge from Tag, close button from Button."
     },
     {
-      "id": "dialog",
+      "id": "modal",
       "semantic_id": "dialog",
-      "layer": "core",
-      "path": "",
-      "status": "planned",
-      "selection": "planned",
+      "layer": "composite",
+      "path": "components/modal",
+      "status": "needs_improvement",
+      "selection": "canonical",
       "replacement": null,
       "production_ready": false,
-      "dependencies": [],
-      "files": {},
-      "notes": ""
+      "dependencies": [
+        "button"
+      ],
+      "files": {
+        "css": "components/modal/modal.css",
+        "javascript": "components/modal/modal.js",
+        "reference": "components/modal/reference.json",
+        "template": "components/modal/template.html",
+        "contract": "components/modal/modal.contract.md",
+        "audit": "components/modal/audit-rules.json",
+        "compliance": "components/modal/compliance.json",
+        "showcase": "components/modal/showcases/index.html"
+      },
+      "notes": "Native dialog with showModal; focus return, Escape, optional backdrop close, scrolling body, stacked actions below 768px."
     },
     {
-      "id": "dropdown",
+      "id": "menu",
       "semantic_id": "dropdown",
-      "layer": "core",
-      "path": "",
-      "status": "planned",
-      "selection": "planned",
+      "layer": "composite",
+      "path": "components/menu",
+      "status": "needs_improvement",
+      "selection": "canonical",
       "replacement": null,
       "production_ready": false,
-      "dependencies": [],
-      "files": {},
-      "notes": ""
-    },
-    {
-      "id": "tooltip",
-      "semantic_id": "tooltip",
-      "layer": "core",
-      "path": "",
-      "status": "planned",
-      "selection": "planned",
-      "replacement": null,
-      "production_ready": false,
-      "dependencies": [],
-      "files": {},
-      "notes": ""
+      "dependencies": [
+        "button",
+        "tag",
+        "switch"
+      ],
+      "files": {
+        "css": "components/menu/menu.css",
+        "javascript": "components/menu/menu.js",
+        "reference": "components/menu/reference.json",
+        "template": "components/menu/template.html",
+        "contract": "components/menu/menu.contract.md",
+        "audit": "components/menu/audit-rules.json",
+        "compliance": "components/menu/compliance.json",
+        "showcase": "components/menu/showcases/index.html"
+      },
+      "notes": "Menu button with role=menu: arrow keys, typeahead, Escape, focus return; items with text, icon, tag, switch or a second button; popover in the top layer."
     },
     {
       "id": "media",
@@ -857,21 +880,30 @@
       "notes": "Dependencies describe planned slots; optional variants may use a subset."
     },
     {
-      "id": "search-field",
-      "semantic_id": "search-field",
+      "id": "search-box",
+      "semantic_id": "search-box",
       "layer": "composite",
-      "path": "",
-      "status": "planned",
-      "selection": "planned",
+      "path": "components/search-box",
+      "status": "needs_improvement",
+      "selection": "canonical",
       "replacement": null,
       "production_ready": false,
       "dependencies": [
         "label",
-        "text-input",
-        "button"
+        "divider",
+        "tooltip"
       ],
-      "files": {},
-      "notes": "Dependencies describe planned slots; optional variants may use a subset."
+      "files": {
+        "css": "components/search-box/search-box.css",
+        "js": "components/search-box/search-box.js",
+        "reference": "components/search-box/reference.json",
+        "template": "components/search-box/template.html",
+        "contract": "components/search-box/search-box.contract.md",
+        "audit": "components/search-box/audit-rules.json",
+        "compliance": "components/search-box/compliance.json",
+        "showcase": "components/search-box/showcases/index.html"
+      },
+      "notes": "Native search input with label, helper text, clear button and optional voice button; three styles and two sizes. Voice recognition is left to the consumer."
     },
     {
       "id": "section-header",
@@ -957,17 +989,28 @@
       "notes": "Dependencies describe planned slots; optional variants may use a subset."
     },
     {
-      "id": "statistic-item",
-      "semantic_id": "statistic-item",
+      "id": "metric",
+      "semantic_id": "metric",
       "layer": "composite",
-      "path": "",
-      "status": "planned",
-      "selection": "planned",
+      "path": "components/metric",
+      "status": "needs_improvement",
+      "selection": "canonical",
       "replacement": null,
       "production_ready": false,
-      "dependencies": [],
-      "files": {},
-      "notes": "Dependencies describe planned slots; optional variants may use a subset."
+      "dependencies": [
+        "button",
+        "divider"
+      ],
+      "files": {
+        "css": "components/metric/metric.css",
+        "reference": "components/metric/reference.json",
+        "template": "components/metric/template.html",
+        "contract": "components/metric/metric.contract.md",
+        "audit": "components/metric/audit-rules.json",
+        "compliance": "components/metric/compliance.json",
+        "showcase": "components/metric/showcases/index.html"
+      },
+      "notes": "Key number with change, note, actions and an optional small or large trend chart as inline SVG; no JavaScript."
     },
     {
       "id": "document-card",
@@ -1065,23 +1108,38 @@
       "notes": "Dependencies describe planned slots; optional variants may use a subset."
     },
     {
-      "id": "filter-group",
+      "id": "filtration",
       "semantic_id": "filter-group",
       "layer": "composite",
-      "path": "",
-      "status": "planned",
-      "selection": "planned",
+      "path": "components/filtration",
+      "status": "needs_improvement",
+      "selection": "canonical",
       "replacement": null,
       "production_ready": false,
       "dependencies": [
-        "field-group",
-        "select",
+        "button",
+        "label",
+        "divider",
+        "search-box",
         "checkbox",
         "radio",
-        "button"
+        "chip",
+        "slider",
+        "text-input",
+        "input-affix",
+        "date-picker"
       ],
-      "files": {},
-      "notes": "Dependencies describe planned slots; optional variants may use a subset."
+      "files": {
+        "css": "components/filtration/filtration.css",
+        "js": "components/filtration/filtration.js",
+        "reference": "components/filtration/reference.json",
+        "template": "components/filtration/template.html",
+        "contract": "components/filtration/filtration.contract.md",
+        "audit": "components/filtration/audit-rules.json",
+        "compliance": "components/filtration/compliance.json",
+        "showcase": "components/filtration/showcases/index.html"
+      },
+      "notes": "Filter button, applied filters and a filter panel that is a GET form; in the page or floating; built from existing controls."
     },
     {
       "id": "social-share",
@@ -1264,19 +1322,28 @@
       "notes": ""
     },
     {
-      "id": "secondary-navigation",
+      "id": "second-nav-header",
       "semantic_id": "secondary-navigation",
-      "layer": "partial",
-      "path": "",
-      "status": "planned",
-      "selection": "planned",
+      "layer": "composite",
+      "path": "components/second-nav-header",
+      "status": "needs_improvement",
+      "selection": "canonical",
       "replacement": null,
       "production_ready": false,
       "dependencies": [
-        "side-navigation"
+        "button",
+        "divider"
       ],
-      "files": {},
-      "notes": ""
+      "files": {
+        "css": "components/second-nav-header/second-nav-header.css",
+        "reference": "components/second-nav-header/reference.json",
+        "template": "components/second-nav-header/template.html",
+        "contract": "components/second-nav-header/second-nav-header.contract.md",
+        "audit": "components/second-nav-header/audit-rules.json",
+        "compliance": "components/second-nav-header/compliance.json",
+        "showcase": "components/second-nav-header/showcases/index.html"
+      },
+      "notes": "Information bar above the main navigation; gray and primary; data supplied by the page; no JavaScript. Uses Divider colour tokens only."
     },
     {
       "id": "search-interface",
@@ -1288,7 +1355,7 @@
       "replacement": null,
       "production_ready": false,
       "dependencies": [
-        "search-field"
+        "search-box"
       ],
       "files": {},
       "notes": ""
@@ -1450,7 +1517,7 @@
       "production_ready": false,
       "dependencies": [
         "section-header",
-        "statistic-item"
+        "metric"
       ],
       "files": {},
       "notes": ""
@@ -1571,9 +1638,9 @@
       "replacement": null,
       "production_ready": false,
       "dependencies": [
-        "search-field",
+        "search-box",
         "search-result-item",
-        "filter-group",
+        "filtration",
         "pagination",
         "empty-state"
       ],
@@ -1674,7 +1741,7 @@
       "production_ready": false,
       "dependencies": [
         "media",
-        "dialog"
+        "modal"
       ],
       "files": {},
       "notes": ""
@@ -1798,6 +1865,306 @@
         "showcase": "components/service-rating/showcases/index.html"
       },
       "notes": "Reusable feedback composite; preview by default, explicit async server adapter supported."
+    },
+    {
+      "id": "switch",
+      "semantic_id": "switch",
+      "layer": "core",
+      "path": "components/switch",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [],
+      "files": {
+        "css": "components/switch/switch.css",
+        "reference": "components/switch/reference.json",
+        "template": "components/switch/template.html",
+        "contract": "components/switch/switch.contract.md",
+        "audit": "components/switch/audit-rules.json",
+        "compliance": "components/switch/compliance.json",
+        "showcase": "components/switch/showcases/index.html"
+      },
+      "notes": "Native checkbox with role=switch; every Figma state, optional label, helper and error; no JavaScript."
+    },
+    {
+      "id": "structured-list",
+      "semantic_id": "structured-list",
+      "layer": "composite",
+      "path": "components/structured-list",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "checkbox"
+      ],
+      "files": {
+        "css": "components/structured-list/structured-list.css",
+        "reference": "components/structured-list/reference.json",
+        "template": "components/structured-list/template.html",
+        "contract": "components/structured-list/structured-list.contract.md",
+        "audit": "components/structured-list/audit-rules.json",
+        "compliance": "components/structured-list/compliance.json",
+        "showcase": "components/structured-list/showcases/index.html"
+      },
+      "notes": "Light table of related facts with optional dividers, frame and compact rows; selectable cells reuse Checkbox; no JavaScript."
+    },
+    {
+      "id": "loading",
+      "semantic_id": "loading",
+      "layer": "core",
+      "path": "components/loading",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [],
+      "files": {
+        "css": "components/loading/loading.css",
+        "reference": "components/loading/reference.json",
+        "template": "components/loading/template.html",
+        "contract": "components/loading/loading.contract.md",
+        "audit": "components/loading/audit-rules.json",
+        "compliance": "components/loading/compliance.json",
+        "showcase": "components/loading/showcases/index.html"
+      },
+      "notes": "Rotating quarter arc in 7 sizes and 3 styles; one CSS animation from the Figma frames; role=status with text; no JavaScript."
+    },
+    {
+      "id": "tooltip",
+      "semantic_id": "tooltip",
+      "layer": "core",
+      "path": "components/tooltip",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [],
+      "files": {
+        "css": "components/tooltip/tooltip.css",
+        "javascript": "components/tooltip/tooltip.js",
+        "reference": "components/tooltip/reference.json",
+        "template": "components/tooltip/template.html",
+        "contract": "components/tooltip/tooltip.contract.md",
+        "audit": "components/tooltip/audit-rules.json",
+        "compliance": "components/tooltip/compliance.json",
+        "showcase": "components/tooltip/showcases/index.html"
+      },
+      "notes": "Hint on hover and keyboard focus with a help-icon trigger; native popover in the top layer, flips and shifts inside the viewport."
+    },
+    {
+      "id": "number-input",
+      "semantic_id": "number-input",
+      "layer": "core",
+      "path": "components/number-input",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "label"
+      ],
+      "files": {
+        "css": "components/number-input/number-input.css",
+        "js": "components/number-input/number-input.js",
+        "reference": "components/number-input/reference.json",
+        "template": "components/number-input/template.html",
+        "contract": "components/number-input/number-input.contract.md",
+        "audit": "components/number-input/audit-rules.json",
+        "compliance": "components/number-input/compliance.json",
+        "showcase": "components/number-input/showcases/index.html"
+      },
+      "notes": "Native number input with increase and decrease buttons that follow min, max and step; three styles, two sizes, error, read-only and disabled."
+    },
+    {
+      "id": "progress-bar",
+      "semantic_id": "progress-bar",
+      "layer": "core",
+      "path": "components/progress-bar",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "label"
+      ],
+      "files": {
+        "css": "components/progress-bar/progress-bar.css",
+        "javascript": "components/progress-bar/progress-bar.js",
+        "reference": "components/progress-bar/reference.json",
+        "template": "components/progress-bar/template.html",
+        "contract": "components/progress-bar/progress-bar.contract.md",
+        "audit": "components/progress-bar/audit-rules.json",
+        "compliance": "components/progress-bar/compliance.json",
+        "showcase": "components/progress-bar/showcases/index.html"
+      },
+      "notes": "Linear bar in 3 sizes and circular ring in 5 sizes; Primary, Neutral, success and error; role=progressbar; optional script keeps value, text and ARIA equal."
+    },
+    {
+      "id": "radial-stepper",
+      "semantic_id": "radial-stepper",
+      "layer": "core",
+      "path": "components/radial-stepper",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [],
+      "files": {
+        "css": "components/radial-stepper/radial-stepper.css",
+        "reference": "components/radial-stepper/reference.json",
+        "template": "components/radial-stepper/template.html",
+        "contract": "components/radial-stepper/radial-stepper.contract.md",
+        "audit": "components/radial-stepper/audit-rules.json",
+        "compliance": "components/radial-stepper/compliance.json",
+        "showcase": "components/radial-stepper/showcases/index.html"
+      },
+      "notes": "Ring summary of a journey (1 of 4) with step texts; 5 sizes and 3 styles; any number of steps; no JavaScript."
+    },
+    {
+      "id": "skeleton",
+      "semantic_id": "skeleton",
+      "layer": "core",
+      "path": "components/skeleton",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [],
+      "files": {
+        "css": "components/skeleton/skeleton.css",
+        "reference": "components/skeleton/reference.json",
+        "template": "components/skeleton/template.html",
+        "contract": "components/skeleton/skeleton.contract.md",
+        "audit": "components/skeleton/audit-rules.json",
+        "compliance": "components/skeleton/compliance.json",
+        "showcase": "components/skeleton/showcases/index.html"
+      },
+      "notes": "Placeholder shapes (circle, square, rectangle, line) and five ready compositions; two-state gradient dissolve from the Figma prototype; hidden from assistive technology; no JavaScript."
+    },
+    {
+      "id": "notification",
+      "semantic_id": "notification",
+      "layer": "composite",
+      "path": "components/notification",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "button",
+        "link"
+      ],
+      "files": {
+        "css": "components/notification/notification.css",
+        "javascript": "components/notification/notification.js",
+        "reference": "components/notification/reference.json",
+        "template": "components/notification/template.html",
+        "contract": "components/notification/notification.contract.md",
+        "audit": "components/notification/audit-rules.json",
+        "compliance": "components/notification/compliance.json",
+        "showcase": "components/notification/showcases/index.html"
+      },
+      "notes": "Full-width message strip in five styles with optional icon, lead text, link, button and close button; dismiss script returns the focus."
+    },
+    {
+      "id": "slideout-menu",
+      "semantic_id": "slideout-menu",
+      "layer": "composite",
+      "path": "components/slideout-menu",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "button",
+        "divider",
+        "menu",
+        "modal"
+      ],
+      "files": {
+        "css": "components/slideout-menu/slideout-menu.css",
+        "reference": "components/slideout-menu/reference.json",
+        "template": "components/slideout-menu/template.html",
+        "contract": "components/slideout-menu/slideout-menu.contract.md",
+        "audit": "components/slideout-menu/audit-rules.json",
+        "compliance": "components/slideout-menu/compliance.json",
+        "showcase": "components/slideout-menu/showcases/index.html"
+      },
+      "notes": "Native dialog that slides in from the reading start; rows from Menu, opening and focus return from modal.js."
+    },
+    {
+      "id": "charts",
+      "semantic_id": "charts",
+      "layer": "composite",
+      "path": "components/charts",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "table"
+      ],
+      "files": {
+        "css": "components/charts/charts.css",
+        "js": "components/charts/charts.js",
+        "reference": "components/charts/reference.json",
+        "template": "components/charts/template.html",
+        "contract": "components/charts/charts.contract.md",
+        "audit": "components/charts/audit-rules.json",
+        "compliance": "components/charts/compliance.json",
+        "showcase": "components/charts/showcases/index.html"
+      },
+      "notes": "Line, bar and pie charts; charts.js draws the SVG from an HTML table that stays available to assistive technology and without JavaScript."
+    },
+    {
+      "id": "date-picker",
+      "semantic_id": "date-picker",
+      "layer": "composite",
+      "path": "components/date-picker",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "label",
+        "button",
+        "menu"
+      ],
+      "files": {
+        "css": "components/date-picker/date-picker.css",
+        "js": "components/date-picker/date-picker.js",
+        "reference": "components/date-picker/reference.json",
+        "template": "components/date-picker/template.html",
+        "contract": "components/date-picker/date-picker.contract.md",
+        "audit": "components/date-picker/audit-rules.json",
+        "compliance": "components/date-picker/compliance.json",
+        "showcase": "components/date-picker/showcases/index.html"
+      },
+      "notes": "Text date field with a Gregorian calendar for one date or a range; year list, one or two months, quick options, Submit and Cancel, limits and closed days; Intl names in Arabic and English."
+    },
+    {
+      "id": "carousel",
+      "semantic_id": "carousel",
+      "layer": "composite",
+      "path": "components/carousel",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [],
+      "files": {
+        "css": "components/carousel/carousel.css",
+        "js": "components/carousel/carousel.js",
+        "reference": "components/carousel/reference.json",
+        "template": "components/carousel/template.html",
+        "contract": "components/carousel/carousel.contract.md",
+        "audit": "components/carousel/audit-rules.json",
+        "compliance": "components/carousel/compliance.json",
+        "showcase": "components/carousel/showcases/index.html"
+      },
+      "notes": "Slides in a scroll-snap row with dots or arrows; swiping and scrolling work without JavaScript and there is no autoplay."
     }
   ]
 }

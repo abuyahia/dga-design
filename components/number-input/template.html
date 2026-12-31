@@ -1,0 +1,68 @@
+<!-- ============================================================
+  Number Input — Reference Template
+  Contract: number-input.contract.md
+  CSS:      number-input.css (+ label.css)
+  JS:       number-input.js (buttons and limits)
+  ============================================================ -->
+
+<!-- ── Large (default) with limits and helper text ───────────── -->
+<div class="number-input" data-number-input>
+  <label class="label" for="visitors"><span class="label__text">Visitors</span></label>
+  <div class="number-input__field">
+    <button class="number-input__button" type="button" data-number-step="up" aria-label="Increase: Visitors"><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4L12.75 11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L12.75 12.75L12.75 20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75L4 12.75C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25L11.25 11.25L11.25 4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+    <input class="number-input__input" type="number" id="visitors" name="visitors" placeholder="00000" value="1" min="0" max="10" step="1" aria-describedby="visitors-help">
+    <button class="number-input__button" type="button" data-number-step="down" aria-label="Decrease: Visitors"><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L4 12.75C3.58578 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58578 11.25 4 11.25L20 11.25C20.4142 11.25 20.75 11.5858 20.75 12Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+  </div>
+  <p class="number-input__helper" id="visitors-help">Between 0 and 10</p>
+</div>
+
+<!-- ── Medium ────────────────────────────────────────────────── -->
+<div class="number-input number-input--md" data-number-input>
+  <label class="label" for="number-md"><span class="label__text">Label</span></label>
+  <div class="number-input__field">
+    <button class="number-input__button" type="button" data-number-step="up" aria-label="Increase: Label"><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4L12.75 11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L12.75 12.75L12.75 20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75L4 12.75C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25L11.25 11.25L11.25 4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+    <input class="number-input__input" type="number" id="number-md" name="number-md" placeholder="00000">
+    <button class="number-input__button" type="button" data-number-step="down" aria-label="Decrease: Label"><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L4 12.75C3.58578 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58578 11.25 4 11.25L20 11.25C20.4142 11.25 20.75 11.5858 20.75 12Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+  </div>
+</div>
+
+<!-- ── Filled darker (also number-input--filled-lighter) ─────── -->
+<div class="number-input number-input--filled-darker" data-number-input>
+  <label class="label" for="number-darker"><span class="label__text">Label</span></label>
+  <div class="number-input__field">
+    <button class="number-input__button" type="button" data-number-step="up" aria-label="Increase: Label"><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4L12.75 11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L12.75 12.75L12.75 20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75L4 12.75C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25L11.25 11.25L11.25 4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+    <input class="number-input__input" type="number" id="number-darker" name="number-darker" placeholder="00000">
+    <button class="number-input__button" type="button" data-number-step="down" aria-label="Decrease: Label"><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L4 12.75C3.58578 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58578 11.25 4 11.25L20 11.25C20.4142 11.25 20.75 11.5858 20.75 12Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+  </div>
+</div>
+
+<!-- ── Error ─────────────────────────────────────────────────── -->
+<div class="number-input" data-number-input>
+  <label class="label" for="number-error"><span class="label__text">Label</span></label>
+  <div class="number-input__field">
+    <button class="number-input__button" type="button" data-number-step="up" aria-label="Increase: Label"><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4L12.75 11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L12.75 12.75L12.75 20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75L4 12.75C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25L11.25 11.25L11.25 4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+    <input class="number-input__input" type="number" id="number-error" name="number-error" placeholder="00000" value="12" max="10" aria-invalid="true" aria-describedby="number-error-help">
+    <button class="number-input__button" type="button" data-number-step="down" aria-label="Decrease: Label"><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L4 12.75C3.58578 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58578 11.25 4 11.25L20 11.25C20.4142 11.25 20.75 11.5858 20.75 12Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+  </div>
+  <p class="number-input__helper" id="number-error-help">Enter a number up to 10.</p>
+</div>
+
+<!-- ── Read-only: the buttons are disabled too ───────────────── -->
+<div class="number-input" data-number-input>
+  <label class="label" for="number-ro"><span class="label__text">Label</span></label>
+  <div class="number-input__field">
+    <button class="number-input__button" type="button" data-number-step="up" aria-label="Increase: Label" disabled><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4L12.75 11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L12.75 12.75L12.75 20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75L4 12.75C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25L11.25 11.25L11.25 4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+    <input class="number-input__input" type="number" id="number-ro" name="number-ro" placeholder="00000" value="25" readonly>
+    <button class="number-input__button" type="button" data-number-step="down" aria-label="Decrease: Label" disabled><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L4 12.75C3.58578 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58578 11.25 4 11.25L20 11.25C20.4142 11.25 20.75 11.5858 20.75 12Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+  </div>
+</div>
+
+<!-- ── Disabled ──────────────────────────────────────────────── -->
+<div class="number-input" data-number-input>
+  <label class="label label--disabled" for="number-dis"><span class="label__text">Label</span></label>
+  <div class="number-input__field">
+    <button class="number-input__button" type="button" data-number-step="up" aria-label="Increase: Label" disabled><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4L12.75 11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L12.75 12.75L12.75 20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75L4 12.75C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25L11.25 11.25L11.25 4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+    <input class="number-input__input" type="number" id="number-dis" name="number-dis" placeholder="00000" value="25" disabled>
+    <button class="number-input__button" type="button" data-number-step="down" aria-label="Decrease: Label" disabled><svg class="number-input__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.75 12C20.75 12.4142 20.4142 12.75 20 12.75L4 12.75C3.58578 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58578 11.25 4 11.25L20 11.25C20.4142 11.25 20.75 11.5858 20.75 12Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></button>
+  </div>
+</div>

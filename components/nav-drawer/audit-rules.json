@@ -1,0 +1,72 @@
+{
+  "$schema": "../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "nav-drawer",
+  "rule_types_registry": "../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "NAV-DRAWER-001",
+      "rule_type": "semantic_element_required",
+      "severity": "error",
+      "title": "Links and buttons",
+      "check": "Link items are a[href]; parents are button[type=button]; the list sits in a nav.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NAV-DRAWER-002",
+      "rule_type": "state_required",
+      "severity": "error",
+      "title": "Parent state",
+      "check": "Every parent has aria-expanded and aria-controls pointing at its sublist.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NAV-DRAWER-003",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Current page",
+      "check": "At most one item has aria-current=page.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NAV-DRAWER-004",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Accessible names",
+      "check": "The nav and the dialog have aria-label or aria-labelledby.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NAV-DRAWER-005",
+      "rule_type": "focus_indicator_required",
+      "severity": "error",
+      "title": "Visible focus",
+      "check": ":focus-visible shows the 2px ring inside the item.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NAV-DRAWER-006",
+      "rule_type": "disabled_behavior_required",
+      "severity": "error",
+      "title": "Disabled items",
+      "check": "Parents use disabled; links drop href and use aria-disabled=true.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NAV-DRAWER-007",
+      "rule_type": "structure_required",
+      "severity": "error",
+      "title": "Sublist after its parent",
+      "check": ".nav-drawer__sublist is the next sibling of its parent button.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NAV-DRAWER-008",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "nav-drawer.css reads --nav-drawer-* tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

@@ -68,7 +68,7 @@ Four Figma COMPONENT_SET exports in the same folder:
 | State | Default, Hovered, Pressed, Focused, Disabled | CSS: `:hover`, `:active`, `:focus-visible`, `[disabled]`/`[aria-disabled]` |
 | Size | Small, Medium, Large | Modifier: `--sm`, default=Medium, `--lg` |
 | Selected | True, False | `[aria-selected="true"]` — indicator visible, font-weight 700 |
-| More Tab | No, Yes | Out-of-scope overflow trigger (documented below) |
+| More Tab | No, Yes | Overflow trigger; built as `.tab-bar` + `.tab-more` (see "More Tab" below) |
 
 ### Horizontal Tab List
 
@@ -163,7 +163,7 @@ Note: Vertical Large switches to 16px/24px font (md scale). All others use 14px/
 
 7. **Flush modifier (horizontal list only):** Flush=True positions the inner `Tabs` frame at `left: -16px` (RTL: `right: -16px`) in both Medium and Small; the divider does not move.
 
-8. **More Tab=Yes is out of scope:** The "More Tab" state (Closed/Open) represents an overflow button that contains a `Button` INSTANCE child. It is a different component pattern (overflow trigger/dropdown). It is documented but not implemented in this component package.
+8. **More Tab=Yes is not a tab state:** It holds a `Button` INSTANCE child and opens a menu, so it is built beside the tab list as `.tab-more`. See "More Tab" below.
 
 9. **RTL selection indicator flips:** For vertical tabs under `[dir="rtl"]`, the 3px selection bar moves from `left` to `right`. For horizontal tabs, the indicator stays at the bottom in both directions.
 
@@ -247,7 +247,7 @@ Key Figma token references:
 
 2. **Vertical tab list width is not fixed:** 150px Figma canvas width removed. Tab list fills its container.
 
-3. **More Tab (overflow) not implemented:** The More Tab=Yes/Closed/Open Figma variants represent an overflow dropdown trigger. This pattern requires JavaScript and is out of scope for the base CSS-only component.
+3. **More Tab has no menu logic of its own:** This package supplies the slot and its look. Opening the list needs the Menu component.
 
 4. **Selected+Hover behavior made explicit:** When a tab is selected, hover/pressed backgrounds are suppressed. This is inferred from Figma (selected variants show no background on hover) and made explicit in CSS.
 
@@ -388,7 +388,7 @@ Tab list divider (`.tab-list--h::after`) is at `z-index: 0`. Tab buttons are `z-
 1. The ARIA Tabs pattern is required. `<button role="tab">` is the only valid tab root.
 2. RTL layout uses `[dir="rtl"]` on an ancestor element.
 3. Flush=True shifts the tabs 16px past the inline-start edge, as in the Figma `Tabs` frame.
-4. More Tab (overflow) is out of scope.
+4. More Tab opens a menu supplied by the Menu component.
 5. Tab panel content is provided by the consuming application.
 6. Arrow key navigation is implemented by the consuming application's JavaScript.
 
@@ -424,5 +424,14 @@ Tab list divider (`.tab-list--h::after`) is at `z-index: 0`. Tab buttons are `z-
 - [ ] Add `--space-6: 6px` to token.css (or verify it already exists under a different name)
 - [ ] Verify `--Text-text-default` (#161616) mapping to token.css
 - [ ] Implement Arrow key JavaScript for keyboard tab navigation
-- [ ] Implement More Tab overflow button (separate component initiative)
+- [x] More Tab overflow button (see "More Tab" below)
 - [ ] Consider whether tab panel (`role="tabpanel"`) markup should be bundled in this package
+
+---
+
+## More Tab
+
+- **Source:** `more-tab.json` (Figma Horizontal Tab, `More Tab` = Closed / Open).
+- The slot is 64×44 in every list size and comes last. It holds a Subtle, medium, icon-only Button.
+- Closed and Open are drawn the same, so no open style was added.
+- It opens a menu and does not select a panel, so it sits outside `role="tablist"`.

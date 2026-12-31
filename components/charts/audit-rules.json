@@ -1,0 +1,56 @@
+{
+  "$schema": "../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "charts",
+  "rule_types_registry": "../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "CHARTS-001",
+      "rule_type": "structure_required",
+      "severity": "error",
+      "title": "Data table",
+      "check": "Every .charts holds a .charts__data with one table: thead with the series names, th scope=row for each category.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "CHARTS-002",
+      "rule_type": "element_required",
+      "severity": "error",
+      "title": "Table caption",
+      "check": "The table has a caption that names the chart.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "CHARTS-003",
+      "rule_type": "count",
+      "severity": "error",
+      "title": "Six series at most",
+      "check": "A line or bar chart has at most six value columns and a pie at most six rows.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "CHARTS-004",
+      "rule_type": "content_check",
+      "severity": "error",
+      "title": "Readable numbers",
+      "check": "Cells hold plain numbers; a cell with a unit or a short form has data-value.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "CHARTS-005",
+      "rule_type": "attribute_forbidden",
+      "severity": "error",
+      "title": "Table not hidden by hand",
+      "check": "The table has no hidden attribute and no aria-hidden; charts.js hides it on screen only.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "CHARTS-006",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "charts.css and charts.js read --charts-* tokens and no raw visual values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

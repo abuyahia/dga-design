@@ -1,0 +1,563 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Filtration": {
+   "id": "30150:36683",
+   "filter": "RTL=No",
+   "variants": 10,
+   "axes": [
+    "Open",
+    "Result",
+    "Placement"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "123x40",
+     "lay": "V,16,0,0,0,0 MIN/MAX"
+    },
+    "Stack": {
+     "xy": "0,0",
+     "wh": "123x40",
+     "abs": "1",
+     "lay ~Open·Result·Placement": {
+      "V,16,0,0,0,0 MIN/MIN": "Yes·No·Left | Yes·Yes·Left | No·Yes·Left",
+      "V,16,0,0,0,0 MIN/CENTER": "Yes·No·Center | Yes·Yes·Center | No·Yes·Center",
+      "V,16,0,0,0,0 MIN/MAX": "ELSE"
+     },
+     "fill ~Open·Result·Placement": {
+      "#ffffff|Background/background-white": "Yes·Yes·Right",
+      "-": "ELSE"
+     }
+    },
+    "Stack/Button-menu": {
+     "t": "INSTA",
+     "wh": "123x40",
+     "sz": "HF",
+     "inst": "Button-menu [RTL=False, Size=Large, State=Default, Style=Neutral, Icon only=False] \"Filter\""
+    },
+    "Stack/Results": {
+     "wh ~Result": {
+      "262x32": "Yes",
+      "-": "No"
+     },
+     "sz ~Result": {
+      "HH": "Yes",
+      "-": "No"
+     },
+     "lay ~Result": {
+      "H,8,0,0,0,0 MIN/MIN": "Yes",
+      "-": "No"
+     },
+     "hidden ~Result": {
+      "1": "No",
+      "-": "Yes"
+     }
+    },
+    "Stack/Results/Chip": {
+     "only Result": "Yes",
+     "t": "INSTA",
+     "wh": "82x32",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Selected, Style=Primary, Size=Large, Rounded=False, On-color=False] \"Item\""
+    },
+    "Stack/Results/Chip#2": {
+     "only Result": "Yes",
+     "t": "INSTA",
+     "wh": "82x32",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Selected, Style=Primary, Size=Large, Rounded=False, On-color=False] \"Item\""
+    },
+    "Stack/Results/Chip#3": {
+     "only Result": "Yes",
+     "t": "INSTA",
+     "wh": "82x32",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Selected, Style=Primary, Size=Large, Rounded=False, On-color=False] \"Item\""
+    },
+    "Stack/_Filtration list": {
+     "t ~Open": {
+      "INSTA": "Yes",
+      "-": "No"
+     },
+     "wh ~Open": {
+      "320x1842": "Yes",
+      "-": "No"
+     },
+     "sz ~Open·Result·Placement": {
+      "FH": "Yes·Yes·Right",
+      "-": "No·Yes·Right | No·Yes·Center | No·Yes·Left | No·No·Center",
+      "HH": "ELSE"
+     },
+     "inst ~Open": {
+      "_Filtration list [RTL=False, Overlay=False] \"Variant (2 selections)\" \"Search\" \"Option (22)\" \"Option (22)\"": "Yes",
+      "-": "No"
+     },
+     "hidden ~Open": {
+      "1": "No",
+      "-": "Yes"
+     }
+    }
+   }
+  },
+  "_Filtration list": {
+   "id": "30150:36417",
+   "filter": "RTL=False",
+   "variants": 2,
+   "axes": [
+    "Overlay"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Overlay": {
+      "320x1842": "True",
+      "320x1738": "False"
+     },
+     "sz": "FH",
+     "lay": "V,8,0,0,0,0 MIN/CENTER",
+     "fill": "#ffffff|Background/background-white",
+     "str": "#d2d6db|Border/border-neutral-primary 1 I",
+     "rad": "4",
+     "fx ~Overlay": {
+      "DROP_SHADOW #101828@0.03 0,8 r8 s-4 ; DROP_SHADOW #101828@0.08 0,20 r24 s-4": "True",
+      "-": "False"
+     }
+    },
+    "_Multi Select Checkbox F": {
+     "t": "INSTA",
+     "wh ~Overlay": {
+      "320x307": "True",
+      "320x203": "False"
+     },
+     "sz": "FH",
+     "inst ~Overlay": {
+      "_Multi Select Checkbox Filter [RTL=False, more options=True] \"Variant (2 selections)\" \"Search\" \"Option (22)\" \"Option (22)\"": "True",
+      "_Multi Select Checkbox Filter [RTL=False, more options=False] \"Variant (2 selections)\" \"Option (22)\" \"Option (22)\" \"Option (22)\"": "False"
+     }
+    },
+    "Divider": {
+     "t": "INSTA",
+     "wh": "304x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Single select Filter": {
+     "wh": "320x305",
+     "sz": "FH",
+     "lay": "V,20,16,8,16,8 MIN/MIN"
+    },
+    "Single select Filter/Label": {
+     "t": "INSTA",
+     "wh": "47x20",
+     "sz": "HH",
+     "inst": "Label [RTL=True, Type=Semibold, Size=Medium, Disabled=False] \"Variant\""
+    },
+    "Single select Filter/Single select options": {
+     "wh": "304x233",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Single select Filter/Single select options/Dropdown List Item": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"Option\""
+    },
+    "Single select Filter/Single select options/Dropdown List Item#2": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"Option\""
+    },
+    "Single select Filter/Single select options/Dropdown List Item#3": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"Option\""
+    },
+    "Single select Filter/Single select options/Dropdown List Item#4": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"Option\""
+    },
+    "Single select Filter/Single select options/Dropdown List Item#5": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"Option\""
+    },
+    "Divider#2": {
+     "t": "INSTA",
+     "wh": "304x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Radio Button Filter": {
+     "wh": "320x280",
+     "sz": "FH",
+     "lay": "V,20,16,8,16,8 MIN/MIN"
+    },
+    "Radio Button Filter/Label": {
+     "t": "INSTA",
+     "wh": "47x20",
+     "sz": "HH",
+     "inst": "Label [RTL=False, Type=Semibold, Size=Medium, Disabled=False] \"Variant\""
+    },
+    "Radio Button Filter/Radio Button options": {
+     "wh": "304x208",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Radio Button Filter/Radio Button options/Radio Label": {
+     "t": "INSTA",
+     "wh": "304x32",
+     "sz": "FH",
+     "inst": "Radio Label [RTL=False] \"Radio Label\""
+    },
+    "Radio Button Filter/Radio Button options/Radio Label#2": {
+     "t": "INSTA",
+     "wh": "304x32",
+     "sz": "FH",
+     "inst": "Radio Label [RTL=False] \"Radio Label\""
+    },
+    "Radio Button Filter/Radio Button options/Radio Label#3": {
+     "t": "INSTA",
+     "wh": "304x32",
+     "sz": "FH",
+     "inst": "Radio Label [RTL=False] \"Radio Label\""
+    },
+    "Radio Button Filter/Radio Button options/Radio Label#4": {
+     "t": "INSTA",
+     "wh": "304x32",
+     "sz": "FH",
+     "inst": "Radio Label [RTL=False] \"Radio Label\""
+    },
+    "Radio Button Filter/Radio Button options/Radio Label#5": {
+     "t": "INSTA",
+     "wh": "304x32",
+     "sz": "FH",
+     "inst": "Radio Label [RTL=False] \"Radio Label\""
+    },
+    "Divider#3": {
+     "t": "INSTA",
+     "wh": "304x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Chips Multi select filte": {
+     "wh": "320x176",
+     "sz": "FH",
+     "lay": "V,20,16,8,16,8 MIN/MIN"
+    },
+    "Chips Multi select filte/Label": {
+     "t": "INSTA",
+     "wh": "47x20",
+     "sz": "HH",
+     "inst": "Label [RTL=False, Type=Semibold, Size=Medium, Disabled=False] \"Variant\""
+    },
+    "Chips Multi select filte/Chips Stack": {
+     "wh": "304x104",
+     "sz": "FH",
+     "lay": "H,16,0,0,0,0 MIN/MIN WRAP16"
+    },
+    "Chips Multi select filte/Chips Stack/Chip": {
+     "t": "INSTA",
+     "wh": "69x24",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Default, Style=Primary, Size=Medium, Rounded=True, On-color=False] \"Item\""
+    },
+    "Chips Multi select filte/Chips Stack/Chip#2": {
+     "t": "INSTA",
+     "wh": "118x24",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Default, Style=Primary, Size=Medium, Rounded=True, On-color=False] \"Item Loooong\""
+    },
+    "Chips Multi select filte/Chips Stack/Chip#3": {
+     "t": "INSTA",
+     "wh": "69x24",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Default, Style=Primary, Size=Medium, Rounded=True, On-color=False] \"Item\""
+    },
+    "Chips Multi select filte/Chips Stack/Chip#4": {
+     "t": "INSTA",
+     "wh": "69x24",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Default, Style=Primary, Size=Medium, Rounded=True, On-color=False] \"Item\""
+    },
+    "Chips Multi select filte/Chips Stack/Chip#5": {
+     "t": "INSTA",
+     "wh": "118x24",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Default, Style=Primary, Size=Medium, Rounded=True, On-color=False] \"Item Loooong\""
+    },
+    "Chips Multi select filte/Chips Stack/Chip#6": {
+     "t": "INSTA",
+     "wh": "112x24",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Default, Style=Primary, Size=Medium, Rounded=True, On-color=False] \"Item Looong\""
+    },
+    "Chips Multi select filte/Chips Stack/Chip#7": {
+     "t": "INSTA",
+     "wh": "69x24",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Default, Style=Primary, Size=Medium, Rounded=True, On-color=False] \"Item\""
+    },
+    "Chips Multi select filte/Chips Stack/Chip#8": {
+     "t": "INSTA",
+     "wh": "69x24",
+     "sz": "HF",
+     "inst": "Chip [RTL=False, State=Default, Style=Primary, Size=Medium, Rounded=True, On-color=False] \"Item\""
+    },
+    "Divider#4": {
+     "t": "INSTA",
+     "wh": "304x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Slider Filter": {
+     "wh": "320x90",
+     "sz": "FH",
+     "lay": "V,20,16,8,16,8 MIN/MIN"
+    },
+    "Slider Filter/Label": {
+     "t": "INSTA",
+     "wh": "47x20",
+     "sz": "HH",
+     "inst": "Label [RTL=False, Type=Semibold, Size=Medium, Disabled=False] \"Variant\""
+    },
+    "Slider Filter/Slider": {
+     "t": "INSTA",
+     "wh": "304x18",
+     "sz": "FH",
+     "inst": "Slider [Size=Medium, Persentage=20 - 70, Range=Yes, RTL=Yes] \"70\" \"20\""
+    },
+    "Divider#5": {
+     "t": "INSTA",
+     "wh": "304x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Input Range Filter": {
+     "wh": "320x132",
+     "sz": "FH",
+     "lay": "V,20,16,8,16,8 MIN/MIN"
+    },
+    "Input Range Filter/Label": {
+     "t": "INSTA",
+     "wh": "47x20",
+     "sz": "HH",
+     "inst": "Label [RTL=False, Type=Semibold, Size=Medium, Disabled=False] \"Variant\""
+    },
+    "Input Range Filter/_Text Range": {
+     "t": "INSTA",
+     "wh": "304x60",
+     "sz": "FH",
+     "inst": "_Text Range [RTL=False] \"Max\" \"10000\" \"SAR\" \"Min\""
+    },
+    "Divider#6": {
+     "t": "INSTA",
+     "wh": "304x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Date Filter": {
+     "wh": "320x108",
+     "sz": "FH",
+     "lay": "V,20,16,8,16,8 MIN/MIN"
+    },
+    "Date Filter/Date picker": {
+     "t": "INSTA",
+     "wh": "304x76",
+     "sz": "FH",
+     "inst": "Date Picker [RTL=False, Range=False, Picker=False] \"Date\" \"DD/MM/YY\""
+    },
+    "Divider#7": {
+     "t": "INSTA",
+     "wh": "304x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Rating text based Filter": {
+     "wh": "320x158",
+     "sz": "FH",
+     "lay": "V,20,16,8,16,8 MIN/MIN"
+    },
+    "Rating text based Filter/Label": {
+     "t": "INSTA",
+     "wh": "47x20",
+     "sz": "HH",
+     "inst": "Label [RTL=False, Type=Semibold, Size=Medium, Disabled=False] \"Variant\""
+    },
+    "Rating text based Filter/Options": {
+     "wh": "304x86",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Rating text based Filter/Options/Dropdown List Item": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"Highest (22)\""
+    },
+    "Rating text based Filter/Options/Dropdown List Item#2": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"Lowest (22)\""
+    },
+    "Divider#8": {
+     "t": "INSTA",
+     "wh": "304x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "_Swap Placeholder": {
+     "t": "INSTA",
+     "wh": "304x86",
+     "sz": "FH",
+     "inst": "_Swap Placeholder [Size=Default] \"SWAP WITH CONTENT COMPONENT\nاستبدل هذا ا\""
+    },
+    "Scroll bar": {
+     "xy": "304,0",
+     "wh ~Overlay": {
+      "16x1842": "True",
+      "16x1738": "False"
+     },
+     "abs": "1",
+     "lay": "H,8,2,4,2,4 CENTER/MIN"
+    },
+    "Scroll bar/Rectangle 6203": {
+     "t": "RECTA",
+     "wh": "8x100",
+     "fill": "#d2d6db|Colors/Neutral/300",
+     "rad": "9999"
+    },
+    "Apply Filters": {
+     "wh": "320x56",
+     "lay": "V,0,8,8,8,8 MIN/CENTER",
+     "str": "#d2d6db|Border/border-neutral-primary 1,0,0,0 O"
+    },
+    "Apply Filters/Actions": {
+     "wh": "304x40",
+     "sz": "FH",
+     "lay": "H,16,0,0,0,0 SPACE_BETWEEN/MIN"
+    },
+    "Apply Filters/Actions/Button": {
+     "t": "INSTA",
+     "wh": "149x40",
+     "sz": "HF",
+     "inst": "Button [RTL=True, Size=Large, State=Default, Style=Primary, Destructive=no, Icon only=False, On-color=False] \"Apply Filters (9)\""
+    },
+    "Apply Filters/Actions/Button#2": {
+     "t": "INSTA",
+     "wh": "113x40",
+     "sz": "HF",
+     "inst": "Button [RTL=True, Size=Large, State=Default, Style=Secondary-Solid, Destructive=no, Icon only=False, On-color=False] \"Clear Filter\""
+    }
+   }
+  },
+  "_Multi Select Checkbox Filter": {
+   "id": "30150:36646",
+   "filter": "RTL=False",
+   "variants": 2,
+   "axes": [
+    "more options"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~more options": {
+      "320x307": "True",
+      "320x203": "False"
+     },
+     "sz": "FH",
+     "lay": "V,16,16,8,16,8 MIN/MIN"
+    },
+    "Label": {
+     "t": "INSTA",
+     "wh": "138x20",
+     "sz": "HH",
+     "inst": "Label [RTL=True, Type=Semibold, Size=Medium, Disabled=False] \"Variant (2 selections)\""
+    },
+    "Search Box": {
+     "t ~more options": {
+      "INSTA": "True",
+      "-": "False"
+     },
+     "wh ~more options": {
+      "304x40": "True",
+      "-": "False"
+     },
+     "sz ~more options": {
+      "FH": "True",
+      "-": "False"
+     },
+     "inst ~more options": {
+      "Search Box [RTL=False, State=Default, Filled=False, Size=Medium, Style=Default] \"Search\"": "True",
+      "-": "False"
+     },
+     "hidden ~more options": {
+      "1": "False",
+      "-": "True"
+     }
+    },
+    "Single select options": {
+     "wh": "304x135",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Single select options/Dropdown List Item": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Multi Select] \"Option (22)\""
+    },
+    "Single select options/Dropdown List Item#2": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Multi Select] \"Option (22)\""
+    },
+    "Single select options/Dropdown List Item#3": {
+     "t": "INSTA",
+     "wh": "304x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Multi Select] \"Option (22)\""
+    },
+    "Button": {
+     "only more options": "True",
+     "t": "INSTA",
+     "wh": "141x32",
+     "sz": "HF",
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Transparent, Destructive=no, Icon only=False, On-color=False] \"Show 19 more\""
+    },
+    "More section": {
+     "only more options": "False",
+     "hidden": "1"
+    }
+   }
+  },
+  "_Text Range": {
+   "id": "30150:36844",
+   "filter": "RTL=False",
+   "variants": 1,
+   "axes": [],
+   "nodes": {
+    "(root)": {
+     "wh": "312x60",
+     "sz": "HH",
+     "lay": "H,16,0,0,0,0 CENTER/MAX"
+    },
+    "➡️   Left": {
+     "t": "INSTA",
+     "wh": "128x60",
+     "sz": "FH",
+     "inst": "Text Input [RTL=False, State=Default, Filled=True, Error=False, Size=Medium, Style=Default] \"Max\" \"10000\" \"SAR\""
+    },
+    "remove-01": {
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "remove-01 [Style=Stroke, Type=Rounded]"
+    },
+    "➡️   Right": {
+     "t": "INSTA",
+     "wh": "128x60",
+     "sz": "FH",
+     "inst": "Text Input [RTL=False, State=Default, Filled=True, Error=False, Size=Medium, Style=Default] \"Min\" \"10000\" \"SAR\""
+    }
+   }
+  }
+ }
+}

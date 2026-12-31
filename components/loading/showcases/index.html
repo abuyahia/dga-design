@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Loading — Showcase</title>
+
+    <!-- 1. Design tokens -->
+    <link rel="stylesheet" href="../../../assets/fonts/fonts.css"/>
+    <link rel="stylesheet" href="../../../token.css"/>
+    <!-- 2. Component styles -->
+    <link rel="stylesheet" href="../../../styles/base/accessibility.css"/>
+    <link rel="stylesheet" href="../loading.css"/>
+    <!-- 3. Shared showcase infrastructure -->
+    <link rel="stylesheet" href="../../_showcase/showcase.css"/>
+    <script src="../../_showcase/showcase.js" defer></script>
+  </head>
+
+  <body data-showcase data-current-component="loading" data-showcase-title="Loading Showcase">
+    <div data-showcase-shell>
+      <main data-showcase-content class="page">
+        <section class="variant">
+          <h2 class="variant__title">Neutral</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=xx Small, Style=Neutral">
+              <span class="showcase__label">xx Small</span>
+              <div class="showcase__item">
+                <span class="loading loading--2xs" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading xx Small example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=x Small, Style=Neutral">
+              <span class="showcase__label">x Small</span>
+              <div class="showcase__item">
+                <span class="loading loading--xs" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading x Small example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Small, Style=Neutral">
+              <span class="showcase__label">Small</span>
+              <div class="showcase__item">
+                <span class="loading loading--sm" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading Small example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Medium, Style=Neutral">
+              <span class="showcase__label">Medium</span>
+              <div class="showcase__item">
+                <span class="loading" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading Medium example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Large, Style=Neutral">
+              <span class="showcase__label">Large</span>
+              <div class="showcase__item">
+                <span class="loading loading--lg" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading Large example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=x Large, Style=Neutral">
+              <span class="showcase__label">x Large</span>
+              <div class="showcase__item">
+                <span class="loading loading--xl" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading x Large example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=xx Large, Style=Neutral">
+              <span class="showcase__label">xx Large</span>
+              <div class="showcase__item">
+                <span class="loading loading--2xl" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading xx Large example</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Primary</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=xx Small, Style=Primary">
+              <span class="showcase__label">xx Small</span>
+              <div class="showcase__item">
+                <span class="loading loading--2xs loading--primary" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading xx Small example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=x Small, Style=Primary">
+              <span class="showcase__label">x Small</span>
+              <div class="showcase__item">
+                <span class="loading loading--xs loading--primary" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading x Small example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Small, Style=Primary">
+              <span class="showcase__label">Small</span>
+              <div class="showcase__item">
+                <span class="loading loading--sm loading--primary" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading Small example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Medium, Style=Primary">
+              <span class="showcase__label">Medium</span>
+              <div class="showcase__item">
+                <span class="loading loading--primary" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading Medium example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Large, Style=Primary">
+              <span class="showcase__label">Large</span>
+              <div class="showcase__item">
+                <span class="loading loading--lg loading--primary" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading Large example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=x Large, Style=Primary">
+              <span class="showcase__label">x Large</span>
+              <div class="showcase__item">
+                <span class="loading loading--xl loading--primary" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading x Large example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=xx Large, Style=Primary">
+              <span class="showcase__label">xx Large</span>
+              <div class="showcase__item">
+                <span class="loading loading--2xl loading--primary" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading xx Large example</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">On-Color</h2>
+          <div class="showcase showcase--on-color">
+            <div class="showcase__row" data-props="Size=xx Small, Style=On-Color">
+              <span class="showcase__label">xx Small</span>
+              <div class="showcase__item">
+                <span class="loading loading--2xs loading--on-color" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading xx Small example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=x Small, Style=On-Color">
+              <span class="showcase__label">x Small</span>
+              <div class="showcase__item">
+                <span class="loading loading--xs loading--on-color" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading x Small example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Small, Style=On-Color">
+              <span class="showcase__label">Small</span>
+              <div class="showcase__item">
+                <span class="loading loading--sm loading--on-color" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading Small example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Medium, Style=On-Color">
+              <span class="showcase__label">Medium</span>
+              <div class="showcase__item">
+                <span class="loading loading--on-color" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading Medium example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Large, Style=On-Color">
+              <span class="showcase__label">Large</span>
+              <div class="showcase__item">
+                <span class="loading loading--lg loading--on-color" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading Large example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=x Large, Style=On-Color">
+              <span class="showcase__label">x Large</span>
+              <div class="showcase__item">
+                <span class="loading loading--xl loading--on-color" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading x Large example</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=xx Large, Style=On-Color">
+              <span class="showcase__label">xx Large</span>
+              <div class="showcase__item">
+                <span class="loading loading--2xl loading--on-color" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">Loading xx Large example</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">RTL — العربية</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=Medium, Style=Neutral">
+              <span class="showcase__label">Neutral</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <span class="loading" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">جارٍ التحميل</span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=xx Large, Style=Primary">
+              <span class="showcase__label">Primary</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <span class="loading loading--2xl loading--primary" role="status">
+                  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+                    <circle class="loading__track"/>
+                    <circle class="loading__indicator"/>
+                  </svg>
+                  <span class="sr-only">جارٍ تحميل النتائج</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+/* =============================================================
+   Charts  ·  Figma: Components Library (Platforms Code)
+   Line, Bar and Pie Chart. charts.js draws the SVG from the table
+   in the markup; without it the table is shown.
+   ============================================================= */
+
+.charts {
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  font-family: var(--charts-font-family);
+  font-size: var(--charts-font-size);
+  line-height: var(--charts-line-height);
+  font-weight: var(--charts-font-weight);
+  color: var(--charts-text);
+}
+
+/* ---- Series colours ---- */
+.charts--line {
+  --_charts-1: var(--charts-line-1);
+  --_charts-2: var(--charts-line-2);
+  --_charts-3: var(--charts-line-3);
+  --_charts-4: var(--charts-line-4);
+  --_charts-5: var(--charts-line-5);
+  --_charts-6: var(--charts-line-6);
+}
+
+.charts--bar {
+  --_charts-1: var(--charts-bar-1);
+  --_charts-2: var(--charts-bar-2);
+  --_charts-3: var(--charts-bar-3);
+  --_charts-4: var(--charts-bar-4);
+  --_charts-5: var(--charts-bar-5);
+  --_charts-6: var(--charts-bar-6);
+}
+
+.charts--pie {
+  --_charts-1: var(--charts-pie-1);
+  --_charts-2: var(--charts-pie-2);
+  --_charts-3: var(--charts-pie-3);
+  --_charts-4: var(--charts-pie-4);
+  --_charts-5: var(--charts-pie-5);
+  --_charts-6: var(--charts-pie-6);
+}
+
+.charts--color {
+  --_charts-1: var(--charts-color-1);
+  --_charts-2: var(--charts-color-2);
+  --_charts-3: var(--charts-color-3);
+  --_charts-4: var(--charts-color-4);
+  --_charts-5: var(--charts-color-5);
+  --_charts-6: var(--charts-color-6);
+}
+
+.charts__series--1 { --_charts-series: var(--_charts-1); }
+.charts__series--2 { --_charts-series: var(--_charts-2); }
+.charts__series--3 { --_charts-series: var(--_charts-3); }
+.charts__series--4 { --_charts-series: var(--_charts-4); }
+.charts__series--5 { --_charts-series: var(--_charts-5); }
+.charts__series--6 { --_charts-series: var(--_charts-6); }
+
+/* ---- Drawing ---- */
+.charts__view {
+  min-inline-size: 0;
+  overflow: clip;
+  overflow-clip-margin: var(--charts-mark-size);
+}
+
+.charts__plot,
+.charts__pie {
+  display: block;
+  max-inline-size: 100%;
+  overflow: visible;
+}
+
+.charts__pie {
+  margin-inline: auto;
+}
+
+.charts__grid-line {
+  stroke: var(--charts-grid-color);
+  stroke-width: var(--charts-grid-width);
+}
+
+.charts__tick,
+.charts__label,
+.charts__title {
+  fill: currentColor;
+  dominant-baseline: central;
+}
+
+.charts__title {
+  font-weight: var(--charts-title-font-weight);
+}
+
+.charts__line {
+  fill: none;
+  stroke: var(--_charts-series);
+  stroke-width: var(--charts-line-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.charts__stop {
+  stop-color: var(--_charts-series);
+  stop-opacity: var(--charts-area-opacity);
+}
+
+.charts__stop--end {
+  stop-opacity: 0;
+}
+
+.charts__dot,
+.charts__segment,
+.charts__slice {
+  fill: var(--_charts-series);
+}
+
+.charts__empty-ring {
+  fill: var(--charts-empty-color);
+}
+
+.charts__hit {
+  fill: transparent;
+}
+
+/* ---- Legend ---- */
+.charts__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--charts-legend-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.charts--pie .charts__legend {
+  justify-content: center;
+  margin-block-start: var(--charts-pie-legend-gap);
+}
+
+.charts__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--charts-mark-gap);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.charts__mark {
+  flex: none;
+  inline-size: var(--charts-mark-size);
+  block-size: var(--charts-mark-size);
+  border-radius: var(--charts-mark-radius);
+  background: var(--_charts-series);
+}
+
+.charts--square .charts__mark {
+  border-radius: var(--charts-mark-radius-square);
+}
+
+/* ---- Data table ---- */
+.charts__data {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+/* The drawing replaces the table on screen; assistive technology still reads the table. */
+.charts--ready {
+  position: relative;
+}
+
+.charts--ready:not(.charts--with-table) .charts__data {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--charts-hidden-size);
+  block-size: var(--charts-hidden-size);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.charts--ready.charts--with-table .charts__data {
+  margin-block-start: var(--charts-table-gap);
+}
+
+.charts__data:focus-visible {
+  outline: var(--charts-focus-width) solid var(--charts-focus-color);
+  outline-offset: var(--charts-focus-width);
+}
+
+@media (forced-colors: active) {
+  .charts__mark {
+    forced-color-adjust: none;
+  }
+
+  .charts__grid-line {
+    stroke: GrayText;
+  }
+
+  .charts__tick,
+  .charts__label,
+  .charts__title {
+    fill: CanvasText;
+  }
+}

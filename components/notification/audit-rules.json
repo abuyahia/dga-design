@@ -1,0 +1,56 @@
+{
+  "$schema": "../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "notification",
+  "rule_types_registry": "../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "NOTIFICATION-001",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Live region role",
+      "check": ".notification has role=alert (critical, warning) or role=status (success, info, neutral).",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NOTIFICATION-002",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Close button name",
+      "check": ".notification__close has a non-empty aria-label.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NOTIFICATION-003",
+      "rule_type": "semantic_element_required",
+      "severity": "error",
+      "title": "Native close button",
+      "check": ".notification__close is a button element.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NOTIFICATION-004",
+      "rule_type": "attribute_required",
+      "severity": "error",
+      "title": "Decorative icon",
+      "check": ".notification__icon has aria-hidden=true.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NOTIFICATION-005",
+      "rule_type": "keyboard_support_required",
+      "severity": "error",
+      "title": "Dismiss with the keyboard",
+      "check": "Enter and Space on the close button hide the notification and the focus stays on the page.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "NOTIFICATION-006",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "notification.css reads --notification-* tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

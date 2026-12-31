@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "search-box",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-SEARCH-BOX",
+      "name": "Platform Design System — Search Box",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-SEARCH-BOX-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "search-box.css reads --search-box-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "SEARCH-BOX-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SEARCH-BOX-002",
+          "title": "Semantic elements and names",
+          "status": "mapped",
+          "evidence": "Native search input and buttons with accessible names.",
+          "audit_rule_ids": [
+            "SEARCH-BOX-001",
+            "SEARCH-BOX-002",
+            "SEARCH-BOX-003"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SEARCH-BOX-003",
+          "title": "Keyboard focus and disabled behaviour",
+          "status": "mapped",
+          "evidence": "Native focus order, visible focus; the Tooltip component closes with Escape.",
+          "audit_rule_ids": [
+            "SEARCH-BOX-004",
+            "SEARCH-BOX-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SEARCH-BOX-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "modal",
+    "description": "Dialog that blocks the page until the user answers or closes it."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Modal",
+      "_Modal Header",
+      "_Modal Actions",
+      "_Modal Body",
+      "_Swap Placeholder"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "modal",
+    "modal__header",
+    "modal__icon",
+    "modal__title",
+    "modal__close",
+    "modal__body",
+    "modal__actions",
+    "modal__tertiary",
+    "swap-placeholder"
+  ],
+  "axes": [
+    "mobile",
+    "center_align",
+    "fill_container",
+    "stack",
+    "content",
+    "placeholder_size"
+  ],
+  "axis_values": {
+    "mobile": [
+      "false",
+      "true"
+    ],
+    "center_align": [
+      "false",
+      "true"
+    ],
+    "fill_container": [
+      "false",
+      "true"
+    ],
+    "stack": [
+      "false",
+      "true"
+    ],
+    "content": [
+      "text",
+      "placeholder"
+    ],
+    "placeholder_size": [
+      "default",
+      "small"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Mobile=True": "@media (max-width: 767px)",
+    "Center Align=True": ".modal--center, .modal__actions--center",
+    "Fill Container=True": ".modal__actions--fill",
+    "Stack=True": ".modal__actions--stack",
+    "Content=Placeholder": ".modal__body--custom",
+    "Size=Small": ".swap-placeholder--sm",
+    "Show Featured Icon=False": "omit .modal__icon",
+    "Close Button=False": "omit .modal__close",
+    "RTL=True": "dir=\"rtl\" on a parent"
+  },
+  "figma_exceptions": [
+    "The stacked tertiary button is Subtle in Figma and outlined in the row; one button changes its border instead.",
+    "Figma defines no backdrop; --overlay-bg is used."
+  ]
+}

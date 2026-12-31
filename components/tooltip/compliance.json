@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "tooltip",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-TOOLTIP",
+      "name": "Platform Design System — Tooltip",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-TOOLTIP-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "tooltip.css reads component tokens defined in token.css.",
+          "audit_rule_ids": [
+            "TOOLTIP-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-TOOLTIP-002",
+          "title": "Hint linked to its trigger",
+          "status": "mapped",
+          "evidence": "role=tooltip and aria-describedby on a native control.",
+          "audit_rule_ids": [
+            "TOOLTIP-001",
+            "TOOLTIP-002",
+            "TOOLTIP-003",
+            "TOOLTIP-004"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-TOOLTIP-003",
+          "title": "Hover and focus behaviour",
+          "status": "mapped",
+          "evidence": "Opens on hover and keyboard focus, stays open under the pointer, closes on Escape.",
+          "audit_rule_ids": [
+            "TOOLTIP-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-TOOLTIP-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Text and icon follow the direction; placement stays physical as in Figma.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

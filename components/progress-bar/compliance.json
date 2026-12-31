@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "progress-bar",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-PROGRESS-BAR",
+      "name": "Platform Design System — Progress Bar",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-PROGRESS-BAR-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "progress-bar.css reads component tokens defined in token.css.",
+          "audit_rule_ids": [
+            "PROGRESS-BAR-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-PROGRESS-BAR-002",
+          "title": "Name, role and value",
+          "status": "mapped",
+          "evidence": "role=progressbar with value attributes and a name; the script keeps them equal.",
+          "audit_rule_ids": [
+            "PROGRESS-BAR-001",
+            "PROGRESS-BAR-002",
+            "PROGRESS-BAR-003"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-PROGRESS-BAR-003",
+          "title": "State without colour",
+          "status": "mapped",
+          "evidence": "Icon, text and aria-valuetext per state.",
+          "audit_rule_ids": [
+            "PROGRESS-BAR-004"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-PROGRESS-BAR-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties; the ring is mirrored with :dir(rtl); checked in both directions.",
+          "audit_rule_ids": []
+        },
+        {
+          "id": "PLATFORM-CODE-PROGRESS-BAR-005",
+          "title": "Reduced motion",
+          "status": "mapped",
+          "evidence": "No transitions under prefers-reduced-motion.",
+          "audit_rule_ids": [
+            "PROGRESS-BAR-005"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "menu",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-MENU",
+      "name": "Platform Design System — Menu",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-MENU-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "menu.css reads --menu-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "MENU-007"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-MENU-002",
+          "title": "Menu button pattern",
+          "status": "mapped",
+          "evidence": "role=menu with named groups and menu items, aria-expanded on the button.",
+          "audit_rule_ids": [
+            "MENU-001",
+            "MENU-002",
+            "MENU-003",
+            "MENU-004",
+            "MENU-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-MENU-003",
+          "title": "Keyboard behaviour",
+          "status": "mapped",
+          "evidence": "Arrow keys, Home, End, typeahead, Escape and Tab; focus returns to the button.",
+          "audit_rule_ids": [
+            "MENU-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-MENU-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties; the arrow icon turns with :dir(rtl).",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

@@ -35,7 +35,7 @@
       "discarded_axes": {
         "RTL": "Layout-only. Handled via [dir='rtl'] ancestor. Vertical indicator flips left→right. No visual token differences.",
         "Tab Icons": "Presence/absence of .tab__icon child. No CSS delta on the container.",
-        "More Tab": "Overflow trigger variant (Closed/Open states). Out of scope — requires separate JS/dropdown component."
+        "More Tab": "Not a tab state. Built as .tab-bar + .tab-more holding a Button; values in more-tab.json. Figma draws Closed and Open the same."
       },
       "default_variant": {
         "orientation": "horizontal",
@@ -275,7 +275,8 @@
     "orientation",
     "size",
     "state",
-    "selected"
+    "selected",
+    "more_tab"
   ],
   "axis_values": {
     "orientation": [
@@ -297,6 +298,10 @@
     "selected": [
       true,
       false
+    ],
+    "more_tab": [
+      false,
+      true
     ]
   },
   "variants": [],

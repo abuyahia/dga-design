@@ -4,11 +4,14 @@
     "name": "button",
     "description": "Button component with multiple shapes, sizes, and interactive states."
   },
-  "axes": ["shape", "size", "state"],
+  "axes": ["shape", "size", "state", "destructive", "menu", "close_size"],
   "axis_values": {
     "shape": ["primary", "primary-on-color", "neutral", "neutral-on-color", "secondary-solid", "secondary-solid-on-color", "secondary-outline", "secondary-outline-on-color", "subtle", "subtle-on-color", "transparent", "transparent-on-color"],
     "size": ["small", "medium", "large"],
-    "state": ["default", "hovered", "focused", "pressed", "disabled", "selected"]
+    "state": ["default", "hovered", "focused", "pressed", "disabled", "selected"],
+    "destructive": [false, true],
+    "menu": [false, true],
+    "close_size": ["xs", "sm", "md", "lg"]
   },
   "size_source_files": {
     "small":  "_figma/sizes/small.json",
@@ -2730,5 +2733,10 @@
     }
   ],
   "variant_coverage": "documented_subset",
-  "$schema": "../../standards/schemas/component-reference.schema.json"
+  "$schema": "../../standards/schemas/component-reference.schema.json",
+  "extensions": {
+    "destructive": "_figma/button-destructive.json",
+    "menu": "_figma/button-menu.json",
+    "close": "_figma/button-close.json"
+  }
 }

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Radial Stepper — compact "step 1 of 4" ring with the step texts beside it
+   Figma: Radial Stepper (30 variants) + Circular Stepper (120 variants).
+   --radial-stepper-value and --radial-stepper-total on the root draw the arc.
+   See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Base (64, Primary) ─────────────────────────────────────────────── */
+
+.radial-stepper {
+  --radial-stepper-value: 1;
+  --radial-stepper-total: 4;
+  --_size: var(--radial-stepper-size-md);
+  --_stroke: var(--radial-stepper-stroke-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--radial-stepper-gap);
+  max-inline-size: 100%;
+  color: var(--radial-stepper-color-primary);
+  font-family: var(--radial-stepper-font-family);
+}
+
+/* ── 2. Ring ───────────────────────────────────────────────────────────── */
+
+.radial-stepper__circle {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+}
+
+.radial-stepper__ring {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.radial-stepper__track,
+.radial-stepper__arc {
+  cx: 50%;
+  cy: 50%;
+  r: calc((var(--_size) - var(--_stroke)) / 2);
+  fill: none;
+  stroke-width: var(--_stroke);
+}
+
+.radial-stepper__track { stroke: var(--radial-stepper-track-color); }
+
+/* Starts at 12 o'clock and, as in Figma, runs towards the reading start: to the
+   left in LTR, to the right in RTL. --_length is the circumference (pi ×
+   diameter). The round ends lie inside the arc, so the dash is one stroke
+   shorter; on the last step the ring is closed and nothing is taken off. */
+.radial-stepper__arc {
+  --_length: calc((var(--_size) - var(--_stroke)) * 3.141593);
+  --_caps: calc(var(--_stroke) * min(1, var(--radial-stepper-total) - var(--radial-stepper-value)));
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: calc(var(--_length) * var(--radial-stepper-value) / var(--radial-stepper-total) - var(--_caps)) var(--_length);
+  stroke-dashoffset: calc(var(--_caps) / -2);
+  transform: scaleX(-1) rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: stroke-dasharray var(--radial-stepper-transition);
+}
+
+.radial-stepper:dir(rtl) .radial-stepper__arc { transform: rotate(-90deg); }
+
+.radial-stepper__count {
+  position: relative;
+  color: var(--radial-stepper-count-color);
+  font-size: var(--radial-stepper-count-font-size-md);
+  font-weight: var(--radial-stepper-count-font-weight);
+  line-height: var(--radial-stepper-count-line-height-md);
+  white-space: nowrap;
+}
+
+/* ── 3. Texts ──────────────────────────────────────────────────────────── */
+
+.radial-stepper__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--radial-stepper-text-gap);
+  min-inline-size: 0;
+  padding-inline-end: var(--radial-stepper-text-padding);
+  overflow-wrap: anywhere;
+}
+
+.radial-stepper__name,
+.radial-stepper__description,
+.radial-stepper__previous,
+.radial-stepper__next {
+  margin: 0;
+  font-size: var(--radial-stepper-detail-font-size-md);
+  font-weight: var(--radial-stepper-detail-font-weight);
+  line-height: var(--radial-stepper-detail-line-height-md);
+}
+
+.radial-stepper__name {
+  color: var(--radial-stepper-name-color);
+  font-size: var(--radial-stepper-name-font-size-md);
+  font-weight: var(--radial-stepper-name-font-weight);
+  line-height: var(--radial-stepper-name-line-height-md);
+}
+
+.radial-stepper__description { color: var(--radial-stepper-description-color); }
+
+.radial-stepper__previous,
+.radial-stepper__next {
+  color: var(--radial-stepper-sibling-color);
+}
+
+/* ── 4. Sizes ──────────────────────────────────────────────────────────── */
+
+.radial-stepper--xs { --_size: var(--radial-stepper-size-xs); --_stroke: var(--radial-stepper-stroke-xs); }
+.radial-stepper--sm { --_size: var(--radial-stepper-size-sm); --_stroke: var(--radial-stepper-stroke-sm); }
+.radial-stepper--lg { --_size: var(--radial-stepper-size-lg); --_stroke: var(--radial-stepper-stroke-lg); }
+.radial-stepper--xl { --_size: var(--radial-stepper-size-xl); --_stroke: var(--radial-stepper-stroke-xl); }
+
+.radial-stepper--xs .radial-stepper__count { font-size: var(--radial-stepper-count-font-size-xs); line-height: var(--radial-stepper-count-line-height-xs); }
+.radial-stepper--sm .radial-stepper__count { font-size: var(--radial-stepper-count-font-size-sm); line-height: var(--radial-stepper-count-line-height-sm); }
+.radial-stepper--lg .radial-stepper__count { font-size: var(--radial-stepper-count-font-size-lg); line-height: var(--radial-stepper-count-line-height-lg); }
+.radial-stepper--xl .radial-stepper__count { font-size: var(--radial-stepper-count-font-size-xl); line-height: var(--radial-stepper-count-line-height-xl); }
+
+.radial-stepper--xs :is(.radial-stepper__description, .radial-stepper__previous, .radial-stepper__next) {
+  font-size: var(--radial-stepper-detail-font-size-xs);
+  line-height: var(--radial-stepper-detail-line-height-xs);
+}
+
+:is(.radial-stepper--lg, .radial-stepper--xl) :is(.radial-stepper__description, .radial-stepper__previous, .radial-stepper__next) {
+  font-size: var(--radial-stepper-detail-font-size-lg);
+  line-height: var(--radial-stepper-detail-line-height-lg);
+}
+
+.radial-stepper--xs .radial-stepper__name { font-size: var(--radial-stepper-name-font-size-xs); line-height: var(--radial-stepper-name-line-height-xs); }
+.radial-stepper--lg .radial-stepper__name { font-size: var(--radial-stepper-name-font-size-lg); line-height: var(--radial-stepper-name-line-height-lg); }
+.radial-stepper--xl .radial-stepper__name { font-size: var(--radial-stepper-name-font-size-xl); line-height: var(--radial-stepper-name-line-height-xl); }
+
+/* ── 5. Styles ─────────────────────────────────────────────────────────── */
+
+.radial-stepper--neutral { color: var(--radial-stepper-color-neutral); }
+
+.radial-stepper--on-color { color: var(--radial-stepper-color-on-color); }
+.radial-stepper--on-color .radial-stepper__track { stroke: var(--radial-stepper-track-color-on-color); }
+.radial-stepper--on-color :is(.radial-stepper__count, .radial-stepper__name) { color: var(--radial-stepper-color-on-color); }
+.radial-stepper--on-color .radial-stepper__description { color: var(--radial-stepper-description-color-on-color); }
+.radial-stepper--on-color :is(.radial-stepper__previous, .radial-stepper__next) { color: var(--radial-stepper-sibling-color-on-color); }
+
+/* ── 6. User preferences ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .radial-stepper__arc { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .radial-stepper .radial-stepper__track { stroke: GrayText; }
+  .radial-stepper .radial-stepper__arc { stroke: Highlight; }
+}

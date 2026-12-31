@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Search Box — native search input with clear and optional voice button
+   Figma: Search Box (144 variants) + Trailing Icon (2 variants). See analysis.md.
+   Uses: label.css, divider.css; tooltip.css with a voice button
+   ========================================================================== */
+
+/* ── 1. Layout ─────────────────────────────────────────────────────────── */
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--search-box-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: var(--search-box-max-width);
+  font-family: var(--search-box-font-family);
+}
+
+/* Figma measures the padding from the outer edge, border included. */
+.search-box__field {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--search-box-field-gap);
+  inline-size: 100%;
+  block-size: var(--search-box-lg-height);
+  padding-inline: calc(var(--search-box-padding-inline) - var(--search-box-border-width));
+  border: var(--search-box-border-width) solid var(--search-box-border-default);
+  border-radius: var(--search-box-radius);
+  background: var(--search-box-bg-default);
+  transition: border-color var(--search-box-transition), background-color var(--search-box-transition), box-shadow var(--search-box-transition);
+}
+
+/* Underline for pressed and focused. It sits on the outer edge. */
+.search-box__field::after {
+  content: '';
+  position: absolute;
+  inset-inline: calc(-1 * var(--search-box-border-width));
+  inset-block-end: calc(-1 * var(--search-box-border-width));
+  block-size: var(--search-box-underline-height);
+  border-end-start-radius: var(--search-box-radius);
+  border-end-end-radius: var(--search-box-radius);
+  background: var(--search-box-underline-focused);
+  transform: scaleX(0);
+  transition: transform var(--search-box-underline-transition);
+  pointer-events: none;
+}
+
+.search-box__icon {
+  flex: none;
+  inline-size: var(--search-box-icon-size);
+  block-size: var(--search-box-icon-size);
+  color: var(--search-box-icon-color);
+  pointer-events: none;
+}
+
+.search-box__input {
+  flex: 1;
+  align-self: stretch;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--search-box-text-default);
+  font-family: inherit;
+  font-size: var(--search-box-lg-font-size);
+  font-weight: var(--search-box-font-weight);
+  line-height: var(--search-box-lg-line-height);
+}
+
+/* The component has its own clear button. */
+.search-box__input::-webkit-search-cancel-button,
+.search-box__input::-webkit-search-decoration {
+  display: none;
+}
+
+.search-box__input::placeholder {
+  color: var(--search-box-text-placeholder);
+  opacity: 1;
+}
+
+/* ── 2. Clear and voice buttons ────────────────────────────────────────── */
+
+.search-box__clear,
+.search-box__voice {
+  position: relative;
+  flex: none;
+  inline-size: var(--search-box-icon-size);
+  block-size: var(--search-box-icon-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--search-box-radius);
+  background: transparent;
+  color: var(--search-box-icon-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 28px target around the 20px icon, as in Figma. */
+.search-box__clear::before,
+.search-box__voice::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--search-box-button-target-offset));
+}
+
+.search-box__button-icon {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.search-box__clear:focus-visible,
+.search-box__voice:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.search-box__voice:disabled {
+  cursor: not-allowed;
+}
+
+/* Clear and divider show only while the field has focus and text. */
+.search-box__clear,
+.search-box .search-box__divider {
+  display: none;
+}
+
+.search-box__field:focus-within:has(.search-box__input:not(:placeholder-shown, :disabled, [readonly])) > :is(.search-box__clear, .search-box__divider):not([hidden]) {
+  display: block;
+}
+
+.search-box .search-box__divider {
+  align-self: center;
+  block-size: var(--search-box-divider-height);
+}
+
+/* ── 3. Helper text ────────────────────────────────────────────────────── */
+
+.search-box__helper {
+  display: flex;
+  align-items: center;
+  gap: var(--search-box-helper-gap);
+  margin: 0;
+  padding-block: var(--search-box-helper-padding-block);
+  color: var(--search-box-helper-color);
+  font-size: var(--search-box-helper-font-size);
+  font-weight: var(--search-box-font-weight);
+  line-height: var(--search-box-helper-line-height);
+}
+
+.search-box__helper-icon {
+  flex: none;
+  inline-size: var(--search-box-helper-icon-size);
+  block-size: var(--search-box-helper-icon-size);
+}
+
+.search-box__helper > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── 4. Size and style ─────────────────────────────────────────────────── */
+
+.search-box--md .search-box__field {
+  block-size: var(--search-box-md-height);
+}
+
+.search-box--md .search-box__input {
+  font-size: var(--search-box-md-font-size);
+  line-height: var(--search-box-md-line-height);
+}
+
+.search-box--filled-darker .search-box__field {
+  border-color: transparent;
+  background: var(--search-box-bg-darker);
+}
+
+.search-box--filled-lighter .search-box__field {
+  border-color: transparent;
+  background: var(--search-box-bg-lighter);
+}
+
+/* ── 5. States (each block overrides the ones before it) ───────────────── */
+
+/* Hovered */
+.search-box__field:hover {
+  border-color: var(--search-box-border-hovered);
+}
+
+:is(.search-box--filled-darker, .search-box--filled-lighter) .search-box__field:hover {
+  border-color: var(--search-box-border-default);
+}
+
+/* Focused */
+.search-box .search-box__field:focus-within {
+  border-color: var(--search-box-border-default);
+  box-shadow: var(--search-box-shadow-focused);
+}
+
+.search-box--filled-darker .search-box__field:focus-within {
+  background: var(--search-box-bg-default);
+}
+
+.search-box .search-box__field:focus-within::after {
+  transform: scaleX(1);
+}
+
+.search-box .search-box__field:focus-within .search-box__input {
+  color: var(--search-box-text-active);
+}
+
+/* Same keyboard ring as the other form fields. */
+.search-box__field:has(.search-box__input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Pressed */
+.search-box .search-box__field:has(.search-box__input:active) {
+  border-color: var(--search-box-border-default);
+  background: var(--search-box-bg-pressed);
+  box-shadow: none;
+}
+
+.search-box .search-box__field:has(.search-box__input:active)::after {
+  background: var(--search-box-underline-pressed);
+  transform: scaleX(var(--search-box-underline-pressed-scale));
+}
+
+.search-box .search-box__field .search-box__input:active {
+  color: var(--search-box-text-active);
+}
+
+/* Read-only and disabled */
+.search-box .search-box__field:has(.search-box__input[readonly]),
+.search-box .search-box__field:has(.search-box__input:disabled) {
+  border-color: var(--search-box-border-inactive);
+  background: transparent;
+  box-shadow: none;
+}
+
+.search-box .search-box__field:has(.search-box__input[readonly])::after,
+.search-box .search-box__field:has(.search-box__input:disabled)::after {
+  transform: scaleX(0);
+}
+
+.search-box .search-box__field .search-box__input[readonly] {
+  color: var(--search-box-text-default);
+}
+
+.search-box .search-box__field .search-box__input:disabled,
+.search-box__input:disabled::placeholder {
+  color: var(--search-box-color-disabled);
+  cursor: not-allowed;
+}
+
+/* Safari keeps its own fill colour on disabled inputs. */
+.search-box__input:disabled {
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+.search-box__field:has(.search-box__input:disabled) {
+  cursor: not-allowed;
+}
+
+.search-box__field:has(.search-box__input:disabled) .search-box__icon,
+.search-box:has(.search-box__input:disabled) .search-box__helper {
+  color: var(--search-box-color-disabled);
+}
+
+/* ── 6. User preferences ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .search-box__field,
+  .search-box__field::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .search-box__field { border-color: CanvasText; }
+  .search-box__field::after { background: Highlight; }
+  .search-box__field:has(.search-box__input:disabled) { border-color: GrayText; }
+}

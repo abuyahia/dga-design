@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "charts",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-CHARTS",
+      "name": "Platform Design System — Charts",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-CHARTS-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "charts.css and charts.js read --charts-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "CHARTS-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-CHARTS-002",
+          "title": "Data available without the drawing",
+          "status": "mapped",
+          "evidence": "The table is the source of the chart, is exposed to assistive technology and is visible without JavaScript.",
+          "audit_rule_ids": [
+            "CHARTS-001",
+            "CHARTS-002",
+            "CHARTS-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-CHARTS-003",
+          "title": "Series can be told apart",
+          "status": "mapped",
+          "evidence": "Legend with at most six colours; the table carries the exact values.",
+          "audit_rule_ids": [
+            "CHARTS-003",
+            "CHARTS-004"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-CHARTS-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "The axis and category order are mirrored from the computed direction; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

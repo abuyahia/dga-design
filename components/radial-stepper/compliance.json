@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "radial-stepper",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-RADIAL-STEPPER",
+      "name": "Platform Design System — Radial Stepper",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-RADIAL-STEPPER-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "radial-stepper.css reads --radial-stepper-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "RADIAL-STEPPER-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-RADIAL-STEPPER-002",
+          "title": "Text alternative",
+          "status": "mapped",
+          "evidence": "Count and step texts are real text; the ring is decorative.",
+          "audit_rule_ids": [
+            "RADIAL-STEPPER-001",
+            "RADIAL-STEPPER-002",
+            "RADIAL-STEPPER-003",
+            "RADIAL-STEPPER-004"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-RADIAL-STEPPER-003",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties; the arc is mirrored with :dir(rtl); checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

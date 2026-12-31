@@ -1,0 +1,97 @@
+{
+  "$schema": "../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "skeleton",
+    "description": "Placeholder shapes shown while content loads."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "_Skeleton Circle",
+      "_Skeleton Square",
+      "_Skeleton Rectangle",
+      "_Skeleton Line",
+      "Skeleton Circle",
+      "Skeleton Square",
+      "Skeleton Rectangle",
+      "Skeleton Line",
+      "Skeleton Component"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "skeleton",
+    "skeleton-group",
+    "skeleton-group__lines",
+    "skeleton-group__profile"
+  ],
+  "axes": [
+    "shape",
+    "size",
+    "rectangle_size",
+    "width",
+    "line_size",
+    "animation_state",
+    "type"
+  ],
+  "axis_values": {
+    "shape": [
+      "circle",
+      "square",
+      "rectangle",
+      "line"
+    ],
+    "size": [
+      "24px",
+      "48px",
+      "64px",
+      "80px",
+      "120px",
+      "170px",
+      "240px"
+    ],
+    "rectangle_size": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "width": [
+      "long",
+      "short"
+    ],
+    "line_size": [
+      "large",
+      "small"
+    ],
+    "animation_state": [
+      "start",
+      "end"
+    ],
+    "type": [
+      "Chart and Content",
+      "Image Content and Button",
+      "Image Profile Content and Button",
+      "Image Button and Text",
+      "Icon and List"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Animation State=Start": ".skeleton::before",
+    "Animation State=End": ".skeleton::after",
+    "Size=24px..240px": ".skeleton--2xs .. .skeleton--2xl",
+    "Width=Short": ".skeleton--short",
+    "Type=Chart and Content": ".skeleton-group--chart",
+    "Type=Image Content and Button": ".skeleton-group",
+    "Type=Image Profile Content and Button": ".skeleton-group with __profile",
+    "Type=Image Button and Text": ".skeleton-group--media",
+    "Type=Icon and List": ".skeleton-group--list"
+  },
+  "figma_exceptions": [
+    "Short rectangles have radius 8 in the building block and 4 in the published set; built as 4.",
+    "Square 170 has radius 8 and 16 in Figma; built as 8."
+  ]
+}

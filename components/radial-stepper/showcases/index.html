@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Radial Stepper — Showcase</title>
+
+    <!-- 1. Design tokens -->
+    <link rel="stylesheet" href="../../../assets/fonts/fonts.css"/>
+    <link rel="stylesheet" href="../../../token.css"/>
+    <!-- 2. Component styles -->
+    <link rel="stylesheet" href="../../../styles/base/accessibility.css"/>
+    <link rel="stylesheet" href="../radial-stepper.css"/>
+    <!-- 3. Shared showcase infrastructure -->
+    <link rel="stylesheet" href="../../_showcase/showcase.css"/>
+    <script src="../../_showcase/showcase.js" defer></script>
+  </head>
+
+  <body data-showcase data-current-component="radial-stepper" data-showcase-title="Radial Stepper Showcase">
+    <div data-showcase-shell>
+      <main data-showcase-content class="page">
+        <section class="variant">
+          <h2 class="variant__title">Primary</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=40px, Style=Primary, On-Color=False">
+              <span class="showcase__label">40px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--xs" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=48px, Style=Primary, On-Color=False">
+              <span class="showcase__label">48px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--sm" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=64px, Style=Primary, On-Color=False">
+              <span class="showcase__label">64px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=80px, Style=Primary, On-Color=False">
+              <span class="showcase__label">80px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--lg" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=120px, Style=Primary, On-Color=False">
+              <span class="showcase__label">120px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--xl" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Neutral</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=40px, Style=Neutral, On-Color=False">
+              <span class="showcase__label">40px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--xs radial-stepper--neutral" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=48px, Style=Neutral, On-Color=False">
+              <span class="showcase__label">48px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--sm radial-stepper--neutral" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=64px, Style=Neutral, On-Color=False">
+              <span class="showcase__label">64px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--neutral" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=80px, Style=Neutral, On-Color=False">
+              <span class="showcase__label">80px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--lg radial-stepper--neutral" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=120px, Style=Neutral, On-Color=False">
+              <span class="showcase__label">120px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--xl radial-stepper--neutral" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">On-Color</h2>
+          <div class="showcase showcase--on-color">
+            <div class="showcase__row" data-props="Size=40px, Style=Primary, On-Color=True">
+              <span class="showcase__label">40px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--xs radial-stepper--on-color" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=48px, Style=Primary, On-Color=True">
+              <span class="showcase__label">48px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--sm radial-stepper--on-color" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=64px, Style=Primary, On-Color=True">
+              <span class="showcase__label">64px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--on-color" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=80px, Style=Primary, On-Color=True">
+              <span class="showcase__label">80px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--lg radial-stepper--on-color" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=120px, Style=Primary, On-Color=True">
+              <span class="showcase__label">120px</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--xl radial-stepper--on-color" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Two</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Circular stepper — steps</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Style=Primary, Indicator=1 of 4">
+              <span class="showcase__label">1 of 4</span>
+              <div class="showcase__item">
+                <div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                </div>
+                <div class="radial-stepper radial-stepper--lg" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 of 4</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Style=Primary, Indicator=2 of 4">
+              <span class="showcase__label">2 of 4</span>
+              <div class="showcase__item">
+                <div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 2; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">2 of 4</span>
+                  </span>
+                </div>
+                <div class="radial-stepper radial-stepper--lg" role="group" aria-label="Application steps" style="--radial-stepper-value: 2; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">2 of 4</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Style=Primary, Indicator=3 of 4">
+              <span class="showcase__label">3 of 4</span>
+              <div class="showcase__item">
+                <div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 3; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">3 of 4</span>
+                  </span>
+                </div>
+                <div class="radial-stepper radial-stepper--lg" role="group" aria-label="Application steps" style="--radial-stepper-value: 3; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">3 of 4</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Style=Primary, Indicator=4 of 4">
+              <span class="showcase__label">4 of 4</span>
+              <div class="showcase__item">
+                <div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 4; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">4 of 4</span>
+                  </span>
+                </div>
+                <div class="radial-stepper radial-stepper--lg" role="group" aria-label="Application steps" style="--radial-stepper-value: 4; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">4 of 4</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Style=Neutral, Indicator=3 of 5">
+              <span class="showcase__label">3 of 5</span>
+              <div class="showcase__item">
+                <div class="radial-stepper radial-stepper--neutral" role="group" aria-label="Application steps" style="--radial-stepper-value: 3; --radial-stepper-total: 5">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">3 of 5</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Content options</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Show Pre Step=True, Show Next Step=True">
+              <span class="showcase__label">Previous and next</span>
+              <div class="showcase__item">
+                <div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 2; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">2 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__previous">Previous: Step One</p>
+                    <p class="radial-stepper__name">Step Two</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                    <p class="radial-stepper__next">Next: Step Three</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Show Description=False, Show Next Step=False">
+              <span class="showcase__label">Name only</span>
+              <div class="showcase__item">
+                <div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 4; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">4 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step Four</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Show Text=False">
+              <span class="showcase__label">No count text</span>
+              <div class="showcase__item">
+                <div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="sr-only">1 of 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">Step One</p>
+                    <p class="radial-stepper__description">this is step description</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">RTL — العربية</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="RTL=True, Size=48px">
+              <span class="showcase__label">48px</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="radial-stepper radial-stepper--sm" role="group" aria-label="خطوات الطلب" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 من 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">الخطوة الأولى</p>
+                    <p class="radial-stepper__description">وصف الخطوة</p>
+                    <p class="radial-stepper__next">التالي: الخطوة الثانية</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Size=64px">
+              <span class="showcase__label">64px</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="radial-stepper" role="group" aria-label="خطوات الطلب" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 من 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">الخطوة الأولى</p>
+                    <p class="radial-stepper__description">وصف الخطوة</p>
+                    <p class="radial-stepper__next">التالي: الخطوة الثانية</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Size=80px">
+              <span class="showcase__label">80px</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="radial-stepper radial-stepper--lg" role="group" aria-label="خطوات الطلب" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 من 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">الخطوة الأولى</p>
+                    <p class="radial-stepper__description">وصف الخطوة</p>
+                    <p class="radial-stepper__next">التالي: الخطوة الثانية</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Size=120px">
+              <span class="showcase__label">120px</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="radial-stepper radial-stepper--xl" role="group" aria-label="خطوات الطلب" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">1 من 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__name">الخطوة الأولى</p>
+                    <p class="radial-stepper__description">وصف الخطوة</p>
+                    <p class="radial-stepper__next">التالي: الخطوة الثانية</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Style=Neutral, Indicator=3 of 4">
+              <span class="showcase__label">Step 3</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="radial-stepper radial-stepper--neutral" role="group" aria-label="خطوات الطلب" style="--radial-stepper-value: 3; --radial-stepper-total: 4">
+                  <span class="radial-stepper__circle">
+                    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+                      <circle class="radial-stepper__track"/>
+                      <circle class="radial-stepper__arc"/>
+                    </svg>
+                    <span class="radial-stepper__count">3 من 4</span>
+                  </span>
+                  <div class="radial-stepper__text">
+                    <p class="radial-stepper__previous">السابق: الخطوة الثانية</p>
+                    <p class="radial-stepper__name">الخطوة الثالثة</p>
+                    <p class="radial-stepper__description">وصف الخطوة</p>
+                    <p class="radial-stepper__next">التالي: الخطوة الرابعة</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

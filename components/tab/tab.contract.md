@@ -342,3 +342,14 @@ Minimal JavaScript requirements:
 - `--space-6: 6px` (used for vertical tab sm/md padding)
 - `--tab-text-active: #161616` (Figma `--Text-text-default` has no exact token.css match)
 - All `--tab-*` component tokens
+
+---
+
+## 12. More Tab
+
+Use it when not all tabs fit. Values: `more-tab.json`.
+
+- `.tab-bar` holds the tab list and `.tab-more`, a 64×44 slot at the end with a Subtle, medium, icon-only Button. The divider spans both.
+- The More button opens a menu of the remaining sections. It is not a tab, so it stays outside `role="tablist"`.
+- Give it `aria-label`, `aria-haspopup="menu"` and a current `aria-expanded`. Put `menu-anchor` and `data-menu` on `.tab-more` and a `.menu` after the button; `menu.js` opens it and handles the keyboard. Load `menu.css` before `tab.css`. The page decides what each item opens.
+- Figma draws the same picture for Closed and Open, so there is no separate open style.

@@ -1,0 +1,79 @@
+<!-- ============================================================
+  Charts — Reference Template
+  Contract: charts.contract.md
+  CSS:      charts.css + table.css
+  JS:       charts.js draws the chart from the table; without it the table is shown
+  ============================================================ -->
+
+<!-- ── Line chart; add charts--wavy for curves ── -->
+<figure class="charts charts--line" data-charts data-y-title="Active users">
+  <div class="charts__data">
+    <table class="table">
+      <caption class="table__caption">Active users per month</caption>
+      <thead class="table__head">
+        <tr class="table__row">
+          <th class="table__header-cell" scope="col">Month</th>
+          <th class="table__header-cell" scope="col">Series 1</th>
+          <th class="table__header-cell" scope="col">Series 2</th>
+          <th class="table__header-cell" scope="col">Series 3</th>
+        </tr>
+      </thead>
+      <tbody class="table__body">
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Jan</th><td class="table__cell">520</td><td class="table__cell">330</td><td class="table__cell">90</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Feb</th><td class="table__cell">538</td><td class="table__cell">342</td><td class="table__cell">121</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Mar</th><td class="table__cell">555</td><td class="table__cell">352</td><td class="table__cell">149</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Apr</th><td class="table__cell">590</td><td class="table__cell">375</td><td class="table__cell">208</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">May</th><td class="table__cell">604</td><td class="table__cell">384</td><td class="table__cell">232</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Jun</th><td class="table__cell">619</td><td class="table__cell">394</td><td class="table__cell">258</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Jul</th><td class="table__cell">642</td><td class="table__cell">408</td><td class="table__cell">296</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Aug</th><td class="table__cell">633</td><td class="table__cell">402</td><td class="table__cell">281</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Sep</th><td class="table__cell">711</td><td class="table__cell">452</td><td class="table__cell">413</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<!-- ── Bar chart, stacked ── -->
+<figure class="charts charts--bar" data-charts data-y-title="Active users">
+  <div class="charts__data">
+    <table class="table">
+      <caption class="table__caption">Active users per month</caption>
+      <thead class="table__head">
+        <tr class="table__row">
+          <th class="table__header-cell" scope="col">Month</th>
+          <th class="table__header-cell" scope="col">Series 1</th>
+          <th class="table__header-cell" scope="col">Series 2</th>
+          <th class="table__header-cell" scope="col">Series 3</th>
+        </tr>
+      </thead>
+      <tbody class="table__body">
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Jan</th><td class="table__cell">141</td><td class="table__cell">125</td><td class="table__cell">109</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Feb</th><td class="table__cell">297</td><td class="table__cell">264</td><td class="table__cell">231</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Mar</th><td class="table__cell">47</td><td class="table__cell">42</td><td class="table__cell">36</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Apr</th><td class="table__cell">109</td><td class="table__cell">97</td><td class="table__cell">85</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">May</th><td class="table__cell">250</td><td class="table__cell">222</td><td class="table__cell">195</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Jun</th><td class="table__cell">203</td><td class="table__cell">181</td><td class="table__cell">158</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<!-- ── Pie chart; add charts--donut for the hole, charts--color for the coloured palette ── -->
+<figure class="charts charts--pie" data-charts>
+  <div class="charts__data">
+    <table class="table">
+      <caption class="table__caption">Share per series</caption>
+      <thead class="table__head">
+        <tr class="table__row">
+          <th class="table__header-cell" scope="col">Series</th>
+          <th class="table__header-cell" scope="col">Share</th>
+        </tr>
+      </thead>
+      <tbody class="table__body">
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Series 1</th><td class="table__cell">50</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Series 2</th><td class="table__cell">25</td></tr>
+        <tr class="table__row"><th class="table__cell table__cell--row-header" scope="row">Series 3</th><td class="table__cell">25</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>

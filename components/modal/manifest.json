@@ -1,0 +1,288 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Modal": {
+   "id": "30150:55001",
+   "filter": "^(?!.*RTL=True)",
+   "variants": 2,
+   "axes": [
+    "Mobile"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Mobile": {
+      "600x208": "False",
+      "320x308": "True"
+     },
+     "sz": "FH",
+     "lay": "V,8,24,24,24,24 MIN/MIN",
+     "fill": "#ffffff|Background/background-white",
+     "rad": "8",
+     "fx": "DROP_SHADOW #101828@0.14 0,32 r64 s-12"
+    },
+    "_Modal Header": {
+     "t": "INSTA",
+     "wh ~Mobile": {
+      "552x76": "False",
+      "272x76": "True"
+     },
+     "sz": "FH",
+     "inst": "_Modal Header [RTL=False, Center Align=False] \"Title goes here\""
+    },
+    "_Modal Body": {
+     "t": "INSTA",
+     "wh ~Mobile": {
+      "552x36": "False",
+      "272x56": "True"
+     },
+     "sz": "FH",
+     "inst": "_Modal Body [RTL=False, Center Align=False, Content=Text] \"When a Modal needs a further detailed ex\""
+    },
+    "_Modal Actions": {
+     "t": "INSTA",
+     "wh ~Mobile": {
+      "552x32": "False",
+      "272x112": "True"
+     },
+     "sz": "FH",
+     "inst ~Mobile": {
+      "_Modal Actions [RTL=False, Fill Container=False, Stack=False, Center Align=False] \"Button\" \"Button\" \"Button\"": "False",
+      "_Modal Actions [RTL=False, Fill Container=True, Stack=True, Center Align=True] \"Button\" \"Button\" \"Button\"": "True"
+     }
+    }
+   }
+  },
+  "_Modal Header": {
+   "id": "30150:55018",
+   "filter": "^(?!.*RTL=True)",
+   "variants": 2,
+   "axes": [
+    "Center Align"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "480x76",
+     "sz": "FH",
+     "lay": "V,8,0,0,0,0 MIN/MIN"
+    },
+    "Title": {
+     "wh": "480x40",
+     "sz": "FH",
+     "lay ~Center Align": {
+      "H,8,0,0,0,0 MIN/MIN": "False",
+      "H,8,0,0,0,0 CENTER/MIN": "True"
+     }
+    },
+    "Title/Featured icon": {
+     "t": "INSTA",
+     "wh": "40x40",
+     "inst": "Featured icon [Size=Medium, Color=Gray, Style=Light, Circle=True]"
+    },
+    "Title/Button-Close": {
+     "t": "INSTA",
+     "xy": "458,-10",
+     "wh": "32x32",
+     "abs": "1",
+     "inst": "Button-Close [Size=Medium, State=Default, On-color=False]"
+    },
+    "Text and supporting text": {
+     "wh": "480x28",
+     "sz": "FH",
+     "lay ~Center Align": {
+      "H,0,0,0,0,0 MIN/MIN": "False",
+      "H,0,0,0,0,0 CENTER/MIN": "True"
+     }
+    },
+    "Text and supporting text/Lead Text": {
+     "t": "TEXT",
+     "wh": "480x28",
+     "sz": "FH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "Title goes here",
+     "font ~Center Align": {
+      "Plex/SemiBold/18/28/": "False",
+      "Plex/SemiBold/18/28/ CENTER": "True"
+     }
+    }
+   }
+  },
+  "_Modal Actions": {
+   "id": "30150:55043",
+   "filter": "^(?!.*RTL=True)",
+   "variants": 4,
+   "axes": [
+    "Fill Container",
+    "Stack",
+    "Center Align"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Stack": {
+      "480x32": "False",
+      "480x112": "True"
+     },
+     "sz": "FH",
+     "lay ~Stack·Center Align": {
+      "H,8,0,0,0,0 MAX/CENTER": "False·False",
+      "H,8,0,0,0,0 CENTER/CENTER": "False·True",
+      "V,8,0,0,0,0 MIN/CENTER": "True·True"
+     }
+    },
+    "Tertiary": {
+     "only Stack": "False",
+     "wh ~Fill Container·Center Align": {
+      "280x32": "False·False",
+      "92x32": "False·True",
+      "154.67x32": "True·True"
+     },
+     "sz ~Fill Container·Center Align": {
+      "HH": "False·True",
+      "FH": "False·False | True·True"
+     },
+     "lay": "V,8,0,0,0,0 CENTER/MIN"
+    },
+    "Tertiary/Tertiary Action": {
+     "only Stack": "False",
+     "t": "INSTA",
+     "wh ~Fill Container": {
+      "92x32": "False",
+      "154.67x32": "True"
+     },
+     "sz ~Fill Container": {
+      "HF": "False",
+      "-": "True"
+     },
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Secondary-Outline, Destructive=no, Icon only=False, On-color=False] \"Button\""
+    },
+    "Primary + Secondary": {
+     "only Center Align": "False",
+     "wh": "192x32",
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MAX/CENTER"
+    },
+    "Primary + Secondary/Secondary Action": {
+     "only Center Align": "False",
+     "t": "INSTA",
+     "wh": "92x32",
+     "sz": "HF",
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Secondary-Outline, Destructive=no, Icon only=False, On-color=False] \"Button\""
+    },
+    "Primary + Secondary/Primary Action": {
+     "only Center Align": "False",
+     "t": "INSTA",
+     "wh": "92x32",
+     "sz": "HF",
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Neutral, Destructive=no, Icon only=False, On-color=False] \"Button\""
+    },
+    "Secondary Action": {
+     "only Center Align": "True",
+     "t": "INSTA",
+     "wh ~Fill Container·Stack": {
+      "92x32": "False·False",
+      "154.67x32": "True·False",
+      "480x32": "True·True"
+     },
+     "sz ~Fill Container": {
+      "HF": "False",
+      "-": "True"
+     },
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Secondary-Outline, Destructive=no, Icon only=False, On-color=False] \"Button\""
+    },
+    "Primary Action": {
+     "only Center Align": "True",
+     "t": "INSTA",
+     "wh ~Fill Container·Stack": {
+      "92x32": "False·False",
+      "154.67x32": "True·False",
+      "480x32": "True·True"
+     },
+     "sz ~Fill Container": {
+      "HF": "False",
+      "-": "True"
+     },
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Neutral, Destructive=no, Icon only=False, On-color=False] \"Button\""
+    },
+    "Tertiary Action": {
+     "only Stack": "True",
+     "t": "INSTA",
+     "wh": "480x32",
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=False, On-color=False] \"Button\""
+    }
+   }
+  },
+  "_Modal Body": {
+   "id": "30150:55083",
+   "filter": "^(?!.*RTL=True)",
+   "variants": 3,
+   "axes": [
+    "Center Align",
+    "Content"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Content": {
+      "480x36": "Text",
+      "480x86": "Placeholder"
+     },
+     "sz": "FH",
+     "lay ~Center Align·Content": {
+      "V,0,0,0,16,0 MIN/MIN": "False·Text",
+      "V,0,0,0,16,0 MIN/CENTER": "True·Text",
+      "V,0,0,0,0,0 MIN/MIN": "False·Placeholder"
+     }
+    },
+    "Helper Text": {
+     "only Content": "Text",
+     "t": "TEXT",
+     "wh": "480x20",
+     "sz": "FH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "When a Modal needs a further detailed explanation, it goes here.",
+     "font ~Center Align": {
+      "Plex/Regular/14/20/": "False",
+      "Plex/Regular/14/20/ CENTER": "True"
+     }
+    },
+    "_Swap Placeholder": {
+     "only Content": "Placeholder",
+     "t": "INSTA",
+     "wh": "480x86",
+     "sz": "FH",
+     "inst": "_Swap Placeholder [Size=Default] \"SWAP WITH CONTENT COMPONENT\nاستبدل هذا ا\""
+    }
+   }
+  },
+  "_Swap Placeholder": {
+   "id": "30150:55096",
+   "filter": "^(?!.*RTL=True)",
+   "variants": 2,
+   "axes": [
+    "Size"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "269x86": "Default",
+      "197x72": "Small"
+     },
+     "sz": "HH",
+     "lay": "H,8,16,16,16,16 CENTER/CENTER",
+     "fill": "#f3fcf6|Background/background-primary-50",
+     "str": "#1b8354|Border/border-primary 1 I dash2,2",
+     "rad": "4"
+    },
+    "Helper Text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#1b8354|Text/text-primary",
+     "txt": "SWAP WITH CONTENT COMPONENT\nاستبدل هذا العنصر بأي عنصر آخر",
+     "font ~Size": {
+      "Plex/SemiBold/14/20/ CENTER": "Default",
+      "Plex/Regular/10/14/ CENTER": "Small"
+     }
+    }
+   }
+  }
+ }
+}

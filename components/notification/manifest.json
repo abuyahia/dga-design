@@ -1,0 +1,115 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Notification": {
+   "id": "30150:56889",
+   "filter": "RTL=False",
+   "variants": 5,
+   "axes": [
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "1280x56",
+     "sz": "FH",
+     "lay": "V,16,8,24,8,24 MIN/MIN",
+     "fill ~Style": {
+      "#fef3f2|Background/background-error-50": "Critical",
+      "#fffaeb|Background/background-warning-50": "Warning",
+      "#ecfdf3|Background/background-success-50": "Success",
+      "#eff8ff|Background/background-info-50": "Info",
+      "#f9fafb|Background/background-neutral-50": "Neutral"
+     },
+     "rad": "2"
+    },
+    "Title": {
+     "wh": "1232x40",
+     "sz": "FH",
+     "lay ~Style": {
+      "H,12,0,24,0,24 MIN/CENTER": "Critical",
+      "H,12,0,24,0,24 CENTER/CENTER": "ELSE"
+     }
+    },
+    "Title/Text and supporting text": {
+     "wh": "1184x40",
+     "sz": "FH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER WRAP8"
+    },
+    "Title/Text and supporting text/Feedback Icon": {
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst ~Style": {
+      "Feedback Icon [Type=Error-!, Style=Container, Size=24, Ring=No]": "Critical",
+      "Feedback Icon [Type=Warning-!-triangle, Style=Container, Size=24, Ring=No]": "Warning",
+      "Feedback Icon [Type=Success-check, Style=Container, Size=24, Ring=No]": "Success",
+      "Feedback Icon [Type=Blue-info, Style=Container, Size=24, Ring=No]": "Info",
+      "Feedback Icon [Type=Neutral-info, Style=Container, Size=24, Ring=No]": "Neutral"
+     }
+    },
+    "Title/Text and supporting text/Lead Text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~Style": {
+      "#b42318|Text/text-error": "Critical",
+      "#b54708|Text/text-warning": "Warning",
+      "#067647|Text/text-success": "Success",
+      "#175cd3|Text/text-info": "Info",
+      "#384250|Text/text-primary-paragraph": "Neutral"
+     },
+     "txt": "Important:",
+     "font": "Plex/Bold/16/24/"
+    },
+    "Title/Text and supporting text/Helper Text": {
+     "t": "TEXT",
+     "wh": "916x24",
+     "sz": "FH",
+     "fill ~Style": {
+      "#b42318|Text/text-error": "Critical",
+      "#b54708|Text/text-warning": "Warning",
+      "#067647|Text/text-success": "Success",
+      "#175cd3|Text/text-info": "Info",
+      "#384250|Text/text-primary-paragraph": "Neutral"
+     },
+     "txt": "This is a very important banner message that requires attention",
+     "font": "Plex/Regular/16/24/"
+    },
+    "Title/Text and supporting text/Actions": {
+     "wh": "137x32",
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Title/Text and supporting text/Actions/Link": {
+     "hidden": "1"
+    },
+    "Title/Text and supporting text/Actions/Button": {
+     "hidden": "1"
+    },
+    "Title/Button-Close": {
+     "t": "INSTA",
+     "xy": "1208,4",
+     "wh": "32x32",
+     "abs": "1",
+     "inst": "Button-Close [Size=Medium, State=Default, On-color=False]"
+    },
+    "Vertical line": {
+     "xy": "0,54",
+     "wh": "1280x2",
+     "op ~Style": {
+      "0.7": "Critical",
+      "0.6": "ELSE"
+     },
+     "abs": "1",
+     "lay": "V,8,0,0,0,0 MIN/MIN",
+     "fill ~Style": {
+      "#d92d20|Background/background-error": "Critical",
+      "#dc6803|Background/background-warning": "Warning",
+      "#079455|Background/background-success": "Success",
+      "#1570ef|Background/background-info": "Info",
+      "#161616|Background/background-black": "Neutral"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "metric",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-METRIC",
+      "name": "Platform Design System — Metric",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-METRIC-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "metric.css reads --metric-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "METRIC-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-METRIC-002",
+          "title": "Trend is not shown by colour only",
+          "status": "mapped",
+          "evidence": "Arrow direction and hidden text carry the trend.",
+          "audit_rule_ids": [
+            "METRIC-002"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-METRIC-003",
+          "title": "Names for charts and buttons",
+          "status": "mapped",
+          "evidence": "role=img with aria-label on charts; aria-label on icon buttons.",
+          "audit_rule_ids": [
+            "METRIC-001",
+            "METRIC-003",
+            "METRIC-004",
+            "METRIC-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-METRIC-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

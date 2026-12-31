@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "loading",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-LOADING",
+      "name": "Platform Design System — Loading",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-LOADING-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "loading.css reads --loading-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "LOADING-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-LOADING-002",
+          "title": "Status message",
+          "status": "mapped",
+          "evidence": "role=status with visually hidden text; decorative SVG.",
+          "audit_rule_ids": [
+            "LOADING-001",
+            "LOADING-002",
+            "LOADING-003"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-LOADING-003",
+          "title": "Reduced motion",
+          "status": "mapped",
+          "evidence": "Animation removed under prefers-reduced-motion.",
+          "audit_rule_ids": [
+            "LOADING-004"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "structured-list",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-STRUCTURED-LIST",
+      "name": "Platform Design System — Structured List",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-STRUCTURED-LIST-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "structured-list.css reads --structured-list-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "STRUCTURED-LIST-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-STRUCTURED-LIST-002",
+          "title": "Table semantics and names",
+          "status": "mapped",
+          "evidence": "Native table with column headers inside a named scroll region.",
+          "audit_rule_ids": [
+            "STRUCTURED-LIST-001",
+            "STRUCTURED-LIST-002"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-STRUCTURED-LIST-003",
+          "title": "Selection, focus and disabled behaviour",
+          "status": "mapped",
+          "evidence": "Native checkbox in a label that covers the cell.",
+          "audit_rule_ids": [
+            "STRUCTURED-LIST-003",
+            "STRUCTURED-LIST-004",
+            "STRUCTURED-LIST-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-STRUCTURED-LIST-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

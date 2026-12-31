@@ -221,3 +221,30 @@
     <p>Enterprise settings content.</p>
   </div>
 </div>
+
+<!-- ============================================================
+     HORIZONTAL TAB LIST — More Tab (needs button.css, menu.css and menu.js)
+     The More button opens a menu, so it stays outside the tablist.
+     ============================================================ -->
+
+<div class="tab-bar">
+  <div class="tab-list tab-list--h" role="tablist" aria-label="Sections">
+    <button class="tab tab--h" role="tab" aria-selected="true" type="button"><span class="tab__text">Overview</span></button>
+    <button class="tab tab--h" role="tab" aria-selected="false" type="button" tabindex="-1"><span class="tab__text">Services</span></button>
+    <button class="tab tab--h" role="tab" aria-selected="false" type="button" tabindex="-1"><span class="tab__text">News</span></button>
+  </div>
+  <div class="tab-more menu-anchor" data-menu data-align="end">
+    <button class="btn btn--subtle btn--md btn--icon-only" type="button" aria-label="More tabs" aria-haspopup="menu" aria-expanded="false">
+      <span class="btn__icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(3.958 8.958)"><path d="M1.04167 0C0.46637 0 0 0.46637 0 1.04167C0 1.61696 0.46637 2.08333 1.04167 2.08333L1.04915 2.08333C1.62445 2.08333 2.09082 1.61696 2.09082 1.04167C2.09082 0.46637 1.62445 0 1.04915 0L1.04167 0Z"/><path d="M4.99674 1.04167C4.99674 0.46637 5.46311 0 6.03841 0L6.0459 0C6.62119 0 7.08756 0.46637 7.08756 1.04167C7.08756 1.61696 6.62119 2.08333 6.0459 2.08333L6.03841 2.08333C5.46311 2.08333 4.99674 1.61696 4.99674 1.04167Z"/><path d="M10 1.04167C10 0.46637 10.4664 0 11.0417 0L11.0492 0C11.6244 0 12.0908 0.46637 12.0908 1.04167C12.0908 1.61696 11.6244 2.08333 11.0492 2.08333L11.0417 2.08333C10.4664 2.08333 10 1.61696 10 1.04167Z"/></g></svg></span>
+    </button>
+    <div class="menu" role="menu" aria-label="More tabs">
+      <div class="menu__section" role="none">
+        <div class="menu__group" role="none">
+          <button class="menu__item" type="button" role="menuitem"><span class="menu__text">Events</span></button>
+          <button class="menu__item" type="button" role="menuitem"><span class="menu__text">Reports</span></button>
+          <button class="menu__item" type="button" role="menuitem"><span class="menu__text">Contact</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
