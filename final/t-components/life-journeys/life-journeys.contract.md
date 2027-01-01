@@ -3,7 +3,7 @@
 ```
 contract_version: 1.0.0
 template_id: life-journeys
-status: waiting for approval
+status: approved 2027-01-02
 source: Figma, Life Journeys Template - Platform Code (see reference.json)
 ```
 

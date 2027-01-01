@@ -3,7 +3,7 @@
 ```
 contract_version: 1.0.0
 template_id: about-entity
-status: waiting for approval
+status: approved 2027-01-02
 source: Figma, About The Entity Template (see reference.json)
 ```
 
