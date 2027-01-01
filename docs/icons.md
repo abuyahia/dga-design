@@ -138,6 +138,10 @@
 
 رسوم وشعارات، وليست أيقونات: `ai-year`, `badge-app-gallery`, `badge-app-store`, `badge-google-play`, `diagram-current`, `diagram-target`, `mada`, `stc-pay`.
 
+### صفحة المحتوى (`content-page`)
+
+لا ملفات أيقونات خاصة بالقالب. أيقوناته في Figma هي أيقونات المكوّنات نفسها، وطابق تصديرها الملفات المحفوظة: `link-04` ‏(20)، `checkmark-circle-02` ‏(16)، `arrow-right-01` ‏(16)، كلها Style=Stroke، Type=Rounded.
+
 ### الإطار المشترك (`_shared`)
 
 | الملف | الاسم في Figma | Style | Type | المقاس |

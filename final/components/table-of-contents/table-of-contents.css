@@ -37,7 +37,6 @@
 .table-of-contents__list-item {
   position: relative;
   min-inline-size: 0;
-  border-radius: var(--radius-xs);
 }
 
 .table-of-contents__link {
@@ -51,11 +50,17 @@
   line-height: var(--lh-text-sm);
   text-decoration: none;
   overflow-wrap: anywhere;
+  border-radius: var(--radius-xs);
 }
 
-.table-of-contents__link:hover {
-  color: var(--gray-950);
-  background: var(--gray-50);
+.table-of-contents__link:not([aria-current="location"]):hover {
+  color: var(--color-text-strong);
+  background: var(--gray-100);
+}
+
+.table-of-contents__link:not([aria-current="location"]):active {
+  color: var(--color-text-strong);
+  background: var(--gray-200);
 }
 
 .table-of-contents__link:focus-visible {
@@ -64,21 +69,36 @@
 }
 
 .table-of-contents__link[aria-current="location"] {
-  color: var(--gray-950);
+  color: var(--color-text-strong);
   font-weight: var(--font-weight-semibold);
 }
 
-.table-of-contents__link[aria-current="location"]::before {
+/* Selection bar: on the edge of the list at every level (Figma: TOC Item). */
+.table-of-contents__link[aria-current="location"]::before,
+.table-of-contents__link:hover::before,
+.table-of-contents__link:active::before {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
   inline-size: var(--toc-selection-indicator-width);
   border-radius: var(--radius-full);
-  background: var(--sa-500);
   content: "";
 }
 
-.table-of-contents__list-item--nested {
-  border-inline-start: var(--toc-nesting-indicator-width) solid var(--gray-300);
-  margin-inline-start: var(--space-16);
+.table-of-contents__link:hover::before { background: var(--gray-400); }
+.table-of-contents__link:active::before { background: var(--gray-800); }
+.table-of-contents__link[aria-current="location"]::before { background: var(--sa-600); }
+.table-of-contents__link:focus-visible::before { content: none; }
+
+/* Level 2: the text starts one step further in, behind a neutral line. */
+.table-of-contents__list-item--nested .table-of-contents__link { padding-inline-start: var(--space-32); }
+
+.table-of-contents__list-item--nested::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--space-16);
+  inline-size: var(--toc-nesting-indicator-width);
+  background: var(--gray-300);
+  pointer-events: none;
+  content: "";
 }

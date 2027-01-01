@@ -63,6 +63,10 @@ try {
   const {runEParticipation}=await import('./browser-e-participation-cases.mjs');
   results.push(...await runEParticipation({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='content-page') {
+  const {runContentPage}=await import('./browser-content-page-cases.mjs');
+  results.push(...await runContentPage({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='radio') {
   const {runRadio}=await import('./browser-radio-cases.mjs');
   results.push(...await runRadio({send,evaluate,wait,root}));

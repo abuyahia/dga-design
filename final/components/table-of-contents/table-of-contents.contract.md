@@ -17,7 +17,19 @@ Provides an in-page outline for long content. Each item is an anchor whose fragm
 - `.table-of-contents__header` contains the context label and page title.
 - `.table-of-contents__list` is an ordered list whose visual numbering is removed.
 - `.table-of-contents__link` targets one section in the current page.
-- `.table-of-contents__list-item--nested` marks a subsection with a neutral logical-edge rule.
+- `.table-of-contents__list-item--nested` marks a subsection: a neutral line 16px from the edge, and the text 32px from it.
+
+## States (Figma: TOC Item)
+
+| State | Bar on the edge | Background | Text |
+|---|---|---|---|
+| Default | None | None | `--gray-700` |
+| Hovered | `--gray-400` | `--gray-100` | `--color-text-strong` |
+| Pressed | `--gray-800` | `--gray-200` | `--color-text-strong` |
+| Current | `--sa-600` | None | `--color-text-strong`, semibold |
+| Focused (keyboard) | None, also on the current entry | Inner outline of 2px | As before the focus |
+
+The bar stays on the edge of the list at both levels. Figma also has a third level (H4), which is not built yet.
 
 The active link uses `aria-current="location"`. The optional template script updates this state when a link is activated or the reader scrolls. The server-rendered first item provides a useful initial state.
 
@@ -32,4 +44,4 @@ The active link uses `aria-current="location"`. The optional template script upd
 
 ## Responsive use
 
-The component owns its internal presentation only. Its parent decides whether it appears beside or above the content. In the heavy-content template it is a sticky 222px column on larger screens and a normal full-width block on mobile.
+The component owns its internal presentation only. Its parent decides whether it appears beside or above the content. In the heavy page of the Content Page template it is 222px wide: a sticky column from 1024px, and a normal block above the text below that.

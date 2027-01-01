@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "content-page",
+    "description": "Content Page template of Platforms Code: a standard content page, and a heavy content page with a table of contents."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Content Page Template - Platforms Code (Community)",
+    "file_key": "cKZWltWGmR97PwEH6D4Soj",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": [
+    "language"
+  ],
+  "axis_values": {
+    "language": [
+      "ar",
+      "en"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {
+      "name": "صفحة المحتوى القياسية: عربي",
+      "states": [
+        {"name": "سطح المكتب", "page": "content-page.html", "node": "1:8516"},
+        {"name": "الجوال", "page": "content-page.html", "node": "44:3702"}
+      ]
+    },
+    {
+      "name": "Standard Content Page: English",
+      "states": [
+        {"name": "Desktop", "page": "content-page-en.html", "node": "1:8192"},
+        {"name": "Mobile", "page": "content-page-en.html", "node": "44:3014"}
+      ]
+    },
+    {
+      "name": "صفحة المحتوى الثقيل: عربي",
+      "states": [
+        {"name": "سطح المكتب", "page": "heavy-content-page.html", "node": "1:7842"},
+        {"name": "الجوال", "page": "heavy-content-page.html", "node": "44:4803"}
+      ]
+    },
+    {
+      "name": "Heavy Content Page: English",
+      "states": [
+        {"name": "Desktop", "page": "heavy-content-page-en.html", "node": "1:7492"},
+        {"name": "Mobile", "page": "heavy-content-page-en.html", "node": "44:4380"}
+      ]
+    }
+  ]
+}
