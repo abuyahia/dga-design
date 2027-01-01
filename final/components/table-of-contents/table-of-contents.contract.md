@@ -33,6 +33,11 @@ The bar stays on the edge of the list at both levels. Figma also has a third lev
 
 The active link uses `aria-current="location"`. The optional template script updates this state when a link is activated or the reader scrolls. The server-rendered first item provides a useful initial state.
 
+- A section is marked when its heading reaches 160px from the top of the window.
+- The last sections of a page may never reach that line. They share the scrolling that is left, so each of them is marked in turn and the last one is marked at the end of the page.
+- The entry opened by a click or by the address stays marked while its section is in place.
+- When the contents scroll in their own box, the marked entry is kept in view there.
+
 ## Accessibility and behavior
 
 - Use native anchor links and valid, unique section IDs.

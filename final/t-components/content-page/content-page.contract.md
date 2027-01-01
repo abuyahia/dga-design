@@ -28,16 +28,16 @@ The pages are generated: edit `scripts/build_content_page.py`, then run it.
 
 ## How to write a page
 
-- A section is `.cp-section` with one `h2`; a subsection is `.cp-subsection` with one `h3` inside it. The number of a subsection comes from the CSS: do not write it in the title.
+- A section is `.cp-section` with one `h2`; a subsection is `.cp-subsection` with one `h3` inside it. The number of a subsection comes from the CSS: do not write it in the title. It is visual only and is not part of the name of the heading.
 - The blocks of a section stand in `.cp-flow`, 16px apart. `.cp-flow--tight` makes it 8px (section 5 of the heavy page).
 - Lists are the List component in its three types. Use the ordered type only when the order matters.
-- `.cp-media` is the place of an image or a video. Put the `<img>` or `<video>` inside it, and remove its `role` and `aria-label`.
+- `.cp-media` is the place of an image or a video. Put the `<img>` or `<video>` inside it, and remove its `role` and `aria-label`. An image fills the box and may be cropped at its edges; a video is shown whole.
 - A link inside a sentence has no icon. A link on its own line has the link icon.
 
 ## Behavior
 
 - The language link of the header opens the same page in the other language.
-- **Table of contents.** Each entry opens its section, and the entry of the section being read is marked. From 1024px it stands beside the text and stays in view while the page scrolls; below that it stands above the text. Without JavaScript the links still work, and the first entry stays marked.
+- **Table of contents.** Each entry opens its section, and the entry of the section being read is marked, down to the last one. From 1024px it stands beside the text and stays in view while the page scrolls; below that it stands above the text. Without JavaScript the links still work, and the first entry stays marked.
 - All other links go to `#main`; replace them with the real addresses.
 
 ## Where the code differs from Figma
