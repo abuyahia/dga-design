@@ -51,7 +51,7 @@ def _json(root, name, key):
 
 
 ISO_DATE = re.compile(r'"(\d{4}-\d{2}-\d{2})"')
-HIJRI_SCRIPT = Path(__file__).resolve().parents[3] / '.claude/skills/category-template-builder/scripts/build_hijri_map.mjs'
+HIJRI_SCRIPT = Path(__file__).resolve().parents[4] / '.claude/skills/category-template-builder/scripts/build_hijri_map.mjs'
 
 
 def _hijri(root, extra_dates=()):
