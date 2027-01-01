@@ -1,0 +1,498 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "_Skeleton Circle": {
+   "id": "22440:37888",
+   "filter": "",
+   "variants": 14,
+   "axes": [
+    "Size",
+    "Animation State"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "24x24": "24px",
+      "64x64": "64px",
+      "48x48": "48px",
+      "80x80": "80px",
+      "120x120": "120px",
+      "170x170": "170px",
+      "240x240": "240px"
+     },
+     "fill ~Animation State": {
+      "GRADIENT_LINEAR:#e5e7eb@1 0,#d2d6db@1 0.5,#9da4ae@1 1": "Start",
+      "GRADIENT_LINEAR:#9da4ae@1 0,#d2d6db@1 0.5,#e5e7eb@1 1": "End"
+     },
+     "rad": "9999"
+    }
+   }
+  },
+  "_Skeleton Square": {
+   "id": "26157:5677",
+   "filter": "",
+   "variants": 14,
+   "axes": [
+    "Size",
+    "Animation State"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "24x24": "24px",
+      "64x64": "64px",
+      "48x48": "48px",
+      "80x80": "80px",
+      "120x120": "120px",
+      "240x240": "240px",
+      "170x170": "282px-Card"
+     },
+     "fill ~Animation State": {
+      "GRADIENT_LINEAR:#e5e7eb@1 0,#d2d6db@1 0.5,#9da4ae@1 1": "Start",
+      "GRADIENT_LINEAR:#9da4ae@1 0,#d2d6db@1 0.5,#e5e7eb@1 1": "End"
+     },
+     "rad ~Size": {
+      "2": "24px | 48px",
+      "4": "64px | 80px",
+      "8": "120px | 282px-Card",
+      "16": "240px"
+     }
+    }
+   }
+  },
+  "_Skeleton Rectangle": {
+   "id": "26177:5824",
+   "filter": "",
+   "variants": 12,
+   "axes": [
+    "Size",
+    "Width",
+    "Animation State"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size·Width": {
+      "59x24": "Small·Short",
+      "320x24": "Small·Long",
+      "320x32": "Medium·Long",
+      "320x40": "Large·Long",
+      "75x32": "Medium·Short",
+      "90x40": "Large·Short"
+     }
+    },
+    "Short": {
+     "only Width": "Short",
+     "xy": "0,0",
+     "wh ~Size": {
+      "59x24": "Small",
+      "75x32": "Medium",
+      "90x40": "Large"
+     }
+    },
+    "Short/Skeleton": {
+     "only Width": "Short",
+     "t": "RECTA",
+     "xy": "0,0",
+     "wh ~Size": {
+      "59x24": "Small",
+      "75x32": "Medium",
+      "90x40": "Large"
+     },
+     "fill ~Animation State": {
+      "GRADIENT_LINEAR:#e5e7eb@1 0,#d2d6db@1 0.5,#9da4ae@1 1": "Start",
+      "GRADIENT_LINEAR:#9da4ae@1 0,#d2d6db@1 0.5,#e5e7eb@1 1": "End"
+     },
+     "rad": "8"
+    },
+    "Long": {
+     "only Width": "Long",
+     "xy": "0,0",
+     "wh ~Size": {
+      "320x24": "Small",
+      "320x32": "Medium",
+      "320x40": "Large"
+     }
+    },
+    "Long/Skeleton": {
+     "only Width": "Long",
+     "t": "RECTA",
+     "xy": "0,0",
+     "wh ~Size": {
+      "320x24": "Small",
+      "320x32": "Medium",
+      "320x40": "Large"
+     },
+     "fill ~Animation State": {
+      "GRADIENT_LINEAR:#9da4ae@1 0,#d2d6db@1 0.5,#e5e7eb@1 1": "End",
+      "GRADIENT_LINEAR:#e5e7eb@1 0,#d2d6db@1 0.5,#9da4ae@1 1": "Start"
+     },
+     "rad": "4"
+    }
+   }
+  },
+  "_Skeleton Line": {
+   "id": "26177:5941",
+   "filter": "",
+   "variants": 4,
+   "axes": [
+    "Size",
+    "Animated State"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "277x22": "Large",
+      "277x14": "Small"
+     },
+     "sz ~Size": {
+      "FH": "Large",
+      "-": "Small"
+     },
+     "lay": "V,14,0,0,0,0 MIN/MAX"
+    },
+    "Skeleton": {
+     "t": "RECTA",
+     "wh ~Size": {
+      "277x22": "Large",
+      "277x14": "Small"
+     },
+     "fill ~Animated State": {
+      "GRADIENT_LINEAR:#e5e7eb@1 0,#d2d6db@1 0.5,#9da4ae@1 1": "Start",
+      "GRADIENT_LINEAR:#9da4ae@1 0,#d2d6db@1 0.5,#e5e7eb@1 1": "End"
+     },
+     "rad": "8"
+    }
+   }
+  },
+  "Skeleton Square": {
+   "id": "26177:5624",
+   "filter": "",
+   "variants": 7,
+   "axes": [
+    "Size"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "240x240": "240px",
+      "170x170": "170px",
+      "120x120": "120px",
+      "80x80": "80px",
+      "64x64": "64px",
+      "48x48": "48px",
+      "24x24": "24px"
+     },
+     "rad ~Size": {
+      "2": "48px",
+      "4": "80px | 64px",
+      "8": "170px | 120px",
+      "16": "240px",
+      "-": "24px"
+     }
+    },
+    "_Skeleton Square": {
+     "t": "INSTA",
+     "xy": "0,0",
+     "wh ~Size": {
+      "240x240": "240px",
+      "170x170": "170px",
+      "120x120": "120px",
+      "80x80": "80px",
+      "64x64": "64px",
+      "48x48": "48px",
+      "24x24": "24px"
+     },
+     "inst": "_Skeleton Square [Size=48px, Animation State=Start]"
+    }
+   }
+  },
+  "Skeleton Rectangle": {
+   "id": "26177:5878",
+   "filter": "",
+   "variants": 6,
+   "axes": [
+    "Size",
+    "width"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size·width": {
+      "320x40": "Large·Long",
+      "90x40": "Large·Short",
+      "75x32": "Medium·Short",
+      "59x24": "Small·Short",
+      "320x32": "Medium·Long",
+      "320x24": "Small·Long"
+     }
+    },
+    "_Skeleton Rectangle": {
+     "t": "INSTA",
+     "xy": "0,0",
+     "wh ~Size·width": {
+      "320x40": "Large·Long",
+      "90x40": "Large·Short",
+      "75x32": "Medium·Short",
+      "59x24": "Small·Short",
+      "320x32": "Medium·Long",
+      "320x24": "Small·Long"
+     },
+     "inst": "_Skeleton Rectangle [Size=Large, Width=Long, Animation State=Start]"
+    }
+   }
+  },
+  "Skeleton Circle": {
+   "id": "26177:5921",
+   "filter": "",
+   "variants": 7,
+   "axes": [
+    "Size"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "240x240": "240px",
+      "170x170": "170px",
+      "120x120": "120px",
+      "80x80": "80px",
+      "64x64": "64px",
+      "48x48": "48px",
+      "24x24": "24px"
+     }
+    },
+    "_Skeleton Circle ": {
+     "t": "INSTA",
+     "xy": "0,0",
+     "wh ~Size": {
+      "240x240": "240px",
+      "170x170": "170px",
+      "120x120": "120px",
+      "80x80": "80px",
+      "64x64": "64px",
+      "48x48": "48px",
+      "24x24": "24px"
+     },
+     "inst ~Size": {
+      "_Skeleton Circle  [Size=120px, Animation State=End]": "240px | 170px",
+      "_Skeleton Circle  [Size=240px, Animation State=End]": "ELSE"
+     }
+    }
+   }
+  },
+  "Skeleton Line": {
+   "id": "26177:5977",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "Size"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "277x22": "Large",
+      "277x14": "Small"
+     },
+     "sz ~Size": {
+      "HH": "Large",
+      "HF": "Small"
+     },
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "_Skeleton Line": {
+     "t": "INSTA",
+     "wh ~Size": {
+      "277x22": "Large",
+      "277x14": "Small"
+     },
+     "sz ~Size": {
+      "FH": "Large",
+      "-": "Small"
+     },
+     "inst ~Size": {
+      "_Skeleton Line [Size=Large, Animated State=Start, Line or Paragraph=Line]": "Large",
+      "_Skeleton Line [Size=Small, Animated State=Start, Line or Paragraph=Line]": "Small"
+     }
+    }
+   }
+  },
+  "Skeleton Component": {
+   "id": "23711:197",
+   "filter": "",
+   "variants": 5,
+   "axes": [
+    "Type"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Type": {
+      "280x354": "Chart and Content",
+      "280x383": "Image Content and Button",
+      "280x431": "Image Profile Content and Button",
+      "336x56": "Image Button and Text",
+      "245x70": "Icon and List"
+     },
+     "sz ~Type": {
+      "HH": "Image Button and Text",
+      "-": "Icon and List",
+      "FH": "ELSE"
+     },
+     "lay ~Type": {
+      "V,24,0,0,0,0 MIN/CENTER": "Chart and Content",
+      "H,11,0,0,0,0 MIN/CENTER": "Image Button and Text",
+      "-": "Icon and List",
+      "V,24,0,0,0,0 MIN/MIN": "Image Content and Button | Image Profile Content and Button"
+     }
+    },
+    "Skeleton Circle": {
+     "only Type": "Chart and Content | Image Button and Text",
+     "t": "INSTA",
+     "wh ~Type": {
+      "240x240": "Chart and Content",
+      "48x48": "Image Button and Text"
+     },
+     "inst ~Type": {
+      "Skeleton Circle [Size=240px]": "Chart and Content",
+      "Skeleton Circle [Size=48px]": "Image Button and Text"
+     }
+    },
+    "Frame 10": {
+     "only Type": "Chart and Content",
+     "wh": "277x90",
+     "sz": "HH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Frame 10/Skeleton Line": {
+     "only Type": "Chart and Content",
+     "t": "INSTA",
+     "wh": "277x22",
+     "sz": "HH",
+     "inst": "Skeleton Line [Size=Large]"
+    },
+    "Frame 10/Skeleton Line#2": {
+     "only Type": "Chart and Content",
+     "t": "INSTA",
+     "wh": "277x22",
+     "sz": "HH",
+     "inst": "Skeleton Line [Size=Large]"
+    },
+    "Frame 10/Skeleton Line#3": {
+     "only Type": "Chart and Content",
+     "t": "INSTA",
+     "wh": "277x22",
+     "sz": "HH",
+     "inst": "Skeleton Line [Size=Large]"
+    },
+    "Skeleton Square": {
+     "only Type": "Image Content and Button | Image Profile Content and Button | Icon and List",
+     "t": "INSTA",
+     "wh ~Type": {
+      "48x48": "Icon and List",
+      "280x221": "Image Content and Button | Image Profile Content and Button"
+     },
+     "inst ~Type": {
+      "Skeleton Square [Size=48px]": "Icon and List",
+      "Skeleton Square [Size=240px]": "Image Content and Button | Image Profile Content and Button"
+     },
+     "xy ~Type": {
+      "0,0": "Icon and List",
+      "-": "Image Content and Button | Image Profile Content and Button"
+     }
+    },
+    "Paragraph": {
+     "only Type": "Image Content and Button | Image Profile Content and Button",
+     "wh": "280x90",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Paragraph/Skeleton Line": {
+     "only Type": "Image Content and Button | Image Profile Content and Button",
+     "t": "INSTA",
+     "wh": "280x22",
+     "sz": "FH",
+     "inst": "Skeleton Line [Size=Large]"
+    },
+    "Paragraph/Skeleton Line#2": {
+     "only Type": "Image Content and Button | Image Profile Content and Button",
+     "t": "INSTA",
+     "wh": "280x22",
+     "sz": "FH",
+     "inst": "Skeleton Line [Size=Large]"
+    },
+    "Paragraph/Skeleton Line#3": {
+     "only Type": "Image Content and Button | Image Profile Content and Button",
+     "t": "INSTA",
+     "wh": "280x22",
+     "sz": "FH",
+     "inst": "Skeleton Line [Size=Large]"
+    },
+    "Skeleton Rectangle": {
+     "only Type": "Image Content and Button | Image Profile Content and Button",
+     "t": "INSTA",
+     "wh": "59x24",
+     "inst": "Skeleton Rectangle [Size=Small, width=Short]"
+    },
+    "Frame 13": {
+     "only Type": "Image Profile Content and Button",
+     "wh": "280x24",
+     "sz": "FH",
+     "lay": "H,4,0,0,0,0 MIN/CENTER"
+    },
+    "Frame 13/Skeleton Circle": {
+     "only Type": "Image Profile Content and Button",
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "Skeleton Circle [Size=24px]"
+    },
+    "Frame 13/Skeleton Line": {
+     "only Type": "Image Profile Content and Button",
+     "t": "INSTA",
+     "wh": "67x14",
+     "inst": "Skeleton Line [Size=Small]"
+    },
+    "Content": {
+     "only Type": "Image Button and Text",
+     "wh": "277x56",
+     "sz": "FH",
+     "lay": "V,10,0,0,0,0 MIN/MIN"
+    },
+    "Content/Skeleton Line": {
+     "only Type": "Image Button and Text",
+     "t": "INSTA",
+     "wh": "277x14",
+     "inst": "Skeleton Line [Size=Small]"
+    },
+    "Content/Rectangle": {
+     "only Type": "Image Button and Text",
+     "t": "INSTA",
+     "wh": "75x32",
+     "inst": "Skeleton Rectangle [Size=Medium, width=Short]"
+    },
+    "Frame 12": {
+     "only Type": "Icon and List",
+     "xy": "80,0",
+     "wh": "165x66",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Frame 12/Skeleton Line": {
+     "only Type": "Icon and List",
+     "t": "INSTA",
+     "wh": "165x14",
+     "inst": "Skeleton Line [Size=Small]"
+    },
+    "Frame 12/Skeleton Line#2": {
+     "only Type": "Icon and List",
+     "t": "INSTA",
+     "wh": "165x14",
+     "inst": "Skeleton Line [Size=Small]"
+    },
+    "Frame 12/Skeleton Line#3": {
+     "only Type": "Icon and List",
+     "t": "INSTA",
+     "wh": "165x14",
+     "inst": "Skeleton Line [Size=Small]"
+    }
+   }
+  }
+ }
+}

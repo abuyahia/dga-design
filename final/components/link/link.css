@@ -1,0 +1,139 @@
+/* =============================================================
+   Link Component  ·  Reference: reference.json
+   ============================================================= */
+
+/* ── Internal design tokens (per-style overrides below) ────── */
+.link {
+  --_link-font-family: var(--link-font-family);
+  --_link-font-size: var(--link-font-size-sm);
+  --_link-line-height: var(--link-line-height-sm);
+  --_link-font-weight: var(--link-font-weight);
+  --_link-focus-ring-width: var(--link-focus-ring-width);
+  --_link-focus-ring-offset: var(--link-focus-ring-offset);
+
+  /* Default style = Primary (overridden by .link--neutral and .link--on-color) */
+  --_link-color: var(--sa-600);
+  --_link-visited-color: var(--sa-800);
+  /* Deviation from Figma: hovered #54C08A and pressed #88D8AD are not readable on white (2.3:1 and 1.7:1). */
+  --_link-hovered-color: var(--sa-700);
+  --_link-pressed-color: var(--sa-900);
+  --_link-disabled-color: var(--gray-400);
+  --_link-focus-ring: var(--color-text-strong);
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0;
+
+  font-family: var(--_link-font-family);
+  font-size: var(--_link-font-size);
+  font-weight: var(--_link-font-weight);
+  font-style: normal;
+  line-height: var(--_link-line-height);
+
+  color: var(--_link-color);
+  text-decoration: none;
+  cursor: pointer;
+
+  outline: none;
+  width: max-content;
+}
+
+/* ── Medium size ────────────────────────────────────────────── */
+.link--md {
+  --_link-font-size: var(--link-font-size-md);
+  --_link-line-height: var(--link-line-height-md);
+
+  gap: var(--space-8);
+}
+
+/* ── Style: Primary (explicit modifier — same as default) ───── */
+/* Primary is the default style. .link--primary is optional but documents intent clearly. */
+.link--primary {
+  --_link-color: var(--sa-600);
+  --_link-visited-color: var(--sa-800);
+  --_link-hovered-color: var(--sa-700);
+  --_link-pressed-color: var(--sa-900);
+  --_link-disabled-color: var(--gray-400);
+  --_link-focus-ring: var(--color-text-strong);
+}
+
+/* ── Style: Neutral ─────────────────────────────────────────── */
+.link--neutral {
+  --_link-color: var(--gray-700);
+  /* Intentional: Neutral Visited reuses primary-visited token per Figma. No --Link-link-neutral-visited token exists. */
+  --_link-visited-color: var(--sa-800);
+  --_link-hovered-color: var(--gray-500);
+  /* Deviation from Figma: pressed #9DA4AE is not readable on white (2.5:1). */
+  --_link-pressed-color: var(--gray-900);
+  /* --_link-disabled-color and --_link-focus-ring unchanged (same as Primary) */
+}
+
+/* ── Style: On-color ─────────────────────────────────────────── */
+.link--on-color {
+  --_link-color: var(--white);
+  --_link-visited-color: var(--color-white-alpha-90);
+  --_link-hovered-color: var(--color-white-alpha-80);
+  --_link-pressed-color: var(--color-white-alpha-60);
+  --_link-disabled-color: var(--color-white-alpha-30);
+  --_link-focus-ring: var(--white);
+}
+
+/* ── Inline mode (persistent underline) ─────────────────────── */
+.link--inline {
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+}
+
+/* ── Visited ─────────────────────────────────────────────────── */
+.link:visited {
+  /* Browser privacy restrictions: only color and text-decoration are applied from :visited rules. */
+  color: var(--_link-visited-color);
+}
+
+/* ── Hovered ─────────────────────────────────────────────────── */
+.link:not([aria-disabled="true"]):hover {
+  color: var(--_link-hovered-color);
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+}
+
+/* ── Pressed / Active ────────────────────────────────────────── */
+.link:not([aria-disabled="true"]):active {
+  color: var(--_link-pressed-color);
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+}
+
+/* ── Focused ─────────────────────────────────────────────────── */
+/* Deviation from Figma: Figma uses border (layout-shifting). CSS uses outline (layout-neutral). */
+.link:focus-visible,
+.link:focus {
+  outline: var(--_link-focus-ring-width) solid var(--_link-focus-ring);
+  outline-offset: var(--_link-focus-ring-offset);
+  border-radius: var(--radius-xs);
+}
+
+/* ── Disabled ────────────────────────────────────────────────── */
+/* <a> cannot use disabled. Remove href, then use role="link" + aria-disabled="true". */
+/* An inline link keeps its underline (Figma: Inline=True, State=Disabled). */
+/* A JS guard may remain as a defensive enhancement, but href removal prevents navigation. */
+.link[aria-disabled="true"] {
+  color: var(--_link-disabled-color);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── RTL ─────────────────────────────────────────────────────── */
+/* Text-only links require no CSS layout change for RTL. text-align follows natural text direction. */
+/* When icon slots are added, add [dir="rtl"] .link { flex-direction: row-reverse; } here. */
+.link { max-inline-size: 100%; overflow-wrap: anywhere; }

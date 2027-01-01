@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "loading",
+    "description": "Rotating ring for a process of unknown length."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Loading"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "loading",
+    "loading__spinner",
+    "loading__track",
+    "loading__indicator"
+  ],
+  "axes": [
+    "size",
+    "style",
+    "indicator"
+  ],
+  "axis_values": {
+    "size": [
+      "xx-small",
+      "x-small",
+      "small",
+      "medium",
+      "large",
+      "x-large",
+      "xx-large"
+    ],
+    "style": [
+      "neutral",
+      "primary",
+      "on-color"
+    ],
+    "indicator": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Size=xx Small": ".loading--2xs",
+    "Size=x Small": ".loading--xs",
+    "Size=Small": ".loading--sm",
+    "Size=Medium": ".loading",
+    "Size=Large": ".loading--lg",
+    "Size=x Large": ".loading--xl",
+    "Size=xx Large": ".loading--2xl",
+    "Style=Primary": ".loading--primary",
+    "Style=On-Color": ".loading--on-color",
+    "Indicator=1..4": "@keyframes loading-spin"
+  },
+  "figma_exceptions": [
+    "Ring width ratio differs per size without a rule; all seven values kept."
+  ]
+}

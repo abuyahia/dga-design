@@ -1,0 +1,117 @@
+/* ── Base ──────────────────────────────────────────────────────── */
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--avatar-radius-circle);
+  border: var(--border-width-thick) solid var(--avatar-border-color);
+  background: var(--avatar-bg-default);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* ── Shape modifier — Square ───────────────────────────────────── */
+.avatar--square {
+  border-radius: var(--avatar-radius-square-sm);
+}
+
+.avatar--square.avatar--120 {
+  border-radius: var(--avatar-radius-square-lg);
+}
+
+/* ── Size modifiers ────────────────────────────────────────────── */
+.avatar--24  { width: var(--space-24);  height: var(--space-24); }
+.avatar--32  { width: var(--space-32);  height: var(--space-32); }
+.avatar--40  { width: var(--space-40);  height: var(--space-40); }
+.avatar--48  { width: var(--space-48);  height: var(--space-48); }
+.avatar--64  { width: var(--space-64);  height: var(--space-64); }
+.avatar--80  { width: var(--space-80);  height: var(--space-80); }
+.avatar--120 { width: var(--avatar-120-width); height: var(--avatar-120-height); border-width: var(--border-width-heavy); }
+
+/* ── Icon type ─────────────────────────────────────────────────── */
+.avatar__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--avatar-text-color);
+  pointer-events: none;
+}
+
+.avatar--24  .avatar__icon { width: var(--space-16); height: var(--space-16); }
+.avatar--32  .avatar__icon { width: var(--space-24); height: var(--space-24); }
+.avatar--40  .avatar__icon { width: var(--space-32); height: var(--space-32); }
+.avatar--48  .avatar__icon { width: var(--space-32); height: var(--space-32); }
+.avatar--64  .avatar__icon { width: var(--space-40); height: var(--space-40); }
+.avatar--80  .avatar__icon { width: var(--space-56); height: var(--space-56); }
+.avatar--120 .avatar__icon { width: var(--space-80); height: var(--space-80); }
+
+/* ── Initials type ─────────────────────────────────────────────── */
+.avatar__initials {
+  font-family: var(--font-sans);
+  color: var(--avatar-text-color);
+  text-align: center;
+  user-select: none;
+}
+
+.avatar--24  .avatar__initials { font-size: var(--space-10); line-height: var(--avatar-24-initials-line-height); font-weight: var(--font-weight-heading); }
+.avatar--32  .avatar__initials { font-size: var(--fs-text-xs); line-height: var(--lh-text-xs); font-weight: var(--font-weight-semibold); }
+.avatar--40  .avatar__initials { font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); font-weight: var(--font-weight-semibold); }
+.avatar--48  .avatar__initials { font-size: var(--fs-text-md); line-height: var(--lh-text-md); font-weight: var(--font-weight-medium); }
+.avatar--64  .avatar__initials { font-size: var(--fs-text-xl); line-height: var(--lh-text-xl); font-weight: var(--font-weight-medium); }
+.avatar--80  .avatar__initials {
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-sm);
+  line-height: var(--lh-display-sm);
+  font-weight: var(--font-weight-medium);
+}
+.avatar--120 .avatar__initials {
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-md);
+  line-height: var(--lh-display-md);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: calc(-1 * var(--avatar-initials-letter-spacing));
+}
+
+/* ── Image type ────────────────────────────────────────────────── */
+.avatar--image {
+  background: var(--avatar-bg-image);
+}
+
+.avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Avatar Group
+   ═══════════════════════════════════════════════════════════════ */
+.avatar-group {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+/* Stacked — avatars overlap via negative inline margin */
+.avatar-group--stacked .avatar + .avatar {
+  margin-inline-start: calc(-1 * var(--space-4));
+}
+
+/* Flat — avatars side by side with token gap */
+.avatar-group--flat {
+  gap: var(--avatar-group-gap);
+}
+
+/* ── Overflow counter ──────────────────────────────────────────── */
+.avatar--overflow {
+  background: var(--avatar-bg-default);
+}
+
+.avatar--overflow .avatar__initials {
+  font-size: var(--fs-text-xs);
+  line-height: var(--lh-text-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--avatar-text-color);
+}

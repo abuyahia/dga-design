@@ -1,0 +1,669 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "_Small Chart": {
+   "id": "19007:6117",
+   "filter": "",
+   "variants": 8,
+   "axes": [
+    "Type",
+    "Trend"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "128x64"
+    },
+    "Background": {
+     "only Type": "Wavy | Realistic | Straight",
+     "t": "GROUP",
+     "xy": "0,0",
+     "wh": "128x64"
+    },
+    "Background/Mask": {
+     "only Type": "Wavy | Realistic | Straight",
+     "xy": "0,0",
+     "wh": "128x64",
+     "fill": "GRADIENT_LINEAR:#000000@1 0,#000000@0 1"
+    },
+    "Background/Color": {
+     "only Type": "Wavy | Realistic | Straight",
+     "t": "VECTO",
+     "xy ~Type·Trend": {
+      "128,0": "Wavy·Negative",
+      "0,0": "ELSE"
+     },
+     "wh": "128x64",
+     "op": "0.2",
+     "fill ~Trend": {
+      "#079455|Background/background-success": "Positive",
+      "#d92d20|Background/background-error": "Negative"
+     },
+     "rot ~Type·Trend": {
+      "-180": "Wavy·Negative",
+      "-": "ELSE"
+     }
+    },
+    "Line": {
+     "only Type": "Wavy | Realistic | Straight",
+     "t": "VECTO",
+     "xy ~Type·Trend": {
+      "128,0": "Wavy·Negative",
+      "0,0": "ELSE"
+     },
+     "wh": "128x64",
+     "fill ~Type·Trend": {
+      "#ffffff|Background/background-white": "Wavy·Positive",
+      "-": "ELSE"
+     },
+     "str ~Trend": {
+      "#067647|Border/border-success 2 C": "Positive",
+      "#b42318|Border/border-error 2 C": "Negative"
+     },
+     "rot ~Type·Trend": {
+      "-180": "Wavy·Negative",
+      "-": "ELSE"
+     }
+    },
+    "Marker": {
+     "only Type": "Wavy | Realistic | Straight",
+     "xy ~Type·Trend": {
+      "94,14": "Wavy·Positive",
+      "94,34": "Wavy·Negative",
+      "74,3": "Realistic·Positive",
+      "70,16": "Realistic·Negative",
+      "82,26": "Straight·Positive",
+      "82,16": "Straight·Negative"
+     },
+     "wh": "22x22"
+    },
+    "Marker/Ring": {
+     "only Type": "Wavy | Realistic | Straight",
+     "xy": "0,0",
+     "wh": "22x22",
+     "op": "0.2",
+     "fill ~Type·Trend": {
+      "#ffffff|Background/background-white": "Wavy·Positive",
+      "-": "ELSE"
+     },
+     "str ~Trend": {
+      "#067647|Border/border-success 2 I": "Positive",
+      "#b42318|Border/border-error 2 I": "Negative"
+     },
+     "rad": "200"
+    },
+    "Marker/Dot": {
+     "only Type": "Wavy | Realistic | Straight",
+     "xy": "5,5",
+     "wh": "12x12",
+     "fill": "#ffffff|Background/background-white",
+     "str ~Trend": {
+      "#067647|Border/border-success 2 I": "Positive",
+      "#b42318|Border/border-error 2 I": "Negative"
+     },
+     "rad": "200"
+    },
+    "Marker#2": {
+     "only Type": "Straight",
+     "xy ~Trend": {
+      "24,16": "Positive",
+      "24,26": "Negative"
+     },
+     "wh": "22x22"
+    },
+    "Marker#2/Ring": {
+     "only Type": "Straight",
+     "xy": "0,0",
+     "wh": "22x22",
+     "op": "0.2",
+     "str ~Trend": {
+      "#067647|Border/border-success 2 I": "Positive",
+      "#b42318|Border/border-error 2 I": "Negative"
+     },
+     "rad": "200"
+    },
+    "Marker#2/Dot": {
+     "only Type": "Straight",
+     "xy": "5,5",
+     "wh": "12x12",
+     "fill": "#ffffff|Background/background-white",
+     "str ~Trend": {
+      "#067647|Border/border-success 2 I": "Positive",
+      "#b42318|Border/border-error 2 I": "Negative"
+     },
+     "rad": "200"
+    },
+    "Line 01 mask": {
+     "only Type": "Layers",
+     "t": "GROUP",
+     "xy": "0,0",
+     "wh": "128x64"
+    },
+    "Line 01 mask/Mask": {
+     "only Type": "Layers",
+     "xy": "0,0",
+     "wh": "128x64",
+     "fill": "GRADIENT_LINEAR:#000000@1 0,#000000@0 1"
+    },
+    "Line 01 mask/Line 01": {
+     "only Type": "Layers",
+     "t": "VECTO",
+     "xy": "0,0",
+     "wh": "128x64",
+     "op": "0.2",
+     "fill ~Trend": {
+      "#d92d20|Background/background-error": "Negative",
+      "#079455|Background/background-success": "Positive"
+     }
+    },
+    "Line 02": {
+     "only Type": "Layers",
+     "t": "VECTO",
+     "xy ~Trend": {
+      "0,18": "Negative",
+      "0,12": "Positive"
+     },
+     "wh ~Trend": {
+      "128x46": "Negative",
+      "128x52": "Positive"
+     },
+     "op": "0.2",
+     "fill ~Trend": {
+      "#d92d20|Background/background-error": "Negative",
+      "#079455|Background/background-success": "Positive"
+     }
+    }
+   }
+  },
+  "_Large Chart": {
+   "id": "23257:4729",
+   "filter": "",
+   "variants": 8,
+   "axes": [
+    "Type",
+    "Trend"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Type·Trend": {
+      "328x63.81": "Realistic·Negative",
+      "328x64": "ELSE"
+     }
+    },
+    "Background": {
+     "only Type": "Wavy | Realistic | Straight",
+     "t": "GROUP",
+     "xy": "0,0",
+     "wh": "328x64"
+    },
+    "Background/Mask": {
+     "only Type": "Wavy | Realistic | Straight",
+     "xy": "0,0",
+     "wh": "328x64",
+     "fill": "GRADIENT_LINEAR:#000000@1 0,#000000@0 1"
+    },
+    "Background/Color": {
+     "only Type": "Wavy | Realistic | Straight",
+     "t": "VECTO",
+     "xy ~Type·Trend": {
+      "328,0": "Wavy·Negative",
+      "0,0": "ELSE"
+     },
+     "wh": "328x64",
+     "op": "0.2",
+     "fill ~Trend": {
+      "#079455|Background/background-success": "Positive",
+      "#d92d20|Background/background-error": "Negative"
+     },
+     "rot ~Type·Trend": {
+      "-180": "Wavy·Negative",
+      "-": "ELSE"
+     }
+    },
+    "Line": {
+     "only Type": "Wavy | Realistic | Straight",
+     "t": "VECTO",
+     "xy ~Type·Trend": {
+      "328,0": "Wavy·Negative",
+      "0,0": "ELSE"
+     },
+     "wh": "328x64",
+     "fill ~Type·Trend": {
+      "#ffffff|Background/background-white": "Wavy·Positive",
+      "-": "ELSE"
+     },
+     "str ~Trend": {
+      "#067647|Border/border-success 2 C": "Positive",
+      "#b42318|Border/border-error 2 C": "Negative"
+     },
+     "rot ~Type·Trend": {
+      "-180": "Wavy·Negative",
+      "-": "ELSE"
+     }
+    },
+    "Marker": {
+     "only Type": "Wavy | Realistic | Straight",
+     "xy ~Type·Trend": {
+      "260,14": "Wavy·Positive",
+      "264,36": "Wavy·Negative",
+      "209,2": "Realistic·Positive",
+      "197,15": "Realistic·Negative",
+      "228,26": "Straight·Positive",
+      "231,16": "Straight·Negative"
+     },
+     "wh": "22x22"
+    },
+    "Marker/Ring": {
+     "only Type": "Wavy | Realistic | Straight",
+     "xy": "0,0",
+     "wh": "22x22",
+     "op": "0.2",
+     "fill ~Type·Trend": {
+      "#ffffff|Background/background-white": "Wavy·Positive",
+      "-": "ELSE"
+     },
+     "str ~Type·Trend": {
+      "#067647|Border/border-success 1.57 I": "Realistic·Positive",
+      "#067647|Border/border-success 2 I": "Wavy·Positive | Straight·Positive",
+      "#b42318|Border/border-error 2 I": "ELSE"
+     },
+     "rad ~Type·Trend": {
+      "200": "ELSE",
+      "157.14": "Realistic·Positive"
+     }
+    },
+    "Marker/Dot": {
+     "only Type": "Wavy | Realistic | Straight",
+     "xy": "5,5",
+     "wh": "12x12",
+     "fill": "#ffffff|Background/background-white",
+     "str ~Type·Trend": {
+      "#067647|Border/border-success 1.57 I": "Realistic·Positive",
+      "#067647|Border/border-success 2 I": "Wavy·Positive | Straight·Positive",
+      "#b42318|Border/border-error 2 I": "ELSE"
+     },
+     "rad ~Type·Trend": {
+      "200": "ELSE",
+      "157.14": "Realistic·Positive"
+     }
+    },
+    "Marker#2": {
+     "only Type": "Straight",
+     "xy ~Trend": {
+      "77,16": "Positive",
+      "78,27": "Negative"
+     },
+     "wh": "22x22"
+    },
+    "Marker#2/Ring": {
+     "only Type": "Straight",
+     "xy": "0,0",
+     "wh": "22x22",
+     "op": "0.2",
+     "str ~Trend": {
+      "#067647|Border/border-success 2 I": "Positive",
+      "#b42318|Border/border-error 2 I": "Negative"
+     },
+     "rad": "200"
+    },
+    "Marker#2/Dot": {
+     "only Type": "Straight",
+     "xy": "5,5",
+     "wh": "12x12",
+     "fill": "#ffffff|Background/background-white",
+     "str ~Trend": {
+      "#067647|Border/border-success 2 I": "Positive",
+      "#b42318|Border/border-error 2 I": "Negative"
+     },
+     "rad": "200"
+    },
+    "Line 01 mask": {
+     "only Type": "Layers",
+     "t": "GROUP",
+     "xy": "0,0",
+     "wh": "328x64"
+    },
+    "Line 01 mask/Mask": {
+     "only Type": "Layers",
+     "xy": "0,0",
+     "wh": "328x64",
+     "fill": "GRADIENT_LINEAR:#000000@1 0,#000000@0 1"
+    },
+    "Line 01 mask/Line 01": {
+     "only Type": "Layers",
+     "t": "VECTO",
+     "xy": "0,0",
+     "wh": "328x64",
+     "op": "0.2",
+     "fill ~Trend": {
+      "#d92d20|Background/background-error": "Negative",
+      "#079455|Background/background-success": "Positive"
+     }
+    },
+    "Line 02": {
+     "only Type": "Layers",
+     "t": "VECTO",
+     "xy ~Trend": {
+      "0,18": "Negative",
+      "0,12": "Positive"
+     },
+     "wh ~Trend": {
+      "328x46": "Negative",
+      "328x52": "Positive"
+     },
+     "op": "0.2",
+     "fill ~Trend": {
+      "#d92d20|Background/background-error": "Negative",
+      "#079455|Background/background-success": "Positive"
+     }
+    }
+   }
+  },
+  "_Change": {
+   "id": "19007:6182",
+   "filter": "",
+   "variants": 4,
+   "axes": [
+    "Type",
+    "Trend"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Type": {
+      "65x24": "01",
+      "67x24": "02"
+     },
+     "sz": "HH",
+     "lay ~Type": {
+      "H,2,0,0,0,0 CENTER/CENTER": "01",
+      "H,4,0,0,0,0 CENTER/CENTER": "02"
+     }
+    },
+    "arrow-up-02": {
+     "only Type": "01",
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "arrow-up-02 [Style=Stroke, Type=Rounded]"
+    },
+    "Change": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~Trend": {
+      "#067647|Text/text-success": "Positive",
+      "#b42318|Text/text-error": "Negative"
+     },
+     "txt": "100%",
+     "font": "Plex/Medium/14/20/ CENTER"
+    },
+    "trade-up": {
+     "only Type·Trend": "02·Positive",
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "trade-up [Style=Stroke, Type=Rounded]"
+    },
+    "trade-down": {
+     "only Type·Trend": "02·Negative",
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "trade-down [Style=Stroke, Type=Rounded]"
+    }
+   }
+  },
+  "Metric": {
+   "id": "19332:693",
+   "filter": "",
+   "variants": 4,
+   "axes": [
+    "RTL",
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Style": {
+      "360x241": "Small Chart",
+      "360x293": "Large Chart"
+     },
+     "sz": "FH",
+     "lay ~Style": {
+      "V,24,16,16,16,16 CENTER/MIN": "Small Chart",
+      "V,24,16,16,16,16 MIN/MAX": "Large Chart"
+     },
+     "fill": "#ffffff|Background/background-card",
+     "rad": "16",
+     "fx": "DROP_SHADOW #101828@0.06 0,2 r4 s-2 ; DROP_SHADOW #101828@0.1 0,4 r8 s-2"
+    },
+    "Upper Section": {
+     "wh": "328x32",
+     "sz": "FH",
+     "lay ~RTL·Style": {
+      "H,0,0,0,0,0 SPACE_BETWEEN/MIN": "True·Large Chart",
+      "H,0,0,0,0,0 MAX/CENTER": "ELSE"
+     }
+    },
+    "Upper Section/Content": {
+     "wh ~RTL·Style": {
+      "169x32": "True·Large Chart",
+      "296x32": "ELSE"
+     },
+     "sz ~RTL·Style": {
+      "HH": "True·Large Chart",
+      "FH": "ELSE"
+     },
+     "lay ~RTL·Style": {
+      "H,8,0,0,0,0 MAX/CENTER": "True·Small Chart",
+      "H,8,0,0,0,0 MIN/CENTER": "ELSE"
+     }
+    },
+    "Upper Section/Content/Featured icon": {
+     "t": "INSTA",
+     "wh": "32x32",
+     "inst": "Featured icon [Size=Small, Color=Brand, Style=Light, Circle=True]"
+    },
+    "Upper Section/Content/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~RTL": {
+      "#384250|Text/text-primary-paragraph": "False",
+      "#1f2a37|Text/text-display": "True"
+     },
+     "txt ~RTL": {
+      "24h Views": "False",
+      "المشاهدات خلال 24س": "True"
+     },
+     "font": "Plex/Medium/14/20/"
+    },
+    "Upper Section/Button": {
+     "t": "INSTA",
+     "wh": "32x32",
+     "sz": "FH",
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]"
+    },
+    "Body": {
+     "only Style": "Small Chart",
+     "wh": "328x80",
+     "sz": "FH",
+     "lay ~RTL": {
+      "H,24,0,0,0,0 MAX/MAX": "False",
+      "H,16,0,0,0,0 MIN/MAX": "True"
+     }
+    },
+    "Body/Content": {
+     "only Style": "Small Chart",
+     "wh ~RTL": {
+      "176x80": "False",
+      "184x80": "True"
+     },
+     "sz": "FH",
+     "lay ~RTL": {
+      "V,12,0,0,0,0 MIN/MIN": "False",
+      "V,12,0,0,0,0 MIN/MAX": "True"
+     }
+    },
+    "Body/Content/text": {
+     "only Style": "Small Chart",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "50%",
+     "font": "Plex/Bold/36/44/"
+    },
+    "Body/Content/Info": {
+     "only Style": "Small Chart",
+     "wh ~RTL": {
+      "158x24": "False",
+      "182x24": "True"
+     },
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MAX/MAX"
+    },
+    "Body/Content/Info/_Change": {
+     "only Style": "Small Chart",
+     "t": "INSTA",
+     "wh": "65x24",
+     "sz": "HH",
+     "inst": "_Change [Type=01, Trend=Positive] \"100%\""
+    },
+    "Body/Content/Info/text": {
+     "only Style": "Small Chart",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#6c737f|Text/text-secondary-paragraph",
+     "txt ~RTL": {
+      "vs last month": "False",
+      "مقارنة بالشهر الماضي": "True"
+     },
+     "font": "Plex/Regular/14/20/"
+    },
+    "Body/_Small Chart": {
+     "only Style": "Small Chart",
+     "t": "INSTA",
+     "wh": "128x64",
+     "inst": "_Small Chart [Type=Realistic, Trend=Positive]"
+    },
+    "Actions Section": {
+     "wh": "328x49",
+     "sz": "FH",
+     "lay": "V,16,0,0,0,0 MIN/CENTER"
+    },
+    "Actions Section/Divider": {
+     "t": "INSTA",
+     "wh": "360x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Actions Section/Actions Section": {
+     "only RTL·Style": "False·Small Chart | True·Small Chart | False·Large Chart",
+     "wh": "328x32",
+     "sz": "HH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Actions Section/Actions Section/Actions": {
+     "only RTL·Style": "False·Small Chart | True·Small Chart | False·Large Chart",
+     "wh": "328x32",
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Actions Section/Actions Section/Actions/Button": {
+     "only RTL·Style": "False·Small Chart | True·Small Chart | False·Large Chart",
+     "t": "INSTA",
+     "wh": "32x32",
+     "sz": "FH",
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]"
+    },
+    "Actions Section/Actions Section/Actions/Action": {
+     "only RTL·Style": "False·Small Chart | True·Small Chart | False·Large Chart",
+     "wh": "296x32",
+     "sz": "FH",
+     "lay ~RTL·Style": {
+      "V,8,0,0,0,0 MIN/MAX": "False·Small Chart",
+      "V,8,0,0,0,0 CENTER/MIN": "True·Small Chart",
+      "V,0,0,0,0,0 MIN/MAX": "False·Large Chart"
+     }
+    },
+    "Actions Section/Actions Section/Actions/Action/Button": {
+     "only RTL·Style": "False·Small Chart | True·Small Chart | False·Large Chart",
+     "t": "INSTA",
+     "wh ~RTL": {
+      "103x32": "False",
+      "90x32": "True"
+     },
+     "sz": "HH",
+     "inst ~RTL": {
+      "Button [RTL=False, Size=Medium, State=Default, Style=Secondary-Outline, Destructive=no, Icon only=False, On-color=False] \"View Report\"": "False",
+      "Button [RTL=True, Size=Medium, State=Default, Style=Secondary-Outline, Destructive=no, Icon only=False, On-color=False] \"عرض التقرير\"": "True"
+     }
+    },
+    "Content": {
+     "only Style": "Large Chart",
+     "wh": "328x44",
+     "sz": "FH",
+     "lay ~RTL": {
+      "H,24,0,0,0,0 MIN/CENTER": "False",
+      "H,12,0,0,0,0 MIN/CENTER": "True"
+     }
+    },
+    "Content/text": {
+     "only Style": "Large Chart",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "50%",
+     "font": "Plex/Bold/36/44/"
+    },
+    "Content/Info": {
+     "only Style": "Large Chart",
+     "wh ~RTL": {
+      "227x24": "False",
+      "239x24": "True"
+     },
+     "sz": "FH",
+     "lay ~RTL": {
+      "H,8,0,0,0,0 MAX/MAX": "False",
+      "H,8,0,0,0,0 MAX/CENTER": "True"
+     }
+    },
+    "Content/Info/_Change": {
+     "only Style": "Large Chart",
+     "t": "INSTA",
+     "wh": "65x24",
+     "sz": "HH",
+     "inst": "_Change [Type=01, Trend=Positive] \"100%\""
+    },
+    "Content/Info/text": {
+     "only Style": "Large Chart",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#6c737f|Text/text-secondary-paragraph",
+     "txt ~RTL": {
+      "vs last month": "False",
+      "مقارنة بالشهر الماضي": "True"
+     },
+     "font": "Plex/Regular/14/20/"
+    },
+    "_Large Chart": {
+     "only Style": "Large Chart",
+     "t": "INSTA",
+     "wh": "328x64",
+     "inst": "_Large Chart [Type=Realistic, Trend=Positive]"
+    },
+    "Actions Section/Frame 4": {
+     "only RTL·Style": "True·Large Chart",
+     "wh": "328x32",
+     "lay": "H,8,0,0,0,0 SPACE_BETWEEN/MIN"
+    },
+    "Actions Section/Frame 4/Button": {
+     "only RTL·Style": "True·Large Chart",
+     "t": "INSTA",
+     "wh": "90x32",
+     "sz": "HH",
+     "inst": "Button [RTL=True, Size=Medium, State=Default, Style=Secondary-Outline, Destructive=no, Icon only=False, On-color=False] \"عرض التقرير\""
+    },
+    "Actions Section/Frame 4/Button#2": {
+     "only RTL·Style": "True·Large Chart",
+     "t": "INSTA",
+     "wh": "32x32",
+     "sz": "FH",
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]"
+    }
+   }
+  }
+ }
+}

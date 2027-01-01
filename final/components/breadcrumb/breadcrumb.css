@@ -1,0 +1,145 @@
+/* =============================================================
+   breadcrumb
+   Reference: breadcrumb/breadcrum-item.json, breadcrumb/breadcrum.json
+   ============================================================= */
+
+/* ── Root nav ───────────────────────────────────────────────── */
+.breadcrumb {
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+
+/* ── List ───────────────────────────────────────────────────── */
+.breadcrumb__list {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+/* ── Item ───────────────────────────────────────────────────── */
+.breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-inline-end: var(--space-4);
+  position: relative;
+}
+
+.breadcrumb__item--current {
+  /* Figma adds 4px after the last crumb. It is invisible there and makes long titles wrap earlier on mobile. */
+  padding-inline-end: 0;
+  min-inline-size: 0;
+}
+
+/* ── Separator ──────────────────────────────────────────────── */
+.breadcrumb__separator {
+  width: var(--space-16);
+  height: var(--space-16);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+}
+
+/* ── RTL: reverse item order and flip the arrow ─────────────── */
+/* [dir="rtl"] .breadcrumb__item:not(.breadcrumb__item--root) { */
+/* flex-direction: row-reverse; */
+/* } */
+
+[dir="rtl"] .breadcrumb__separator {
+  transform: scaleX(-1);
+}
+
+/* ── Link ───────────────────────────────────────────────────── */
+.breadcrumb__link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gray-700);
+  font-family: var(--font-sans);
+  font-size: var(--fs-text-sm);
+  font-weight: var(--font-weight-body);
+  line-height: var(--lh-text-sm);
+  font-style: normal;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.breadcrumb__link:hover {
+  color: var(--gray-900);
+  text-decoration: underline;
+}
+
+/* ── Current — last crumb, non-interactive ──────────────────── */
+.breadcrumb__item--current .breadcrumb__link {
+  color: var(--gray-400);
+  cursor: default;
+  pointer-events: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ── Overflow trigger button ────────────────────────────────── */
+.breadcrumb__overflow-btn {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gray-700);
+  font-family: var(--font-sans);
+  font-size: var(--fs-text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-text-sm);
+  letter-spacing: 0.1em;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.breadcrumb__overflow-btn:hover {
+  color: var(--gray-900);
+  text-decoration: underline;
+}
+
+/* ── Dropdown panel ─────────────────────────────────────────── */
+.breadcrumb__dropdown {
+  display: none;
+  flex-direction: column;
+  width: var(--breadcrumb-dropdown-width);
+  padding: calc(var(--space-4) - var(--border-width-thin)); /* Figma: 4px from the outer edge */
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  inset-inline-start: 0;
+  z-index: var(--z-dropdown);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-thin) solid var(--gray-200);
+  background: var(--white);
+  box-shadow: var(--breadcrumb-dropdown-shadow);
+}
+
+.breadcrumb__item--overflow.is-open .breadcrumb__dropdown {
+  display: flex;
+}
+
+/* ── Dropdown item ──────────────────────────────────────────── */
+.breadcrumb__dropdown-link {
+  display: flex;
+  padding: var(--space-8);
+  border-radius: var(--radius-sm);
+  color: var(--gray-700);
+  font-family: var(--font-sans);
+  font-size: var(--fs-text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breadcrumb__dropdown-link:hover {
+  background: var(--gray-50);
+}

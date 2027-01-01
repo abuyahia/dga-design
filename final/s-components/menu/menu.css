@@ -1,0 +1,238 @@
+/* ==========================================================================
+   Menu — list of actions opened from a button
+   Figma: Menu list item (72 variants) + Menu (2 variants). See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Panel ──────────────────────────────────────────────────────────── */
+
+.menu {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--menu-width);
+  border: var(--menu-border-width) solid var(--menu-border-color);
+  border-radius: var(--menu-radius);
+  background: var(--menu-bg);
+  box-shadow: var(--menu-shadow);
+  font-family: var(--menu-font-family);
+}
+
+/* Figma measures the 8px from the outer edge, so the borders are taken off. */
+.menu__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--menu-section-gap);
+  padding-block: var(--menu-section-padding);
+  padding-inline: calc(var(--menu-section-padding) - var(--menu-border-width));
+}
+
+.menu__section:first-child {
+  padding-block-start: calc(var(--menu-section-padding) - var(--menu-border-width));
+}
+
+.menu__section:last-child {
+  padding-block-end: calc(var(--menu-section-padding) - var(--menu-border-width));
+}
+
+.menu__section:not(:last-child) {
+  padding-block-end: calc(var(--menu-section-padding) - var(--menu-border-width));
+  border-block-end: var(--menu-border-width) solid var(--menu-section-border-color);
+}
+
+.menu__label {
+  margin: 0;
+  padding-block-start: var(--menu-label-padding);
+  padding-inline: var(--menu-label-padding) var(--menu-label-padding-end);
+  color: var(--menu-label-color);
+  font-size: var(--menu-label-font-size);
+  font-weight: var(--menu-label-font-weight);
+  line-height: var(--menu-label-line-height);
+}
+
+.menu__group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 2. Item ───────────────────────────────────────────────────────────── */
+
+/* Works alone too: Slideout Menu uses the same rows as links. */
+.menu__item {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--menu-item-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--menu-item-height);
+  margin: 0;
+  padding: var(--menu-item-padding);
+  border: 0;
+  border-radius: var(--menu-item-radius);
+  background: transparent;
+  color: var(--menu-item-color);
+  font-family: var(--menu-font-family);
+  font-size: var(--menu-item-font-size);
+  font-weight: var(--menu-item-font-weight);
+  line-height: var(--menu-item-line-height);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu__icon {
+  flex: none;
+  inline-size: var(--menu-icon-size);
+  block-size: var(--menu-icon-size);
+}
+
+.menu__text {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.menu__trail {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--menu-item-color);
+}
+
+/* Small arrow in the middle of a 24px box, as in the Figma button */
+.menu__trail--arrow {
+  inline-size: var(--menu-icon-size);
+  block-size: var(--menu-icon-size);
+}
+
+.menu__trail--arrow svg {
+  inline-size: var(--menu-arrow-size);
+  block-size: var(--menu-arrow-size);
+}
+
+/* The arrow points to the reading end. */
+:is(.menu__trail--arrow, .menu__action) svg:dir(rtl) {
+  scale: -1 1;
+}
+
+/* Counters such as +99 keep the plus sign first in Arabic. */
+.menu__trail--text {
+  color: var(--menu-trail-text-color);
+  unicode-bidi: plaintext;
+}
+
+/* A check mark that shows the state appears only on the checked item. */
+.menu__trail--check {
+  visibility: hidden;
+}
+
+[aria-checked="true"] > .menu__trail--check {
+  visibility: visible;
+}
+
+/* ── 3. Item states ────────────────────────────────────────────────────── */
+
+.menu__item:is([aria-checked="true"], [aria-current]:not([aria-current="false"])) {
+  background: var(--menu-item-bg-selected);
+  color: var(--menu-item-color-selected);
+}
+
+.menu__item:hover:not(:disabled, [aria-disabled="true"], [aria-checked="true"], [aria-current]) {
+  background: var(--menu-item-bg-hover);
+}
+
+.menu__item:active:not(:disabled, [aria-disabled="true"], [aria-checked="true"], [aria-current]) {
+  background: var(--menu-item-bg-pressed);
+}
+
+.menu__item:focus-visible {
+  outline: var(--menu-focus-width) solid var(--menu-focus-color);
+  outline-offset: calc(-1 * var(--menu-focus-width));
+}
+
+.menu__item:is(:disabled, [aria-disabled="true"]),
+.menu__item:is(:disabled, [aria-disabled="true"]) .menu__trail {
+  color: var(--menu-item-color-disabled);
+}
+
+.menu__item:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+
+.menu__item:is(:disabled, [aria-disabled="true"]) .tag {
+  opacity: var(--menu-tag-opacity-disabled);
+}
+
+/* ── 4. Item with its own trailing button ──────────────────────────────── */
+
+/* Two separate items share one row: a button cannot hold a button. */
+.menu__row {
+  position: relative;
+}
+
+.menu__row > .menu__item {
+  padding-inline-end: calc(var(--menu-item-padding) + var(--menu-icon-size) + var(--menu-item-gap));
+}
+
+.menu__action {
+  position: absolute;
+  inset-block-start: var(--menu-item-padding);
+  inset-inline-end: var(--menu-item-padding);
+}
+
+.menu__row:hover > .menu__item:not(:hover, :disabled, [aria-disabled="true"], [aria-checked="true"], [aria-current]) {
+  background: var(--menu-item-bg-hover);
+}
+
+/* ── 5. Popup ──────────────────────────────────────────────────────────── */
+
+.menu-anchor {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+
+/* Without JavaScript the menu opens while focus is on the button or inside. */
+.menu-anchor > .menu:not([popover]) {
+  position: absolute;
+  inset-block-start: calc(100% + var(--menu-offset));
+  inset-inline-start: 0;
+  z-index: var(--z-dropdown);
+  inline-size: var(--menu-width);
+  visibility: hidden;
+}
+
+.menu-anchor:focus-within > .menu:not([popover]) {
+  visibility: visible;
+}
+
+/* menu.js moves the panel to the top layer and measures its place. */
+.menu[popover] {
+  --_menu-x: 0;
+  --_menu-y: 0;
+  position: fixed;
+  inset-block: 0 auto;
+  inset-inline: 0 auto;
+  inline-size: var(--menu-width);
+  max-inline-size: calc(100vw - 2 * var(--menu-viewport-gap));
+  block-size: auto;
+  max-block-size: calc(100dvh - 2 * var(--menu-viewport-gap));
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  translate: var(--_menu-x) var(--_menu-y);
+}
+
+.menu[popover]:not(:popover-open) {
+  display: none;
+}
+
+/* ── 6. User preferences ───────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .menu__item:is([aria-checked="true"], [aria-current]:not([aria-current="false"])) { color: Highlight; }
+  .menu__item:is(:disabled, [aria-disabled="true"]) { color: GrayText; }
+  .menu__item:focus-visible { outline-color: Highlight; }
+}

@@ -1,0 +1,2662 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Full dump of every variant. n name, t type, b [x,y,width,height], lay direction,gap,paddingTop,Right,Bottom,Left, fill/str value|variable, sw stroke weight, sa stroke align, rad radius, fx effects, font family/style/size/line-height, v bound variables, c children.",
+ "component_sets": {
+  "Switch": [
+   {
+    "n": "RTL=False, State=Default, On=False",
+    "t": "COMPONENT",
+    "b": [
+     20,
+     16,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#0d121c|Controls/control-neutral-checked",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#0d121c|Controls/control-neutral-checked",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, State=Default, On=True",
+    "t": "COMPONENT",
+    "b": [
+     84,
+     16,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#1b8354|Controls/control-primary-checked",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Background/surface-oncolor",
+      "fx": [
+       "DROP_SHADOW #101828@0.05 0,1 r2 s0",
+       "DROP_SHADOW #101828@0.05 0,1 r3 s0"
+      ],
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         31,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Default, On=True",
+    "t": "COMPONENT",
+    "b": [
+     148,
+     16,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#1b8354|Controls/control-primary-checked",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Background/surface-oncolor",
+      "fx": [
+       "DROP_SHADOW #101828@0.05 0,1 r2 s0",
+       "DROP_SHADOW #101828@0.05 0,1 r3 s0"
+      ],
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         7,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Default, On=False",
+    "t": "COMPONENT",
+    "b": [
+     212,
+     16,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#0d121c|Controls/control-neutral-checked",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#0d121c|Controls/control-neutral-checked",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, State=Hovered, On=False",
+    "t": "COMPONENT",
+    "b": [
+     20,
+     56,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#4d5761|Controls/control-neutral-hovered",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#4d5761|Controls/control-neutral-hovered",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#f3f4f6|Controls/control-ripple-effect",
+      "sw": "4,4,4,4",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, State=Hovered, On=True",
+    "t": "COMPONENT",
+    "b": [
+     84,
+     56,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#14573a|Controls/control-primary-hovered",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Controls/Control-icon-hovered",
+      "fx": [
+       "DROP_SHADOW #101828@0.05 0,1 r2 s0",
+       "DROP_SHADOW #101828@0.05 0,1 r3 s0"
+      ],
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|Controls/Control-icon-hovered"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         31,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#f3f4f6|Controls/control-ripple-effect",
+      "sw": "4,4,4,4",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Hovered, On=True",
+    "t": "COMPONENT",
+    "b": [
+     148,
+     56,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#14573a|Controls/control-primary-hovered",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Controls/Control-icon-hovered",
+      "fx": [
+       "DROP_SHADOW #101828@0.05 0,1 r2 s0",
+       "DROP_SHADOW #101828@0.05 0,1 r3 s0"
+      ],
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|Controls/Control-icon-hovered"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         7,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#f3f4f6|Controls/control-ripple-effect",
+      "sw": "4,4,4,4",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "radius/round",
+       "topRightRadius": "radius/round",
+       "bottomLeftRadius": "radius/round",
+       "bottomRightRadius": "radius/round"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Hovered, On=False",
+    "t": "COMPONENT",
+    "b": [
+     212,
+     56,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#4d5761|Controls/control-neutral-hovered",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#4d5761|Controls/control-neutral-hovered",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#f3f4f6|Controls/control-ripple-effect",
+      "sw": "4,4,4,4",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, State=Pressed, On=False",
+    "t": "COMPONENT",
+    "b": [
+     20,
+     96,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#6c737f|Controls/control-neutral-pressed",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#6c737f|Controls/control-neutral-pressed",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#f3f4f6|Controls/control-ripple-effect",
+      "sw": "4,4,4,4",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, State=Pressed, On=True",
+    "t": "COMPONENT",
+    "b": [
+     84,
+     96,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#104631|Controls/control-primary-pressed",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Controls/Control-icon-pressed",
+      "fx": [
+       "DROP_SHADOW #101828@0.05 0,1 r2 s0",
+       "DROP_SHADOW #101828@0.05 0,1 r3 s0"
+      ],
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|Controls/Control-icon-pressed"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         31,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#f3f4f6|Controls/control-ripple-effect",
+      "sw": "4,4,4,4",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Pressed, On=True",
+    "t": "COMPONENT",
+    "b": [
+     148,
+     96,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#104631|Controls/control-primary-pressed",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Controls/Control-icon-pressed",
+      "fx": [
+       "DROP_SHADOW #101828@0.05 0,1 r2 s0",
+       "DROP_SHADOW #101828@0.05 0,1 r3 s0"
+      ],
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|Controls/Control-icon-pressed"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         7,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#f3f4f6|Controls/control-ripple-effect",
+      "sw": "4,4,4,4",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Pressed, On=False",
+    "t": "COMPONENT",
+    "b": [
+     212,
+     96,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#6c737f|Controls/control-neutral-pressed",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#6c737f|Controls/control-neutral-pressed",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#f3f4f6|Controls/control-ripple-effect",
+      "sw": "4,4,4,4",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, State=Focused, On=False",
+    "t": "COMPONENT",
+    "b": [
+     20,
+     136,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#0d121c|Controls/control-neutral-focused",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#0d121c|Controls/control-neutral-focused",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#0d121c|Controls/control-neutral-focused",
+      "sw": "2,2,2,2",
+      "sa": "INSIDE",
+      "rad": "2,2,2,2",
+      "v": {
+       "topLeftRadius": "Radius/radius-xs",
+       "topRightRadius": "Radius/radius-xs",
+       "bottomLeftRadius": "Radius/radius-xs",
+       "bottomRightRadius": "Radius/radius-xs"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, State=Focused, On=True",
+    "t": "COMPONENT",
+    "b": [
+     84,
+     136,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#1b8354|Controls/control-primary-focused",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Background/surface-oncolor",
+      "fx": [
+       "DROP_SHADOW #101828@0.05 0,1 r2 s0",
+       "DROP_SHADOW #101828@0.05 0,1 r3 s0"
+      ],
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         31,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#161616|Border/border-black",
+      "sw": "2,2,2,2",
+      "sa": "INSIDE",
+      "rad": "2,2,2,2",
+      "v": {
+       "topLeftRadius": "Radius/radius-xs",
+       "topRightRadius": "Radius/radius-xs",
+       "bottomLeftRadius": "Radius/radius-xs",
+       "bottomRightRadius": "Radius/radius-xs"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Focused, On=True",
+    "t": "COMPONENT",
+    "b": [
+     148,
+     136,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#1b8354|Controls/control-primary-focused",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Background/surface-oncolor",
+      "fx": [
+       "DROP_SHADOW #101828@0.05 0,1 r2 s0",
+       "DROP_SHADOW #101828@0.05 0,1 r3 s0"
+      ],
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         7,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#161616|Border/border-black",
+      "sw": "2,2,2,2",
+      "sa": "INSIDE",
+      "rad": "2,2,2,2",
+      "v": {
+       "topLeftRadius": "Radius/radius-xs",
+       "topRightRadius": "Radius/radius-xs",
+       "bottomLeftRadius": "Radius/radius-xs",
+       "bottomRightRadius": "Radius/radius-xs"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Focused, On=False",
+    "t": "COMPONENT",
+    "b": [
+     212,
+     136,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#0d121c|Controls/control-neutral-focused",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#0d121c|Controls/control-neutral-focused",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     },
+     {
+      "n": "Focus Ring",
+      "t": "RECTANGLE",
+      "b": [
+       -4,
+       -4,
+       56,
+       32
+      ],
+      "sz": "FF",
+      "str": "#0d121c|Controls/control-neutral-focused",
+      "sw": "2,2,2,2",
+      "sa": "INSIDE",
+      "rad": "2,2,2,2",
+      "v": {
+       "topLeftRadius": "Radius/radius-xs",
+       "topRightRadius": "Radius/radius-xs",
+       "bottomLeftRadius": "Radius/radius-xs",
+       "bottomRightRadius": "Radius/radius-xs"
+      }
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, State=Disabled, On=False",
+    "t": "COMPONENT",
+    "b": [
+     20,
+     176,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#9da4ae|Controls/Control-boarder-disabled",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#d2d6db|Controls/control-disabled",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, State=Disabled, On=True",
+    "t": "COMPONENT",
+    "b": [
+     84,
+     176,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#d2d6db|Global/control-disabled",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Controls/Control-icon-disabled",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         31,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Disabled, On=True",
+    "t": "COMPONENT",
+    "b": [
+     148,
+     176,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "fill": "#d2d6db|Global/control-disabled",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       4,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#ffffff|Controls/Control-icon-disabled",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         4,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|Controls/Control-icon-disabled"
+       },
+       {
+        "n": "Icon",
+        "t": "VECTOR",
+        "b": [
+         7,
+         8,
+         10,
+         7.6
+        ],
+        "hidden": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, State=Disabled, On=False",
+    "t": "COMPONENT",
+    "b": [
+     212,
+     176,
+     48,
+     24
+    ],
+    "sz": "FF",
+    "c": [
+     {
+      "n": "Track",
+      "t": "RECTANGLE",
+      "b": [
+       0,
+       0,
+       48,
+       24
+      ],
+      "sz": "FF",
+      "str": "#9da4ae|Controls/Control-boarder-disabled",
+      "sw": "1,1,1,1",
+      "sa": "INSIDE",
+      "rad": "9999,9999,9999,9999",
+      "v": {
+       "topLeftRadius": "Radius/radius-full",
+       "topRightRadius": "Radius/radius-full",
+       "bottomLeftRadius": "Radius/radius-full",
+       "bottomRightRadius": "Radius/radius-full"
+      }
+     },
+     {
+      "n": "Thumb",
+      "t": "BOOLEAN_OPERATION",
+      "b": [
+       28,
+       4,
+       16,
+       16
+      ],
+      "sz": "FF",
+      "fill": "#d2d6db|Controls/control-disabled",
+      "c": [
+       {
+        "n": "Thumb",
+        "t": "ELLIPSE",
+        "b": [
+         28,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "fill": "#ffffff|neutral/white"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "Switch Label": [
+   {
+    "n": "RTL=False, Trail switch=False",
+    "t": "COMPONENT",
+    "b": [
+     16,
+     16,
+     382,
+     96
+    ],
+    "lay": "V,4,0,0,0,0",
+    "al": "MIN/MIN",
+    "sz": "FH",
+    "v": {
+     "itemSpacing": "Control/control-vertical-gap"
+    },
+    "c": [
+     {
+      "n": "Switch & Label",
+      "t": "FRAME",
+      "b": [
+       0,
+       0,
+       382,
+       24
+      ],
+      "lay": "H,16,0,0,0,0",
+      "al": "MIN/MIN",
+      "sz": "FH",
+      "v": {
+       "itemSpacing": "Control/control-title-error-gap"
+      },
+      "c": [
+       {
+        "n": "Switch",
+        "t": "INSTANCE",
+        "b": [
+         0,
+         0,
+         48,
+         24
+        ],
+        "sz": "FF",
+        "c": [
+         {
+          "n": "Track",
+          "t": "RECTANGLE",
+          "b": [
+           0,
+           0,
+           48,
+           24
+          ],
+          "sz": "FF",
+          "str": "#0d121c|Controls/control-neutral-checked",
+          "sw": "1,1,1,1",
+          "sa": "INSIDE",
+          "rad": "9999,9999,9999,9999",
+          "v": {
+           "topLeftRadius": "Radius/radius-full",
+           "topRightRadius": "Radius/radius-full",
+           "bottomLeftRadius": "Radius/radius-full",
+           "bottomRightRadius": "Radius/radius-full"
+          }
+         },
+         {
+          "n": "Thumb",
+          "t": "BOOLEAN_OPERATION",
+          "b": [
+           4,
+           4,
+           16,
+           16
+          ],
+          "sz": "FF",
+          "fill": "#0d121c|Controls/control-neutral-checked",
+          "c": [
+           {
+            "n": "Thumb",
+            "t": "ELLIPSE",
+            "b": [
+             4,
+             4,
+             16,
+             16
+            ],
+            "sz": "FF",
+            "fill": "#ffffff|neutral/white"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         64,
+         0,
+         318,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MIN/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "Switch Label",
+          "t": "TEXT",
+          "b": [
+           0,
+           0,
+           318,
+           24
+          ],
+          "sz": "FH",
+          "fill": "#1f2a37|Text/text-display",
+          "txt": "Switch Label",
+          "font": "IBM Plex Sans Arabic/Medium/16/24/0/NONE",
+          "ta": "LEFT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Helper Text",
+      "t": "FRAME",
+      "b": [
+       0,
+       28,
+       382,
+       40
+      ],
+      "lay": "V,0,0,0,0,64",
+      "al": "MIN/MIN",
+      "sz": "FH",
+      "v": {
+       "paddingLeft": "Control/control-switch-description-padding"
+      },
+      "c": [
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         64,
+         0,
+         318,
+         40
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MIN/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "When a selection needs a further detailed explanation, it goes here.",
+          "t": "TEXT",
+          "b": [
+           0,
+           0,
+           318,
+           40
+          ],
+          "sz": "FH",
+          "fill": "#384250|Text/text-primary-paragraph",
+          "txt": "When a selection needs a further detailed explanation, it goes here.",
+          "font": "IBM Plex Sans Arabic/Regular/14/20/0/NONE",
+          "ta": "LEFT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Alert message",
+      "t": "FRAME",
+      "b": [
+       0,
+       72,
+       382,
+       24
+      ],
+      "lay": "H,16,0,0,0,0",
+      "al": "MIN/MIN",
+      "sz": "FH",
+      "v": {
+       "itemSpacing": "Control/control-title-error-gap"
+      },
+      "c": [
+       {
+        "n": "Spacer",
+        "t": "FRAME",
+        "b": [
+         0,
+         0,
+         48,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MAX/CENTER",
+        "sz": "FF",
+        "c": [
+         {
+          "n": "Feedback Icon",
+          "t": "INSTANCE",
+          "b": [
+           32,
+           4,
+           16,
+           16
+          ],
+          "sz": "FF",
+          "c": [
+           {
+            "n": "alert-circle",
+            "t": "INSTANCE",
+            "b": [
+             0,
+             0,
+             16,
+             16
+            ],
+            "sz": "FF",
+            "c": [
+             {
+              "n": "Icon",
+              "t": "VECTOR",
+              "b": [
+               1.33,
+               1.33,
+               13.33,
+               13.33
+              ],
+              "sz": "FF",
+              "str": "#b42318|Icon/icon-error",
+              "sw": 1.5,
+              "sa": "CENTER"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         64,
+         0,
+         318,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MIN/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "Error/Warning message",
+          "t": "TEXT",
+          "b": [
+           0,
+           2,
+           318,
+           20
+          ],
+          "sz": "FH",
+          "fill": "#b42318|Text/text-error",
+          "txt": "Error/Warning message",
+          "font": "IBM Plex Sans Arabic/Medium/14/20/0/NONE",
+          "ta": "LEFT"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, Trail switch=False",
+    "t": "COMPONENT",
+    "b": [
+     422,
+     16,
+     382,
+     96
+    ],
+    "lay": "V,4,0,0,0,0",
+    "al": "MIN/MIN",
+    "sz": "HH",
+    "v": {
+     "itemSpacing": "Control/control-vertical-gap"
+    },
+    "c": [
+     {
+      "n": "Switch & Label",
+      "t": "FRAME",
+      "b": [
+       0,
+       0,
+       382,
+       24
+      ],
+      "lay": "H,16,0,0,0,0",
+      "al": "MAX/MIN",
+      "sz": "FH",
+      "v": {
+       "itemSpacing": "Control/control-title-error-gap"
+      },
+      "c": [
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         0,
+         0,
+         318,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MAX/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "Switch Label",
+          "t": "TEXT",
+          "b": [
+           0,
+           0,
+           318,
+           24
+          ],
+          "sz": "FH",
+          "fill": "#1f2a37|Text/text-display",
+          "txt": "عنوان المفتاح",
+          "font": "IBM Plex Sans Arabic/Medium/16/24/0/NONE",
+          "ta": "RIGHT"
+         }
+        ]
+       },
+       {
+        "n": "Switch",
+        "t": "INSTANCE",
+        "b": [
+         334,
+         0,
+         48,
+         24
+        ],
+        "sz": "FF",
+        "c": [
+         {
+          "n": "Track",
+          "t": "RECTANGLE",
+          "b": [
+           0,
+           0,
+           48,
+           24
+          ],
+          "sz": "FF",
+          "str": "#0d121c|Controls/control-neutral-checked",
+          "sw": "1,1,1,1",
+          "sa": "INSIDE",
+          "rad": "9999,9999,9999,9999",
+          "v": {
+           "topLeftRadius": "Radius/radius-full",
+           "topRightRadius": "Radius/radius-full",
+           "bottomLeftRadius": "Radius/radius-full",
+           "bottomRightRadius": "Radius/radius-full"
+          }
+         },
+         {
+          "n": "Thumb",
+          "t": "BOOLEAN_OPERATION",
+          "b": [
+           28,
+           4,
+           16,
+           16
+          ],
+          "sz": "FF",
+          "fill": "#0d121c|Controls/control-neutral-checked",
+          "c": [
+           {
+            "n": "Thumb",
+            "t": "ELLIPSE",
+            "b": [
+             28,
+             4,
+             16,
+             16
+            ],
+            "sz": "FF",
+            "fill": "#ffffff|neutral/white"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Helper Text",
+      "t": "FRAME",
+      "b": [
+       0,
+       28,
+       382,
+       40
+      ],
+      "lay": "V,0,0,64,0,0",
+      "al": "MIN/MAX",
+      "sz": "FH",
+      "v": {
+       "paddingRight": "Control/control-switch-description-padding"
+      },
+      "c": [
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         0,
+         0,
+         318,
+         40
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MAX/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "يكتب المحتوى الإضافي هنا في حال ان عنوان الاختيار يحتاج الى شرح أو تفصيل.",
+          "t": "TEXT",
+          "b": [
+           0,
+           0,
+           318,
+           40
+          ],
+          "sz": "FH",
+          "fill": "#384250|Text/text-primary-paragraph",
+          "txt": "يكتب المحتوى الإضافي هنا في حال ان عنوان الاختيار يحتاج الى شرح أو تفصيل.",
+          "font": "IBM Plex Sans Arabic/Regular/14/20/0/NONE",
+          "ta": "RIGHT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Alert message",
+      "t": "FRAME",
+      "b": [
+       0,
+       72,
+       382,
+       24
+      ],
+      "lay": "H,16,0,0,0,0",
+      "al": "MAX/MIN",
+      "sz": "FH",
+      "v": {
+       "itemSpacing": "Control/control-title-error-gap"
+      },
+      "c": [
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         0,
+         0,
+         318,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MAX/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "رسالة خطأ أو تحذير",
+          "t": "TEXT",
+          "b": [
+           0,
+           2,
+           318,
+           20
+          ],
+          "sz": "FH",
+          "fill": "#b42318|Text/text-error",
+          "txt": "رسالة خطأ أو تحذير",
+          "font": "IBM Plex Sans Arabic/Medium/14/20/0/NONE",
+          "ta": "RIGHT"
+         }
+        ]
+       },
+       {
+        "n": "Spacer",
+        "t": "FRAME",
+        "b": [
+         334,
+         0,
+         48,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MIN/CENTER",
+        "sz": "FF",
+        "c": [
+         {
+          "n": "Feedback Icon",
+          "t": "INSTANCE",
+          "b": [
+           0,
+           4,
+           16,
+           16
+          ],
+          "sz": "FF",
+          "c": [
+           {
+            "n": "alert-circle",
+            "t": "INSTANCE",
+            "b": [
+             0,
+             0,
+             16,
+             16
+            ],
+            "sz": "FF",
+            "c": [
+             {
+              "n": "Icon",
+              "t": "VECTOR",
+              "b": [
+               1.33,
+               1.33,
+               13.33,
+               13.33
+              ],
+              "sz": "FF",
+              "str": "#b42318|Icon/icon-error",
+              "sw": 1.5,
+              "sa": "CENTER"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=True, Trail switch=True",
+    "t": "COMPONENT",
+    "b": [
+     422,
+     148,
+     382,
+     96
+    ],
+    "lay": "V,4,0,0,0,0",
+    "al": "MIN/MAX",
+    "sz": "HH",
+    "v": {
+     "itemSpacing": "Control/control-vertical-gap"
+    },
+    "c": [
+     {
+      "n": "Switch & Label",
+      "t": "FRAME",
+      "b": [
+       0,
+       0,
+       382,
+       24
+      ],
+      "lay": "H,16,0,0,0,0",
+      "al": "MAX/MIN",
+      "sz": "FH",
+      "v": {
+       "itemSpacing": "Control/control-title-error-gap"
+      },
+      "c": [
+       {
+        "n": "Switch",
+        "t": "INSTANCE",
+        "b": [
+         0,
+         0,
+         48,
+         24
+        ],
+        "sz": "FF",
+        "c": [
+         {
+          "n": "Track",
+          "t": "RECTANGLE",
+          "b": [
+           0,
+           0,
+           48,
+           24
+          ],
+          "sz": "FF",
+          "str": "#0d121c|Controls/control-neutral-checked",
+          "sw": "1,1,1,1",
+          "sa": "INSIDE",
+          "rad": "9999,9999,9999,9999",
+          "v": {
+           "topLeftRadius": "Radius/radius-full",
+           "topRightRadius": "Radius/radius-full",
+           "bottomLeftRadius": "Radius/radius-full",
+           "bottomRightRadius": "Radius/radius-full"
+          }
+         },
+         {
+          "n": "Thumb",
+          "t": "BOOLEAN_OPERATION",
+          "b": [
+           28,
+           4,
+           16,
+           16
+          ],
+          "sz": "FF",
+          "fill": "#0d121c|Controls/control-neutral-checked",
+          "c": [
+           {
+            "n": "Thumb",
+            "t": "ELLIPSE",
+            "b": [
+             28,
+             4,
+             16,
+             16
+            ],
+            "sz": "FF",
+            "fill": "#ffffff|neutral/white"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         64,
+         0,
+         318,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MAX/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "Switch Label",
+          "t": "TEXT",
+          "b": [
+           0,
+           0,
+           318,
+           24
+          ],
+          "sz": "FH",
+          "fill": "#1f2a37|Text/text-display",
+          "txt": "عنوان المفتاح",
+          "font": "IBM Plex Sans Arabic/Medium/16/24/0/NONE",
+          "ta": "RIGHT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Helper Text",
+      "t": "FRAME",
+      "b": [
+       0,
+       28,
+       382,
+       40
+      ],
+      "lay": "V,0,0,0,0,48",
+      "al": "MIN/MAX",
+      "sz": "FH",
+      "v": {
+       "paddingLeft": "spacing-6xl"
+      },
+      "c": [
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         48,
+         0,
+         334,
+         40
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MAX/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "يكتب المحتوى الإضافي هنا في حال ان عنوان الاختيار يحتاج الى شرح أو تفصيل.",
+          "t": "TEXT",
+          "b": [
+           0,
+           0,
+           334,
+           40
+          ],
+          "sz": "FH",
+          "fill": "#384250|Text/text-primary-paragraph",
+          "txt": "يكتب المحتوى الإضافي هنا في حال ان عنوان الاختيار يحتاج الى شرح أو تفصيل.",
+          "font": "IBM Plex Sans Arabic/Regular/14/20/0/NONE",
+          "ta": "RIGHT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Alert message",
+      "t": "FRAME",
+      "b": [
+       0,
+       72,
+       382,
+       24
+      ],
+      "lay": "H,8,0,0,0,0",
+      "al": "MAX/CENTER",
+      "sz": "FH",
+      "v": {
+       "itemSpacing": "Control/control-switch-error-icon-gap"
+      },
+      "c": [
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         0,
+         0,
+         358,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MAX/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "رسالة خطأ أو تحذير",
+          "t": "TEXT",
+          "b": [
+           0,
+           2,
+           358,
+           20
+          ],
+          "sz": "FH",
+          "fill": "#b42318|Text/text-error",
+          "txt": "رسالة خطأ أو تحذير",
+          "font": "IBM Plex Sans Arabic/Medium/14/20/0/NONE",
+          "ta": "RIGHT"
+         }
+        ]
+       },
+       {
+        "n": "Feedback Icon",
+        "t": "INSTANCE",
+        "b": [
+         366,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "c": [
+         {
+          "n": "alert-circle",
+          "t": "INSTANCE",
+          "b": [
+           0,
+           0,
+           16,
+           16
+          ],
+          "sz": "FF",
+          "c": [
+           {
+            "n": "Icon",
+            "t": "VECTOR",
+            "b": [
+             1.33,
+             1.33,
+             13.33,
+             13.33
+            ],
+            "sz": "FF",
+            "str": "#b42318|Icon/icon-error",
+            "sw": 1.5,
+            "sa": "CENTER"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "RTL=False, Trail switch=True",
+    "t": "COMPONENT",
+    "b": [
+     16,
+     148,
+     382,
+     96
+    ],
+    "lay": "V,4,0,0,0,0",
+    "al": "MIN/MIN",
+    "sz": "FH",
+    "v": {
+     "itemSpacing": "Control/control-vertical-gap"
+    },
+    "c": [
+     {
+      "n": "Switch & Label",
+      "t": "FRAME",
+      "b": [
+       0,
+       0,
+       382,
+       24
+      ],
+      "lay": "H,16,0,0,0,0",
+      "al": "MIN/MIN",
+      "sz": "FH",
+      "v": {
+       "itemSpacing": "Control/control-title-error-gap"
+      },
+      "c": [
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         0,
+         0,
+         318,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MIN/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "Switch Label",
+          "t": "TEXT",
+          "b": [
+           0,
+           0,
+           318,
+           24
+          ],
+          "sz": "FH",
+          "fill": "#1f2a37|Text/text-display",
+          "txt": "Switch Label",
+          "font": "IBM Plex Sans Arabic/Medium/16/24/0/NONE",
+          "ta": "LEFT"
+         }
+        ]
+       },
+       {
+        "n": "Switch",
+        "t": "INSTANCE",
+        "b": [
+         334,
+         0,
+         48,
+         24
+        ],
+        "sz": "FF",
+        "c": [
+         {
+          "n": "Track",
+          "t": "RECTANGLE",
+          "b": [
+           0,
+           0,
+           48,
+           24
+          ],
+          "sz": "FF",
+          "str": "#0d121c|Controls/control-neutral-checked",
+          "sw": "1,1,1,1",
+          "sa": "INSIDE",
+          "rad": "9999,9999,9999,9999",
+          "v": {
+           "topLeftRadius": "Radius/radius-full",
+           "topRightRadius": "Radius/radius-full",
+           "bottomLeftRadius": "Radius/radius-full",
+           "bottomRightRadius": "Radius/radius-full"
+          }
+         },
+         {
+          "n": "Thumb",
+          "t": "BOOLEAN_OPERATION",
+          "b": [
+           4,
+           4,
+           16,
+           16
+          ],
+          "sz": "FF",
+          "fill": "#0d121c|Controls/control-neutral-checked",
+          "c": [
+           {
+            "n": "Thumb",
+            "t": "ELLIPSE",
+            "b": [
+             4,
+             4,
+             16,
+             16
+            ],
+            "sz": "FF",
+            "fill": "#ffffff|neutral/white"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Helper Text",
+      "t": "FRAME",
+      "b": [
+       0,
+       28,
+       382,
+       40
+      ],
+      "lay": "V,0,0,48,0,0",
+      "al": "MIN/MIN",
+      "sz": "FH",
+      "v": {
+       "paddingRight": "spacing-6xl"
+      },
+      "c": [
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         0,
+         0,
+         334,
+         40
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MIN/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "When a selection needs a further detailed explanation, it goes here.",
+          "t": "TEXT",
+          "b": [
+           0,
+           0,
+           334,
+           40
+          ],
+          "sz": "FH",
+          "fill": "#384250|Text/text-primary-paragraph",
+          "txt": "When a selection needs a further detailed explanation, it goes here.",
+          "font": "IBM Plex Sans Arabic/Regular/14/20/0/NONE",
+          "ta": "LEFT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Alert message",
+      "t": "FRAME",
+      "b": [
+       0,
+       72,
+       382,
+       24
+      ],
+      "lay": "H,8,0,0,0,0",
+      "al": "MIN/CENTER",
+      "sz": "FH",
+      "v": {
+       "itemSpacing": "Control/control-switch-error-icon-gap"
+      },
+      "c": [
+       {
+        "n": "Feedback Icon",
+        "t": "INSTANCE",
+        "b": [
+         0,
+         4,
+         16,
+         16
+        ],
+        "sz": "FF",
+        "c": [
+         {
+          "n": "alert-circle",
+          "t": "INSTANCE",
+          "b": [
+           0,
+           0,
+           16,
+           16
+          ],
+          "sz": "FF",
+          "c": [
+           {
+            "n": "Icon",
+            "t": "VECTOR",
+            "b": [
+             1.33,
+             1.33,
+             13.33,
+             13.33
+            ],
+            "sz": "FF",
+            "str": "#b42318|Icon/icon-error",
+            "sw": 1.5,
+            "sa": "CENTER"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "n": "Text wrapper",
+        "t": "FRAME",
+        "b": [
+         24,
+         0,
+         358,
+         24
+        ],
+        "lay": "H,0,0,0,0,0",
+        "al": "MIN/CENTER",
+        "sz": "FH",
+        "c": [
+         {
+          "n": "Error/Warning message",
+          "t": "TEXT",
+          "b": [
+           0,
+           2,
+           358,
+           20
+          ],
+          "sz": "FH",
+          "fill": "#b42318|Text/text-error",
+          "txt": "Error/Warning message",
+          "font": "IBM Plex Sans Arabic/Medium/14/20/0/NONE",
+          "ta": "LEFT"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

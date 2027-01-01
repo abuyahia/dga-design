@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "page-feedback",
+    "description": "Reusable feedback composite with default, open, pending, error and submitted states."
+  },
+  "source": {
+    "type": "figma",
+    "url": "https://www.figma.com/design/AKjbakcYwBQsjzG64o5CTT/?node-id=0-1",
+    "reviewed": "2026-12-31",
+    "component_sets": [
+      "Feedback - Desktop",
+      "Feedback - Mobile"
+    ],
+    "values": "analysis.md"
+  },
+  "axes": [
+    "state",
+    "direction",
+    "size"
+  ],
+  "axis_values": {
+    "state": [
+      "default",
+      "opened-yes",
+      "opened-no",
+      "pending",
+      "error",
+      "submitted"
+    ],
+    "direction": [
+      "rtl",
+      "ltr"
+    ],
+    "size": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "documented_subset",
+  "$schema": "../../../standards/schemas/component-reference.schema.json"
+}

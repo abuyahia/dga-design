@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Life Journeys: layout of the template only.
+   Every control comes from final/components and final/s-components.
+   Figma: Life Journeys Template, Platform Code (see reference.json).
+   ========================================================================== */
+
+/* ── 1. Figma dimensions of this template ──────────────────────────────── */
+
+:root {
+  --lj-listing-band-end: 19px;
+  --lj-listing-start: 13px;
+  --lj-detail-band-end: 48px;
+  --lj-progress-band-end: 96px;
+  --lj-detail-sidebar: 416px;
+  --lj-progress-sidebar: 374px;
+  --lj-lead-max: 720px;
+  --lj-parent-start: 7px;
+  --lj-parent-gap: 15px;
+  --lj-guide-steps: 576px;
+  --lj-guide-gap: 68px;
+  --lj-guide-line-start: 46px;
+  --lj-guide-line-end: 94px;
+  --lj-step-width: 132px;
+  --lj-step-line: 30px;
+  --lj-payment-width: 63px;
+  --lj-payment-height: 43px;
+  --lj-hero-height: 491px;
+  --lj-hero-text: 624px;
+  --lj-hero-end: 91px;
+  --lj-hero-overlay: #092a1ecc;
+  --lj-hero-focus: 50% 40%;
+  --lj-stats-width: 992px;
+  --lj-news-image: 384 / 250;
+  --lj-partner-width: 98px;
+  --lj-partner-height: 100px;
+  --lj-partner-logo: 34px;
+  --lj-rating-width: 484px;
+  --lj-onboarding-width: 818px;
+  --lj-onboarding-height: 650px;
+  --lj-onboarding-gap: 30px;
+  --lj-onboarding-steps: 616px;
+  --lj-onboarding-line: 110px;
+  --lj-photo-ratio: 764 / 199;
+  --lj-photo-focus: 50% 60%;
+  --lj-compare-inset: 45px;
+  --lj-compare-current: 275px;
+  --lj-compare-target: 282px;
+}
+
+/* ── 2. Page frame: final/t-components/_shared/template.css ────────────── */
+
+.lj .list__icon img { inline-size: 100%; block-size: 100%; object-fit: scale-down; }
+.t-icon img[src*="check-circle"] { object-fit: contain; padding: calc(var(--border-width-thin) * 1.25); }
+
+/* ── 3. Sections ───────────────────────────────────────────────────────── */
+
+.lj-section { --lj-head-gap: var(--space-32); display: flex; flex-direction: column; gap: var(--lj-head-gap); padding-block: var(--space-40); overflow-x: clip; }
+.lj-section--brand { --lj-head-gap: var(--space-24); background: var(--sa-25); }
+.lj-section--gray { background: var(--gray-50); }
+.lj-section__head { display: flex; flex-direction: column; gap: var(--space-24); }
+.lj-section__title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-32); min-block-size: var(--space-40); }
+.lj-section__title > .btn { flex: none; }
+.lj-section h2:not(.card__title) { margin: 0; font: var(--font-weight-heading) var(--fs-display-sm) / var(--lh-display-sm) var(--font-sans); }
+.lj-section__text { margin: 0; max-inline-size: var(--lj-lead-max); font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+.lj-section__text--wide { max-inline-size: none; }
+.lj .service-card { align-items: stretch; }
+
+/* ── 4. Listing ────────────────────────────────────────────────────────── */
+
+.lj-listing-intro { padding-block: var(--space-40) var(--lj-listing-band-end); background: var(--sa-25); }
+.lj-listing-intro .t-container { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-24); }
+.lj-listing-intro__text { display: grid; gap: var(--space-16); }
+.lj h1 { margin: 0; font: var(--font-weight-heading) var(--fs-display-sm) / var(--lh-display-sm) var(--font-sans); }
+.lj-listing-intro__text p { margin: 0; font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+.lj-listing { display: flex; flex-direction: column; gap: var(--space-32); padding-block: var(--lj-listing-start) var(--space-40); }
+
+.lj-tabs { display: flex; flex-direction: column; gap: var(--space-32); min-inline-size: 0; }
+.lj-tabs > .tab-list { align-self: flex-start; max-inline-size: 100%; }
+.lj-panel { min-inline-size: 0; }
+.lj-panel:focus-visible { outline-offset: var(--space-4); border-radius: var(--radius-sm); }
+.lj-listing .lj-panel:not([hidden]) { display: flex; flex-direction: column; gap: var(--space-24); }
+.lj-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); }
+.lj-card__progress { display: flex; align-items: center; justify-content: space-between; align-self: stretch; }
+.lj-card__progress .card__title { flex: 1; align-self: center; min-inline-size: 0; }
+.lj-more { align-self: flex-end; }
+
+/* How it works: three steps on one line. */
+.lj-guide__row { display: flex; align-items: flex-start; gap: var(--lj-guide-gap); align-self: stretch; }
+.lj-guide__row > .inline-alert__header { flex: 1; min-inline-size: 0; }
+.lj-how { position: relative; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; color: var(--gray-700); }
+.lj-how::before { content: ""; position: absolute; inset-block-start: var(--lj-step-line); inset-inline: var(--lj-guide-line-start) var(--lj-guide-line-end); block-size: var(--border-width-thick); background: var(--gray-300); }
+.lj-how__item { position: relative; display: flex; flex-direction: column; align-items: flex-start; inline-size: var(--lj-step-width); }
+.lj-how__icon { display: grid; place-items: center; inline-size: var(--space-56); block-size: var(--space-56); border-radius: var(--radius-full); background: var(--info-50); }
+.lj-how__text { white-space: nowrap; }
+.lj-how--info { flex: none; inline-size: var(--lj-guide-steps); margin-block-end: calc(-1 * var(--space-8)); margin-inline-end: var(--space-8); font-size: var(--fs-text-sm); font-weight: var(--font-weight-medium); line-height: var(--lh-text-md); }
+.lj-how--brand { align-self: center; flex: none; inline-size: 100%; max-inline-size: var(--lj-onboarding-steps); margin-block: auto; font-size: var(--fs-text-md); font-weight: var(--font-weight-semibold); line-height: var(--space-40); }
+.lj-how--brand::before { inset-inline: var(--lj-onboarding-line); }
+.lj-how--brand .lj-how__item { align-items: center; gap: var(--space-16); text-align: center; }
+.lj-how--brand .lj-how__icon { background: var(--sa-25); }
+
+/* ── 5. Journey detail and progress ────────────────────────────────────── */
+
+.lj-journey { display: grid; align-items: start; gap: var(--space-32); padding-block: var(--space-40); overflow-x: clip; }
+.lj-journey--detail { grid-template-columns: minmax(0, 1fr) var(--lj-detail-sidebar); }
+.lj-journey--progress { grid-template-columns: minmax(0, 1fr) var(--lj-progress-sidebar); }
+.lj-journey__main { display: flex; flex-direction: column; gap: var(--space-64); min-inline-size: 0; }
+.lj-journey__side { display: flex; flex-direction: column; gap: var(--space-32); }
+.lj-journey .card { --card-width: 100%; }
+
+/* The green band reaches both edges of the window and follows the height of the introduction. */
+.lj-intro { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); }
+.lj-intro::before { content: ""; position: absolute; z-index: -1; inset-block: calc(-1 * var(--space-40)) calc(-1 * var(--lj-band-end)); inset-inline: -100vw; background: var(--sa-25); }
+.lj-journey { isolation: isolate; max-inline-size: none; }
+.lj-journey { padding-inline: max(var(--t-gutter), (100% - var(--footer-max-width)) / 2); }
+.lj-intro--detail { --lj-band-end: var(--lj-detail-band-end); }
+.lj-intro--progress { --lj-band-end: var(--lj-progress-band-end); }
+.lj-intro__row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-32); align-self: stretch; }
+.lj-intro__row > .btn { flex: none; }
+.lj-intro__title { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); min-inline-size: 0; }
+.lj-lead { margin: 0; max-inline-size: var(--lj-lead-max); font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+
+.lj-journey .lj-tabs { gap: var(--space-24); }
+.lj-journey .lj-tabs > .tab-list { margin-inline-start: var(--space-0); }
+
+/* Figma centres the title of this alert on its icon. */
+.lj-parent .inline-alert__content { gap: var(--lj-parent-gap); padding-block-start: var(--lj-parent-start); }
+
+.lj-requirements { max-inline-size: 100%; }
+.lj-requirements > summary { list-style: none; }
+.lj-requirements > summary::-webkit-details-marker { display: none; }
+.lj-requirements[open] .btn__chevron { transform: scaleY(-1); }
+.lj-requirements > .list { padding-block: var(--space-4) var(--space-8); color: var(--gray-700); }
+.progress-indicator--cards .lj-requirements { margin-block-start: var(--space-2); }
+.progress-indicator--raised .lj-requirements { margin-block-start: var(--border-width-thin); }
+.progress-indicator--cards .lj-requirements:has(> .btn--md) { margin-inline-start: calc(-1 * var(--space-4)); padding-block: var(--space-4); }
+.progress-indicator--cards .lj-requirements:has(> .btn--sm) { margin-inline-start: var(--space-4); padding-block: var(--space-8); }
+.progress-indicator--linked .lj-requirements { margin-block-start: calc(var(--space-8) - var(--border-width-thin)); }
+
+.lj-sidebar,
+.lj-summary,
+.lj-stages { padding: calc(var(--space-40) - var(--border-width-thin)); }
+.lj-sidebar { gap: var(--space-24); color: var(--gray-800); }
+.lj-sidebar__group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); align-self: stretch; }
+.lj-sidebar__group + .lj-sidebar__group { padding-block-start: calc(var(--space-24) - var(--border-width-thin)); border-block-start: var(--border-width-thin) solid var(--gray-300); }
+.lj-facts { display: flex; flex-direction: column; gap: var(--space-16); margin: 0; align-self: stretch; }
+.lj-fact { display: flex; align-items: flex-start; gap: var(--space-8); }
+.lj-fact > div { display: grid; gap: var(--space-4); min-inline-size: 0; }
+.lj-fact dd { margin: 0; }
+.lj-fact dt,
+.lj-fact h3 { margin: 0; font-size: var(--fs-text-md); font-weight: var(--font-weight-heading); line-height: var(--lh-text-md); }
+.lj-fact dd,
+.lj-fact .link { line-height: var(--lh-text-md); overflow-wrap: anywhere; }
+.lj-sidebar h2 { margin: 0; font-size: var(--fs-text-lg); font-weight: var(--font-weight-heading); line-height: var(--lh-text-lg); }
+.lj-checks { gap: var(--space-4); }
+.lj-faq { display: grid; gap: var(--space-4); }
+.lj-payment { display: grid; gap: var(--space-8); }
+.lj-payment ul { display: flex; flex-wrap: wrap; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+.lj-payment li { display: grid; place-items: center; inline-size: var(--lj-payment-width); block-size: var(--lj-payment-height); border: var(--border-width-thin) solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); }
+.lj-apps { gap: var(--space-8); }
+.lj-apps > div { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.lj-apps a,
+.lj-apps img { display: block; }
+
+.lj-summary { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-24); }
+.lj-summary h2,
+.lj-stages h2 { margin: 0; color: var(--gray-800); font: var(--font-heading-2); }
+.lj-stages { gap: var(--space-24); }
+
+/* ── 6. Home ───────────────────────────────────────────────────────────── */
+
+.lj-hero { position: relative; isolation: isolate; color: var(--white); background: linear-gradient(var(--lj-hero-overlay), var(--lj-hero-overlay)), url("assets/hero.jpg") var(--lj-hero-focus) / cover no-repeat var(--sa-900); --carousel-dot-bg: var(--white); --carousel-ring-color: var(--white); --carousel-padding-block: var(--space-0); --carousel-padding-inline: var(--space-0); --carousel-ring-space: var(--space-0); }
+.lj-hero__slide { display: flex; align-items: flex-end; min-block-size: var(--lj-hero-height); padding-block: var(--space-40) var(--lj-hero-end); }
+.lj-hero__content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-32); }
+.lj-hero__content > div { display: grid; gap: var(--space-24); max-inline-size: var(--lj-hero-text); }
+.lj .lj-hero__title { margin: 0; font: var(--font-weight-semibold) var(--fs-display-xl) / var(--lh-display-xl) var(--font-sans); letter-spacing: var(--trk-display-xl); }
+.lj-hero p { margin: 0; font-size: var(--fs-text-xl); line-height: var(--lh-text-xl); }
+.lj-hero .carousel__controls { position: absolute; inset-block-end: var(--space-40); inset-inline: 0; margin-inline: auto; inline-size: fit-content; padding-block: var(--space-4); }
+
+.lj-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-32); inline-size: calc(100% - 2 * var(--t-gutter)); max-inline-size: var(--lj-stats-width); margin: 0 auto; padding: 0; list-style: none; }
+.lj-stat { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); padding: var(--space-16); color: var(--gray-800); text-align: center; }
+.lj-stat__icon { display: grid; place-items: center; inline-size: var(--space-56); block-size: var(--space-56); margin-block-end: var(--space-16); border-radius: var(--radius-full); background: var(--sa-25); }
+.lj-stat strong { color: var(--sa-800); font-size: var(--fs-display-lg); font-weight: var(--font-weight-body); line-height: var(--lh-display-lg); letter-spacing: var(--trk-display-lg); }
+
+.lj-news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16); }
+.lj-news__image { display: block; inline-size: 100%; block-size: auto; aspect-ratio: var(--lj-news-image); object-fit: cover; border-radius: var(--radius-md); }
+
+.lj-partners { display: grid; gap: var(--space-32); }
+.lj-partners__row { display: flex; align-items: center; gap: var(--space-20); min-inline-size: 0; }
+.lj-partners__row > .btn { flex: none; }
+.lj-partners ul { display: flex; flex: 1; gap: var(--space-20); min-inline-size: 0; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; list-style: none; }
+.lj-partner { flex: none; align-items: center; justify-content: center; gap: var(--space-6); inline-size: var(--lj-partner-width); block-size: var(--lj-partner-height); padding: var(--space-0); color: var(--gray-500); font-size: var(--fs-text-xs); font-weight: var(--font-weight-medium); line-height: var(--lh-text-xs); white-space: nowrap; }
+.lj-partner img { inline-size: var(--lj-partner-logo); block-size: var(--lj-partner-logo); }
+
+/* ── 7. Dialogs ────────────────────────────────────────────────────────── */
+
+.lj-note { display: flex; align-items: center; gap: var(--space-8); margin: 0; color: var(--gray-800); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.lj-note__icon { display: grid; place-items: center; flex: none; inline-size: var(--space-32); block-size: var(--space-32); border-radius: var(--radius-full); background: var(--info-50); }
+.lj-note span > img { vertical-align: middle; }
+
+.lj-rating { --modal-max-width: var(--lj-rating-width); --modal-max-width-mobile: 100%; --modal-padding: var(--space-16) var(--space-24); --modal-gap: var(--space-4); --modal-close-offset: var(--space-16); --modal-title-font-size: var(--fs-text-md); --modal-title-line-height: var(--lh-text-md); }
+.lj-rating .modal__header { padding-inline-end: var(--space-40); }
+.lj-rating .modal__header .modal__title { padding-inline-end: 0; }
+.lj-rating .modal__close { inset-inline-end: var(--space-24); }
+.lj-rating__note { margin: 0; color: var(--gray-700); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.lj-rating__form { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-32); margin-block-start: calc(var(--space-16) - var(--modal-gap)); }
+.lj-rating__form > * { flex: none; max-inline-size: 100%; }
+.lj-rating__first { display: grid; justify-items: start; gap: var(--space-16); }
+.lj-question { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.lj-question legend { padding: 0; margin-block-end: var(--space-16); color: var(--color-text-strong); font-size: var(--fs-text-md); font-weight: var(--font-weight-semibold); line-height: var(--lh-text-md); }
+.lj-rating__comment { align-self: stretch; }
+.lj-rating__comment .text-input__field { box-shadow: var(--shadow-md); }
+.lj-rating .lj-rating__terms { display: grid; gap: var(--space-16); margin: calc(-1 * var(--space-16)) 0 calc(-1 * var(--space-8)); color: var(--color-text-strong); font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+.lj-rating__terms .link { display: inline; }
+.lj-rating__error { margin: 0; color: var(--error-600); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.lj-rating-status { margin: 0; }
+.lj-rating-status:not(:empty) { margin-block-end: var(--space-16); }
+
+/* One height for the three steps, so the buttons do not move between them. */
+.lj-onboarding { --modal-max-width: var(--lj-onboarding-width); --modal-max-width-mobile: 100%; --modal-padding: var(--space-16) var(--space-24); --modal-gap: var(--space-16); --modal-close-offset: var(--space-16); }
+dialog.modal.lj-onboarding { block-size: min(var(--lj-onboarding-height), 100dvh - 2 * var(--modal-viewport-gap)); }
+.lj-onboarding .modal__close { inset-inline-end: var(--space-24); }
+.lj-onboarding__slide:not([hidden]) { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-16); min-block-size: 0; }
+.lj-onboarding__title { margin: 0; padding-inline-end: var(--space-40); color: var(--gray-800); font: var(--font-heading-2); text-align: center; outline: none; }
+.lj-onboarding .modal__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-24); font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+#onboarding-1 .modal__body { gap: var(--lj-onboarding-gap); }
+.lj-onboarding .modal__body > * { flex: none; }
+.lj-onboarding .modal__body > p:first-child { padding-inline-end: var(--space-40); }
+.lj-onboarding h3 { margin: 0; font-size: var(--fs-text-md); font-weight: var(--font-weight-heading); line-height: var(--lh-text-md); }
+.lj-onboarding__photo { position: relative; overflow: hidden; border-radius: var(--radius-lg); }
+.lj-onboarding__photo img { display: block; inline-size: 100%; aspect-ratio: var(--lj-photo-ratio); object-fit: cover; object-position: var(--lj-photo-focus); }
+.lj-onboarding__photo::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, var(--white)); }
+.lj-onboarding .modal__actions { padding-inline: var(--space-10); }
+.lj-onboarding__benefits { --list-item-font-size: var(--fs-text-lg); --list-item-line-height: var(--lh-text-lg); }
+.lj-onboarding__benefits h3 { font-size: var(--fs-text-xl); line-height: var(--lh-text-xl); }
+
+.lj-compare { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-24); padding-inline: var(--space-4) var(--lj-compare-inset); }
+.lj-compare p { margin: 0; }
+.lj-compare img { display: block; max-inline-size: 100%; block-size: auto; }
+.lj-compare__side { display: grid; gap: var(--space-8); inline-size: var(--lj-compare-target); max-inline-size: 100%; }
+.lj-compare__side--current { grid-template-columns: auto minmax(0, var(--lj-compare-current)); gap: var(--space-16) var(--space-10); inline-size: auto; }
+.lj-compare__label { display: grid; place-items: center; min-block-size: var(--space-48); border-radius: var(--radius-full); background: var(--sa-600); color: var(--white); font-weight: var(--font-weight-semibold); }
+.lj-compare__side--current .lj-compare__label { grid-column: 2; background: var(--gray-800); }
+.lj-compare__note { margin-block-end: var(--space-8); color: var(--sa-600); font-weight: var(--font-weight-semibold); text-align: center; }
+.lj-compare__platforms { display: flex; flex-direction: column; justify-content: space-between; margin: 0; padding-block: var(--space-6); padding-inline: 0; list-style: none; color: var(--gray-800); font-weight: var(--font-weight-semibold); white-space: nowrap; }
+.lj-compare + .lj-note { margin-block-start: calc(-1 * var(--space-16)); }
+
+/* ── 8. Narrower screens (not in Figma, which has desktop frames only) ─── */
+
+@media (max-width: 1279px) {
+  .lj-guide__row { flex-direction: column; gap: var(--space-24); }
+  .lj-how--info { align-self: center; max-inline-size: 100%; margin-inline-end: 0; margin-block-end: 0; }
+  .lj-cards,
+  .lj-news { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lj-journey--detail,
+  .lj-journey--progress { grid-template-columns: minmax(0, 1fr); }
+  /* One column: introduction, summary, steps, facts. */
+  .lj-journey--progress .lj-journey__main,
+  .lj-journey--progress .lj-journey__side { display: contents; }
+  .lj-journey--progress .lj-intro { order: 1; --lj-band-end: var(--space-80); }
+  .lj-journey--progress .lj-summary { order: 2; }
+  .lj-journey--progress .lj-stages { order: 3; }
+  .lj-journey--progress .lj-sidebar { order: 4; }
+}
+
+@media (max-width: 767px) {
+  :root { --lj-detail-band-end: var(--space-24); }
+  .lj-cards,
+  .lj-news { grid-template-columns: minmax(0, 1fr); }
+  .lj-tabs > .tab-list { overflow-x: auto; }
+  .lj-journey .lj-tabs > .tab-list { margin-inline: calc(-1 * var(--t-gutter)); padding-inline: var(--space-32) var(--t-gutter); max-inline-size: none; align-self: stretch; }
+  .lj-listing { padding-block-start: var(--space-24); }
+  .lj-section { padding-block: var(--space-32); }
+  .lj-journey { padding-block: var(--space-32); }
+  .lj-journey__main { gap: var(--space-40); }
+  .lj-intro__row { flex-direction: column; align-items: flex-start; gap: var(--space-16); }
+  .lj-sidebar,
+  .lj-stages,
+  .lj-summary { padding: calc(var(--space-24) - var(--border-width-thin)) calc(var(--space-16) - var(--border-width-thin)); }
+  .lj-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+  .lj .lj-hero__title { font-size: var(--fs-display-lg); line-height: var(--lh-display-lg); }
+  .lj-hero p { font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+
+  /* The three steps become a vertical list. */
+  .lj-how,
+  .lj-how--brand { flex-direction: column; align-self: flex-start; gap: var(--space-16); inline-size: 100%; line-height: var(--lh-text-md); }
+  .lj-how::before { content: none; }
+  .lj-how__item,
+  .lj-how--brand .lj-how__item { flex-direction: row; align-items: center; gap: var(--space-12); inline-size: 100%; text-align: start; }
+  .lj-how__item:not(:last-child)::after { content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: calc(var(--space-56) / 2 - var(--border-width-thin)); inline-size: var(--border-width-thick); block-size: var(--space-16); background: var(--gray-300); }
+  .lj-compare { padding-inline: 0; }
+  .lj-onboarding .modal__actions { flex-direction: row; padding-inline: 0; }
+  .lj-onboarding .modal__actions > .btn { flex: 1; inline-size: auto; }
+}

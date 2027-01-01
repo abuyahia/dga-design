@@ -1,0 +1,113 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Loading": {
+   "id": "5698:11136",
+   "filter": "",
+   "variants": 84,
+   "axes": [
+    "Size",
+    "Style",
+    "Indicator"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "20x20": "xx Small",
+      "24x24": "x Small",
+      "28x28": "Small",
+      "32x32": "Medium",
+      "36x36": "Large",
+      "40x40": "x Large",
+      "44x44": "xx Large"
+     },
+     "rad ~Size": {
+      "1000": "Medium",
+      "-": "ELSE"
+     }
+    },
+    "Track": {
+     "t": "ELLIP",
+     "xy": "0,0",
+     "wh ~Size": {
+      "20x20": "xx Small",
+      "24x24": "x Small",
+      "28x28": "Small",
+      "32x32": "Medium",
+      "36x36": "Large",
+      "40x40": "x Large",
+      "44x44": "xx Large"
+     },
+     "fill ~Style": {
+      "#ffffff@0.3|Alpha/alpha-white-30": "On-Color",
+      "#f3f4f6|Background/background-neutral-100": "Neutral | Primary"
+     },
+     "arc ~Size": {
+      "0.43,6.72,0.8": "xx Small",
+      "0.43,6.72,0.86": "Small",
+      "0.43,6.72,0.81": "Medium",
+      "0.43,6.72,0.85": "x Large",
+      "0.43,6.72,0.82": "xx Large",
+      "0.43,6.72,0.83": "x Small | Large"
+     }
+    },
+    "Tail": {
+     "t": "ELLIP",
+     "xy ~Size·Indicator": {
+      "20,0": "xx Small·3",
+      "20,20": "xx Small·4",
+      "0,20": "xx Small·1",
+      "24,0": "x Small·3",
+      "24,24": "x Small·4",
+      "0,24": "x Small·1",
+      "28,0": "Small·3",
+      "28,28": "Small·4",
+      "0,28": "Small·1",
+      "32,0": "Medium·3",
+      "32,32": "Medium·4",
+      "0,32": "Medium·1",
+      "36,0": "Large·3",
+      "36,36": "Large·4",
+      "0,36": "Large·1",
+      "40,0": "x Large·3",
+      "40,40": "x Large·4",
+      "0,40": "x Large·1",
+      "44,0": "xx Large·3",
+      "44,44": "xx Large·4",
+      "0,44": "xx Large·1",
+      "0,0": "ELSE"
+     },
+     "wh ~Size": {
+      "20x20": "xx Small",
+      "24x24": "x Small",
+      "28x28": "Small",
+      "32x32": "Medium",
+      "36x36": "Large",
+      "40x40": "x Large",
+      "44x44": "xx Large"
+     },
+     "fill ~Style": {
+      "#161616|Background/background-black": "Neutral",
+      "#1b8354|Background/background-primary": "Primary",
+      "#ffffff|Background/surface-oncolor": "On-Color"
+     },
+     "arc ~Size": {
+      "1.57,0,0.8": "xx Small",
+      "1.57,0,0.86": "Small",
+      "1.57,0,0.81": "Medium",
+      "1.57,0,0.85": "x Large",
+      "1.57,0,0.82": "xx Large",
+      "1.57,0,0.83": "x Small | Large"
+     },
+     "rot ~Indicator": {
+      "90": "1",
+      "180": "4",
+      "-": "2",
+      "-90": "3"
+     }
+    }
+   }
+  }
+ }
+}

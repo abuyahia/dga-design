@@ -1,0 +1,351 @@
+{
+  "site": {
+    "key": "jazan",
+    "name": "أمانة منطقة جازان — البوابة الإلكترونية",
+    "url": "https://jazan.sa/ar/Pages/Home.aspx",
+    "organization_type": "regional municipality (أمانة منطقة)",
+    "platform_notes": "Microsoft SharePoint 2013/2016 (/_layouts/15/MunicipalityJazan.NewPortal/, __doPostBack pagination) with a custom Bootstrap-based theme (carousel-item, nav-tabs). Implements the DGA 'official government site' Digital Stamp banner (كيف تتحقق, .sa / HTTPS explanation) and shows DGA platform registration number 20251006780 linking to raqmi.dga.gov.sa. Arabic only in practice: /en/Pages/Home.aspx returns HTTP 401. Top bar has live date/time, location label (جازان), weather widget, high-contrast/theme toggle, font size +/- and a text-to-speech (responsivevoice) mic button. Login link goes to employee portal via Nafath (employee.jazan.sa/Extra/Pages/NafathLogin.aspx).",
+    "fetched_at": "2026-09-30"
+  },
+  "evidence": {
+    "method": "curl",
+    "pages_visited": [
+      { "url": "https://jazan.sa/ar/Pages/Home.aspx", "page_type": "homepage" },
+      { "url": "https://jazan.sa/sitemap.xml", "page_type": "sitemap (returned HTML portal page, no XML)" },
+      { "url": "https://jazan.sa/ar/Pages/SiteMaps.aspx", "page_type": "html sitemap" },
+      { "url": "https://jazan.sa/ar/Pages/AboutAmana.aspx", "page_type": "about organization" },
+      { "url": "https://jazan.sa/ar/Pages/SecretaryWord.aspx", "page_type": "leader message" },
+      { "url": "https://jazan.sa/ar/Pages/OrganizationalChart.aspx", "page_type": "organizational chart" },
+      { "url": "https://jazan.sa/ar/Pages/AboutJazan.aspx", "page_type": "about region" },
+      { "url": "https://jazan.sa/ar/Pages/FishingFestival.aspx", "page_type": "event / festival detail" },
+      { "url": "https://jazan.sa/ar/Pages/Services.aspx", "page_type": "e-services listing" },
+      { "url": "https://jazan.sa/ar/Pages/CommercialLicense.aspx", "page_type": "service detail (Balady handoff)" },
+      { "url": "https://jazan.sa/ar/Pages/IssueHealthCertificate.aspx", "page_type": "service detail (Balady handoff)" },
+      { "url": "https://jazan.sa/ar/Pages/BookAppointmentOnline.aspx", "page_type": "service detail (Balady handoff)" },
+      { "url": "https://jazan.sa/ar/Pages/Wlandgrant.aspx", "page_type": "in-house e-service inquiry form (land grant lottery)" },
+      { "url": "https://jazan.sa/ar/Pages/ThinkPlatform.aspx", "page_type": "participation platform hub" },
+      { "url": "https://jazan.sa/ar/Pages/IdeaInformation.aspx", "page_type": "participation platform about" },
+      { "url": "https://jazan.sa/ar/Pages/IdeaW.aspx", "page_type": "ideas listing (public submissions)" },
+      { "url": "https://jazan.sa/ar/Pages/CreativeIdeasNw.aspx", "page_type": "idea submission form" },
+      { "url": "https://jazan.sa/ar/Pages/CommunitySolNW.aspx", "page_type": "challenges listing (crowd solutions)" },
+      { "url": "https://jazan.sa/ar/Pages/PhotoSpaceNW.aspx", "page_type": "citizen photo gallery with votes" },
+      { "url": "https://jazan.sa/ar/Pages/SharePhotoSpacelq.aspx", "page_type": "photo submission form" },
+      { "url": "https://jazan.sa/ar/Pages/jazanthon.aspx", "page_type": "hackathon placeholder (coming soon)" },
+      { "url": "https://jazan.sa/ar/Pages/News.aspx", "page_type": "news listing" },
+      { "url": "https://jazan.sa/ar/Pages/Lotteryannou.aspx", "page_type": "announcement detail with PDF attachments" },
+      { "url": "https://jazan.sa/ar/Pages/Advertisement.aspx", "page_type": "announcement detail with PDF attachments" },
+      { "url": "https://jazan.sa/ar/Pages/LandGrap.aspx", "page_type": "legal notice (expropriation) detail" },
+      { "url": "https://jazan.sa/ar/Pages/VisualLibrary.aspx", "page_type": "media library (photos/videos tabs)" },
+      { "url": "https://jazan.sa/ar/Pages/FAQuestions.aspx", "page_type": "FAQ accordion" },
+      { "url": "https://jazan.sa/ar/Pages/contact-us.aspx", "page_type": "contact" },
+      { "url": "https://jazan.sa/ar/Pages/CareersPage.aspx", "page_type": "careers" },
+      { "url": "https://jazan.sa/ar/Pages/PrivacyPolicy.aspx", "page_type": "policy" },
+      { "url": "https://jazan.sa/en/Pages/Home.aspx", "page_type": "english homepage (HTTP 401)" }
+    ],
+    "limits": [
+      "All pages fetched with curl; JS-driven content (date/time, weather, carousel captions beyond the first slide) not rendered. Chrome DevTools not needed since server HTML contained the content.",
+      "/sitemap.xml does not exist as XML (returns a portal HTML page); HTML sitemap SiteMaps.aspx is incomplete and has wrong links (نبذة عن جازان → AboutAmana, الفعاليات → SecretaryWord).",
+      "English version returns 401 — site is effectively Arabic-only.",
+      "Organizational chart page is a single image (Archimun.png, alt=\"Error\") — no structured leadership/department data.",
+      "News listing items link to '#' (no working detail links on the listing); several homepage news items point to generic News.aspx. Only 3 announcement detail pages were reachable. All listing dates show the same value (19 يناير 2025) — likely placeholder data.",
+      "Site has no pages for projects, investment (only an external Furas link), urban planning/building permits, sub-municipalities directory, open data portal (only 3 direct .xlsx downloads), or reports/statistics.",
+      "Only 6 e-services exist; RenewalCommercialLicense and IssuanceSurveyReport detail pages were not fetched (same template as other service details).",
+      "Menu items مهرجان المانجو and مهرجان جازان الشتوي link to '#'; جازان ثون is 'coming soon'."
+    ]
+  },
+  "information_architecture": {
+    "top_bar": [
+      "Digital Stamp: موقع حكومي رسمي تابع لحكومة المملكة العربية السعودية — كيف تتحقق",
+      "مسجل لدى هيئة الحكومة الرقمية برقم: 20251006780",
+      "التاريخ الحالي",
+      "الوقت الحالي",
+      "الموقع: جازان (weather widget)",
+      "تبديل الوضع (theme/contrast)",
+      "تصغير حجم الخط",
+      "تكبير حجم الخط",
+      "قارئ صوتي (text-to-speech)"
+    ],
+    "main_navigation": [
+      {
+        "label": "عن الأمانة",
+        "children": [
+          { "label": "من نحن", "children": [
+            { "label": "نبذة عن الأمانة", "url": "/ar/Pages/AboutAmana.aspx" },
+            { "label": "كلمة سعادة الأمين", "url": "/ar/Pages/SecretaryWord.aspx" },
+            { "label": "الهيكل التنظيمي", "url": "/ar/Pages/OrganizationalChart.aspx" }
+          ] },
+          { "label": "البيانات المفتوحة", "children": [
+            { "label": "تقرير الشكاوى", "url": "/_layouts/15/MunicipalityJazan.NewPortal/Newassets/OpenData/Complaints_Report.xlsx" },
+            { "label": "المنح الدراسية المقدمة", "url": "/_layouts/15/MunicipalityJazan.NewPortal/Newassets/OpenData/Scholarships_Offered_by_Jazan_Municipality.xlsx" },
+            { "label": "تمكين المرأة", "url": "/_layouts/15/MunicipalityJazan.NewPortal/Newassets/OpenData/womens_empowerment_Q1.xlsx" }
+          ] },
+          { "label": "السياسات", "children": [
+            { "label": "سياسة الخصوصية", "url": "/ar/Pages/PrivacyPolicy.aspx" },
+            { "label": "سياسة حرية الحصول على المعلومات", "url": "/_layouts/15/MunicipalityJazan.NewPortal/Newassets/DFiles/m01.pdf" },
+            { "label": "سياسة المشاركة الالكترونية", "url": "/_layouts/15/MunicipalityJazan.NewPortal/Newassets/DFiles/m02.pdf" },
+            { "label": "سياسة المحتوى", "url": "/_layouts/15/MunicipalityJazan.NewPortal/Newassets/DFiles/m03.pdf" }
+          ] },
+          { "label": "الأنظمة و اللوائح", "children": [
+            { "label": "الدليل التنظيمي للوحات التجارية", "url": "/_layouts/15/MunicipalityJazan.NewPortal/Newassets/DFiles/RulesAndRegulations/ (PDF)" }
+          ] }
+        ]
+      },
+      {
+        "label": "عن جازان",
+        "children": [
+          { "label": "عن جازان", "children": [
+            { "label": "نبذة عن جازان", "url": "/ar/Pages/AboutJazan.aspx" }
+          ] },
+          { "label": "الفعاليات", "children": [
+            { "label": "مهرجان الحريد السياحي", "url": "/ar/Pages/FishingFestival.aspx" },
+            { "label": "مهرجان المانجو", "url": "#" },
+            { "label": "مهرجان جازان الشتوي", "url": "#" }
+          ] }
+        ]
+      },
+      { "label": "الخدمات الالكترونية", "url": "/ar/Pages/Services.aspx" },
+      { "label": "منصة نطوّرها سوا", "url": "/ar/Pages/ThinkPlatform.aspx" },
+      {
+        "label": "المركز الاعلامى",
+        "children": [
+          { "label": "أخبار الأمانة", "url": "/ar/Pages/News.aspx" },
+          { "label": "المكتبة المرئية", "url": "/ar/Pages/VisualLibrary.aspx" },
+          { "label": "الأسئلة الشائعة", "url": "/ar/Pages/FAQuestions.aspx" }
+        ]
+      },
+      {
+        "label": "تواصل معنا",
+        "children": [
+          { "label": "تواصل معنا", "url": "/ar/Pages/contact-us.aspx" },
+          { "label": "التوظيف", "url": "/ar/Pages/CareersPage.aspx" }
+        ]
+      },
+      { "label": "البحث (search overlay with suggestions: خدمة الاستعلام عن معاملة)" },
+      { "label": "تسجيل الدخول", "url": "https://employee.jazan.sa/Extra/Pages/NafathLogin.aspx" }
+    ],
+    "footer": {
+      "columns": [
+        { "title": "اقسام البوابة", "links": ["عن الأمانة", "عن جازان", "أخبار الأمانة", "الخدمات الالكترونية"] },
+        { "title": "روابط هامة", "links": ["هيئة الحكومة الرقمية", "المركز السعودي للأعمال", "بلدي", "المنصة الوطنية الموحدة", "رؤية المملكة", "اتفاقيات مستوى الخدمة"] },
+        { "title": "الدعم والمساعدة", "links": ["تواصل معنا", "التوظيف"] },
+        { "title": "تابعنا على", "links": ["YouTube", "Snapchat", "Instagram", "Facebook", "LinkedIn", "X"] },
+        { "title": "إمكانية الوصول", "links": ["تبديل الوضع", "تكبير حجم الخط", "تصغير حجم الخط"] }
+      ],
+      "other": [
+        "footer-bottom: خريطة الموقع, سياسات الخصوصية و الأمان",
+        "جميع الحقوق محفوظة لأمانة منطقة جازان © 2025-2026",
+        "آخر تحديث date (08/06/2026)",
+        "logos: Jazan Amana, SDAIA عام الذكاء الاصطناعي, Vision 2030"
+      ]
+    },
+    "taxonomies": {
+      "news_types": ["أخبار الأمانة", "إعلانات أمانة جازان (breadcrumb label on announcements)"],
+      "media_types": ["الصور", "الفيديوهات"],
+      "idea_categories": ["الطرق والأرصفة", "الميادين", "النظافة", "الإنارة واللوحات الإرشادية", "الحدائق والمرافق", "الكوارث والسيول", "أخرى"],
+      "governorates": ["مدينة جيزان", "صبيا", "أبو عريش", "صامطة", "الدرب", "بيش", "ضمد", "العارضة", "أحد المسارحة", "العيدابي", "فيفاء", "الطوال", "هروب", "الريث", "الحرث", "فرسان", "الداير"],
+      "contact_request_types": ["استفسار", "شكوى", "اقتراح"],
+      "service_target_audience": ["أفراد", "أعمال", "الحكومة والمنظمات"],
+      "institutional_values": ["الابتكار والتميز", "العدالة", "العمل الجماعي", "الشفافية"],
+      "strategic_pillars": ["التنمية الحضرية", "خدمات متميزة", "مجتمع حيوي", "الاستدامة المالية"]
+    }
+  },
+  "homepage": {
+    "sections": [
+      { "order": 1, "name": "Digital Stamp + DGA registration", "purpose": "Government site verification", "presentation": "collapsible banner strip" },
+      { "order": 2, "name": "Utility top bar", "purpose": "Date/time/location-weather and accessibility tools", "presentation": "thin bar with icons" },
+      { "order": 3, "name": "Main navbar", "purpose": "Primary IA with mega-menu dropdowns, search overlay, Nafath employee login", "presentation": "logo + mega menu (grouped columns with h6 titles)" },
+      { "order": 4, "name": "Hero slider", "purpose": "Seasonal/national campaigns (e.g. اليوم الوطني السعودي 96)", "presentation": "full-width Bootstrap carousel with caption title/text/button", "items_count": "5 slides" },
+      { "order": 5, "name": "عن الأمانة", "purpose": "Short history of the Amana (founded 1351هـ) with video", "presentation": "text + embedded YouTube video thumbnail", "ctas": ["المزيد عن الأمانة"] },
+      { "order": 6, "name": "آخر الاخبار", "purpose": "Latest news and official announcements (lottery, land grants, expropriation, inspections)", "presentation": "card grid/slider — title, date, read-more", "items_count": "6", "ctas": ["عرض الكل", "قراءة المزيد"] },
+      { "order": 7, "name": "المناقصات والمنافسات", "purpose": "Hand-off to investment and procurement platforms", "presentation": "2 promo cards with description", "items_count": "2 (فرص / Furas, اعتماد / Etimad)", "ctas": ["المزيد"] },
+      { "order": 8, "name": "المكتبة المرئية", "purpose": "Photo and video gallery", "presentation": "tabs (الصور / الفيديوهات) with 4-item grid, lightbox / YouTube", "items_count": "4 per tab", "ctas": ["عرض الكل"] },
+      { "order": 9, "name": "Footer", "purpose": "Portal sections, important links, support, social, accessibility, sitemap", "presentation": "5-column footer + bottom bar with logos" }
+    ],
+    "priority_actions": [
+      "الخدمات الالكترونية (top-level nav)",
+      "خدمة الاستعلام عن معاملة (search suggestion)",
+      "منصة نطوّرها سوا (participation)",
+      "فرص (municipal investment) and اعتماد (tenders)",
+      "تواصل معنا"
+    ],
+    "audience_segmentation": [
+      "None on homepage; service details list الفئة المستهدفة: أفراد، أعمال، الحكومة والمنظمات"
+    ]
+  },
+  "page_inventory": [
+    { "page_type": "About the Amana (vision/mission/values/pillars)", "family": "institutional", "example_url": "https://jazan.sa/ar/Pages/AboutAmana.aspx" },
+    { "page_type": "About the region", "family": "institutional", "example_url": "https://jazan.sa/ar/Pages/AboutJazan.aspx", "notes": "Long-form sections: الموقع، المساحة، عدد السكان، المناخ، السياحة، مدينة جازان" },
+    { "page_type": "Leader message (كلمة سعادة الأمين)", "family": "leadership", "example_url": "https://jazan.sa/ar/Pages/SecretaryWord.aspx", "notes": "Portrait + long letter citing KPIs (satisfaction %, 940 centres, stormwater coverage, volunteers)" },
+    { "page_type": "Organizational chart", "family": "leadership", "example_url": "https://jazan.sa/ar/Pages/OrganizationalChart.aspx", "notes": "Image only" },
+    { "page_type": "Policies (privacy + PDFs)", "family": "resources", "example_url": "https://jazan.sa/ar/Pages/PrivacyPolicy.aspx" },
+    { "page_type": "Regulations (PDF)", "family": "resources", "example_url": "/_layouts/15/MunicipalityJazan.NewPortal/Newassets/DFiles/RulesAndRegulations/", "notes": "الدليل التنظيمي للوحات التجارية" },
+    { "page_type": "Open data (direct .xlsx downloads in menu)", "family": "open-data", "example_url": "/_layouts/15/MunicipalityJazan.NewPortal/Newassets/OpenData/Complaints_Report.xlsx" },
+    { "page_type": "Event / festival detail", "family": "other", "example_url": "https://jazan.sa/ar/Pages/FishingFestival.aspx", "notes": "Regional tourism festivals under عن جازان" },
+    { "page_type": "E-services listing", "family": "e-services", "example_url": "https://jazan.sa/ar/Pages/Services.aspx", "notes": "6 cards: title, one-line description, طلب الخدمة" },
+    { "page_type": "Service detail (Balady handoff)", "family": "services", "example_url": "https://jazan.sa/ar/Pages/CommercialLicense.aspx" },
+    { "page_type": "In-house inquiry e-service (ID lookup)", "family": "e-services", "example_url": "https://jazan.sa/ar/Pages/Wlandgrant.aspx", "notes": "الاستعلام عن قرعة المنح السامية — input رقم الهوية الوطنية" },
+    { "page_type": "Participation hub (منصة نطوّرها سوا)", "family": "participation", "example_url": "https://jazan.sa/ar/Pages/ThinkPlatform.aspx" },
+    { "page_type": "Ideas listing (فكر معنا)", "family": "participation", "example_url": "https://jazan.sa/ar/Pages/IdeaW.aspx" },
+    { "page_type": "Idea submission form", "family": "participation", "example_url": "https://jazan.sa/ar/Pages/CreativeIdeasNw.aspx" },
+    { "page_type": "Challenges / crowd solutions (الحل عندك)", "family": "participation", "example_url": "https://jazan.sa/ar/Pages/CommunitySolNW.aspx" },
+    { "page_type": "Citizen photo gallery with likes (بعيونكم)", "family": "participation", "example_url": "https://jazan.sa/ar/Pages/PhotoSpaceNW.aspx" },
+    { "page_type": "Photo submission form", "family": "participation", "example_url": "https://jazan.sa/ar/Pages/SharePhotoSpacelq.aspx" },
+    { "page_type": "Hackathon (جازان ثون) — coming soon", "family": "participation", "example_url": "https://jazan.sa/ar/Pages/jazanthon.aspx" },
+    { "page_type": "News listing", "family": "media", "example_url": "https://jazan.sa/ar/Pages/News.aspx" },
+    { "page_type": "Announcement / news detail", "family": "media", "example_url": "https://jazan.sa/ar/Pages/Lotteryannou.aspx", "notes": "Date, share icons, body, PDF lists of beneficiary names" },
+    { "page_type": "Legal notice (نزع ملكية)", "family": "media", "example_url": "https://jazan.sa/ar/Pages/LandGrap.aspx" },
+    { "page_type": "Visual library", "family": "media", "example_url": "https://jazan.sa/ar/Pages/VisualLibrary.aspx" },
+    { "page_type": "FAQ", "family": "utility", "example_url": "https://jazan.sa/ar/Pages/FAQuestions.aspx" },
+    { "page_type": "Contact", "family": "contact", "example_url": "https://jazan.sa/ar/Pages/contact-us.aspx" },
+    { "page_type": "Careers", "family": "institutional", "example_url": "https://jazan.sa/ar/Pages/CareersPage.aspx", "notes": "Narrative + handoff to Jadarat" },
+    { "page_type": "HTML sitemap", "family": "utility", "example_url": "https://jazan.sa/ar/Pages/SiteMaps.aspx" }
+  ],
+  "page_analyses": [
+    {
+      "page_type": "Service detail (Balady handoff)",
+      "url": "https://jazan.sa/ar/Pages/CommercialLicense.aspx",
+      "purpose": "Explain a municipal service and route the user to Balady to execute it",
+      "primary_user_need": "Understand requirements/steps and start the service",
+      "sections": [
+        "Breadcrumb — الرئيسية / الخدمات الالكترونية / service",
+        "Title + primary CTA بدء الخدمة (external Balady link)",
+        "Short description paragraph",
+        "Tabs — شرح الخدمة / شروط الخدمة / خطوات تنفيذ الخدمة (numbered lists)",
+        "Metadata side cards — الفئة المستهدفة / المدة الزمنية للمرحلة / قنوات الخدمة / تكلفة الخدمة"
+      ],
+      "fields": ["الفئة المستهدفة (أفراد، أعمال، الحكومة والمنظمات)", "المدة الزمنية للمرحلة (1 - 10 أيام)", "قنوات الخدمة (تطبيق الويب والجوال)", "تكلفة الخدمة (حساب التكلفة من حاسبة الرسوم)"],
+      "ctas": ["بدء الخدمة"],
+      "related_content": [],
+      "downloads_media": ["links to user guide / violations table / technical guide mentioned in conditions (health certificate)"]
+    },
+    {
+      "page_type": "E-services listing",
+      "url": "https://jazan.sa/ar/Pages/Services.aspx",
+      "purpose": "Catalogue of available e-services",
+      "primary_user_need": "Find the right service",
+      "sections": ["Breadcrumb", "Page title", "Service cards grid — h5 title, one-line description, طلب الخدمة"],
+      "fields": ["service name", "description"],
+      "filters_search": ["none (no category filter or search)"],
+      "ctas": ["طلب الخدمة"],
+      "related_content": ["Services: خدمة اصدار رخصة تجارية، تجديد رخصة تجارية، خدمة إصدار تقرير مساحي، خدمة إصدار شهادة صحية، خدمة حجز موعد إلكتروني، خدمة الاستعلام عن قرعة منح الاراضي"]
+    },
+    {
+      "page_type": "Announcement / news detail",
+      "url": "https://jazan.sa/ar/Pages/Lotteryannou.aspx",
+      "purpose": "Publish official municipal notices (land grant lotteries, grant procedures, expropriation decisions)",
+      "primary_user_need": "Check whether I am included and when/where to attend",
+      "sections": ["Breadcrumb — الرئيسية / المركز الإعلامي / إعلانات أمانة جازان", "Title", "Date + مشاركة (share icons)", "Body with numbered schedule", "Inline PDF download links per group/day"],
+      "fields": ["date", "decision number & Hijri date (in body)", "location", "review hours", "review period"],
+      "ctas": ["PDF name lists"],
+      "downloads_media": ["PDF beneficiary lists (Eday1.pdf, daynoo2.pdf, dayno3.pdf, 0222.pdf, 121.pdf)"]
+    },
+    {
+      "page_type": "News listing",
+      "url": "https://jazan.sa/ar/Pages/News.aspx",
+      "purpose": "Browse Amana news",
+      "sections": ["Breadcrumb", "Title أخبار أمانة جازان", "News cards — image, h6 title, قراءة المزيد, date", "Numeric pagination"],
+      "fields": ["title", "date", "image"],
+      "filters_search": ["none"],
+      "ctas": ["قراءة المزيد"]
+    },
+    {
+      "page_type": "Participation hub (منصة نطوّرها سوا)",
+      "url": "https://jazan.sa/ar/Pages/ThinkPlatform.aspx",
+      "purpose": "Branded civic participation platform grouping 4 tracks",
+      "primary_user_need": "Contribute ideas, solutions, photos",
+      "sections": ["Branded hero — منصة نطوّرها سوا + تعرف علينا", "Track cards — فكّر معنا / الحل عندك / بعيونكم / جازان ثون (title + tagline)"],
+      "ctas": ["تعرف علينا", "track links"],
+      "related_content": ["IdeaW", "CommunitySolNW", "PhotoSpaceNW", "jazanthon"]
+    },
+    {
+      "page_type": "Idea submission form",
+      "url": "https://jazan.sa/ar/Pages/CreativeIdeasNw.aspx",
+      "purpose": "Citizens submit improvement ideas",
+      "sections": ["Breadcrumb", "Intro title/description", "Link to قائمة الافكار", "Form — ادخل البيانات المطلوبة", "OTP verification step (رمز التحقق المرسل إلى جوالك)", "Contact info side panel"],
+      "fields": ["الاسم", "البريد الالكترونى", "رقم الجوال", "تصنيف الفكرة (select)", "عنوان الفكرة", "تفاصيل الفكرة", "رفع الملفات (≤2MB jpg/png/pdf)"],
+      "ctas": ["إرسال", "قائمة الافكار"]
+    },
+    {
+      "page_type": "Ideas listing (فكر معنا)",
+      "url": "https://jazan.sa/ar/Pages/IdeaW.aspx",
+      "purpose": "Public wall of submitted ideas",
+      "sections": ["Header with فكرة جديدة CTA", "Idea cards — submitter name, category tag, excerpt + … المزيد, like count", "Pagination"],
+      "fields": ["submitter name", "category", "excerpt", "likes"],
+      "ctas": ["فكرة جديدة", "المزيد"]
+    },
+    {
+      "page_type": "Contact",
+      "url": "https://jazan.sa/ar/Pages/contact-us.aspx",
+      "purpose": "Contact information and inquiry/complaint/suggestion form",
+      "sections": ["معلومات التواصل — info cards", "Form تواصل معنا with intro text", "File upload dropzone"],
+      "fields": ["العنوان الوطني", "رقم الهاتف", "ساعات التواصل (8:00 صباحًا - 2:00 مساءً)", "العنوان البريدي", "البريد الإلكتروني", "form: الاسم، البريد الإلكتروني، رقم الجوال، نوع الطلب (استفسار/شكوى/اقتراح)، الرسالة، إرفاق ملف اختياري (PDF, JPG, PNG — 2MB)"],
+      "ctas": ["إرسال"]
+    },
+    {
+      "page_type": "About the Amana",
+      "url": "https://jazan.sa/ar/Pages/AboutAmana.aspx",
+      "purpose": "Institutional profile",
+      "sections": ["Breadcrumb", "نبذة عن الأمانة — long text", "رؤيتنا", "رسالتنا", "قيمنا — 4 value items", "الركائز والأهداف — 4 pillars"],
+      "fields": ["vision", "mission", "values", "strategic pillars"]
+    },
+    {
+      "page_type": "In-house inquiry e-service",
+      "url": "https://jazan.sa/ar/Pages/Wlandgrant.aspx",
+      "purpose": "Look up land-grant lottery result by national ID",
+      "sections": ["Title", "Instruction text", "Single-field form"],
+      "fields": ["رقم الهوية الوطنية"],
+      "ctas": ["استعلام"]
+    }
+  ],
+  "journeys": [
+    { "name": "Obtain a commercial license", "steps": ["Home → الخدمات الالكترونية", "Service card خدمة اصدار رخصة تجارية → طلب الخدمة", "Read شرح/شروط/خطوات tabs + metadata", "بدء الخدمة → Balady (external)"] },
+    { "name": "Check land-grant lottery", "steps": ["Home → آخر الاخبار → إعلان عن مواعيد القرعة", "Download PDF name list for the day", "Or الخدمات الالكترونية → خدمة الاستعلام عن قرعة منح الاراضي → enter national ID"] },
+    { "name": "Submit an improvement idea", "steps": ["Nav منصة نطوّرها سوا", "فكّر معنا → فكرة جديدة", "Fill form, choose category, upload file", "Verify with SMS OTP", "Idea appears in public list with likes"] },
+    { "name": "Complaint / inquiry", "steps": ["Nav تواصل معنا → تواصل معنا", "Choose نوع الطلب (شكوى)", "Fill form + optional attachment → send"] },
+    { "name": "Find tenders / investment", "steps": ["Home → المناقصات والمنافسات", "المزيد → Furas (furas.momah.gov.sa) or Etimad (portal.etimad.sa)"] },
+    { "name": "Job seeker", "steps": ["Nav تواصل معنا → التوظيف", "Read narrative → Jadarat link"] }
+  ],
+  "patterns": {
+    "sector_specific": [
+      "Service details are informational wrappers that hand off to Balady (بدء الخدمة) with a fixed metadata set: الفئة المستهدفة / المدة الزمنية / قنوات الخدمة / تكلفة الخدمة (حاسبة الرسوم)",
+      "Land grants (المنح) and expropriation (نزع الملكية) notices published as news with PDF beneficiary lists, plus an in-house national-ID lottery inquiry service",
+      "Investment and tenders surfaced as handoffs to MoMAH Furas and Etimad rather than in-site listings",
+      "Branded civic participation platform (نطوّرها سوا) with idea wall categorized by municipal domains (الطرق والأرصفة، الميادين، النظافة، الإنارة واللوحات الإرشادية، الحدائق والمرافق، الكوارث والسيول) and OTP-verified submissions",
+      "Governorate selector (17 governorates) used in participation forms — regional Amana covers many governorates; no sub-municipality directory page",
+      "Leader message cites municipal KPIs: 940 centres satisfaction, cleanliness, parks, stormwater coverage, visual pollution reduction",
+      "FAQ covers municipal topics: الإصحاح البيئي, abandoned vehicles/visual pollution (940, Balady app), تطوير المدن, housing support packages",
+      "Regulations: الدليل التنظيمي للوحات التجارية (commercial signage guide)",
+      "Open data exposed as raw .xlsx files (complaints report, scholarships, women empowerment)"
+    ],
+    "shared_archetypes": [
+      "Standard content detail (about, region, festival, careers)",
+      "Listing with pagination (news, ideas)",
+      "Service catalogue + service detail with tabs and metadata",
+      "Media gallery with photo/video tabs",
+      "FAQ accordion",
+      "Contact page with info cards + form",
+      "Form / interaction (idea, photo submission, ID inquiry)",
+      "HTML sitemap"
+    ],
+    "outliers": [
+      "Weather widget, live clock and text-to-speech button in the top bar",
+      "Regional tourism festival pages (مهرجان الحريد) under عن جازان — tourism content in a municipal site",
+      "Citizen photo contest with likes (بعيونكم) and hackathon placeholder",
+      "Open data files linked directly from the mega menu instead of an open data page",
+      "Organizational chart as a single image",
+      "Employee Nafath login shown as main nav 'تسجيل الدخول'",
+      "Arabic-only (English returns 401)"
+    ],
+    "external_platforms": [
+      "بلدي — balady.gov.sa (service execution, SLA terms)",
+      "فرص — furas.momah.gov.sa (municipal investment)",
+      "اعتماد — portal.etimad.sa (tenders/procurement)",
+      "جدارات — jadarat.sa (employment)",
+      "نفاذ — employee login",
+      "المنصة الوطنية الموحدة — my.gov.sa",
+      "المركز السعودي للأعمال — business.sa",
+      "هيئة الحكومة الرقمية — dga.gov.sa / raqmi.dga.gov.sa",
+      "YouTube (videos)"
+    ]
+  }
+}

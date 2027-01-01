@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reference_date": "2026-10-01",
+  "profile": "regional",
+  "closing_soon_days": 3,
+  "region_wide_label": "كامل المنطقة",
+  "mode": "demo",
+  "platforms": {
+    "balady": {
+      "label": "منصة بلدي",
+      "url": null
+    },
+    "furas": {
+      "label": "منصة فرص",
+      "url": null
+    },
+    "etimad": {
+      "label": "منصة اعتماد",
+      "url": null
+    },
+    "nafath": {
+      "label": "النفاذ الوطني الموحد",
+      "url": null
+    },
+    "report": {
+      "label": "بلدي / 940",
+      "url": null,
+      "issue_url_template": null
+    },
+    "surveys": {
+      "label": "منصة الاستطلاعات الوطنية",
+      "url": null
+    }
+  },
+  "_help": "mode: demo | production. reference_date: ISO date (pinned demo) or \"build\" (production: today's date at build time). platforms.*.url: HTTPS link that activates the hand-off buttons; null keeps them inactive. report.issue_url_template may contain {type}."
+}

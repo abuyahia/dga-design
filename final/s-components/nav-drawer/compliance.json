@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "nav-drawer",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-NAV-DRAWER",
+      "name": "Platform Design System — Nav Drawer",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-NAV-DRAWER-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "nav-drawer.css reads --nav-drawer-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "NAV-DRAWER-008"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-NAV-DRAWER-002",
+          "title": "Navigation semantics and state",
+          "status": "mapped",
+          "evidence": "nav, lists, links, disclosure buttons and aria-current.",
+          "audit_rule_ids": [
+            "NAV-DRAWER-001",
+            "NAV-DRAWER-002",
+            "NAV-DRAWER-003",
+            "NAV-DRAWER-004",
+            "NAV-DRAWER-007"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-NAV-DRAWER-003",
+          "title": "Keyboard, focus return and disabled behaviour",
+          "status": "mapped",
+          "evidence": "Native buttons, links and dialog; focus returns to the opener.",
+          "audit_rule_ids": [
+            "NAV-DRAWER-005",
+            "NAV-DRAWER-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-NAV-DRAWER-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

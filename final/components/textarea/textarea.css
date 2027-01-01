@@ -1,0 +1,4 @@
+/* Text Input supplies state styling; this component adds multiline geometry. */
+.textarea .text-input__field { height: auto; min-block-size: var(--space-96); }
+.textarea__control { display: block; min-block-size: var(--space-96); padding: var(--space-12) var(--space-16); resize: vertical; }
+.textarea textarea:disabled { cursor: not-allowed; }

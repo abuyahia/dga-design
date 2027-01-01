@@ -19,7 +19,7 @@ The goal is to convert one component folder into a complete, reusable, AI-ready,
 The primary source of truth is always:
 
 ```text
-design-system/components/[component-name]/manifest.json
+final/components/[component-name]/manifest.json
 ```
 
 ## Analysis Mode
@@ -55,10 +55,14 @@ Generate:
 
 ## Required Output Files
 
+Single components live in `final/components/`. Components built from other components live in
+`final/s-components/`; use that folder wherever this file writes `final/components/[component-name]/`
+or `final/components/[dep-name]/` for a composite.
+
 Every generated component must contain:
 
 ```text
-components/[component-name]/
+final/components/[component-name]/
 ├── manifest.json
 ├── analysis.md
 ├── reference.json
@@ -596,24 +600,24 @@ Before generating any Composite, Pattern, or Assembly component, check each dete
 
 For each detected dependency `[dep-name]`:
 
-1. Check if `components/[dep-name]/reference.json` exists.
+1. Check if `final/components/[dep-name]/reference.json` exists.
 
 2. If **it exists**:
-   - Read `components/[dep-name]/reference.json`.
-   - Read `components/[dep-name]/[dep-name].contract.md` if available.
+   - Read `final/components/[dep-name]/reference.json`.
+   - Read `final/components/[dep-name]/[dep-name].contract.md` if available.
    - Print the following summary block:
 
      ```text
      ──────────────────────────────────────────
      EXISTING DEPENDENCY: [dep-name]
      Type   : [component type from contract.md]
-     Source : components/[dep-name]/reference.json
+     Source : final/components/[dep-name]/reference.json
      Axes   : [list from reference.json]
      States : [list from reference.json]
      ──────────────────────────────────────────
      ```
 
-   - **Do not generate or modify any file inside `components/[dep-name]/`.**
+   - **Do not generate or modify any file inside `final/components/[dep-name]/`.**
    - **Do not recreate the dependency. Treat it as frozen.**
    - Reference the dependency in the parent component's contract.md and analysis.md by name only.
 
@@ -917,8 +921,8 @@ Exception:
 The following shared showcase infrastructure files may be created or updated when generating or upgrading showcases:
 
 ```text
-components/_showcase/showcase.css
-components/_showcase/showcase.js
+final/components/_showcase/showcase.css
+final/components/_showcase/showcase.js
 ```
 
 These files are showcase infrastructure only.
@@ -1008,7 +1012,7 @@ The following concerns must be centralized:
 Required shared files:
 
 ```text
-components/_showcase/
+final/components/_showcase/
 ├── showcase.css
 └── showcase.js
 ```
@@ -1028,9 +1032,9 @@ Rules:
 Every `showcases/index.html` must include:
 
 ```html
-<link rel="stylesheet" href="../../token.css" />
-<link rel="stylesheet" href="../../_showcase/showcase.css" />
-<script src="../../_showcase/showcase.js" defer></script>
+<link rel="stylesheet" href="../../../../token.css" />
+<link rel="stylesheet" href="../../../components/_showcase/showcase.css" />
+<script src="../../../components/_showcase/showcase.js" defer></script>
 ```
 
 Every `showcases/index.html` must use this minimal shell hook:
@@ -1075,7 +1079,7 @@ Preferred generation order:
 Rules:
 
 - Never duplicate showcase infrastructure inside component showcases if shared infrastructure exists.
-- Prefer updating `components/_showcase/showcase.css` and `components/_showcase/showcase.js` over creating new showcase-specific infrastructure.
+- Prefer updating `final/components/_showcase/showcase.css` and `final/components/_showcase/showcase.js` over creating new showcase-specific infrastructure.
 - Component showcases should contain only component-specific examples and documentation.
 
 ### Showcase Asset Requirements
@@ -1085,7 +1089,7 @@ Every generated showcase must load the design system token file.
 Required:
 
 ```html
-<link rel="stylesheet" href="../../token.css" />
+<link rel="stylesheet" href="../../../../token.css" />
 ```
 
 ## Final Validation Checklist Before finishing generation verify: - Variant count matches manifest. - All template
@@ -1169,7 +1173,7 @@ Not allowed:
 - Do not infer missing behavior from button, chip, or any other component.
 
 When generating a component, the skill must first use:
-components/[component-name]/manifest.json
+final/components/[component-name]/manifest.json
 
 or the component-local JSON source provided by the user.
 

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "skeleton",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-SKELETON",
+      "name": "Platform Design System — Skeleton",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-SKELETON-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "skeleton.css reads --skeleton-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "SKELETON-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SKELETON-002",
+          "title": "Loading state for assistive technology",
+          "status": "mapped",
+          "evidence": "Shapes are hidden; the contract asks for aria-busy and a status text.",
+          "audit_rule_ids": [
+            "SKELETON-001",
+            "SKELETON-002",
+            "SKELETON-003"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SKELETON-003",
+          "title": "Reduced motion",
+          "status": "mapped",
+          "evidence": "No animation under prefers-reduced-motion.",
+          "audit_rule_ids": [
+            "SKELETON-004"
+          ]
+        }
+      ]
+    }
+  ]
+}

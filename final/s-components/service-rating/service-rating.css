@@ -1,0 +1,28 @@
+/* Section frame, form rows and result come from styles/composites/feedback.css. */
+.service-rating-summary { display: flex; align-items: center; gap: var(--space-24); flex-wrap: wrap; }
+.service-rating-score { display: flex; align-items: center; gap: var(--space-8); }
+.service-rating .feedback-statistics { color: var(--gray-500); }
+.service-rating .feedback-body { gap: var(--space-32); }
+.service-rating-input { flex: 0 1 var(--feedback-rating-width); }
+.service-rating .feedback-comment { flex: 0 1 var(--feedback-comment-width); }
+.service-rating-input p { margin-block-end: var(--space-16); }
+.service-rating-input p:lang(en) { font-size: var(--fs-text-sm); line-height: var(--lh-text-md); color: var(--gray-500); }
+.service-rating .rating { display: flex; inline-size: max-content; }
+.service-rating-input .rating__star { cursor: pointer; }
+.service-rating-input .rating__star input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; margin: 0; cursor: pointer; z-index: var(--z-content); }
+/* Hover shows the ring behind a star that is not selected yet. */
+.service-rating-input .rating__star::before { transition-duration: var(--transition-slow); }
+.service-rating-input .rating__star:hover:not(:has(input:checked), :has(~ .rating__star input:checked))::before { opacity: var(--opacity-full); }
+.service-rating-input .rating__star:has(input:focus-visible) { outline: var(--border-width-thick) solid var(--sa-600); outline-offset: var(--space-4); border-radius: var(--radius-sm); }
+.service-rating .feedback-result-value { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-24); }
+
+@container feedback (max-width: 767px) {
+ .service-rating-summary { flex-direction: column; align-items: flex-start; gap: var(--space-16); }
+ .service-rating-input, .service-rating .feedback-comment { flex: none; }
+ .service-rating .feedback-result-value { flex-direction: column; align-items: flex-start; }
+ .service-rating .feedback-result-value:lang(en) { gap: var(--space-16); }
+ /* Arabic keeps both links on one line; English stacks four lines. */
+ .service-rating .feedback-agreement:lang(ar) { display: block; }
+ .service-rating .feedback-agreement:lang(ar) span:first-child { display: block; margin-block-end: var(--space-16); }
+ .service-rating .feedback-agreement:lang(en) { grid-template-rows: var(--feedback-agreement-service-rows-en); }
+}

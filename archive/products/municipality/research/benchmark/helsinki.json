@@ -1,0 +1,916 @@
+{
+  "site": {
+    "key": "helsinki",
+    "name": "City of Helsinki (مدينة هلسنكي)",
+    "url": "https://www.hel.fi/en",
+    "organization_type": "Capital city municipality (benchmark, international) — equivalent to أمانة مدينة كبرى",
+    "platform_notes": "Drupal 'helfi' platform with the HDBT theme implementing the Helsinki Design System (HDS: hds-button, hds-text-input, hds-pagination, component--* paragraphs). Languages: fi / sv / en plus short 'other languages' sites incl. Arabic (/ar), Somali, Ukrainian, Russian, Estonian, Plain Finnish and Finnish sign language. Search apps (project/district search, news search) are React widgets on an Elasticsearch proxy. Heavy use of satellite platforms: paatokset.hel.fi (decisions+public notices), kerrokantasi.hel.fi (hearings), omastadi.hel.fi (participatory budgeting, Decidim), palautteet.hel.fi (feedback/fault reports), kartta.hel.fi (map service), palvelukartta.hel.fi (service map), kaupunkitieto.hel.fi (statistics).",
+    "fetched_at": "2026-09-30"
+  },
+  "evidence": {
+    "method": "curl",
+    "pages_visited": [
+      {
+        "url": "https://www.hel.fi/en",
+        "page_type": "homepage"
+      },
+      {
+        "url": "https://www.hel.fi/sitemap.xml",
+        "page_type": "sitemap index (per-section sitemaps; urban env + decision-making + business parsed)"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/plans-and-building-projects",
+        "page_type": "projects listing (search app + maps)"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/plans-and-building-projects/fredrikintori-square",
+        "page_type": "project detail (with phasing timeline + contact)"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/plans-and-building-projects/crown-bridges-light-rail",
+        "page_type": "project detail (minimal, links to project microsite)"
+      },
+      {
+        "url": "https://www.hel.fi/liikenne-assets/themes/contrib/hdbt/dist/js/district-and-project-search.min.js",
+        "page_type": "project/district search bundle (filter labels & index fields)"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/urban-development",
+        "page_type": "districts (development areas) directory"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/urban-development/kalasatama",
+        "page_type": "district detail"
+      },
+      {
+        "url": "https://www.hel.fi/en/helsinki-near-you",
+        "page_type": "address-based local hub (form)"
+      },
+      {
+        "url": "https://www.hel.fi/en/helsinki-near-you/results?home_address=Mannerheimintie%205",
+        "page_type": "address-based local hub (results)"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/get-involved/support-and-collaboration/borough-liaisons/borough-liaison-southern-major-district",
+        "page_type": "major-district liaison page"
+      },
+      {
+        "url": "https://paatokset.hel.fi/en",
+        "page_type": "decisions portal home"
+      },
+      {
+        "url": "https://paatokset.hel.fi/fi/kuulutukset-ja-ilmoitukset",
+        "page_type": "public notices listing (Finnish only)"
+      },
+      {
+        "url": "https://paatokset.hel.fi/fi/kuulutukset-ja-ilmoitukset/kaartinkaupunki-ja-ullanlinna-etelarannan-ja-makasiinirannan-katusuunnitelmaehdotuksia-nahtavilla",
+        "page_type": "public notice detail (street plan on display)"
+      },
+      {
+        "url": "https://paatokset.hel.fi/fi/kuulutukset-ja-ilmoitukset/osayleiskaava-nahtavilla-ostersundom",
+        "page_type": "public notice detail (master plan on display)"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/apartment-building-plot-333762-honkasuo-price-competition",
+        "page_type": "plot sale / tender notice detail"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/strategy-and-economy/economy/procurement-and-tendering/how-does-the-city-of-helsinki-procure-products-and-services",
+        "page_type": "procurement guidance"
+      },
+      {
+        "url": "https://www.hel.fi/en/e-services",
+        "page_type": "e-services hub"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/parking/resident-parking",
+        "page_type": "service detail (rich)"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/tpr-service/9675",
+        "page_type": "service detail (national service-register template)"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/plots-and-building-permits/applying-for-a-building-permit",
+        "page_type": "service hub (building permit → Lupapiste)"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/contact-the-city-of-helsinki/disruptions-and-fault-reports",
+        "page_type": "fault reporting routing page"
+      },
+      {
+        "url": "https://palautteet.hel.fi/en",
+        "page_type": "feedback / report a problem platform"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/get-involved",
+        "page_type": "participation hub"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/get-involved/develop-the-city",
+        "page_type": "participation sub-hub"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/participate-in-city-planning",
+        "page_type": "plans open for comment listing"
+      },
+      {
+        "url": "https://omastadi.hel.fi/?locale=en",
+        "page_type": "participatory budgeting home"
+      },
+      {
+        "url": "https://omastadi.hel.fi/processes/osbu-2025/f/194/results/210?locale=en",
+        "page_type": "participatory budgeting project result detail"
+      },
+      {
+        "url": "https://kerrokantasi.api.hel.fi/v1/hearing/?format=json&limit=3",
+        "page_type": "hearings API (record fields)"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/get-involved/develop-the-city/statistics-and-utilization-of-feedback",
+        "page_type": "feedback statistics / accountability"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/strategy-and-economy/monitoring-city-strategy-and-city-economy",
+        "page_type": "strategy & economy monitoring"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/strategy-and-economy/monitoring-city-strategy-and-city-economy/cultivating-safe-neighbourhoods",
+        "page_type": "strategy goal indicator page"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/strategy-and-economy/strategy/indicators-and-monitoring-of-the-city-strategy/indicators-of-the-city-strategy",
+        "page_type": "KPI dashboard page"
+      },
+      {
+        "url": "https://www.hel.fi/en/decision-making/information-on-helsinki/statistics-and-life-in-helsinki",
+        "page_type": "statistics hub"
+      },
+      {
+        "url": "https://kaupunkitieto.hel.fi/en",
+        "page_type": "urban research & statistics site"
+      },
+      {
+        "url": "https://www.hel.fi/en/news",
+        "page_type": "news landing"
+      },
+      {
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic",
+        "page_type": "sector landing"
+      },
+      {
+        "url": "https://www.hel.fi/ar",
+        "page_type": "Arabic language mini-site home"
+      }
+    ],
+    "limits": [
+      "curl only (Chrome reserved for another agent). React widgets (plans/projects/districts search, news search, Kerrokantasi hearing list, table of contents) are client-rendered; their filters were recovered from the JS bundle strings and index field names, not from rendered result cards.",
+      "Elasticsearch proxy liikenne-elastic-proxy.api.hel.ninja was unreachable from this environment (connection failed), so live project filter term values (stages/themes/types) were not retrieved; only the labels 'All stages / All themes / All types / All areas' and field names were observed.",
+      "hri.fi (Helsinki Region Infoshare open-data portal) returned HTTP 403 to curl — open-data portal structure not observed.",
+      "Public notices (kuulutukset) exist only in Finnish; analysed in Finnish. Economy monitoring reports are Finnish-only.",
+      "KPI charts are Power BI embeds behind cookie consent; only surrounding narrative and 'Excel as accessible alternative' note observed.",
+      "Map embeds (kartta.hel.fi) are blocked until preference cookies are accepted; legend text observed only."
+    ]
+  },
+  "information_architecture": {
+    "top_bar": [
+      "News (الأخبار)",
+      "Helsinki near you (هلسنكي بالقرب منك)",
+      "Open jobs (الوظائف)",
+      "Get involved (شارك)",
+      "E-services (الخدمات الإلكترونية)",
+      "Feedback → palautteet.hel.fi (external)",
+      "Language switcher fi/sv/en + Other languages (incl. العربية)",
+      "Search (site search + 'Search for events' + 'Search for decisions' shortcuts)"
+    ],
+    "main_navigation": [
+      {
+        "label": "Health and social services",
+        "url": "https://www.hel.fi/en/health-and-social-services",
+        "children": [
+          {
+            "label": "Health care"
+          },
+          {
+            "label": "Senior services"
+          },
+          {
+            "label": "Child and family services"
+          },
+          {
+            "label": "Social support and financial assistance"
+          },
+          {
+            "label": "Disability services"
+          },
+          {
+            "label": "Data and the rights of the client"
+          }
+        ]
+      },
+      {
+        "label": "Childhood and education",
+        "url": "https://www.hel.fi/en/childhood-and-education"
+      },
+      {
+        "label": "Housing",
+        "url": "https://www.hel.fi/en/housing"
+      },
+      {
+        "label": "Urban environment and traffic (البيئة الحضرية والمرور)",
+        "url": "https://www.hel.fi/en/urban-environment-and-traffic",
+        "children": [
+          {
+            "label": "Urban planning and construction (التخطيط الحضري والبناء)"
+          },
+          {
+            "label": "Plots and building permits (الأراضي ورخص البناء)"
+          },
+          {
+            "label": "General maintenance (الصيانة العامة)"
+          },
+          {
+            "label": "Protection of the environment and nature"
+          },
+          {
+            "label": "Parking (المواقف)"
+          },
+          {
+            "label": "Cycling"
+          }
+        ]
+      },
+      {
+        "label": "Culture and leisure",
+        "url": "https://www.hel.fi/en/culture-and-leisure"
+      },
+      {
+        "label": "Business and work",
+        "url": "https://www.hel.fi/en/business-and-work",
+        "children": [
+          {
+            "label": "Jobseekers"
+          },
+          {
+            "label": "Employers"
+          },
+          {
+            "label": "Start a business"
+          },
+          {
+            "label": "Grow your business"
+          },
+          {
+            "label": "Develop and experiment"
+          },
+          {
+            "label": "Develop tourism and events"
+          },
+          {
+            "label": "Apply for permits and facilities"
+          }
+        ]
+      },
+      {
+        "label": "Decision-making (صنع القرار)",
+        "url": "https://www.hel.fi/en/decision-making",
+        "children": [
+          {
+            "label": "Decisions (external paatokset.hel.fi)"
+          },
+          {
+            "label": "Strategy and economy (الاستراتيجية والمالية)"
+          },
+          {
+            "label": "City Organisation"
+          },
+          {
+            "label": "Get involved (شارك)"
+          },
+          {
+            "label": "Grants and premises"
+          },
+          {
+            "label": "Information on Helsinki"
+          },
+          {
+            "label": "Contact us"
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "columns": [
+        {
+          "title": "City of Helsinki",
+          "links": [
+            "Decision-making",
+            "Job vacancies",
+            "Social media",
+            "Media contacts"
+          ]
+        },
+        {
+          "title": "Connect",
+          "links": [
+            "Contact the City of Helsinki",
+            "Helsinki-info advisory service",
+            "Digital support",
+            "Give feedback"
+          ]
+        }
+      ],
+      "other": [
+        "Accessibility statement",
+        "Cookie settings",
+        "Data protection",
+        "About hel.fi",
+        "Back to top",
+        "Chat widget (Telia ACE 'Neuvonta')"
+      ]
+    },
+    "taxonomies": {
+      "project_filters": [
+        "Name of residential area or project (free text)",
+        "Residential area / District",
+        "Project theme",
+        "Project type",
+        "Project stage (planning / execution)",
+        "Sort: Most relevant / Alphabetical"
+      ],
+      "project_detail_fields": [
+        "Project phase",
+        "Project theme",
+        "Estimated schedule (Plan: from–to; Execution: from–to)",
+        "Project location (one or many districts)",
+        "Tags"
+      ],
+      "public_notice_topics_fi": [
+        "Avustukset (المنح)",
+        "Kaava-asiat ja rakentaminen (المخططات والبناء)",
+        "Katu- ja puistosuunnitelmat (مخططات الشوارع والحدائق)",
+        "Kiinteistötoimitukset (إجراءات عقارية)",
+        "Nähtävillä olevat suunnitelmat (مخططات معروضة للاطلاع)",
+        "Tonttijaot (تقسيم الأراضي)",
+        "Muiden viranomaisten kuulutukset (إعلانات جهات أخرى)",
+        "Poikkeamispäätökset (قرارات الاستثناء)",
+        "Rakennusvalvonnan lupapäätökset (قرارات رخص البناء)",
+        "Tupakointikiellot (حظر التدخين)",
+        "Yleistiedoksiannot (تبليغات عامة)",
+        "Ympäristöasiat (شؤون بيئية)"
+      ],
+      "major_districts": [
+        "Central",
+        "Eastern + Östersundom",
+        "North-Eastern",
+        "Northern + Kaarela",
+        "South-Eastern + Vuosaari",
+        "Southern",
+        "Western"
+      ],
+      "news_filters": [
+        "Topic",
+        "City district / neighbourhood",
+        "Target group"
+      ],
+      "audiences_homepage": [
+        "Families with children",
+        "Young people",
+        "Seniors",
+        "People with disabilities",
+        "Newcomers",
+        "Tourists",
+        "Jobseekers",
+        "Businesses"
+      ]
+    }
+  },
+  "homepage": {
+    "sections": [
+      {
+        "order": 1,
+        "name": "Hero with site search",
+        "purpose": "Search-first entry",
+        "presentation": "hero image + H1 + large search field",
+        "ctas": [
+          "Search"
+        ]
+      },
+      {
+        "order": 2,
+        "name": "Popular services (الخدمات الأكثر طلبًا)",
+        "purpose": "Top tasks",
+        "presentation": "4 themed link groups × 3 links (Health is key / Grow and learn / Enjoy the city / Find)",
+        "items_count": "12 links"
+      },
+      {
+        "order": 3,
+        "name": "Stat banner",
+        "purpose": "City fact (700,000 residents) linking to urban research",
+        "presentation": "banner with single figure + external link"
+      },
+      {
+        "order": 4,
+        "name": "Top stories",
+        "purpose": "Editorial highlights",
+        "presentation": "4 news cards with image + date"
+      },
+      {
+        "order": 5,
+        "name": "Learn more",
+        "purpose": "Feature stories",
+        "presentation": "3 cards"
+      },
+      {
+        "order": 6,
+        "name": "Latest news",
+        "purpose": "Chronological news",
+        "presentation": "list of 6 with date",
+        "ctas": [
+          "See what's new"
+        ]
+      },
+      {
+        "order": 7,
+        "name": "Things to do",
+        "purpose": "Events & bookings",
+        "presentation": "liftup with image",
+        "ctas": [
+          "Search events",
+          "Book facilities and equipment",
+          "Events and hobbies"
+        ]
+      },
+      {
+        "order": 8,
+        "name": "Services on the map",
+        "purpose": "Map handoff",
+        "presentation": "liftup with image",
+        "ctas": [
+          "Service Map",
+          "Helsinki Map Service",
+          "HSL Journey Planner"
+        ]
+      },
+      {
+        "order": 9,
+        "name": "More website content for you",
+        "purpose": "Audience / life-situation routing",
+        "presentation": "target-group link cards",
+        "items_count": "10"
+      },
+      {
+        "order": 10,
+        "name": "Voice your opinion",
+        "purpose": "Open hearings feed from Kerrokantasi",
+        "presentation": "dynamic list with empty state 'no open hearings' + link to closed hearings"
+      }
+    ],
+    "priority_actions": [
+      "Search",
+      "Popular services (vaccinations, health stations, school holidays, early education application, rental apartments, parking prices, contact)",
+      "Helsinki near you (address)",
+      "E-services",
+      "Feedback",
+      "Get involved"
+    ],
+    "audience_segmentation": [
+      "Families with children",
+      "Young people",
+      "Seniors",
+      "People with disabilities",
+      "Newcomers",
+      "Tourists",
+      "Jobseekers",
+      "Start a business"
+    ]
+  },
+  "page_inventory": [
+    {
+      "page_type": "Projects listing (search + maps + news)",
+      "family": "projects",
+      "example_url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/plans-and-building-projects"
+    },
+    {
+      "page_type": "Project detail",
+      "family": "projects",
+      "example_url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/plans-and-building-projects/fredrikintori-square"
+    },
+    {
+      "page_type": "Development area / district directory",
+      "family": "urban-planning",
+      "example_url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/urban-development",
+      "notes": "25 areas, alphabetical link list"
+    },
+    {
+      "page_type": "District detail",
+      "family": "urban-planning",
+      "example_url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/urban-development/kalasatama"
+    },
+    {
+      "page_type": "Helsinki near you (address hub)",
+      "family": "utility",
+      "example_url": "https://www.hel.fi/en/helsinki-near-you"
+    },
+    {
+      "page_type": "Plans open for comment",
+      "family": "participation",
+      "example_url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/participate-in-city-planning"
+    },
+    {
+      "page_type": "Public notices listing",
+      "family": "resources",
+      "example_url": "https://paatokset.hel.fi/fi/kuulutukset-ja-ilmoitukset"
+    },
+    {
+      "page_type": "Public notice detail",
+      "family": "resources",
+      "example_url": "https://paatokset.hel.fi/fi/kuulutukset-ja-ilmoitukset/osayleiskaava-nahtavilla-ostersundom"
+    },
+    {
+      "page_type": "Plot sale / tender detail",
+      "family": "investment",
+      "example_url": "https://www.hel.fi/en/urban-environment-and-traffic/apartment-building-plot-333762-honkasuo-price-competition"
+    },
+    {
+      "page_type": "E-services hub",
+      "family": "e-services",
+      "example_url": "https://www.hel.fi/en/e-services"
+    },
+    {
+      "page_type": "Service detail",
+      "family": "services",
+      "example_url": "https://www.hel.fi/en/urban-environment-and-traffic/parking/resident-parking"
+    },
+    {
+      "page_type": "Fault reporting routing",
+      "family": "contact",
+      "example_url": "https://www.hel.fi/en/decision-making/contact-the-city-of-helsinki/disruptions-and-fault-reports"
+    },
+    {
+      "page_type": "Participation hub",
+      "family": "participation",
+      "example_url": "https://www.hel.fi/en/decision-making/get-involved"
+    },
+    {
+      "page_type": "Participatory budgeting project result",
+      "family": "participation",
+      "example_url": "https://omastadi.hel.fi/processes/osbu-2025/f/194/results/210?locale=en"
+    },
+    {
+      "page_type": "Strategy KPI page",
+      "family": "open-data",
+      "example_url": "https://www.hel.fi/en/decision-making/strategy-and-economy/strategy/indicators-and-monitoring-of-the-city-strategy/indicators-of-the-city-strategy"
+    },
+    {
+      "page_type": "Feedback statistics",
+      "family": "open-data",
+      "example_url": "https://www.hel.fi/en/decision-making/get-involved/develop-the-city/statistics-and-utilization-of-feedback"
+    }
+  ],
+  "page_analyses": [
+    {
+      "page_type": "Project detail",
+      "url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/plans-and-building-projects/fredrikintori-square",
+      "purpose": "Explain a planning/construction project and its timeline",
+      "primary_user_need": "What is happening, when, where, whom to contact, how to comment",
+      "sections": [
+        "Title + tags (Project, Traffic and street planning) — tag chips",
+        "Lead-in + hero image with photo credit",
+        "Project fact box — key/value list",
+        "Body text — paragraphs",
+        "Explore the topic — document/link list with source line",
+        "Contact card — name, title, phone, email",
+        "Phasing — vertical timeline of dated stages (event, plans on display, approval, construction start)",
+        "Page feedback prompt"
+      ],
+      "fields": [
+        "Project phase (e.g. Under construction)",
+        "Project theme (e.g. Streets and traffic)",
+        "Estimated schedule: Plan 6/2024–6/2025, Execution 12/2025–10/2026",
+        "Project location (district list)",
+        "Short URL alias (hel.fi/fredrikintori-square)"
+      ],
+      "related_content": [
+        "Documents (PDF) with publisher/year",
+        "External project microsite (Crown Bridges)"
+      ]
+    },
+    {
+      "page_type": "District detail",
+      "url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/urban-development/kalasatama",
+      "purpose": "Profile a development area",
+      "sections": [
+        "Lead-in with key figures (30,000 residents, 170 ha, 10,000 jobs)",
+        "On this page — table of contents",
+        "Characteristics — accordion (Housing, Art)",
+        "Zones and plans — embedded plan map",
+        "Construction — accordion by asset type (Streets and parks, Homes and business premises, Transport connections, Schools and day-care centres)",
+        "Traffic connections + important links",
+        "Services — service map embed",
+        "Contact information — contact cards (Project Director, Project Engineer)"
+      ],
+      "fields": [
+        "Residents target",
+        "Area (ha)",
+        "Jobs",
+        "Construction start/end",
+        "Status bullets per asset type"
+      ]
+    },
+    {
+      "page_type": "Plot sale / tender detail",
+      "url": "https://www.hel.fi/en/urban-environment-and-traffic/apartment-building-plot-333762-honkasuo-price-competition",
+      "purpose": "Official call for offers",
+      "sections": [
+        "Lead-in with status line 'Price competition ended 21.5.2026' + summary",
+        "Read more in the call — rules",
+        "Question deadline — H2 containing the date",
+        "Submission deadline — H2 containing the date + address & hours",
+        "Call documents + annexes — PDF list + map link"
+      ],
+      "fields": [
+        "Plot ID",
+        "District",
+        "Floor area",
+        "Tender type (price / price-and-quality / key money competition)",
+        "Question deadline",
+        "Offer deadline",
+        "Status (open/ended)",
+        "Submission channel",
+        "Annexes"
+      ]
+    },
+    {
+      "page_type": "Service detail",
+      "url": "https://www.hel.fi/en/urban-environment-and-traffic/parking/resident-parking",
+      "purpose": "Explain eligibility and route to transaction",
+      "sections": [
+        "Sidebar section navigation",
+        "Lead-in",
+        "On this page TOC",
+        "Eligibility — bullet list",
+        "Action section — service-channel card(s): 'Use the online service' (h4 task, 'Requires authentication', button to external platform)",
+        "Zones and prices — list with map links per zone",
+        "Accordions for FAQs"
+      ],
+      "fields": [
+        "Price range",
+        "Eligibility conditions",
+        "Channel: online (auth required) / in person / phone / email",
+        "Opening hours & call charge (on phone channel)"
+      ],
+      "ctas": [
+        "Go to the Parking Permits service (external)"
+      ]
+    },
+    {
+      "page_type": "Public notices listing",
+      "url": "https://paatokset.hel.fi/fi/kuulutukset-ja-ilmoitukset",
+      "purpose": "Legal publication of notices",
+      "sections": [
+        "Lead-in: notices are legally served by publishing here",
+        "Browse by topic — 12 topic links",
+        "Retention rule — notices online ~1 year",
+        "All notices — year filter + count ('752 notices') + list (title, published datetime)"
+      ],
+      "filters_search": [
+        "Topic (separate page per topic)",
+        "Year"
+      ],
+      "fields": [
+        "Title (area + subject + display period)",
+        "Published datetime",
+        "Removal datetime",
+        "Topic tags",
+        "Record/diary number",
+        "Attachments",
+        "How/where to submit objection + deadline"
+      ]
+    },
+    {
+      "page_type": "Participatory budgeting result",
+      "url": "https://omastadi.hel.fi/processes/osbu-2025/f/194/results/210?locale=en",
+      "purpose": "Accountability for a voted resident idea",
+      "sections": [
+        "Title + favourite/share",
+        "Information — key/value",
+        "Phases — stepper + progress %",
+        "Project description",
+        "News — status updates",
+        "Related — voted proposal, merged original proposals, evaluation text",
+        "Comments"
+      ],
+      "fields": [
+        "Reference (HEL-RESU-2026-04-210)",
+        "District",
+        "Theme",
+        "Publish time",
+        "Budget",
+        "Responsible party",
+        "Votes",
+        "Year of voting",
+        "Phase (Co-creation/Pre-planning/Planning/Implementation/Completed)",
+        "Progress %"
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "name": "Find what is being built near me",
+      "steps": [
+        "Homepage → Helsinki near you",
+        "Enter street address",
+        "Results page: news for my neighbourhoods, events, my local services, street & park work near me, plans under preparation map, feedback near me"
+      ]
+    },
+    {
+      "name": "Follow a construction project",
+      "steps": [
+        "Urban environment → Urban planning and construction → Plans and building projects",
+        "Search by area/name, filter by theme/type/stage",
+        "Project detail: phase, schedule, location, timeline, documents, contact",
+        "Comment when plans are on display (link to notice / plan map)"
+      ]
+    },
+    {
+      "name": "Comment on a plan",
+      "steps": [
+        "Get involved → Participate in city planning",
+        "List '12 plans now available for comments' (title, published, map link)",
+        "Plan info on map service with instructions",
+        "Formal objection via notice (deadline, diary number, registry address)"
+      ]
+    },
+    {
+      "name": "Report a problem",
+      "steps": [
+        "Top bar Feedback → palautteet.hel.fi",
+        "Choose Give feedback / Report a problem / Feedback on the map",
+        "Response within ~a week; statistics published on hel.fi"
+      ]
+    }
+  ],
+  "patterns": {
+    "sector_specific": [
+      "Address-based local hub (Helsinki near you) aggregating services, roadworks, plans and feedback by address",
+      "Project search with district/theme/type/stage filters shared with district search",
+      "Project phasing timeline with participation moments embedded",
+      "Separate legal public-notice register (kuulutukset) with topic taxonomy, publish/removal dates and objection instructions",
+      "Plot sale competitions as structured tender pages with question and offer deadlines",
+      "Plans-open-for-comment listing with RSS feed",
+      "Feedback statistics page (volume, response time, how feedback is used)",
+      "Borough liaisons per major district"
+    ],
+    "shared_archetypes": [
+      "Landing (lead-in + 'On this site' link grid + news by tag)",
+      "Content detail with sidebar nav + TOC + accordions",
+      "Service detail with service-channel cards",
+      "Listing with React search + pagination",
+      "Contact card listing"
+    ],
+    "outliers": [
+      "Power BI embeds as main KPI surface (accessibility caveat, Excel alternative)",
+      "Notices only in Finnish",
+      "Many satellite domains (decisions, hearings, PB, feedback, stats) — fragmentation"
+    ],
+    "external_platforms": [
+      "paatokset.hel.fi (decisions, notices, meetings)",
+      "kerrokantasi.hel.fi (hearings)",
+      "omastadi.hel.fi (participatory budgeting)",
+      "palautteet.hel.fi (feedback / fault reports)",
+      "kartta.hel.fi (plans map)",
+      "palvelukartta.hel.fi (service map)",
+      "kaupunkitieto.hel.fi (statistics)",
+      "Lupapiste (building permits, national)",
+      "pysakointitunnukset.hel.fi (parking permits)",
+      "varaamo.hel.fi (bookings)",
+      "talpa.hel.fi (payments)",
+      "profiili.hel.fi (Helsinki profile / SSO)",
+      "hri.fi (open data)"
+    ]
+  },
+  "benchmark_findings": [
+    {
+      "topic": "projects",
+      "strength": "strong",
+      "observation": "'Plans and building projects' is a listing page: intro, a React search ('Search plans, projects and areas') that returns BOTH districts and projects from two indexes, filters for residential area, project theme, project type and project stage, sort (most relevant / alphabetical), pagination; then a fallback 'Did you not find the plan?' pointing to the map service; two embedded maps with colour legends (street/park sites: planned / this year / next year; facility projects >€500k: city-owned vs rental); and 'Latest news' filtered by tag. Project detail pages are lightweight: tags, lead-in, image, a key/value fact box (Project phase, Project theme, Estimated schedule split into Plan and Execution date ranges, Project location as one or many districts), body, 'Explore the topic' documents, contact card (project manager), and a 'phasing' timeline listing dated stages including participation moments (resident event, plans on display for comments, committee approval, construction start). Large projects link out to a dedicated microsite. Budget and contractor are NOT shown on hel.fi project pages; budget appears in OmaStadi project records instead.",
+      "fields_or_structure": [
+        "Filters: Residential area | Project theme | Project type | Project stage (planning/execution) | free text",
+        "Card/detail: title, tags, phase, theme, estimated schedule (plan range, execution range), location(s)",
+        "Timeline (phasing) entries: period label + description, including consultation windows",
+        "Documents list: title, publisher, year",
+        "Contact card: name, title, phone, email",
+        "Map layers with status colour legend",
+        "Related news by tag"
+      ],
+      "evidence_url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/plans-and-building-projects/fredrikintori-square",
+      "recommendation": "Build municipal projects (المشاريع) on the shared Portfolio contract with a fixed fact box: المرحلة (تخطيط/تصميم/تنفيذ/مكتمل), المجال, الجدول الزمني المقدّر split into تخطيط and تنفيذ ranges, الموقع (link to the sub-municipality/district records), plus optional الميزانية and المقاول/الجهة المنفذة as V1 fields (Helsinki omits these; Saudi transparency expectations make them worth having). Add a reusable 'phasing timeline' section (period + description + optional 'participate' link) and a contact card. On the listing, filter by البلدية الفرعية/الحي × المجال × المرحلة with a status-coloured legend. The map is a later enhancement, not a V1 blocker."
+    },
+    {
+      "topic": "districts",
+      "strength": "strong",
+      "observation": "Districts appear in three complementary ways. (1) 'Urban development' directory: a plain alphabetical link list of 25 development areas. (2) District detail (e.g. Kalasatama): lead-in with headline figures (residents, hectares, jobs), table of contents, accordions for characteristics, an embedded plan map ('Zones and plans'), 'Construction' accordion grouped by asset type (streets and parks; homes and business premises; transport; schools and day-care) with dated status bullets, transport links, service map embed, and contact cards for project director/engineer. The same district taxonomy powers the project search, news filter (neighbourhoods) and Helsinki near you. (3) 'Helsinki near you': user enters an address and gets a results page with News for their neighbourhoods, Events, Services (your health station, local school, day-care, ploughing schedule, city bikes), Urban development (street/park projects and plans under preparation on the map near the address), Street and park work, Feedback near you. Governance-wise, 7 major districts each have a borough liaison page listing covered neighbourhoods and a contact channel.",
+      "fields_or_structure": [
+        "Directory: area name link list",
+        "Detail: key figures, TOC, accordions, plan map, construction status by asset type, services map, contacts",
+        "Address hub sections: News | Events | Services | Urban development | Street and park work | Feedback",
+        "Major district page: covered areas list + liaison contact"
+      ],
+      "evidence_url": "https://www.hel.fi/en/helsinki-near-you/results?home_address=Mannerheimintie%205",
+      "recommendation": "Keep the sub-municipality (البلدية الفرعية) as a data record, but make its detail page a hub: key figures (المساحة، السكان، الأحياء المشمولة), الأحياء list, contacts, and auto-listed related projects, notices and news filtered by that record. Use one shared geography taxonomy across projects, notices, news and services so every listing can filter by it. A 'قريب منك' (near-you) address/district selector that aggregates these filters is a strong later enhancement; in V1 a district selector (no geocoding) delivers most of the value."
+    },
+    {
+      "topic": "notices",
+      "strength": "strong",
+      "observation": "Legal public notices (kuulutukset ja ilmoitukset) live on the decisions portal as a separate register, explicitly stating that publication on the site constitutes legal notification. Listing: browse by 12 topics (grants, planning & building, street & park plans, property procedures, plans on display, plot divisions, other authorities' notices, exception decisions, building permit decisions (own page), smoking bans, general notifications, environmental matters), a year filter, a result count ('752 notices') and a list of title + published datetime. Retention: usually one year, some only for the display period; each notice shows 'Published' and 'Removed from web on' datetimes. Detail: topic chips, dates, body with record/diary number (Drno HEL 2021-011485), display period, attachments (map, description, interaction report), how to submit an objection (addressee, registry address, email, deadline hour) and share links. Tenders: plot sales are structured pages with a status line ('Price competition ended 21.5.2026'), H2s that carry the question deadline and the offer submission deadline, submission channel with address and hours, call document + numbered annexes, location map. Procurement is guidance-only on hel.fi (how/what/who/how to sell) with actual tenders on national platforms.",
+      "fields_or_structure": [
+        "Notice: type/topic, title (area + subject + period), published datetime, removal datetime, display period start–end, reference/diary number, body, attachments, objection instructions + deadline, share",
+        "Listing: topic navigation, year filter, total count, chronological list",
+        "Tender (plot sale): status, asset ID, location, size, tender type, question deadline, offer deadline, submission channel, documents/annexes, map"
+      ],
+      "evidence_url": "https://paatokset.hel.fi/fi/kuulutukset-ja-ilmoitukset/osayleiskaava-nahtavilla-ostersundom",
+      "recommendation": "Confirms the product decision that الإعلان البلدي is its own registry. Add these fields to the announcement contract: تاريخ النشر، تاريخ الإزالة/انتهاء العرض، فترة الاطلاع (من–إلى)، الرقم المرجعي للقرار، آخر موعد للاستفسارات، آخر موعد للتقديم، طريقة/قناة التقديم، المرفقات المرقّمة، and a computed status badge (مفتوح/منتهٍ) shown at the top of the detail page. Listing: type navigation + year/status filters + total count. Put deadlines in headings or a prominent key-dates box, not buried in body text."
+    },
+    {
+      "topic": "services",
+      "strength": "strong",
+      "observation": "No single A–Z catalogue page; services are organised in the main navigation by life domain (health, education, housing, urban environment, business, decision-making) and surfaced via homepage 'Popular services' (4 themed groups of 3 links), audience cards ('More website content for you': families, young, seniors, disabilities, newcomers, tourists, jobseekers, businesses) and a site search with a services scope. The E-services hub groups external transaction platforms by topic with one-line descriptions and flags every external link ('Link leads to external service'), plus the Helsinki profile (SSO). Service detail pages follow a consistent template: sidebar section nav, lead-in, 'On this page' TOC, eligibility list, then 'service-channel' blocks per channel ('Use the online service' with 'Requires authentication' and a button to the external platform; 'Send us an email'; 'Call us' with opening hours and call charge; in-person), prices/zones, accordions. Pages generated from the national service register (tpr-service) use the same channel blocks. Building permits hand off to the national Lupapiste platform; fault reports are routed by responsible utility with 24/7 numbers.",
+      "fields_or_structure": [
+        "Service channel block: channel type (online/email/phone/in person), task heading, description, auth required flag, opening hours, call charge, CTA",
+        "Service page: lead-in, eligibility, how to apply, price, channels, FAQ accordions, related links",
+        "E-services hub: topic groups → platform name, description, external marker"
+      ],
+      "evidence_url": "https://www.hel.fi/en/urban-environment-and-traffic/parking/resident-parking",
+      "recommendation": "Adopt the service-channel pattern inside the existing Service Detail contract: a reusable 'قنوات تقديم الخدمة' block with one card per channel (إلكتروني عبر بلدي/فرص — يتطلب النفاذ الوطني الموحد، هاتف 940 مع أوقات العمل، حضوري مع العنوان والساعات، بريد) and a consistent external-link indicator ('ينقلك إلى منصة خارجية'). Keep the audience × domain taxonomy but add a 'الخدمات الأكثر طلبًا' block of 3–4 themed link groups on the homepage and a 'Report / Pay / Apply' routing page (بلاغ، سداد، تقديم) that points to 940/Balady/Sadad-equivalent platforms. Add a lead-in and 'في هذه الصفحة' TOC to long service pages."
+    },
+    {
+      "topic": "participation",
+      "strength": "strong",
+      "observation": "'Get involved' hub splits into Develop the city, Support and collaboration, Participate in decision-making, Information about participation, plus OmaStadi. It embeds a live 'Voice your opinion' feed of open Kerrokantasi hearings with an honest empty state ('At the moment there is no open hearings… See all already closed hearings'). Kerrokantasi hearing records carry open_at, close_at, closed, n_comments, labels (areas/topics), borough, project, organization, abstract, main_image. 'Participate in city planning' lists plans currently open for comment ('12 plans now available for comments', title + published date + map link, pagination, RSS). OmaStadi (participatory budgeting, €10M/round) shows the round as a 4-step stepper with dates (Proposals → Voting → Co-creation → Implementation), cumulative outcome ('218 proposals implemented since 2018'), and project result cards with phase, progress %, district, reference number, budget and theme. A result detail adds responsible party, votes, year, phase stepper with progress %, status news, and traceability to the voted proposal, merged original proposals and the evaluation text. Feedback accountability is published (≈60,000/yr, 80% urban environment, avg response 8.29 days, how feedback is used).",
+      "fields_or_structure": [
+        "Consultation: title, abstract, area/topic labels, open date, close date, status (open/closed), comment count, organiser, related project",
+        "Consultation listing: open first, closed archive link, empty state",
+        "PB round stepper: phase name + date range",
+        "PB result: reference, district, theme, budget, responsible unit, votes, phase, progress %, updates, linked proposals, evaluation"
+      ],
+      "evidence_url": "https://omastadi.hel.fi/processes/osbu-2025/f/194/results/210?locale=en",
+      "recommendation": "Model استطلاعات/استشارات as records with open/close dates and computed status (مفتوحة/مغلقة/صدرت النتائج); listing shows open ones first with a friendly empty state and a link to the closed archive; closed items carry an 'النتائج وما تم بشأنها' outcome section (summary, number of participants, decision). For idea submission (منصة الأفكار), show a process stepper (تقديم → تقييم → تنفيذ) and publish idea outcomes with status and linkage to resulting projects. Add a 'نشارككم ما وصلنا' feedback-accountability block (volumes, average response time, examples of changes)."
+    },
+    {
+      "topic": "transparency",
+      "strength": "moderate",
+      "observation": "Transparency is spread across Strategy and economy (strategy, economy, publications, budget, procurement), 'Monitoring the City Strategy and City Economy' (one page per strategic goal, each with 'Goal:' headings, a plain-language explanation of the indicator, the trend, and an embedded Power BI chart), and an 'Indicators of the City Strategy' page that explains the monitoring process and offers an Excel download explicitly as the accessible alternative to the Power BI report. Economy monitoring reports are published three times a year (Finnish). Statistics live on a separate site (kaupunkitieto.hel.fi: population, research articles, Facts and figures PDF, Statistical Yearbook, Quarterly). Open data portal (hri.fi) could not be fetched (403). A homepage stat banner ('There are now 700,000 residents') links to research.",
+      "fields_or_structure": [
+        "Goal page: goal heading → indicator definition → current reading & trend narrative → chart embed → caption",
+        "KPI page: how monitoring works, dashboard embed, accessible data download (Excel), languages",
+        "Publications: reports archive",
+        "Single-figure stat banner on homepage"
+      ],
+      "evidence_url": "https://www.hel.fi/en/decision-making/strategy-and-economy/monitoring-city-strategy-and-city-economy/cultivating-safe-neighbourhoods",
+      "recommendation": "For المؤشرات البلدية use a native stat/indicator card (القيمة، الوحدة، الفترة، الاتجاه، المصدر، تاريخ التحديث) grouped by strategic goal with a short 'ماذا يعني هذا المؤشر' explanation, instead of iframe dashboards; always provide a downloadable CSV/Excel as the accessible alternative. Keep a reports/publications listing (تقارير الأداء، الميزانية) and one homepage stat banner. Mark demo figures as بيانات تجريبية per the content rules."
+    },
+    {
+      "topic": "homepage",
+      "strength": "strong",
+      "observation": "Search-first hero, then top tasks ('Popular services' as 4 themed groups × 3 links) before any news; a single stat banner; editorial Top stories (4) and Learn more (3); Latest news list (6) with 'See what's new'; two image liftups routing to events/bookings and to map services; an audience/life-situation grid (10 cards); and a live 'Voice your opinion' consultations feed at the bottom. Utility bar keeps News, Helsinki near you, Open jobs, Get involved, E-services and Feedback always one click away. No sliders/carousels. Arabic mini-site mirrors a simplified homepage (welcome + services in Arabic + latest news).",
+      "fields_or_structure": [
+        "Hero + search",
+        "Popular services (grouped links)",
+        "Stat banner",
+        "Top stories / Learn more",
+        "Latest news",
+        "Things to do liftup",
+        "Services on the map liftup",
+        "More content for you (audiences)",
+        "Voice your opinion (open consultations)"
+      ],
+      "evidence_url": "https://www.hel.fi/en",
+      "recommendation": "For the municipality homepage: search + 'الخدمات الأكثر طلبًا' grouped links first (above news), then quick transaction links (بلدي/940), then latest announcements (not only news), projects highlight, sub-municipalities, audiences, and a live 'شارك برأيك' consultations strip with an empty state. Avoid hero sliders. Put Feedback/بلاغ, E-services and Get involved in the persistent utility links. The regional vs city profiles reorder these same sections."
+    },
+    {
+      "topic": "hds-components",
+      "strength": "moderate",
+      "observation": "Reusable HDS/HDBT paragraph components observed across pages: lead-in (intro paragraph + hero image with photo credit), 'On this page' table of contents, sidebar section navigation, accordion with 'Open all', service-channel cards, phasing (timeline), contact-card-listing and unit-contact-card, map embed with cookie-consent fallback ('Content cannot be displayed … See content on external site / Change cookie settings'), popular-services grouped links, target-group-links, liftup-with-image, banner, top-news / news-list / latest-news (by tag with 'See all related news'), list-of-links ('On this site'), empty state for dynamic feeds, per-page 'Would you like to give feedback on this page?', and consistent link-type suffixes for screen readers ('Link leads to external service', 'Link starts a phone call', 'Link opens default mail program').",
+      "fields_or_structure": [
+        "lead-in",
+        "table-of-contents",
+        "sidebar-navigation",
+        "accordion (open all)",
+        "service-channel",
+        "phasing",
+        "contact-card-listing",
+        "map embed + consent fallback",
+        "popular-services",
+        "target-group-links",
+        "liftup-with-image",
+        "banner",
+        "news-list by tag",
+        "list-of-links",
+        "page feedback"
+      ],
+      "evidence_url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/urban-development/kalasatama",
+      "recommendation": "Map before creating: most already exist in Foundation (page intro/lead-in, accordion, link lists, cards, news list). Candidates worth adding as reusable components/variants: phasing timeline, service-channel card, contact card, 'related by tag' news block with 'see all', external-link/phone/email link suffix pattern for accessibility, embed-with-consent fallback, and a dynamic-feed empty state."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "search-box",
+  "rule_types_registry": "../../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "SEARCH-BOX-001",
+      "rule_type": "semantic_element_required",
+      "severity": "error",
+      "title": "Native search input",
+      "check": ".search-box__input is input[type=search].",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SEARCH-BOX-002",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Accessible names",
+      "check": "The input has a label or aria-label; .search-box__clear and .search-box__voice have an aria-label.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SEARCH-BOX-003",
+      "rule_type": "structure_required",
+      "severity": "error",
+      "title": "Placeholder is present",
+      "check": ".search-box__input has a non-empty placeholder; the clear button depends on :placeholder-shown.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SEARCH-BOX-004",
+      "rule_type": "focus_indicator_required",
+      "severity": "error",
+      "title": "Visible focus",
+      "check": "The field shows shadow and underline, a read-only field the focus ring; both buttons show the focus ring.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SEARCH-BOX-005",
+      "rule_type": "disabled_behavior_required",
+      "severity": "error",
+      "title": "Native disabled",
+      "check": "Disabled and read-only use the native attributes; the voice button is disabled as well.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SEARCH-BOX-006",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "search-box.css reads tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

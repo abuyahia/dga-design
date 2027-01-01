@@ -1,0 +1,151 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Second Nav Header": {
+   "id": "18800:8281",
+   "filter": "RTL=No",
+   "variants": 2,
+   "axes": [
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "1440x40",
+     "lay": "V,0,0,32,0,32 CENTER/MAX",
+     "fill ~Style": {
+      "#f3f4f6|Background/background-neutral-100": "Gray",
+      "#1b8354|Background/background-primary": "Primary"
+     }
+    },
+    "Header Content": {
+     "wh": "1376x32",
+     "sz": "FH",
+     "lay": "H,16,0,0,0,0 MAX/CENTER"
+    },
+    "Header Content/Content": {
+     "wh": "1214x24",
+     "sz": "FH",
+     "lay": "H,16,0,0,0,0 MIN/CENTER"
+    },
+    "Header Content/Content/sub-header-Item": {
+     "t": "INSTA",
+     "wh": "78x24",
+     "sz": "HH",
+     "inst ~Style": {
+      "sub-header-Item [RTL=No, Style=Default] \"Cloudy\"": "Gray",
+      "sub-header-Item [RTL=No, Style=On-color] \"Cloudy\"": "Primary"
+     }
+    },
+    "Header Content/Content/sub-header-Item#2": {
+     "t": "INSTA",
+     "wh": "116x24",
+     "sz": "HH",
+     "inst ~Style": {
+      "sub-header-Item [RTL=No, Style=Default] \"3-Sep-2024\"": "Gray",
+      "sub-header-Item [RTL=No, Style=On-color] \"3-Sep-2024\"": "Primary"
+     }
+    },
+    "Header Content/Content/sub-header-Item#3": {
+     "t": "INSTA",
+     "wh": "88x24",
+     "sz": "HH",
+     "inst ~Style": {
+      "sub-header-Item [RTL=No, Style=Default] \"2:30 PM\"": "Gray",
+      "sub-header-Item [RTL=No, Style=On-color] \"2:30 PM\"": "Primary"
+     }
+    },
+    "Header Content/Content/sub-header-Item#4": {
+     "t": "INSTA",
+     "wh": "98x24",
+     "sz": "HH",
+     "inst ~Style": {
+      "sub-header-Item [RTL=No, Style=Default] \"Al-Riyadh \"": "Gray",
+      "sub-header-Item [RTL=No, Style=On-color] \"Al-Riyadh \"": "Primary"
+     }
+    },
+    "Header Content/Actions": {
+     "wh": "146x32",
+     "sz": "HH",
+     "lay": "H,6,0,0,0,0 MAX/CENTER"
+    },
+    "Header Content/Actions/Button 1": {
+     "t": "INSTA",
+     "wh": "32x32",
+     "sz": "FH",
+     "inst ~Style": {
+      "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]": "Gray",
+      "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=True]": "Primary"
+     }
+    },
+    "Header Content/Actions/Button 2": {
+     "t": "INSTA",
+     "wh": "32x32",
+     "sz": "FH",
+     "inst ~Style": {
+      "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]": "Gray",
+      "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=True]": "Primary"
+     }
+    },
+    "Header Content/Actions/Button 5": {
+     "t": "INSTA",
+     "wh": "32x32",
+     "sz": "FH",
+     "inst ~Style": {
+      "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]": "Gray",
+      "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=True]": "Primary"
+     }
+    },
+    "Header Content/Actions/Button 3": {
+     "t": "INSTA",
+     "wh": "32x32",
+     "sz": "FH",
+     "inst ~Style": {
+      "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]": "Gray",
+      "Button [RTL=False, Size=Medium, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=True]": "Primary"
+     }
+    },
+    "Divider": {
+     "t": "INSTA",
+     "xy": "0,39",
+     "wh": "1440x1",
+     "abs": "1",
+     "inst ~Style": {
+      "Divider [Color=Neutral, Line Type=Horizontal]": "Gray",
+      "Divider [Color=Alpha-white, Line Type=Horizontal]": "Primary"
+     }
+    }
+   }
+  },
+  "sub-header-Item": {
+   "id": "18841:25963",
+   "filter": "RTL=No",
+   "variants": 2,
+   "axes": [
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "78x24",
+     "sz": "HH",
+     "lay": "H,4,0,0,0,0 MIN/CENTER"
+    },
+    "cloud": {
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "cloud [Style=Stroke, Type=Rounded]"
+    },
+    "Label": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~Style": {
+      "#384250|Text/text-primary-paragraph": "Default",
+      "#ffffff|Text/text-oncolor-primary": "On-color"
+     },
+     "txt": "Cloudy",
+     "font": "Plex/Regular/16/24/"
+    }
+   }
+  }
+ }
+}

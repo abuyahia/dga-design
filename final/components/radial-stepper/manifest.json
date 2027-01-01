@@ -1,0 +1,230 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Radial Stepper": {
+   "id": "19896:813",
+   "filter": "RTL=False",
+   "variants": 15,
+   "axes": [
+    "Size",
+    "Style",
+    "On-Color"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "210x64": "64px",
+      "194x64": "48px",
+      "165x54": "40px",
+      "246x80": "80px",
+      "286x120": "120px"
+     },
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Circular Stepper": {
+     "t": "INSTA",
+     "wh ~Size": {
+      "64x64": "64px",
+      "48x48": "48px",
+      "40x40": "40px",
+      "80x80": "80px",
+      "120x120": "120px"
+     },
+     "inst ~Size·Style·On-Color": {
+      "Circular Stepper [RTL=No, Style=Primary, Indicator=1 of 4, Size=64px] \"1 of 4\"": "64px·Primary·False",
+      "Circular Stepper [RTL=No, Style=On-Color, Indicator=1 of 4, Size=64px] \"1 of 4\"": "64px·Primary·True",
+      "Circular Stepper [RTL=No, Style=Neutral, Indicator=1 of 4, Size=64px] \"1 of 4\"": "64px·Neutral·False",
+      "Circular Stepper [RTL=No, Style=Primary, Indicator=1 of 4, Size=48px] \"1 of 4\"": "48px·Primary·False",
+      "Circular Stepper [RTL=No, Style=On-Color, Indicator=1 of 4, Size=48px] \"1 of 4\"": "48px·Primary·True",
+      "Circular Stepper [RTL=No, Style=Neutral, Indicator=1 of 4, Size=48px] \"1 of 4\"": "48px·Neutral·False",
+      "Circular Stepper [RTL=No, Style=Primary, Indicator=1 of 4, Size=40px] \"1 of 4\"": "40px·Primary·False",
+      "Circular Stepper [RTL=No, Style=On-Color, Indicator=1 of 4, Size=40px] \"1 of 4\"": "40px·Primary·True",
+      "Circular Stepper [RTL=No, Style=Neutral, Indicator=1 of 4, Size=40px] \"1 of 4\"": "40px·Neutral·False",
+      "Circular Stepper [RTL=No, Style=Primary, Indicator=1 of 4, Size=80px] \"1 of 4\"": "80px·Primary·False",
+      "Circular Stepper [RTL=No, Style=On-Color, Indicator=1 of 4, Size=80px] \"1 of 4\"": "80px·Primary·True",
+      "Circular Stepper [RTL=No, Style=Neutral, Indicator=1 of 4, Size=80px] \"1 of 4\"": "80px·Neutral·False",
+      "Circular Stepper [RTL=No, Style=Primary, Indicator=1 of 4, Size=120px] \"1 of 4\"": "120px·Primary·False",
+      "Circular Stepper [RTL=No, Style=On-Color, Indicator=1 of 4, Size=120px] \"1 of 4\"": "120px·Primary·True",
+      "Circular Stepper [RTL=No, Style=Neutral, Indicator=1 of 4, Size=120px] \"1 of 4\"": "120px·Neutral·False"
+     }
+    },
+    "Text": {
+     "wh ~Size": {
+      "117x54": "40px",
+      "158x72": "80px",
+      "158x78": "120px",
+      "138x64": "64px | 48px"
+     },
+     "sz": "HH",
+     "lay": "V,4,0,16,0,0 CENTER/MIN"
+    },
+    "Text/text": {
+     "hidden": "1"
+    },
+    "Text/Step number": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~On-Color": {
+      "#1f2a37|Stepper/stepper-text-primary": "False",
+      "#ffffff|Text/text-oncolor-primary": "True"
+     },
+     "txt": "Step One",
+     "font ~Size": {
+      "Plex/SemiBold/12/18/": "40px",
+      "Plex/SemiBold/16/24/": "80px",
+      "Plex/SemiBold/20/30/": "120px",
+      "Plex/SemiBold/14/20/": "64px | 48px"
+     }
+    },
+    "Text/text#2": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~Size·Style·On-Color": {
+      "#6c737f|Stepper/stepper-text-tertiary": "120px·Primary·False",
+      "#ffffff@0.8|Text/text-oncolor-secondary": "64px·Primary·True | 48px·Primary·True | 40px·Primary·True | 80px·Primary·True | 120px·Primary·True",
+      "#384250|Stepper/stepper-text-secondary": "ELSE"
+     },
+     "txt": "this is step description",
+     "font ~Size": {
+      "Plex/Regular/10/14/": "40px",
+      "Plex/Regular/12/18/": "64px | 48px",
+      "Plex/Regular/14/20/": "80px | 120px"
+     }
+    },
+    "Text/text#3": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~On-Color": {
+      "#6c737f|Stepper/stepper-text-tertiary": "False",
+      "#ffffff@0.7|Text/text-oncolor-tertiary": "True"
+     },
+     "txt": "Next:",
+     "font ~Size": {
+      "Plex/Regular/10/14/": "40px",
+      "Plex/Regular/12/18/": "64px | 48px",
+      "Plex/Regular/14/20/": "80px | 120px"
+     }
+    }
+   }
+  },
+  "Circular Stepper": {
+   "id": "19902:6822",
+   "filter": "RTL=No",
+   "variants": 60,
+   "axes": [
+    "Style",
+    "Indicator",
+    "Size"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "40x40": "40px",
+      "48x48": "48px",
+      "64x64": "64px",
+      "80x80": "80px",
+      "120x120": "120px"
+     }
+    },
+    "Track": {
+     "t": "ELLIP",
+     "xy": "0,0",
+     "wh ~Size": {
+      "40x40": "40px",
+      "48x48": "48px",
+      "64x64": "64px",
+      "80x80": "80px",
+      "120x120": "120px"
+     },
+     "fill ~Style": {
+      "#ffffff@0.3|Alpha/alpha-white-30": "On-Color",
+      "#e5e7eb|Background/background-neutral-200": "Primary | Neutral"
+     },
+     "arc ~Size": {
+      "0.43,6.72,0.82": "80px",
+      "0.43,6.72,0.84": "120px",
+      "0.43,6.72,0.88": "ELSE"
+     }
+    },
+    "Tail": {
+     "t": "ELLIP",
+     "xy ~Size": {
+      "0,40": "40px",
+      "0,48": "48px",
+      "0,64": "64px",
+      "0,80": "80px",
+      "0,120": "120px"
+     },
+     "wh ~Size": {
+      "40x40": "40px",
+      "48x48": "48px",
+      "64x64": "64px",
+      "80x80": "80px",
+      "120x120": "120px"
+     },
+     "rot": "90",
+     "fill ~Style": {
+      "#1b8354|Background/background-primary": "Primary",
+      "#ffffff|Background/surface-oncolor": "On-Color",
+      "#161616|Background/background-black": "Neutral"
+     },
+     "arc ~Style·Indicator·Size": {
+      "1.57,7.85,0.88": "Neutral·4 of 4·40px",
+      "0,-1.57,0.82": "Primary·1 of 4·80px | On-Color·1 of 4·80px | Neutral·1 of 4·80px",
+      "0,-3.14,0.82": "Primary·2 of 4·80px | On-Color·2 of 4·80px | Neutral·2 of 4·80px",
+      "0,-4.71,0.82": "Primary·3 of 4·80px | On-Color·3 of 4·80px | Neutral·3 of 4·80px",
+      "0,6.28,0.82": "Primary·4 of 4·80px | On-Color·4 of 4·80px | Neutral·4 of 4·80px",
+      "0,-1.57,0.84": "Primary·1 of 4·120px | On-Color·1 of 4·120px | Neutral·1 of 4·120px",
+      "0,-3.14,0.84": "Primary·2 of 4·120px | On-Color·2 of 4·120px | Neutral·2 of 4·120px",
+      "0,-4.71,0.84": "Primary·3 of 4·120px | On-Color·3 of 4·120px | Neutral·3 of 4·120px",
+      "0,6.28,0.84": "Primary·4 of 4·120px | On-Color·4 of 4·120px | Neutral·4 of 4·120px",
+      "0,6.28,0.88": "Primary·4 of 4·40px | On-Color·4 of 4·40px | Primary·4 of 4·48px | On-Color·4 of 4·48px | Neutral·4 of 4·48px | Primary·4 of 4·64px | On-Color·4 of 4·64px | Neutral·4 of 4·64px",
+      "0,-1.57,0.88": "Primary·1 of 4·40px | On-Color·1 of 4·40px | Neutral·1 of 4·40px | Primary·1 of 4·48px | On-Color·1 of 4·48px | Neutral·1 of 4·48px | Primary·1 of 4·64px | On-Color·1 of 4·64px | Neutral·1 of 4·64px",
+      "0,-3.14,0.88": "Primary·2 of 4·40px | On-Color·2 of 4·40px | Neutral·2 of 4·40px | Primary·2 of 4·48px | On-Color·2 of 4·48px | Neutral·2 of 4·48px | Primary·2 of 4·64px | On-Color·2 of 4·64px | Neutral·2 of 4·64px",
+      "0,-4.71,0.88": "ELSE"
+     }
+    },
+    "text": {
+     "t": "TEXT",
+     "xy ~Style·Indicator·Size": {
+      "9,13.75": "On-Color·4 of 4·40px",
+      "14,22": "On-Color·4 of 4·64px",
+      "17,26": "On-Color·4 of 4·80px",
+      "29,44": "Neutral·1 of 4·120px | Neutral·2 of 4·120px | Neutral·3 of 4·120px | On-Color·4 of 4·120px | Neutral·4 of 4·120px",
+      "28,44": "Primary·1 of 4·120px | On-Color·1 of 4·120px | Primary·2 of 4·120px | On-Color·2 of 4·120px | Primary·3 of 4·120px | On-Color·3 of 4·120px | Primary·4 of 4·120px",
+      "8,13.75": "Primary·1 of 4·40px | On-Color·1 of 4·40px | Neutral·1 of 4·40px | Primary·2 of 4·40px | On-Color·2 of 4·40px | Neutral·2 of 4·40px | Primary·3 of 4·40px | On-Color·3 of 4·40px | Neutral·3 of 4·40px | Primary·4 of 4·40px | Neutral·4 of 4·40px",
+      "13,22": "Primary·1 of 4·64px | On-Color·1 of 4·64px | Neutral·1 of 4·64px | Primary·2 of 4·64px | On-Color·2 of 4·64px | Neutral·2 of 4·64px | Primary·3 of 4·64px | On-Color·3 of 4·64px | Neutral·3 of 4·64px | Primary·4 of 4·64px | Neutral·4 of 4·64px",
+      "16,26": "Primary·1 of 4·80px | On-Color·1 of 4·80px | Neutral·1 of 4·80px | Primary·2 of 4·80px | On-Color·2 of 4·80px | Neutral·2 of 4·80px | Primary·3 of 4·80px | On-Color·3 of 4·80px | Neutral·3 of 4·80px | Primary·4 of 4·80px | Neutral·4 of 4·80px",
+      "10,16.5": "ELSE"
+     },
+     "wh ~Size": {
+      "23x13": "40px",
+      "28x15": "48px",
+      "37x20": "64px",
+      "47x28": "80px",
+      "63x32": "120px"
+     },
+     "fill ~Style": {
+      "#ffffff|Text/text-oncolor-primary": "On-Color",
+      "#384250|Text/text-primary-paragraph": "Primary | Neutral"
+     },
+     "txt ~Indicator": {
+      "1 of 4": "1 of 4",
+      "2 of 4": "2 of 4",
+      "3 of 4": "3 of 4",
+      "4 of 4": "4 of 4"
+     },
+     "font ~Size": {
+      "Plex/Bold/8.75/12.5/": "40px",
+      "Plex/Bold/10.5/15/": "48px",
+      "Plex/Bold/14/20/": "64px",
+      "Plex/Bold/18/28/": "80px",
+      "Plex/Bold/24/32/": "120px"
+     }
+    }
+   }
+  }
+ }
+}

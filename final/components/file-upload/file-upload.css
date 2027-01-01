@@ -1,0 +1,433 @@
+/* ==========================================================================
+   file-upload.css — File Upload Component
+   Platform Code Design System
+   --------------------------------------------------------------------------
+   Sub-components covered:
+     .file-item     — file row indicator (loading / uploaded / error)
+     .drop-zone     — drag-and-drop area
+     .file-upload   — single-file upload (label + trigger + optional file row)
+     .file-upload--multiple — multiple-file upload (drop zone + file list)
+   ========================================================================== */
+
+/* ── 0. Component-level token definitions ─────────────────────────────── */
+
+/* ── 1. File Item ──────────────────────────────────────────────────────── */
+
+.file-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  inline-size: 100%;
+  min-inline-size: 0;
+  border: var(--file-item-border);
+  border-radius: var(--file-item-radius);
+  background: var(--file-item-bg);
+}
+
+/* Figma measures the row padding from the item's outer edge, border included. */
+.file-item > * { margin-inline: calc(-1 * var(--border-width-thin)); }
+.file-item > :first-child { margin-block-start: calc(-1 * var(--border-width-thin)); }
+.file-item__row:last-child,
+.file-item:not(.file-item--error) > .file-item__row,
+.file-item__error-row { margin-block-end: calc(-1 * var(--border-width-thin)); }
+
+.file-item--error {
+  border: var(--file-item-border-error);
+}
+
+/* Row: icon + filename + remove */
+.file-item__row {
+  display: flex;
+  padding: var(--file-item-padding);
+  align-items: center;
+  gap: var(--file-item-gap);
+  align-self: stretch;
+  justify-content: space-between;
+}
+
+/* Lead: icon + filename */
+.file-item__lead {
+  display: flex;
+  align-items: center;
+  gap: var(--file-item-gap);
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* State indicator icon */
+.file-item__icon {
+  width: var(--file-item-icon-size);
+  height: var(--file-item-icon-size);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Loading spinner — CSS border animation */
+.file-item__icon--loading {
+  border-radius: 50%;
+  border: var(--border-width-thick) solid var(--file-item-bg);
+  border-top-color: var(--color-text-strong);
+  animation: file-item-spin var(--transition-spinner) var(--ease-linear) infinite;
+}
+
+@keyframes file-item-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Filename */
+.file-item__name {
+  flex: 1 0 0;
+  color: var(--file-item-name-color);
+  font-family: var(--font-sans);
+  font-size: var(--file-item-name-font-size);
+  font-weight: var(--file-item-name-font-weight);
+  line-height: var(--file-item-name-line-height);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Trail: remove button wrapper */
+.file-item__trail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+/* Remove (×) button */
+.file-item__remove {
+  display: flex;
+  width: var(--file-item-remove-size);
+  height: var(--file-item-remove-size);
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--file-item-remove-radius);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: var(--file-item-name-color);
+  position: relative;
+}
+
+.file-item__remove:hover {
+  background: var(--file-item-remove-background-color);
+}
+
+.file-item__remove:focus-visible {
+  outline: var(--border-width-thick) solid var(--file-item-name-color);
+  outline-offset: var(--file-item-remove-outline-offset);
+}
+
+/* Error row — hidden by default, shown in error state */
+.file-item__error-row {
+  display: none;
+  padding: var(--file-item-padding);
+  align-items: flex-start;
+  gap: var(--file-item-gap);
+  align-self: stretch;
+  border-top: var(--file-item-error-separator);
+  padding-block-start: calc(var(--file-item-padding) - var(--border-width-thin));
+}
+
+.file-item--error .file-item__error-row {
+  display: flex;
+}
+
+.file-item__error-text {
+  flex: 1 0 0;
+  color: var(--file-item-error-text-color);
+  font-family: var(--font-sans);
+  font-size: var(--file-item-name-font-size);
+  font-weight: var(--font-weight-body);
+  line-height: var(--file-item-name-line-height);
+}
+
+/* RTL — File Item needs no rule: the rows follow the text direction, so the
+   icon and name start on the right and the remove button ends on the left.
+   row-reverse would flip them back. */
+
+/* ── 2. Drop Zone ──────────────────────────────────────────────────────── */
+
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--drop-zone-gap);
+  /* Figma measures padding from the outer edge, so the border is part of it. */
+  padding: calc(var(--drop-zone-padding) - var(--border-width-thin));
+  border: var(--drop-zone-border);
+  border-radius: var(--drop-zone-radius);
+  background: var(--drop-zone-bg);
+  transition: border-color var(--transition-feedback) var(--ease-default), background-color var(--transition-feedback) var(--ease-default);
+}
+
+/* Drag-hover state */
+.drop-zone.is-drag-hover {
+  border: var(--drop-zone-border-draghover);
+  padding: calc(var(--drop-zone-padding) - var(--border-width-thick));
+  background: var(--drop-zone-bg-draghover);
+}
+
+/* Disabled state */
+.drop-zone[aria-disabled="true"] {
+  border: var(--drop-zone-border-disabled);
+  background: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Upload icon */
+.drop-zone__icon {
+  width: var(--space-24);
+  height: var(--space-24);
+  flex-shrink: 0;
+  color: var(--drop-zone-lead-color);
+  transition: opacity var(--transition-feedback) var(--ease-default);
+}
+
+.drop-zone.is-drag-hover .drop-zone__icon {
+  color: var(--drop-zone-lead-color-draghover);
+}
+
+.drop-zone[aria-disabled="true"] .drop-zone__icon {
+  opacity: var(--drop-zone-icon-opacity-disabled);
+  color: var(--drop-zone-lead-color-disabled);
+}
+
+/* Text wrapper */
+.drop-zone__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  align-self: stretch;
+}
+
+/* Lead text */
+.drop-zone__lead {
+  align-self: stretch;
+  color: var(--drop-zone-lead-color);
+  font-family: var(--font-sans);
+  font-size: var(--fs-text-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-text-md);
+  text-align: center;
+  margin: 0;
+}
+
+/* Helper text */
+.drop-zone__helper {
+  align-self: stretch;
+  color: var(--drop-zone-helper-color);
+  font-family: var(--font-sans);
+  font-size: var(--fs-text-xs);
+  font-weight: var(--font-weight-body);
+  line-height: var(--lh-text-xs);
+  text-align: center;
+  margin: 0;
+}
+
+.drop-zone.is-drag-hover .drop-zone__lead {
+  color: var(--drop-zone-lead-color-draghover);
+}
+
+.drop-zone.is-drag-hover .drop-zone__helper {
+  color: var(--drop-zone-helper-color-draghover);
+}
+
+.drop-zone[aria-disabled="true"] .drop-zone__lead {
+  color: var(--drop-zone-lead-color-disabled);
+}
+
+.drop-zone[aria-disabled="true"] .drop-zone__helper {
+  color: var(--drop-zone-helper-color-disabled);
+}
+
+/* Browse Files trigger */
+.drop-zone__trigger {
+  display: flex;
+  height: var(--file-upload-trigger-height);
+  min-height: var(--file-upload-trigger-height);
+  max-height: var(--file-upload-trigger-height);
+  padding: 0 var(--file-upload-trigger-padding-x);
+  justify-content: center;
+  align-items: center;
+  gap: var(--file-upload-trigger-gap);
+  border-radius: var(--file-upload-trigger-radius);
+  border: none;
+  background: var(--drop-zone-trigger-bg);
+  color: var(--drop-zone-trigger-text-color);
+  font-family: var(--font-sans);
+  font-size: var(--file-upload-trigger-font-size);
+  font-weight: var(--file-upload-trigger-font-weight);
+  line-height: var(--file-upload-trigger-line-height);
+  cursor: pointer;
+}
+
+.drop-zone__trigger:focus-visible {
+  outline: var(--border-width-thick) solid var(--drop-zone-lead-color);
+  outline-offset: var(--space-2);
+}
+
+.drop-zone.is-drag-hover .drop-zone__trigger,
+.drop-zone[aria-disabled="true"] .drop-zone__trigger {
+  background: var(--drop-zone-trigger-bg-draghover);
+  color: var(--drop-zone-trigger-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── 3. File Upload / Single ───────────────────────────────────────────── */
+
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--file-upload-gap);
+  min-inline-size: 0;
+}
+
+/* Header: label + helper */
+.file-upload__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  align-self: stretch;
+}
+
+.file-upload__label-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  align-self: stretch;
+}
+
+.file-upload__label {
+  color: var(--file-upload-label-color);
+  font-family: var(--font-sans);
+  font-size: var(--fs-text-md);
+  font-weight: var(--font-weight-body);
+  line-height: var(--lh-text-md);
+  margin: 0;
+  cursor: pointer;
+}
+
+.file-upload__helper {
+  align-self: stretch;
+  color: var(--file-upload-helper-color);
+  font-family: var(--font-sans);
+  font-size: var(--fs-text-xs);
+  font-weight: var(--font-weight-body);
+  line-height: var(--lh-text-xs);
+  margin: 0;
+}
+
+/* Browse Files trigger — dark/primary */
+.file-upload__trigger {
+  display: flex;
+  height: var(--file-upload-trigger-height);
+  min-height: var(--file-upload-trigger-height);
+  max-height: var(--file-upload-trigger-height);
+  padding: 0 var(--file-upload-trigger-padding-x);
+  justify-content: center;
+  align-items: center;
+  gap: var(--file-upload-trigger-gap);
+  border-radius: var(--file-upload-trigger-radius);
+  border: none;
+  background: var(--file-upload-trigger-bg);
+  color: var(--file-upload-trigger-text-color);
+  font-family: var(--font-sans);
+  font-size: var(--file-upload-trigger-font-size);
+  font-weight: var(--file-upload-trigger-font-weight);
+  line-height: var(--file-upload-trigger-line-height);
+  cursor: pointer;
+}
+
+.file-upload__trigger:focus-visible {
+  outline: var(--border-width-thick) solid var(--file-upload-trigger-bg);
+  outline-offset: var(--space-2);
+}
+
+/* File container — hidden until uploaded */
+.file-upload__file {
+  display: none;
+  align-self: stretch;
+  flex-direction: column;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.file-upload.is-uploaded .file-upload__file {
+  display: flex;
+}
+
+/* Disabled state — Single */
+.file-upload[aria-disabled="true"] {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.file-upload[aria-disabled="true"] .file-upload__label {
+  color: var(--file-upload-label-disabled-color);
+}
+
+.file-upload[aria-disabled="true"] .file-upload__helper {
+  color: var(--file-upload-helper-disabled-color);
+}
+
+.file-upload[aria-disabled="true"] .file-upload__trigger {
+  background: var(--file-upload-trigger-bg-disabled);
+  color: var(--file-upload-trigger-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* RTL — Single */
+[dir="rtl"] .file-upload {
+  align-items: flex-start;
+}
+
+[dir="rtl"] .file-upload__header {
+  align-items: flex-start;
+}
+
+[dir="rtl"] .file-upload__label-row {
+  justify-content: flex-start;
+}
+
+[dir="rtl"] .file-upload__label {
+  text-align: start;
+}
+
+[dir="rtl"] .file-upload__helper {
+  text-align: start;
+}
+
+/* ── 4. File Upload / Multiple ─────────────────────────────────────────── */
+
+.file-upload--multiple {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--file-upload-gap);
+}
+
+/* The drop zone fills the component width in both directions */
+.file-upload--multiple > .drop-zone {
+  align-self: stretch;
+}
+
+/* File list */
+.file-upload__files {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  align-self: stretch;
+}

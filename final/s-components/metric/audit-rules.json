@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "metric",
+  "rule_types_registry": "../../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "METRIC-001",
+      "rule_type": "structure_required",
+      "severity": "error",
+      "title": "Label before value",
+      "check": ".metric__label comes before .metric__value in the markup.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "METRIC-002",
+      "rule_type": "content_check",
+      "severity": "error",
+      "title": "Trend in words and shape",
+      "check": "Every .metric__change has an arrow and an sr-only word for the direction.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "METRIC-003",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Chart name",
+      "check": "A .metric__chart with information has role=img and aria-label; a decorative one has aria-hidden=true.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "METRIC-004",
+      "rule_type": "structure_required",
+      "severity": "error",
+      "title": "Unique gradient ids",
+      "check": "The id of every chart gradient is used once on the page.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "METRIC-005",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Icon button names",
+      "check": "The menu and settings buttons have an aria-label that includes the metric name.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "METRIC-006",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "metric.css reads --metric-* tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

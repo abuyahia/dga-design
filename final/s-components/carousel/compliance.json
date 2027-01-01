@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "carousel",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-CAROUSEL",
+      "name": "Platform Design System — Carousel",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-CAROUSEL-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "carousel.css reads --carousel-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "CAROUSEL-007"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-CAROUSEL-002",
+          "title": "Works by keyboard and without JavaScript",
+          "status": "mapped",
+          "evidence": "Focusable scroll-snap row; arrow keys, Home and End with carousel.js.",
+          "audit_rule_ids": [
+            "CAROUSEL-003",
+            "CAROUSEL-004"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-CAROUSEL-003",
+          "title": "Position is announced",
+          "status": "mapped",
+          "evidence": "aria-current on the dot, position in the slide label and a status message.",
+          "audit_rule_ids": [
+            "CAROUSEL-001",
+            "CAROUSEL-002",
+            "CAROUSEL-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-CAROUSEL-004",
+          "title": "No movement without a request",
+          "status": "mapped",
+          "evidence": "No autoplay; no smooth scrolling with prefers-reduced-motion.",
+          "audit_rule_ids": [
+            "CAROUSEL-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-CAROUSEL-005",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical layout, mirrored arrows and arrow keys that follow the reading direction.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

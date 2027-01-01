@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Accordion — Showcase</title>
+
+    <!-- 1. Design tokens -->
+    <link rel="stylesheet" href="../../../../token.css"/>
+    <!-- 2. Component styles -->
+    <link rel="stylesheet" href="../accordion.css"/>
+    <!-- 3. Shared showcase infrastructure -->
+    <link rel="stylesheet" href="../../_showcase/showcase.css"/>
+    <script src="../../_showcase/showcase.js" defer="defer"></script>
+  </head>
+
+  <body data-showcase="data-showcase" data-current-component="accordion" data-showcase-title="Accordion Showcase">
+    <div data-showcase-shell="data-showcase-shell">
+      <main data-showcase-content="data-showcase-content" class="page">
+
+        <!-- ════════════════════════════════════════════════════ Normal — Collapsed (Expanded = false) ════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Normal</h2>
+
+          <p class="variant__sub">Collapsed — Expanded = false</p>
+
+          <div class="showcase">
+
+            <!-- Default -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Default, Expanded=False, Flush=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal">
+                  <button class="accordion__header" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hovered -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Hovered, Expanded=False, Flush=False">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focused -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Focused, Expanded=False, Flush=False">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pressed -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Pressed, Expanded=False, Flush=False">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disabled -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Disabled, Expanded=False, Flush=False">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--disabled">
+                  <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase collapsed -->
+
+          <!-- ════════════════════════════════════════════════ Normal — Expanded (Expanded = true) ════════════════════════════════════════════════ -->
+          <p class="variant__sub">Expanded — Expanded = true</p>
+
+          <div class="showcase">
+
+            <!-- Default -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Default, Expanded=True, Flush=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hovered -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Hovered, Expanded=True, Flush=False">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal is-expanded">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focused -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Focused, Expanded=True, Flush=False">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal is-expanded">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pressed -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Pressed, Expanded=True, Flush=False">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal is-expanded">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disabled -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Disabled, Expanded=True, Flush=False">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--disabled is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase expanded -->
+
+          <!-- ════════════════════════════════════════════════ Interactive live section ════════════════════════════════════════════════ -->
+          <div class="interactive">
+            <p class="interactive__title">Interactive — Toggle</p>
+
+            <div class="accordion accordion--normal" id="accordion-interactive-1">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="acc-panel-1">
+                <span class="accordion__title">What is an accordion component?</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" id="acc-panel-1" role="region">
+                <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content within the constraints of the accordion.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--normal" id="accordion-interactive-2">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="acc-panel-2">
+                <span class="accordion__title">When should I use accordions?</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" id="acc-panel-2" role="region">
+                <p class="accordion__body">Use accordions when you have multiple sections of content that users may not all need to see at once. They work well for FAQs, settings panels, and navigation menus with sub-items.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--normal accordion--disabled" id="accordion-interactive-3">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                <span class="accordion__title">This item is disabled</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" role="region">
+                <p class="accordion__body">This content is not accessible when the accordion is disabled.</p>
+              </div>
+            </div>
+
+          </div>
+          <!-- /interactive -->
+
+        </section>
+
+        <!-- ════════════════════════════════════════════════════ Flush ════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Flush</h2>
+
+          <p class="variant__sub">Collapsed — Expanded = false</p>
+
+          <div class="showcase">
+
+            <!-- Default -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Default, Expanded=False, Flush=True">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush">
+                  <button class="accordion__header" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hovered -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Hovered, Expanded=False, Flush=True">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focused -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Focused, Expanded=False, Flush=True">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pressed -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Pressed, Expanded=False, Flush=True">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disabled -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Disabled, Expanded=False, Flush=True">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush accordion--disabled">
+                  <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase flush collapsed -->
+
+          <p class="variant__sub">Expanded — Expanded = true</p>
+
+          <div class="showcase">
+
+            <!-- Default -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Default, Expanded=True, Flush=True">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hovered -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Hovered, Expanded=True, Flush=True">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush is-expanded">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focused -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Focused, Expanded=True, Flush=True">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush is-expanded">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pressed -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Pressed, Expanded=True, Flush=True">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush is-expanded">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disabled -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Trailing, State=Disabled, Expanded=True, Flush=True">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--flush accordion--disabled is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase flush expanded -->
+
+          <!-- ════════════════════════════════════════════════ Interactive live section ════════════════════════════════════════════════ -->
+          <div class="interactive">
+            <p class="interactive__title">Interactive — Toggle</p>
+
+            <div class="accordion accordion--flush">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="flush-panel-1">
+                <span class="accordion__title">What makes flush different?</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" id="flush-panel-1" role="region">
+                <p class="accordion__body">The flush variant removes the horizontal padding from the header and content, making the accordion sit edge-to-edge within its container. This is useful when the accordion is placed inside a card or panel that already provides the necessary padding.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--flush">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="flush-panel-2">
+                <span class="accordion__title">When should I use flush?</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" id="flush-panel-2" role="region">
+                <p class="accordion__body">Use the flush variant when embedding accordions inside containers that already define their own horizontal spacing, such as cards, sidebars, or drawers.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--flush accordion--disabled">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                <span class="accordion__title">This item is disabled</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" role="region">
+                <p class="accordion__body">This content is not accessible when the accordion is disabled.</p>
+              </div>
+            </div>
+
+          </div>
+          <!-- /interactive flush -->
+
+        </section>
+
+        <!-- ════════════════════════════════════════════════════ Leading ════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Leading</h2>
+
+          <p class="variant__sub">Collapsed — Expanded = false</p>
+
+          <div class="showcase">
+
+            <!-- Default -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Default, Expanded=False, Flush=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading">
+                  <button class="accordion__header" type="button" aria-expanded="false">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hovered -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Hovered, Expanded=False, Flush=False">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="false">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focused -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Focused, Expanded=False, Flush=False">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="false">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pressed -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Pressed, Expanded=False, Flush=False">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="false">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disabled -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Disabled, Expanded=False, Flush=False">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading accordion--disabled">
+                  <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase leading collapsed -->
+
+          <p class="variant__sub">Expanded — Expanded = true</p>
+
+          <div class="showcase">
+
+            <!-- Default -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Default, Expanded=True, Flush=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hovered -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Hovered, Expanded=True, Flush=False">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading is-expanded">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="true">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focused -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Focused, Expanded=True, Flush=False">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading is-expanded">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="true">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pressed -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Pressed, Expanded=True, Flush=False">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading is-expanded">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="true">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disabled -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Disabled, Expanded=True, Flush=False">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading accordion--disabled is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase leading expanded -->
+
+          <!-- ════════════════════════════════════════════════ Interactive live section ════════════════════════════════════════════════ -->
+          <div class="interactive">
+            <p class="interactive__title">Interactive — Toggle</p>
+
+            <div class="accordion accordion--leading">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="leading-panel-1">
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+                <span class="accordion__title">What makes leading different?</span>
+              </button>
+              <div class="accordion__content" id="leading-panel-1" role="region">
+                <p class="accordion__body">The leading variant places the expand/collapse icon before the title, aligning it with the start of the text. The expanded content is indented to align under the title text, matching the icon's width and gap.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--leading">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="leading-panel-2">
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+                <span class="accordion__title">When should I use leading?</span>
+              </button>
+              <div class="accordion__content" id="leading-panel-2" role="region">
+                <p class="accordion__body">Use the leading variant when the visual hierarchy benefits from the icon acting as a disclosure indicator at the start of the row, such as in tree views, nested lists, or content-heavy layouts.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--leading accordion--disabled">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+                <span class="accordion__title">This item is disabled</span>
+              </button>
+              <div class="accordion__content" role="region">
+                <p class="accordion__body">This content is not accessible when the accordion is disabled.</p>
+              </div>
+            </div>
+
+          </div>
+          <!-- /interactive leading -->
+
+        </section>
+
+        <!-- ════════════════════════════════════════════════════ Leading Flush ════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Leading Flush</h2>
+
+          <p class="variant__sub">Collapsed — Expanded = false</p>
+
+          <div class="showcase">
+
+            <!-- Default -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Default, Expanded=False, Flush=True">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush">
+                  <button class="accordion__header" type="button" aria-expanded="false">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hovered -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Hovered, Expanded=False, Flush=True">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="false">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focused -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Focused, Expanded=False, Flush=True">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="false">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pressed -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Pressed, Expanded=False, Flush=True">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="false">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disabled -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Disabled, Expanded=False, Flush=True">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush accordion--disabled">
+                  <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase leading-flush collapsed -->
+
+          <p class="variant__sub">Expanded — Expanded = true</p>
+
+          <div class="showcase">
+
+            <!-- Default -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Default, Expanded=True, Flush=True">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hovered -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Hovered, Expanded=True, Flush=True">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush is-expanded">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="true">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focused -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Focused, Expanded=True, Flush=True">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush is-expanded">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="true">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pressed -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Pressed, Expanded=True, Flush=True">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush is-expanded">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="true">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disabled -->
+            <div class="showcase__row" data-props="RTL=False, Size=Large, Icon alignment=Leading, State=Disabled, Expanded=True, Flush=True">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--leading-flush accordion--disabled is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="accordion__title">Accordion Title</span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure. The user gets key details about the underlying content and can choose to expand that content.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase leading-flush expanded -->
+
+          <!-- ════════════════════════════════════════════════ Interactive live section ════════════════════════════════════════════════ -->
+          <div class="interactive">
+            <p class="interactive__title">Interactive — Toggle</p>
+
+            <div class="accordion accordion--leading-flush">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="leading-flush-panel-1">
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+                <span class="accordion__title">What makes leading-flush different?</span>
+              </button>
+              <div class="accordion__content" id="leading-flush-panel-1" role="region">
+                <p class="accordion__body">The leading-flush variant combines a leading icon with no horizontal padding on the header. The expanded content indents by 32px from the start — matching the icon width plus gap — with no end padding.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--leading-flush">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="leading-flush-panel-2">
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+                <span class="accordion__title">When should I use leading-flush?</span>
+              </button>
+              <div class="accordion__content" id="leading-flush-panel-2" role="region">
+                <p class="accordion__body">Use leading-flush when embedding accordions inside containers that already define their own horizontal spacing and you also want the icon to lead. It combines the space-efficiency of flush with the disclosure affordance of a leading icon.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--leading-flush accordion--disabled">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+                <span class="accordion__title">This item is disabled</span>
+              </button>
+              <div class="accordion__content" role="region">
+                <p class="accordion__body">This content is not accessible when the accordion is disabled.</p>
+              </div>
+            </div>
+
+          </div>
+          <!-- /interactive leading-flush -->
+
+        </section>
+
+        <!-- ════════════════════════════════════════════════════ Medium size ════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Medium</h2>
+
+          <p class="variant__sub">Collapsed — Expanded = false</p>
+
+          <div class="showcase">
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Default, Expanded=False, Flush=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium">
+                  <button class="accordion__header" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Hovered, Expanded=False, Flush=False">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Focused, Expanded=False, Flush=False">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Pressed, Expanded=False, Flush=False">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Disabled, Expanded=False, Flush=False">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium accordion--disabled">
+                  <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase medium collapsed -->
+
+          <p class="variant__sub">Expanded — Expanded = true</p>
+
+          <div class="showcase">
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Default, Expanded=True, Flush=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Hovered, Expanded=True, Flush=False">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium is-expanded">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Focused, Expanded=True, Flush=False">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium is-expanded">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Pressed, Expanded=True, Flush=False">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium is-expanded">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Medium, Icon alignment=Trailing, State=Disabled, Expanded=True, Flush=False">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--medium accordion--disabled is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase medium expanded -->
+
+        </section>
+
+        <!-- ════════════════════════════════════════════════════ Small size ════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">Small</h2>
+
+          <p class="variant__sub">Collapsed — Expanded = false</p>
+
+          <div class="showcase">
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Default, Expanded=False, Flush=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small">
+                  <button class="accordion__header" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Hovered, Expanded=False, Flush=False">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Focused, Expanded=False, Flush=False">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Pressed, Expanded=False, Flush=False">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="false">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Disabled, Expanded=False, Flush=False">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small accordion--disabled">
+                  <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase small collapsed -->
+
+          <p class="variant__sub">Expanded — Expanded = true</p>
+
+          <div class="showcase">
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Default, Expanded=True, Flush=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Hovered, Expanded=True, Flush=False">
+              <span class="showcase__label">Hovered</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small is-expanded">
+                  <button class="accordion__header is-hovered" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Focused, Expanded=True, Flush=False">
+              <span class="showcase__label">Focused</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small is-expanded">
+                  <button class="accordion__header is-focused" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Pressed, Expanded=True, Flush=False">
+              <span class="showcase__label">Pressed</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small is-expanded">
+                  <button class="accordion__header is-pressed" type="button" aria-expanded="true">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__row" data-props="RTL=False, Size=Small, Icon alignment=Trailing, State=Disabled, Expanded=True, Flush=False">
+              <span class="showcase__label">Disabled</span>
+              <div class="showcase__item">
+                <div class="accordion accordion--normal accordion--small accordion--disabled is-expanded">
+                  <button class="accordion__header" type="button" aria-expanded="true" aria-disabled="true" disabled="disabled">
+                    <span class="accordion__title">Accordion Title</span>
+                    <span class="accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion__content" role="region">
+                    <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /showcase small expanded -->
+
+        </section>
+
+        <!-- ════════════════════════════════════════════════════ List — stacked group with closing border ════════════════════════════════════════════════════ -->
+        <section class="variant">
+          <h2 class="variant__title">List</h2>
+
+          <div class="accordion-list">
+            <div class="accordion accordion--normal">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="list-panel-1">
+                <span class="accordion__title">First Accordion Item</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" id="list-panel-1" role="region">
+                <p class="accordion__body">The accordion component delivers large amounts of content in a small space through progressive disclosure.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--normal">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="list-panel-2">
+                <span class="accordion__title">Second Accordion Item</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" id="list-panel-2" role="region">
+                <p class="accordion__body">The user gets key details about the underlying content and can choose to expand that content within the constraints of the accordion.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--normal">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="list-panel-3">
+                <span class="accordion__title">Third Accordion Item</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" id="list-panel-3" role="region">
+                <p class="accordion__body">Use accordions when you have multiple sections of content that users may not all need to see at once.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--normal">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-controls="list-panel-4">
+                <span class="accordion__title">Fourth Accordion Item</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" id="list-panel-4" role="region">
+                <p class="accordion__body">They work well for FAQs, settings panels, and navigation menus with sub-items.</p>
+              </div>
+            </div>
+
+            <div class="accordion accordion--normal accordion--disabled">
+              <button class="accordion__header" type="button" aria-expanded="false" aria-disabled="true" disabled="disabled">
+                <span class="accordion__title">Fifth Accordion Item (Disabled)</span>
+                <span class="accordion__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewbox="0 0 16 16" data-icon="arrow-down-01" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M4.40248 5.70352C4.48374 5.81111 4.72634 6.13227 4.87083 6.31741C5.16021 6.68822 5.55561 7.18094 5.98215 7.67221C6.41085 8.16595 6.86119 8.64681 7.26126 9.00031C7.46187 9.17756 7.63809 9.31225 7.78351 9.39992C7.92028 9.48237 8.00107 9.49951 8.00107 9.49951C8.00107 9.49951 8.07949 9.48236 8.21625 9.39992C8.36167 9.31225 8.53789 9.17757 8.7385 9.00031C9.13858 8.64682 9.58892 8.16595 10.0176 7.6722C10.4441 7.18093 10.8396 6.6882 11.1289 6.31739C11.2734 6.13224 11.5157 5.81154 11.5969 5.70395C11.7607 5.4816 12.074 5.43365 12.2964 5.5974C12.5187 5.76116 12.5662 6.07415 12.4025 6.2965L12.4013 6.29806C12.3162 6.41077 12.0648 6.74363 11.9173 6.93261C11.6214 7.3118 11.2144 7.81907 10.7727 8.32781C10.3332 8.83406 9.84938 9.35319 9.40064 9.74969C9.17684 9.94744 8.94998 10.1253 8.73253 10.2563C8.52882 10.3791 8.27089 10.5 7.99988 10.5C7.72887 10.5 7.47095 10.3791 7.26723 10.2563C7.04979 10.1252 6.82293 9.94744 6.59913 9.74969C6.15038 9.35319 5.6666 8.83406 5.22705 8.32782C4.78535 7.81909 4.3784 7.31182 4.08248 6.93264C3.93494 6.74359 3.68363 6.41086 3.5986 6.29828L3.59752 6.29686C3.43376 6.07451 3.48103 5.76119 3.70337 5.59743C3.92571 5.43368 4.23872 5.48119 4.40248 5.70352Z" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <div class="accordion__content" role="region">
+                <p class="accordion__body">This content is not accessible when the accordion is disabled.</p>
+              </div>
+            </div>
+          </div>
+          <!-- /accordion-list -->
+
+        </section>
+
+      </main>
+
+      <script>
+        /* ── Accordion Toggle ── */
+        document
+          .querySelectorAll('.accordion:not(.accordion--disabled) .accordion__header')
+          .forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var root = btn.closest('.accordion');
+              var expanded = btn.getAttribute('aria-expanded') === 'true';
+              btn.setAttribute('aria-expanded', String(!expanded));
+              root
+                .classList
+                .toggle('is-expanded', !expanded);
+            });
+          });
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1007 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Date cell": {
+   "id": "30150:10275",
+   "filter": "",
+   "variants": 41,
+   "axes": [
+    "Selected",
+    "Today",
+    "Nex/Prev",
+    "State",
+    "Null"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "56x56",
+     "lay": "H,0,0,0,0,0 CENTER/CENTER"
+    },
+    "Range Highlight": {
+     "only Selected·State·Null": "False·Default·False | True·Default·False | False·Hovered·False | True·Hovered·False | False·Pressed·False | True·Pressed·False | False·Focused·False | True·Focused·False | True·Disabled·False",
+     "hidden": "1",
+     "hidden !1/36": [
+      "True·False·False·Default·False = -"
+     ],
+     "xy": "-",
+     "xy !1/36": [
+      "True·False·False·Default·False = 4,4"
+     ],
+     "wh": "-",
+     "wh !1/36": [
+      "True·False·False·Default·False = 48x48"
+     ],
+     "abs": "-",
+     "abs !1/36": [
+      "True·False·False·Default·False = 1"
+     ]
+    },
+    "state-layer": {
+     "wh": "48x48",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "fill ~Selected·Nex/Prev·State": {
+      "#1b8354|Form/datecell-background-default": "True·False·Default",
+      "#e5e7eb|Form/datecell-today-background-hovered": "False·False·Hovered",
+      "#166a45|Form/datecell-background-hovered": "True·False·Hovered",
+      "#d2d6db|Form/datecell-today-background-pressed": "False·False·Pressed",
+      "#104631|Form/datecell-background-pressed": "True·False·Pressed",
+      "#ffffff@0|Form/datecell-today-background-focused": "False·False·Focused",
+      "#1b8354|Form/datecell-background-focused": "True·False·Focused",
+      "#f3f4f6|Form/option-background-hover": "False·True·Hovered",
+      "#e5e7eb|Form/option-background-pressed": "False·True·Pressed",
+      "#b8eacb|Global/background-disabled-primary": "True·False·Disabled | True·True·Disabled",
+      "#88d8ad|Form/datecell-background-300": "True·True·Default | True·True·Hovered | True·True·Pressed | True·True·Focused",
+      "-": "ELSE"
+     },
+     "fill !6/41": [
+      "False·False·False·Default·False = #ffffff@0|Form/datecell-today-background-default",
+      "False·True·False·Hovered·False = #dff6e7|Form/datecell-background-100",
+      "False·True·False·Pressed·False = #b8eacb|Form/datecell-background-200"
+     ],
+     "rad": "9999",
+     "str ~Selected·Today·State": {
+      "#1b8354|Button/button-background-primary-default 2 I": "False·True·Default",
+      "#9da4ae|Global/border-disabled 2 I": "False·True·Disabled",
+      "#1b8354|Form/datecell-background-600 2 I": "False·True·Hovered | False·True·Pressed | False·True·Focused",
+      "-": "ELSE"
+     },
+     "str !1/41": [
+      "False·True·True·Default·False = #1b8354|Form/datecell-background-600 2 I"
+     ]
+    },
+    "state-layer/Date": {
+     "t ~Null": {
+      "TEXT": "False",
+      "-": "True"
+     },
+     "sz ~Null": {
+      "HH": "False",
+      "-": "True"
+     },
+     "fill ~Selected·Today·Nex/Prev": {
+      "#161616|Text/text-default": "False·False·False",
+      "#6c737f|Text/text-secondary-paragraph": "False·False·True",
+      "#1b8354|Form/datecell-background-600": "False·True·False | False·True·True",
+      "#ffffff|Text/text-oncolor-primary": "True·False·False | True·True·False",
+      "#14573a|Text/text-primary-sa-flag": "True·False·True | True·True·True"
+     },
+     "fill !8/41": [
+      "False·False·False·Disabled·False = #9da4ae|Global/text-default-disabled",
+      "False·False·False·Default·True = -",
+      "False·True·False·Default·False = #1b8354|Button/button-background-primary-default"
+     ],
+     "txt ~Null": {
+      "21": "False",
+      "-": "True"
+     },
+     "font ~Today·Null": {
+      "Plex/Regular/16/24/ CENTER": "False·False",
+      "Plex/Bold/16/24/ CENTER": "True·False",
+      "-": "False·True"
+     },
+     "hidden ~Null": {
+      "1": "True",
+      "-": "False"
+     }
+    },
+    "state-layer/Secondary Date": {
+     "hidden": "1"
+    },
+    "state-layer/Today-outline": {
+     "only Selected·Today": "True·True",
+     "t": "RECTA",
+     "xy": "-2.4,-2.4",
+     "wh": "52.8x52.8",
+     "abs": "1",
+     "str ~Nex/Prev·State": {
+      "#1b8354|Form/datecell-background-default 2 O": "False·Default",
+      "#166a45|Form/datecell-background-hovered 2 O": "False·Hovered",
+      "#104631|Form/datecell-background-pressed 2 O": "False·Pressed",
+      "#1b8354|Form/datecell-background-focused 2 O": "False·Focused",
+      "#b8eacb|Global/background-disabled-primary 2 O": "False·Disabled | True·Disabled",
+      "#88d8ad|Form/datecell-background-300 2 O": "ELSE"
+     },
+     "rad": "9999"
+    },
+    "state-layer/Focus ring": {
+     "only State": "Focused",
+     "t": "RECTA",
+     "xy": "-4,-4",
+     "wh": "56x56",
+     "abs": "1",
+     "str": "#161616|Border/border-black 2 O",
+     "rad": "4"
+    }
+   },
+   "rare": [
+    "Range Highlight/Range highlight left in True·False·False·Default·False",
+    "Range Highlight/Range highlight right in True·False·False·Default·False"
+   ]
+  },
+  "Date Picker": {
+   "id": "30150:10582",
+   "filter": "RTL=False",
+   "variants": 3,
+   "axes": [
+    "Range",
+    "Picker"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Picker": {
+      "424x456": "True",
+      "413x100": "False"
+     },
+     "sz ~Picker": {
+      "HH": "True",
+      "FH": "False"
+     },
+     "lay ~Picker": {
+      "V,0,0,0,0,0 MIN/MIN": "True",
+      "V,8,0,0,0,0 MIN/MIN": "False"
+     },
+     "fill ~Picker": {
+      "#ffffff|Form/field-background-default": "True",
+      "-": "False"
+     },
+     "rad ~Picker": {
+      "8": "True",
+      "-": "False"
+     },
+     "fx ~Picker": {
+      "DROP_SHADOW #101828@0.18 0,24 r48 s-12": "True",
+      "-": "False"
+     }
+    },
+    "Calendar & Quick options": {
+     "only Picker": "True",
+     "wh": "424x456",
+     "sz": "HH",
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Calendar & Quick options/Quick options": {
+     "only Picker": "True",
+     "hidden": "1"
+    },
+    "Calendar & Quick options/Calendar & Input": {
+     "only Picker": "True",
+     "wh": "424x456",
+     "sz": "HH",
+     "lay": "V,16,16,16,16,16 MIN/MIN"
+    },
+    "Calendar & Quick options/Calendar & Input/Input": {
+     "only Picker": "True",
+     "hidden": "1"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars": {
+     "only Picker": "True",
+     "wh": "392x424",
+     "sz": "HH",
+     "lay": "H,32,0,0,0,0 MIN/MIN"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/2nd Calender": {
+     "only Picker": "True",
+     "hidden": "1"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender": {
+     "only Picker": "True",
+     "wh": "392x424",
+     "sz": "FH",
+     "lay": "V,16,0,0,0,0 MIN/MIN"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar": {
+     "only Picker": "True",
+     "wh": "392x424",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Month Nav": {
+     "only Picker": "True",
+     "wh": "392x40",
+     "sz": "FH",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Month Nav/Frame 6": {
+     "only Picker": "True",
+     "wh": "312x40",
+     "sz": "FH",
+     "lay": "H,0,0,16,0,16 MIN/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Month Nav/Frame 6/text": {
+     "only Range·Picker": "False·True",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#161616|Text/text-default",
+     "txt": "January",
+     "font": "Plex/Medium/16/24/"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Month Nav/Frame 6/_Year Dropdown": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "78x32",
+     "inst": "_Year Dropdown [RTL=False, State=False] \"2024\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Month Nav/Frame 4": {
+     "only Picker": "True",
+     "wh": "80x40",
+     "sz": "HH",
+     "lay": "H,0,0,0,0,0 CENTER/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Month Nav/Frame 4/Button": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "40x40",
+     "inst": "Button [RTL=False, Size=Large, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Month Nav/Frame 4/Button#2": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "40x40",
+     "inst": "Button [RTL=False, Size=Large, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days": {
+     "only Picker": "True",
+     "wh": "392x48",
+     "sz": "FH",
+     "lay": "H,0,0,0,0,0 CENTER/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell": {
+     "only Picker": "True",
+     "wh": "56x48",
+     "lay": "H,0,0,4,0,4 CENTER/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell/Wrapper": {
+     "only Picker": "True",
+     "wh": "48x40",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "rad": "9999"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell/Wrapper/Date": {
+     "only Picker": "True",
+     "t": "TEXT",
+     "wh": "48x24",
+     "sz": "FH",
+     "fill": "#64748b|text/text-tertiary",
+     "txt": "Su",
+     "font": "Plex/Regular/16/24/ CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#2": {
+     "only Picker": "True",
+     "wh": "56x48",
+     "lay": "H,0,0,4,0,4 CENTER/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#2/Wrapper": {
+     "only Picker": "True",
+     "wh": "48x40",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "rad": "9999"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#2/Wrapper/Date": {
+     "only Picker": "True",
+     "t": "TEXT",
+     "wh": "48x24",
+     "sz": "FH",
+     "fill": "#64748b|text/text-tertiary",
+     "txt": "Mo",
+     "font": "Plex/Regular/16/24/ CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#3": {
+     "only Picker": "True",
+     "wh": "56x48",
+     "lay": "H,0,0,4,0,4 CENTER/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#3/Wrapper": {
+     "only Picker": "True",
+     "wh": "48x40",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "rad": "9999"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#3/Wrapper/Date": {
+     "only Picker": "True",
+     "t": "TEXT",
+     "wh": "48x24",
+     "sz": "FH",
+     "fill": "#64748b|text/text-tertiary",
+     "txt": "Tu",
+     "font": "Plex/Regular/16/24/ CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#4": {
+     "only Picker": "True",
+     "wh": "56x48",
+     "lay": "H,0,0,4,0,4 CENTER/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#4/Wrapper": {
+     "only Picker": "True",
+     "wh": "48x40",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "rad": "9999"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#4/Wrapper/Date": {
+     "only Picker": "True",
+     "t": "TEXT",
+     "wh": "48x24",
+     "sz": "FH",
+     "fill": "#64748b|text/text-tertiary",
+     "txt": "We",
+     "font": "Plex/Regular/16/24/ CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#5": {
+     "only Picker": "True",
+     "wh": "56x48",
+     "lay": "H,0,0,4,0,4 CENTER/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#5/Wrapper": {
+     "only Picker": "True",
+     "wh": "48x40",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "rad": "9999"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#5/Wrapper/Date": {
+     "only Picker": "True",
+     "t": "TEXT",
+     "wh": "48x24",
+     "sz": "FH",
+     "fill": "#64748b|text/text-tertiary",
+     "txt": "Th",
+     "font": "Plex/Regular/16/24/ CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#6": {
+     "only Picker": "True",
+     "wh": "56x48",
+     "lay": "H,0,0,4,0,4 CENTER/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#6/Wrapper": {
+     "only Picker": "True",
+     "wh": "48x40",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "rad": "9999"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#6/Wrapper/Date": {
+     "only Picker": "True",
+     "t": "TEXT",
+     "wh": "48x24",
+     "sz": "FH",
+     "fill": "#64748b|text/text-tertiary",
+     "txt": "Fr",
+     "font": "Plex/Regular/16/24/ CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#7": {
+     "only Picker": "True",
+     "wh": "56x48",
+     "lay": "H,0,0,4,0,4 CENTER/CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#7/Wrapper": {
+     "only Picker": "True",
+     "wh": "48x40",
+     "lay": "V,0,0,0,0,0 CENTER/CENTER",
+     "rad": "9999"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Days/Day cell#7/Wrapper/Date": {
+     "only Picker": "True",
+     "t": "TEXT",
+     "wh": "48x24",
+     "sz": "FH",
+     "fill": "#64748b|text/text-tertiary",
+     "txt": "Sa",
+     "font": "Plex/Regular/16/24/ CENTER"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid": {
+     "only Picker": "True",
+     "wh": "392x336",
+     "sz": "FH",
+     "lay": "H,0,0,0,0,0 MIN/MIN WRAP0"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"25\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#2": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"26\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#3": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"27\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#4": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"28\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#5": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"29\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#6": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"1\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#7": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"2\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#8": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=True, Nex/Prev=False, State=Default, Null=False] \"3\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#9": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"4\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#10": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"5\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#11": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"6\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#12": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"7\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#13": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"8\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#14": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"9\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#15": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"10\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#16": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"11\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#17": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"12\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#18": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"13\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#19": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"14\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#20": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"15\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#21": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"16\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#22": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"17\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#23": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"18\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#24": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=True, Today=False, Nex/Prev=False, State=Default, Null=False] \"19\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#25": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"20\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#26": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"21\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#27": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"22\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#28": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"23\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#29": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"24\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#30": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"25\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#31": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"26\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#32": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"27\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#33": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst ~Range": {
+      "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"28\"": "False",
+      "Date cell [Selected=True, Today=False, Nex/Prev=False, State=Default, Null=False] \"28\"": "True"
+     }
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#34": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"29\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#35": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"30\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#36": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=False, State=Default, Null=False] \"31\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#37": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"1\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#38": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"2\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#39": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"3\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#40": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"4\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#41": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"5\""
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Date Grid/Date cell#42": {
+     "only Picker": "True",
+     "t": "INSTA",
+     "wh": "56x56",
+     "inst": "Date cell [Selected=False, Today=False, Nex/Prev=True, State=Default, Null=False] \"6\""
+    },
+    "Actions": {
+     "only Picker": "True",
+     "hidden": "1"
+    },
+    "Calendar & Quick options/Calendar & Input/Calendars/Main Calender/Calendar/Month Nav/Frame 6/January": {
+     "only Range": "True",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#161616|Text/text-default",
+     "txt": "January ",
+     "font": "Plex/Medium/16/24/"
+    },
+    "Frame 11": {
+     "only Picker": "False",
+     "wh": "413x68",
+     "sz": "FH",
+     "lay": "V,8,0,0,0,0 MIN/MIN"
+    },
+    "Frame 11/Label": {
+     "only Picker": "False",
+     "t": "INSTA",
+     "wh": "30x20",
+     "sz": "HH",
+     "inst": "Label [RTL=False, Type=Regular (Default), Size=Medium, Disabled=False] \"Date\""
+    },
+    "Frame 11/_Date field": {
+     "only Picker": "False",
+     "t": "INSTA",
+     "wh": "413x40",
+     "sz": "FH",
+     "inst": "_Date field [RTL=False, State=Default, Filled=False, Error=False, Size=Large, Style=Default] \"DD/MM/YY\""
+    },
+    "Helper text": {
+     "only Picker": "False",
+     "wh": "323x24",
+     "sz": "HH",
+     "lay": "H,10,4,0,0,0 CENTER/CENTER"
+    },
+    "Helper text/Date will automatically ": {
+     "only Picker": "False",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "Date will automatically detect Hijri or Georgian date ",
+     "font": "Plex/Regular/14/20/"
+    }
+   }
+  },
+  "_Date field": {
+   "id": "30150:11261",
+   "filter": "RTL=False",
+   "variants": 72,
+   "axes": [
+    "State",
+    "Filled",
+    "Error",
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "320x40",
+     "sz": "FH",
+     "lay": "V,8,0,0,0,0 MIN/MIN",
+     "rad": "4",
+     "fx ~State": {
+      "DROP_SHADOW #101828@0.06 0,2 r4 s-2 ; DROP_SHADOW #101828@0.1 0,4 r8 s-2": "Focused",
+      "-": "ELSE"
+     }
+    },
+    "Date Field": {
+     "only State": "Default | Hovered | Read-only | Disabled",
+     "wh": "320x40",
+     "lay": "H,0,0,0,0,0 MIN/CENTER",
+     "fill ~State·Style": {
+      "#ffffff|Form/field-background-default": "Default·Default | Hovered·Default",
+      "#f3f4f6|Form/field-background-darker": "Default·Filled Darker | Hovered·Filled Darker",
+      "#fcfcfd|Form/field-background-lighter": "Default·Filled Lighter | Hovered·Filled Lighter",
+      "-": "ELSE"
+     },
+     "str ~State·Error·Style": {
+      "#384250|Form/field-border-hovered 1 I": "Hovered·False·Default",
+      "-": "Default·False·Filled Darker | Default·False·Filled Lighter",
+      "#b42318|Form/field-border-error 1 I": "Default·True·Default | Hovered·True·Default | Default·True·Filled Darker | Hovered·True·Filled Darker | Default·True·Filled Lighter | Hovered·True·Filled Lighter",
+      "#9da4ae|Form/field-border-default 1 I": "ELSE"
+     },
+     "rad": "4"
+    },
+    "Date Field/Prefix": {
+     "only State": "Default | Hovered | Read-only | Disabled",
+     "hidden": "1"
+    },
+    "Date Field/Icon-Text-stack": {
+     "only State": "Default | Hovered | Read-only | Disabled",
+     "wh": "320x40",
+     "lay": "H,4,0,16,0,16 MIN/CENTER"
+    },
+    "Date Field/Icon-Text-stack/Leading Icon": {
+     "only State": "Default | Hovered | Read-only | Disabled",
+     "hidden": "1"
+    },
+    "Date Field/Icon-Text-stack/Text": {
+     "only State": "Default | Hovered | Read-only | Disabled",
+     "wh": "288x40",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Date Field/Icon-Text-stack/Text/Entered Text": {
+     "only State·Filled": "Default·True | Hovered·True | Read-only·True | Disabled·True",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~State": {
+      "#9da4ae|Global/text-default-disabled": "Disabled",
+      "#161616|Form/field-text-filled": "ELSE"
+     },
+     "txt": "DD/MM/YY",
+     "font": "Plex/Regular/16/24/"
+    },
+    "Date Field/Suffix": {
+     "only State": "Default | Hovered | Read-only | Disabled",
+     "hidden": "1"
+    },
+    "Helper text": {
+     "hidden": "1"
+    },
+    "Date Field/Icon-Text-stack/Text/Placeholder Text": {
+     "only State·Filled": "Default·False | Hovered·False | Read-only·False | Disabled·False",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~State": {
+      "#161616|Form/field-text-filled": "Read-only",
+      "#9da4ae|Global/text-default-disabled": "Disabled",
+      "#6c737f|Form/field-text-placeholder": "Default | Hovered"
+     },
+     "txt": "DD/MM/YY",
+     "font": "Plex/Regular/16/24/"
+    },
+    "Date field": {
+     "only State": "Pressed | Focused",
+     "wh": "320x40",
+     "sz": "FH",
+     "lay ~State": {
+      "V,10,0,0,0,0 MIN/MIN": "Pressed",
+      "V,8,0,0,0,0 MIN/MIN": "Focused"
+     },
+     "rad ~State": {
+      "4": "Focused",
+      "-": "Pressed"
+     }
+    },
+    "Date field/Contents": {
+     "only State": "Pressed | Focused",
+     "wh": "320x40",
+     "lay": "H,0,0,0,0,0 MIN/CENTER",
+     "fill ~State": {
+      "#f3f4f6|Form/field-background-pressed": "Pressed",
+      "#ffffff|Form/field-background-default": "Focused"
+     },
+     "str ~Error": {
+      "#9da4ae|Form/field-border-default 1 I": "False",
+      "#b42318|Form/field-border-error 1 I": "True"
+     },
+     "rad": "4"
+    },
+    "Date field/Contents/Prefix": {
+     "only State": "Pressed | Focused",
+     "hidden": "1"
+    },
+    "Date field/Contents/Icon-Text-stack": {
+     "only State": "Pressed | Focused",
+     "wh": "320x40",
+     "lay": "H,4,0,16,0,16 MIN/CENTER"
+    },
+    "Date field/Contents/Icon-Text-stack/Leading Icon": {
+     "only State": "Pressed | Focused",
+     "hidden": "1"
+    },
+    "Date field/Contents/Icon-Text-stack/Text": {
+     "only State": "Pressed | Focused",
+     "wh": "288x40",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Date field/Contents/Icon-Text-stack/Text/Entered Text": {
+     "only State·Filled": "Pressed·True | Focused·True",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#161616|Form/field-text-filled",
+     "txt": "DD/MM/YY",
+     "font": "Plex/Regular/16/24/"
+    },
+    "Date field/Contents/Suffix": {
+     "only State": "Pressed | Focused",
+     "hidden": "1"
+    },
+    "Date field/Thin underline": {
+     "only State": "Pressed | Focused",
+     "t": "RECTA",
+     "xy ~State": {
+      "104,38": "Pressed",
+      "0,38": "Focused"
+     },
+     "wh ~State": {
+      "112x2": "Pressed",
+      "320x2": "Focused"
+     },
+     "abs": "1",
+     "fill ~Error": {
+      "#0d121c|Form/field-border-pressed": "False",
+      "#b42318|Form/field-border-error": "True"
+     },
+     "str ~Error": {
+      "-": "False",
+      "#b42318|Form/field-border-error 1 I": "True"
+     }
+    },
+    "Date field/Contents/Icon-Text-stack/Text/Placeholder Text": {
+     "only State·Filled": "Pressed·False | Focused·False",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#6c737f|Form/field-text-placeholder",
+     "txt": "DD/MM/YY",
+     "font": "Plex/Regular/16/24/"
+    },
+    "Date field/Contents/Icon-Text-stack/Text/Type Cursor": {
+     "only State": "Focused",
+     "t": "RECTA",
+     "wh": "1x24",
+     "fill": "#0d121c|Form/field-border-pressed"
+    }
+   }
+  },
+  "_Year Dropdown": {
+   "id": "30150:12966",
+   "filter": "RTL=False",
+   "variants": 2,
+   "axes": [
+    "State"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "78x32",
+     "lay": "V,4,0,0,0,0 MIN/MIN"
+    },
+    "Button-menu": {
+     "t": "INSTA",
+     "wh": "78x32",
+     "sz": "HF",
+     "inst": "Button-menu [RTL=False, Size=Medium, State=Default, Style=Subtle, Icon only=False] \"2024\""
+    },
+    "List Sections": {
+     "only State": "True",
+     "wh": "94x274",
+     "sz": "HH",
+     "lay": "V,0,0,0,0,0 MIN/MIN",
+     "fill": "#ffffff|Form/field-background-default",
+     "str": "#d2d6db|Border/border-neutral-primary 1 I",
+     "rad": "4",
+     "fx": "DROP_SHADOW #101828@0.03 0,8 r8 s-4 ; DROP_SHADOW #101828@0.08 0,20 r24 s-4"
+    },
+    "List Sections/Section": {
+     "only State": "True",
+     "hidden": "1"
+    },
+    "List Sections/Scroll bar": {
+     "only State": "True",
+     "xy": "78,0",
+     "wh": "16x274",
+     "abs": "1",
+     "lay": "H,8,2,4,2,4 CENTER/MIN"
+    },
+    "List Sections/Scroll bar/Rectangle 6203": {
+     "only State": "True",
+     "t": "RECTA",
+     "wh": "8x100",
+     "fill": "#d2d6db|Form/Textarea-scrollbar-bar",
+     "rad": "9999"
+    },
+    "List Sections/Section#2": {
+     "only State": "True",
+     "wh": "94x274",
+     "sz": "FH",
+     "lay": "V,0,8,8,8,8 MIN/MIN"
+    },
+    "List Sections/Section#2/Dropdown List Item": {
+     "only State": "True",
+     "hidden": "1"
+    },
+    "List Sections/Section#2/Dropdown List Item#2": {
+     "only State": "True",
+     "t": "INSTA",
+     "wh": "78x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"2023\""
+    },
+    "List Sections/Section#2/Dropdown List Item#3": {
+     "only State": "True",
+     "t": "INSTA",
+     "wh": "78x36",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"2024\""
+    },
+    "List Sections/Section#2/Dropdown List Item#4": {
+     "only State": "True",
+     "t": "INSTA",
+     "wh": "78x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"2025\""
+    },
+    "List Sections/Section#2/Dropdown List Item#5": {
+     "only State": "True",
+     "t": "INSTA",
+     "wh": "78x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"2024\""
+    },
+    "List Sections/Section#2/Dropdown List Item#6": {
+     "only State": "True",
+     "t": "INSTA",
+     "wh": "78x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"2025\""
+    },
+    "List Sections/Section#2/Dropdown List Item#7": {
+     "only State": "True",
+     "t": "INSTA",
+     "wh": "78x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"2026\""
+    },
+    "List Sections/Section#2/Dropdown List Item#8": {
+     "only State": "True",
+     "t": "INSTA",
+     "wh": "78x37",
+     "sz": "FH",
+     "inst": "Dropdown List Item [RTL=False, State=Default, Type=Single Select] \"2027\""
+    }
+   }
+  }
+ }
+}

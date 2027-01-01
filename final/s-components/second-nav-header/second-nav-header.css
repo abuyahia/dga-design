@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Second Nav Header — thin information bar above the main navigation
+   Figma: Second Nav Header (4 variants), sub-header-Item (4). See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Bar ────────────────────────────────────────────────────────────── */
+
+/* The line is a border inside the 40px bar, so the padding below gives it 1px. */
+.second-nav-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--second-nav-header-row-gap) var(--second-nav-header-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--second-nav-header-height);
+  padding-block: var(--second-nav-header-padding-block) calc(var(--second-nav-header-padding-block) - var(--second-nav-header-divider-width));
+  padding-inline: var(--second-nav-header-padding-inline);
+  border-block-end: var(--second-nav-header-divider-width) solid var(--second-nav-header-divider-color);
+  background: var(--second-nav-header-bg);
+  color: var(--second-nav-header-color);
+  font-family: var(--second-nav-header-font-family);
+}
+
+.second-nav-header--no-divider {
+  border-block-end-color: transparent;
+}
+
+/* ── 2. Information items ──────────────────────────────────────────────── */
+
+.second-nav-header__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--second-nav-header-row-gap) var(--second-nav-header-gap);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.second-nav-header__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--second-nav-header-item-gap);
+  min-inline-size: 0;
+  font-size: var(--second-nav-header-font-size);
+  font-weight: var(--second-nav-header-font-weight);
+  line-height: var(--second-nav-header-line-height);
+}
+
+.second-nav-header__icon {
+  flex: none;
+  inline-size: var(--second-nav-header-icon-size);
+  block-size: var(--second-nav-header-icon-size);
+}
+
+/* ── 3. Actions ────────────────────────────────────────────────────────── */
+
+.second-nav-header__actions {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--second-nav-header-actions-gap);
+  margin-inline-start: auto;
+}
+
+/* ── 4. Primary ────────────────────────────────────────────────────────── */
+
+.second-nav-header--primary {
+  background: var(--second-nav-header-bg-primary);
+  color: var(--second-nav-header-on-color);
+}
+
+.second-nav-header--primary:not(.second-nav-header--no-divider) {
+  border-block-end-color: var(--second-nav-header-divider-color-primary);
+}
+
+/* ── 5. Narrow screens (not in Figma) ──────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .second-nav-header {
+    padding-inline: var(--second-nav-header-padding-inline-mobile);
+  }
+}

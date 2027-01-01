@@ -1,0 +1,278 @@
+/* ============================================================
+   notification-toast.css
+   Component: Notification Toast
+   Classification: Composite
+   Dependencies: button (read-only — no button CSS duplicated here)
+   ============================================================ */
+
+/* ── Tokens ──────────────────────────────────────────────── */
+
+/* ── Root ─────────────────────────────────────────────────── */
+
+.notification-toast {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--notification-toast-gap);
+  width: var(--notification-toast-desktop-width);
+  padding-block: var(--notification-toast-v-padding);
+  padding-inline: var(--notification-toast-desktop-h-padding);
+  border-radius: var(--notification-toast-radius);
+  background: var(--notification-toast-bg);
+  box-shadow: var(--notification-toast-shadow);
+  box-sizing: border-box;
+}
+
+/* ── Accent bar (desktop: vertical inline-start; mobile: horizontal block-start) ── */
+
+.notification-toast::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--notification-toast-accent-width);
+  background: var(--notification-toast-accent-bg, var(--gray-200));
+  opacity: var(--notification-toast-accent-opacity);
+  border-start-start-radius: var(--notification-toast-radius);
+  border-end-start-radius: var(--notification-toast-radius);
+  pointer-events: none;
+}
+
+/* ── Title row (header) ───────────────────────────────────── */
+
+.notification-toast__title {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--notification-toast-title-gap);
+  align-self: stretch;
+}
+
+/* ── Icon wrap ────────────────────────────────────────────── */
+
+.notification-toast__icon-wrap {
+  display: flex;
+  flex-shrink: 0;
+  width: var(--notification-toast-icon-size);
+  height: var(--notification-toast-icon-size);
+  padding: var(--space-10);
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--notification-toast-icon-radius);
+  background: var(--notification-toast-icon-bg-neutral);
+  box-sizing: border-box;
+}
+
+.notification-toast__icon-wrap svg {
+  width: var(--notification-toast-icon-inner-size);
+  height: var(--notification-toast-icon-inner-size);
+  flex-shrink: 0;
+}
+
+/* ── Type modifiers — accent bar color + icon background ─────── */
+
+.notification-toast--neutral {
+  --notification-toast-accent-bg: var(--gray-200);
+}
+.notification-toast--neutral .notification-toast__icon-wrap {
+  background: var(--notification-toast-icon-bg-neutral);
+}
+
+.notification-toast--info {
+  --notification-toast-accent-bg: var(--info-600);
+}
+.notification-toast--info .notification-toast__icon-wrap {
+  background: var(--notification-toast-icon-bg-info);
+}
+
+.notification-toast--critical-error {
+  --notification-toast-accent-bg: var(--error-600);
+}
+.notification-toast--critical-error .notification-toast__icon-wrap {
+  background: var(--notification-toast-icon-bg-critical-error);
+}
+
+.notification-toast--warning {
+  --notification-toast-accent-bg: var(--warning-600);
+}
+.notification-toast--warning .notification-toast__icon-wrap {
+  background: var(--notification-toast-icon-bg-warning);
+}
+
+.notification-toast--success {
+  --notification-toast-accent-bg: var(--success-600);
+}
+.notification-toast--success .notification-toast__icon-wrap {
+  background: var(--notification-toast-icon-bg-success);
+}
+
+/* ── Text block ───────────────────────────────────────────── */
+
+.notification-toast__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--notification-toast-text-gap);
+  flex: 1 0 0;
+  min-height: var(--notification-toast-icon-size);
+}
+
+.notification-toast__lead {
+  align-self: stretch;
+  margin: 0;
+  color: var(--notification-toast-title-color);
+  font-family: var(--notification-toast-font-family);
+  font-size: var(--notification-toast-title-font-size);
+  font-style: normal;
+  font-weight: var(--notification-toast-title-font-weight);
+  line-height: var(--notification-toast-title-line-height);
+}
+
+.notification-toast__helper {
+  align-self: stretch;
+  margin: 0;
+  color: var(--notification-toast-helper-color);
+  font-family: var(--notification-toast-font-family);
+  font-size: var(--notification-toast-helper-font-size);
+  font-style: normal;
+  font-weight: var(--notification-toast-helper-font-weight);
+  line-height: var(--notification-toast-helper-line-height);
+}
+
+/* ── Close button ─────────────────────────────────────────── */
+
+.notification-toast__close {
+  flex-shrink: 0;
+  width: var(--notification-toast-close-size);
+  height: var(--notification-toast-close-size);
+  border-radius: var(--notification-toast-close-radius);
+  /* Button visual appearance comes from .btn.btn--subtle.btn--icon-only.btn--md */
+}
+
+/* ── Actions slot ─────────────────────────────────────────── */
+
+.notification-toast__actions {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--notification-toast-actions-gap);
+  align-self: stretch;
+  padding-inline: var(--notification-toast-actions-indent);
+}
+
+/* ── Mobile layout — explicit modifier (showcase + production) ── */
+
+.notification-toast--mobile {
+  width: var(--notification-toast-mobile-width);
+  padding-inline: var(--notification-toast-mobile-h-padding);
+}
+
+.notification-toast--mobile::before {
+  inset-block-end: auto;
+  inset-inline: 0;
+  width: auto;
+  height: var(--notification-toast-accent-width);
+  border-start-start-radius: var(--notification-toast-radius);
+  border-start-end-radius: var(--notification-toast-radius);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.notification-toast--mobile .notification-toast__title {
+  position: relative;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+}
+
+.notification-toast--mobile .notification-toast__text {
+  width: 100%;
+  min-height: unset;
+  margin-block-start: var(--notification-toast-gap);
+  order: 3;
+}
+
+.notification-toast--mobile .notification-toast__icon-wrap {
+  order: 1;
+}
+
+.notification-toast--mobile .notification-toast__close {
+  order: 2;
+  position: absolute;
+  inset-inline-end: calc(-1 * var(--notification-toast-close-mobile-offset));
+  top: 0;
+}
+
+.notification-toast--mobile .notification-toast__actions {
+  flex-direction: column;
+  padding-inline: 0;
+}
+
+.notification-toast--mobile .notification-toast__actions .btn {
+  align-self: stretch;
+  width: 100%;
+  height: var(--space-40);
+  min-height: var(--space-40);
+  max-height: var(--space-40);
+  justify-content: center;
+}
+
+/* ── Mobile layout (≤ 767px) — automatic responsive ──────────── */
+
+@media (max-width: 767px) {
+  .notification-toast {
+    width: var(--notification-toast-mobile-width);
+    padding-inline: var(--notification-toast-mobile-h-padding);
+  }
+
+  .notification-toast::before {
+    inset-block-end: auto;
+    inset-inline: 0;
+    width: auto;
+    height: var(--notification-toast-accent-width);
+    border-start-start-radius: var(--notification-toast-radius);
+    border-start-end-radius: var(--notification-toast-radius);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .notification-toast__title {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+  }
+
+  .notification-toast__text {
+    width: 100%;
+    min-height: unset;
+    margin-block-start: var(--notification-toast-gap);
+    order: 3;
+  }
+
+  .notification-toast__icon-wrap {
+    order: 1;
+  }
+
+  .notification-toast__close {
+    order: 2;
+    position: absolute;
+    inset-inline-end: calc(-1 * var(--notification-toast-close-mobile-offset));
+    top: 0;
+  }
+
+  .notification-toast__actions {
+    flex-direction: column;
+    padding-inline: 0;
+  }
+
+  .notification-toast__actions .btn {
+    align-self: stretch;
+    width: 100%;
+    height: var(--space-40);
+    min-height: var(--space-40);
+    max-height: var(--space-40);
+    justify-content: center;
+  }
+}

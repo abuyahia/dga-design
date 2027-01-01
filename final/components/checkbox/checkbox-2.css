@@ -1,0 +1,432 @@
+/* ============================================================
+   checkbox-2.css  v2
+   Component: Checkbox (checkbox-2)
+   Source:    components/checkbox-2/manifest.json
+
+   Token policy:
+     Component CSS speaks --checkbox-* semantic tokens only.
+     The bridge layer below maps --checkbox-* to token.css primitives.
+     Never reference --gray-*, --sa-*, or raw hex in component selectors.
+
+   Pseudo-element architecture (updated from v1):
+     .checkbox::before       — Interaction Circle (ripple, z-index: 0)
+     .checkbox__input        — Native control (z-index: 3, opacity: 0)
+     .checkbox__box          — Visual box (z-index: 1)
+     .checkbox__box::after   — Focus Ring (z-index: 2)
+   ============================================================ */
+
+.checkbox {
+  /* Border */
+
+  /* Primary (green) checked / hovered / pressed backgrounds */
+
+  /* Neutral (dark slate) checked / hovered / pressed backgrounds */
+
+  /* Unchecked pressed background */
+
+  /* Ripple */
+
+  /* Disabled / read-only */
+
+  /* Radii */
+
+  /* Mark icon colors */
+
+  /* Transitions */
+
+  /* Size default (Medium — overridden by size modifiers) */
+  --checkbox-size:                 var(--space-24);
+  --checkbox-ripple-size:          var(--space-40);
+  --checkbox-focus-ring-size:      calc(var(--checkbox-size) + var(--space-8));
+}
+
+
+/* ============================================================
+   SIZE MODIFIERS
+   ============================================================ */
+
+.checkbox--xs {
+  --checkbox-size:       var(--space-16);
+  --checkbox-ripple-size: var(--space-32);
+}
+
+.checkbox--sm {
+  --checkbox-size:       var(--space-20);
+  --checkbox-ripple-size: var(--space-36);
+  /* Figma scales the 24px box / 32px ring pair down to 20px / 26.67px. */
+  --checkbox-focus-ring-size: calc(var(--checkbox-size) * 4 / 3);
+}
+
+.checkbox--md {
+  --checkbox-size:       var(--space-24);
+  --checkbox-ripple-size: var(--space-40);
+}
+
+
+/* ============================================================
+   ROOT ELEMENT
+   position: relative creates the stacking context for ::before.
+   ============================================================ */
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   INTERACTION CIRCLE (ripple) — .checkbox::before   z-index: 0
+   Attached to root (not to box) per Interaction Layer rule.
+   Overflows the layout box by design — parent must allow
+   overflow: visible (default).
+   ============================================================ */
+
+.checkbox::before {
+  content: '';
+  position: absolute;
+  width: var(--checkbox-ripple-size);
+  height: var(--checkbox-ripple-size);
+  border-radius: var(--checkbox-ripple-radius);
+  background: var(--checkbox-ripple-bg);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: var(--checkbox-before-opacity);
+  pointer-events: none;
+  transition: opacity var(--checkbox-transition-duration) var(--checkbox-transition-easing);
+  z-index: var(--z-base);
+}
+
+
+/* ============================================================
+   NATIVE INPUT — z-index: 3 (above box, receives pointer events)
+   Visually hidden via opacity; remains in accessibility tree.
+   ============================================================ */
+
+.checkbox__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--checkbox-input-opacity);
+  margin: 0;
+  padding: 0;
+  cursor: inherit;
+  z-index: var(--z-control);
+}
+
+
+/* ============================================================
+   VISUAL BOX — z-index: 1 (above ripple)
+   ============================================================ */
+
+.checkbox__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  flex-shrink: 0;
+  border-radius: var(--checkbox-radius);
+  border: var(--border-width-thin) solid var(--checkbox-border-default);
+  background: transparent;
+  box-sizing: border-box;
+  z-index: var(--z-content);
+  transition:
+    background-color var(--checkbox-transition-duration) var(--checkbox-transition-easing),
+    border-color     var(--checkbox-transition-duration) var(--checkbox-transition-easing);
+}
+
+
+/* ============================================================
+   FOCUS RING — .checkbox__box::after   z-index: 2
+   Visible on keyboard :focus-visible only.
+   mix-blend-mode: multiply matches Figma design intent.
+   Outer size including the 2px border: 24px (xs), 26.67px (sm),
+   32px (md). box-sizing is set here because the global reset does
+   not reach pseudo-elements.
+   ============================================================ */
+
+.checkbox__box::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--checkbox-focus-ring-size);
+  height: var(--checkbox-focus-ring-size);
+  border-radius: var(--checkbox-focus-ring-radius);
+  border: var(--border-width-thick) solid var(--checkbox-focus-ring-color);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: var(--checkbox-box-after-opacity);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: var(--z-decoration);
+}
+
+
+/* ============================================================
+   MARK ICONS
+   Hidden by default; shown by state selectors below.
+   SVG uses currentColor — mark color controlled via `color:`.
+   ============================================================ */
+
+.checkbox__checkmark,
+.checkbox__indeterminate {
+  display: none;
+  width: 100%;
+  height: 100%;
+  color: var(--checkbox-mark-color);
+  flex-shrink: 0;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+
+/* ============================================================
+   STATE: DEFAULT — CHECKED (Primary / default style)
+   ============================================================ */
+
+.checkbox:not(.checkbox--neutral) .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box {
+  background-color: var(--checkbox-bg-primary-checked);
+  border-color: var(--checkbox-bg-primary-checked);
+}
+
+.checkbox:not(.checkbox--neutral) .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box .checkbox__checkmark {
+  display: block;
+}
+
+
+/* ============================================================
+   STATE: DEFAULT — INDETERMINATE (Primary / default style)
+   ============================================================ */
+
+.checkbox:not(.checkbox--neutral) .checkbox__input:indeterminate ~ .checkbox__box {
+  background-color: var(--checkbox-bg-primary-checked);
+  border-color: var(--checkbox-bg-primary-checked);
+}
+
+.checkbox:not(.checkbox--neutral) .checkbox__input:indeterminate ~ .checkbox__box .checkbox__indeterminate {
+  display: block;
+}
+
+
+/* ============================================================
+   STATE: DEFAULT — CHECKED (Neutral style)
+   ============================================================ */
+
+.checkbox--neutral .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box {
+  background-color: var(--checkbox-bg-neutral-checked);
+  border-color: var(--checkbox-bg-neutral-checked);
+}
+
+.checkbox--neutral .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box .checkbox__checkmark {
+  display: block;
+}
+
+
+/* ============================================================
+   STATE: DEFAULT — INDETERMINATE (Neutral style)
+   ============================================================ */
+
+.checkbox--neutral .checkbox__input:indeterminate ~ .checkbox__box {
+  background-color: var(--checkbox-bg-neutral-checked);
+  border-color: var(--checkbox-bg-neutral-checked);
+}
+
+.checkbox--neutral .checkbox__input:indeterminate ~ .checkbox__box .checkbox__indeterminate {
+  display: block;
+}
+
+
+/* ============================================================
+   STATE: HOVERED
+   Ripple appears. Checked/indeterminate box darkens.
+   Unchecked box: no background change on hover.
+   ============================================================ */
+
+.checkbox:not(.checkbox--disabled):not(.checkbox--readonly):hover::before {
+  opacity: var(--opacity-full);
+}
+
+/* Primary: darken checked + border on hover */
+.checkbox:not(.checkbox--neutral):not(.checkbox--disabled):not(.checkbox--readonly):hover
+  .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box {
+  background-color: var(--checkbox-bg-primary-hovered);
+  border-color: var(--checkbox-bg-primary-hovered);
+}
+
+/* Primary: darken indeterminate + border on hover */
+.checkbox:not(.checkbox--neutral):not(.checkbox--disabled):not(.checkbox--readonly):hover
+  .checkbox__input:indeterminate ~ .checkbox__box {
+  background-color: var(--checkbox-bg-primary-hovered);
+  border-color: var(--checkbox-bg-primary-hovered);
+}
+
+/* Neutral: darken checked + border on hover */
+.checkbox--neutral:not(.checkbox--disabled):not(.checkbox--readonly):hover
+  .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box {
+  background-color: var(--checkbox-bg-neutral-hovered);
+  border-color: var(--checkbox-bg-neutral-hovered);
+}
+
+/* Neutral: darken indeterminate + border on hover */
+.checkbox--neutral:not(.checkbox--disabled):not(.checkbox--readonly):hover
+  .checkbox__input:indeterminate ~ .checkbox__box {
+  background-color: var(--checkbox-bg-neutral-hovered);
+  border-color: var(--checkbox-bg-neutral-hovered);
+}
+
+
+/* ============================================================
+   STATE: PRESSED / ACTIVE
+   Ripple stays visible. Unchecked gets pressed background.
+   Checked/indeterminate boxes darken further.
+   ============================================================ */
+
+.checkbox:not(.checkbox--disabled):not(.checkbox--readonly):active::before {
+  opacity: var(--opacity-full);
+}
+
+/* Unchecked pressed */
+.checkbox:not(.checkbox--disabled):not(.checkbox--readonly):active
+  .checkbox__input:not(:checked):not(:indeterminate) ~ .checkbox__box {
+  background-color: var(--checkbox-bg-unchecked-pressed);
+}
+
+/* Primary: darken checked on press */
+.checkbox:not(.checkbox--neutral):not(.checkbox--disabled):not(.checkbox--readonly):active
+  .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box {
+  background-color: var(--checkbox-bg-primary-pressed);
+  border-color: var(--checkbox-bg-primary-pressed);
+}
+
+/* Primary: darken indeterminate on press */
+.checkbox:not(.checkbox--neutral):not(.checkbox--disabled):not(.checkbox--readonly):active
+  .checkbox__input:indeterminate ~ .checkbox__box {
+  background-color: var(--checkbox-bg-primary-pressed);
+  border-color: var(--checkbox-bg-primary-pressed);
+}
+
+/* Neutral: darken checked on press */
+.checkbox--neutral:not(.checkbox--disabled):not(.checkbox--readonly):active
+  .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box {
+  background-color: var(--checkbox-bg-neutral-pressed);
+  border-color: var(--checkbox-bg-neutral-pressed);
+}
+
+/* Neutral: darken indeterminate on press */
+.checkbox--neutral:not(.checkbox--disabled):not(.checkbox--readonly):active
+  .checkbox__input:indeterminate ~ .checkbox__box {
+  background-color: var(--checkbox-bg-neutral-pressed);
+  border-color: var(--checkbox-bg-neutral-pressed);
+}
+
+
+/* ============================================================
+   STATE: FOCUSED (keyboard)
+   Focus ring appears on .checkbox__box::after.
+   Ripple is suppressed when focused — ripple and focus ring
+   are mutually exclusive in the Figma specification.
+
+   :has() support required: Chrome 105+, Firefox 121+, Safari 15.4+.
+   Fallback (no :has()): ripple and focus ring may co-exist on
+   keyboard-focus + hover. Visual-only degradation. Acceptable.
+   ============================================================ */
+
+.checkbox__input:focus-visible ~ .checkbox__box::after {
+  opacity: var(--opacity-full);
+}
+
+.checkbox:has(.checkbox__input:focus-visible)::before {
+  opacity: var(--checkbox-input-before-opacity);
+}
+
+
+/* ============================================================
+   STATE: READ-ONLY
+   No interaction. Border uses disabled color. No fill on checked.
+   Pointer-events: none. Stays in tab order (no disabled attr).
+   ============================================================ */
+
+.checkbox--readonly {
+  cursor: default;
+  pointer-events: none;
+}
+
+.checkbox--readonly .checkbox__box {
+  border-color: var(--checkbox-border-disabled);
+  background-color: transparent;
+}
+
+/* Same specificity as the checked/indeterminate rules above, so this later rule wins. */
+.checkbox.checkbox--readonly .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box,
+.checkbox.checkbox--readonly .checkbox__input:indeterminate ~ .checkbox__box {
+  background-color: transparent;
+  border-color: var(--checkbox-border-disabled);
+}
+
+/* Read-only mark: visible on transparent background */
+.checkbox--readonly .checkbox__checkmark,
+.checkbox--readonly .checkbox__indeterminate {
+  color: var(--checkbox-mark-color-readonly);
+}
+
+/* Suppress ripple and focus ring in read-only */
+.checkbox--readonly::before {
+  display: none;
+}
+
+.checkbox--readonly .checkbox__box::after {
+  display: none;
+}
+
+
+/* ============================================================
+   STATE: DISABLED
+   No interaction. Unchecked border uses disabled color.
+   Checked/indeterminate: light gray fill, no visible border.
+   ============================================================ */
+
+.checkbox--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.checkbox--disabled .checkbox__box {
+  border-color: var(--checkbox-border-disabled);
+  background-color: transparent;
+}
+
+/* Same specificity as the checked/indeterminate rules above, so this later rule wins. */
+.checkbox.checkbox--disabled .checkbox__input:checked:not(:indeterminate) ~ .checkbox__box,
+.checkbox.checkbox--disabled .checkbox__input:indeterminate ~ .checkbox__box {
+  background-color: var(--checkbox-bg-disabled);
+  border-color: var(--checkbox-bg-disabled);
+}
+
+/* Disabled mark: visible on light gray disabled background */
+.checkbox--disabled .checkbox__checkmark,
+.checkbox--disabled .checkbox__indeterminate {
+  color: var(--checkbox-mark-color-disabled);
+}
+
+/* Suppress ripple and focus ring when disabled */
+.checkbox--disabled::before {
+  display: none;
+}
+
+.checkbox--disabled .checkbox__box::after {
+  display: none;
+}
+
+/* Keep compact artwork inside a target of at least 24 CSS pixels. */
+.checkbox { min-inline-size: var(--space-24); min-block-size: var(--space-24); }
+.checkbox--readonly .checkbox__input:focus-visible ~ .checkbox__box::after { display: block; opacity: 1; }

@@ -1,0 +1,115 @@
+<!-- ============================================================
+  Progress Bar — Reference Template
+  Contract: progress-bar.contract.md
+  CSS:      progress-bar.css, label.css
+  JS:       progress-bar.js, only when the value changes on the page
+  The value is written twice: --progress-bar-value draws it, aria-valuenow announces it.
+  ============================================================ -->
+
+<!-- ── Linear, Medium, Primary; sizes --sm | (medium) | --lg ─────── -->
+
+<div class="progress-bar" style="--progress-bar-value: 50">
+  <span class="label label--large" id="pb-a-label"><span class="label__text">Label</span></span>
+  <div class="progress-bar__track" role="progressbar" aria-labelledby="pb-a-label" aria-describedby="pb-a-helper" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <div class="progress-bar__fill"></div>
+  </div>
+  <p class="progress-bar__helper" id="pb-a-helper">
+    <svg class="progress-bar__icon progress-bar__icon--default" viewBox="-0.58333 -0.58333 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M5.47667 5.41667C5.6334 4.97111 5.94277 4.5954 6.34997 4.35609C6.75717 4.11677 7.23593 4.02929 7.70145 4.10914C8.16697 4.18899 8.58921 4.43102 8.89338 4.79235C9.19756 5.15369 9.36404 5.61101 9.36333 6.08333C9.36333 7.41667 7.36333 8.08333 7.36333 8.08333M7.41667 10.75H7.42333M14.0833 7.41667C14.0833 11.0986 11.0986 14.0833 7.41667 14.0833C3.73477 14.0833 0.75 11.0986 0.75 7.41667C0.75 3.73477 3.73477 0.75 7.41667 0.75C11.0986 0.75 14.0833 3.73477 14.0833 7.41667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Help Text</span>
+  </p>
+</div>
+
+<!-- ── Large: percentage inside the fill; Neutral ────────────────── -->
+
+<div class="progress-bar progress-bar--lg progress-bar--neutral" style="--progress-bar-value: 50">
+  <span class="label label--large" id="pb-b-label"><span class="label__text">Label</span></span>
+  <div class="progress-bar__track" role="progressbar" aria-labelledby="pb-b-label" aria-describedby="pb-b-helper" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <div class="progress-bar__fill"><span class="progress-bar__value">50%</span></div>
+  </div>
+  <p class="progress-bar__helper" id="pb-b-helper">
+    <svg class="progress-bar__icon progress-bar__icon--default" viewBox="-0.58333 -0.58333 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M5.47667 5.41667C5.6334 4.97111 5.94277 4.5954 6.34997 4.35609C6.75717 4.11677 7.23593 4.02929 7.70145 4.10914C8.16697 4.18899 8.58921 4.43102 8.89338 4.79235C9.19756 5.15369 9.36404 5.61101 9.36333 6.08333C9.36333 7.41667 7.36333 8.08333 7.36333 8.08333M7.41667 10.75H7.42333M14.0833 7.41667C14.0833 11.0986 11.0986 14.0833 7.41667 14.0833C3.73477 14.0833 0.75 11.0986 0.75 7.41667C0.75 3.73477 3.73477 0.75 7.41667 0.75C11.0986 0.75 14.0833 3.73477 14.0833 7.41667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Help Text</span>
+  </p>
+</div>
+
+<!-- ── Success: value 100 ────────────────────────────────────────── -->
+
+<div class="progress-bar progress-bar--success" style="--progress-bar-value: 100">
+  <span class="label label--large" id="pb-c-label"><span class="label__text">Label</span></span>
+  <div class="progress-bar__track" role="progressbar" aria-labelledby="pb-c-label" aria-describedby="pb-c-helper" aria-valuetext="100%, Success" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+    <div class="progress-bar__fill"></div>
+  </div>
+  <p class="progress-bar__helper" id="pb-c-helper">
+    <svg class="progress-bar__icon progress-bar__icon--success" viewBox="-0.66667 -0.66667 16 16" aria-hidden="true" focusable="false"><path class="progress-bar__icon-mark" d="M7.33333 14.6667C11.3834 14.6667 14.6667 11.3834 14.6667 7.33333C14.6667 3.28325 11.3834 0 7.33333 0C3.28325 0 0 3.28325 0 7.33333C0 11.3834 3.28325 14.6667 7.33333 14.6667Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M7.33333 14.6667C11.3834 14.6667 14.6667 11.3834 14.6667 7.33333C14.6667 3.28325 11.3834 0 7.33333 0C3.28325 0 0 3.28325 0 7.33333C0 11.3834 3.28325 14.6667 7.33333 14.6667ZM4.03348 6.74755C3.77313 7.0079 3.77313 7.43001 4.03348 7.69036L5.9191 9.57597C6.17945 9.83632 6.60156 9.83632 6.86191 9.57597L10.6331 5.80474C10.8935 5.54439 10.8935 5.12228 10.6331 4.86193C10.3728 4.60158 9.95068 4.60158 9.69033 4.86193L6.3905 8.16176L4.97629 6.74755C4.71594 6.4872 4.29383 6.4872 4.03348 6.74755Z"/></svg>
+    <span>Success</span>
+  </p>
+</div>
+
+<!-- ── Error: the value reached; the bar is full and red ─────────── -->
+
+<div class="progress-bar progress-bar--error" style="--progress-bar-value: 0">
+  <span class="label label--large" id="pb-d-label"><span class="label__text">Label</span></span>
+  <div class="progress-bar__track" role="progressbar" aria-labelledby="pb-d-label" aria-describedby="pb-d-helper" aria-valuetext="0%, Error" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="progress-bar__fill"></div>
+  </div>
+  <p class="progress-bar__helper" id="pb-d-helper">
+    <svg class="progress-bar__icon progress-bar__icon--error" viewBox="-0.66667 -0.66667 16 16" aria-hidden="true" focusable="false"><path class="progress-bar__icon-mark" d="M7.33333 14.6667C11.3834 14.6667 14.6667 11.3834 14.6667 7.33333C14.6667 3.28325 11.3834 0 7.33333 0C3.28325 0 0 3.28325 0 7.33333C0 11.3834 3.28325 14.6667 7.33333 14.6667Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.6667 7.33333C14.6667 11.3835 11.3835 14.6667 7.33333 14.6667C3.2832 14.6667 0 11.3835 0 7.33333C0 3.2832 3.2832 0 7.33333 0C11.3835 0 14.6667 3.2832 14.6667 7.33333ZM5.13802 4.19531C4.87777 3.9349 4.45557 3.9349 4.19531 4.19531C3.9349 4.45557 3.9349 4.87777 4.19531 5.13802L6.39046 7.33333L4.19531 9.52865C3.9349 9.7889 3.9349 10.2111 4.19531 10.4714C4.45557 10.7318 4.87777 10.7318 5.13802 10.4714L7.33333 8.27621L9.52865 10.4714C9.7889 10.7318 10.2111 10.7318 10.4714 10.4714C10.7318 10.2111 10.7318 9.7889 10.4714 9.52865L8.27621 7.33333L10.4714 5.13802C10.7318 4.87777 10.7318 4.45557 10.4714 4.19531C10.2111 3.9349 9.7889 3.9349 9.52865 4.19531L7.33333 6.39046L5.13802 4.19531Z"/></svg>
+    <span>Error</span>
+  </p>
+</div>
+
+<!-- ── Changed by JavaScript: all three icons, live helper text ──── -->
+
+<div class="progress-bar progress-bar--lg" data-progress-bar style="--progress-bar-value: 40">
+  <span class="label label--large" id="pb-e-label"><span class="label__text">Uploading file</span></span>
+  <div class="progress-bar__track" role="progressbar" aria-labelledby="pb-e-label" aria-describedby="pb-e-helper" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
+    <div class="progress-bar__fill"><span class="progress-bar__value">40%</span></div>
+  </div>
+  <p class="progress-bar__helper" id="pb-e-helper" role="status">
+    <svg class="progress-bar__icon progress-bar__icon--default" viewBox="-0.58333 -0.58333 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M5.47667 5.41667C5.6334 4.97111 5.94277 4.5954 6.34997 4.35609C6.75717 4.11677 7.23593 4.02929 7.70145 4.10914C8.16697 4.18899 8.58921 4.43102 8.89338 4.79235C9.19756 5.15369 9.36404 5.61101 9.36333 6.08333C9.36333 7.41667 7.36333 8.08333 7.36333 8.08333M7.41667 10.75H7.42333M14.0833 7.41667C14.0833 11.0986 11.0986 14.0833 7.41667 14.0833C3.73477 14.0833 0.75 11.0986 0.75 7.41667C0.75 3.73477 3.73477 0.75 7.41667 0.75C11.0986 0.75 14.0833 3.73477 14.0833 7.41667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="progress-bar__icon progress-bar__icon--success" viewBox="-0.66667 -0.66667 16 16" aria-hidden="true" focusable="false"><path class="progress-bar__icon-mark" d="M7.33333 14.6667C11.3834 14.6667 14.6667 11.3834 14.6667 7.33333C14.6667 3.28325 11.3834 0 7.33333 0C3.28325 0 0 3.28325 0 7.33333C0 11.3834 3.28325 14.6667 7.33333 14.6667Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M7.33333 14.6667C11.3834 14.6667 14.6667 11.3834 14.6667 7.33333C14.6667 3.28325 11.3834 0 7.33333 0C3.28325 0 0 3.28325 0 7.33333C0 11.3834 3.28325 14.6667 7.33333 14.6667ZM4.03348 6.74755C3.77313 7.0079 3.77313 7.43001 4.03348 7.69036L5.9191 9.57597C6.17945 9.83632 6.60156 9.83632 6.86191 9.57597L10.6331 5.80474C10.8935 5.54439 10.8935 5.12228 10.6331 4.86193C10.3728 4.60158 9.95068 4.60158 9.69033 4.86193L6.3905 8.16176L4.97629 6.74755C4.71594 6.4872 4.29383 6.4872 4.03348 6.74755Z"/></svg>
+    <svg class="progress-bar__icon progress-bar__icon--error" viewBox="-0.66667 -0.66667 16 16" aria-hidden="true" focusable="false"><path class="progress-bar__icon-mark" d="M7.33333 14.6667C11.3834 14.6667 14.6667 11.3834 14.6667 7.33333C14.6667 3.28325 11.3834 0 7.33333 0C3.28325 0 0 3.28325 0 7.33333C0 11.3834 3.28325 14.6667 7.33333 14.6667Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.6667 7.33333C14.6667 11.3835 11.3835 14.6667 7.33333 14.6667C3.2832 14.6667 0 11.3835 0 7.33333C0 3.2832 3.2832 0 7.33333 0C11.3835 0 14.6667 3.2832 14.6667 7.33333ZM5.13802 4.19531C4.87777 3.9349 4.45557 3.9349 4.19531 4.19531C3.9349 4.45557 3.9349 4.87777 4.19531 5.13802L6.39046 7.33333L4.19531 9.52865C3.9349 9.7889 3.9349 10.2111 4.19531 10.4714C4.45557 10.7318 4.87777 10.7318 5.13802 10.4714L7.33333 8.27621L9.52865 10.4714C9.7889 10.7318 10.2111 10.7318 10.4714 10.4714C10.7318 10.2111 10.7318 9.7889 10.4714 9.52865L8.27621 7.33333L10.4714 5.13802C10.7318 4.87777 10.7318 4.45557 10.4714 4.19531C10.2111 3.9349 9.7889 3.9349 9.52865 4.19531L7.33333 6.39046L5.13802 4.19531Z"/></svg>
+    <span>2 minutes left</span>
+  </p>
+</div>
+
+<!-- ── Circular 120; sizes --xs | --sm | (120) | --lg | --xl ─────── -->
+
+<div class="progress-circle" role="progressbar" aria-label="Active users" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--progress-bar-value: 50">
+  <svg class="progress-circle__ring" aria-hidden="true" focusable="false">
+    <circle class="progress-circle__track"/>
+    <circle class="progress-circle__arc"/>
+  </svg>
+  <span class="progress-circle__value">50%</span>
+  <span class="progress-circle__label">Active users</span>
+</div>
+
+<!-- ── Circular 64 and 80 have no label text ─────────────────────── -->
+
+<div class="progress-circle progress-circle--xs progress-circle--neutral" role="progressbar" aria-label="Active users" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--progress-bar-value: 50">
+  <svg class="progress-circle__ring" aria-hidden="true" focusable="false">
+    <circle class="progress-circle__track"/>
+    <circle class="progress-circle__arc"/>
+  </svg>
+  <span class="progress-circle__value">50%</span>
+</div>
+
+<!-- ── Circular success and error ────────────────────────────────── -->
+
+<div class="progress-circle progress-circle--success" role="progressbar" aria-label="Active users" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%, Success" style="--progress-bar-value: 100">
+  <svg class="progress-circle__ring" aria-hidden="true" focusable="false">
+    <circle class="progress-circle__track"/>
+    <circle class="progress-circle__arc"/>
+  </svg>
+  <svg class="progress-circle__icon progress-circle__icon--success" viewBox="-0.66667 -0.66667 16 16" aria-hidden="true" focusable="false"><path class="progress-bar__icon-mark" d="M7.33333 14.6667C11.3834 14.6667 14.6667 11.3834 14.6667 7.33333C14.6667 3.28325 11.3834 0 7.33333 0C3.28325 0 0 3.28325 0 7.33333C0 11.3834 3.28325 14.6667 7.33333 14.6667Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M7.33333 14.6667C11.3834 14.6667 14.6667 11.3834 14.6667 7.33333C14.6667 3.28325 11.3834 0 7.33333 0C3.28325 0 0 3.28325 0 7.33333C0 11.3834 3.28325 14.6667 7.33333 14.6667ZM4.03348 6.74755C3.77313 7.0079 3.77313 7.43001 4.03348 7.69036L5.9191 9.57597C6.17945 9.83632 6.60156 9.83632 6.86191 9.57597L10.6331 5.80474C10.8935 5.54439 10.8935 5.12228 10.6331 4.86193C10.3728 4.60158 9.95068 4.60158 9.69033 4.86193L6.3905 8.16176L4.97629 6.74755C4.71594 6.4872 4.29383 6.4872 4.03348 6.74755Z"/></svg>
+  <span class="progress-circle__label">Active users</span>
+</div>
+
+<div class="progress-circle progress-circle--error" role="progressbar" aria-label="Active users" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%, Error" style="--progress-bar-value: 0">
+  <svg class="progress-circle__ring" aria-hidden="true" focusable="false">
+    <circle class="progress-circle__track"/>
+    <circle class="progress-circle__arc"/>
+  </svg>
+  <svg class="progress-circle__icon progress-circle__icon--error" viewBox="-0.66667 -0.66667 16 16" aria-hidden="true" focusable="false"><path class="progress-bar__icon-mark" d="M7.33333 14.6667C11.3834 14.6667 14.6667 11.3834 14.6667 7.33333C14.6667 3.28325 11.3834 0 7.33333 0C3.28325 0 0 3.28325 0 7.33333C0 11.3834 3.28325 14.6667 7.33333 14.6667Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.6667 7.33333C14.6667 11.3835 11.3835 14.6667 7.33333 14.6667C3.2832 14.6667 0 11.3835 0 7.33333C0 3.2832 3.2832 0 7.33333 0C11.3835 0 14.6667 3.2832 14.6667 7.33333ZM5.13802 4.19531C4.87777 3.9349 4.45557 3.9349 4.19531 4.19531C3.9349 4.45557 3.9349 4.87777 4.19531 5.13802L6.39046 7.33333L4.19531 9.52865C3.9349 9.7889 3.9349 10.2111 4.19531 10.4714C4.45557 10.7318 4.87777 10.7318 5.13802 10.4714L7.33333 8.27621L9.52865 10.4714C9.7889 10.7318 10.2111 10.7318 10.4714 10.4714C10.7318 10.2111 10.7318 9.7889 10.4714 9.52865L8.27621 7.33333L10.4714 5.13802C10.7318 4.87777 10.7318 4.45557 10.4714 4.19531C10.2111 3.9349 9.7889 3.9349 9.52865 4.19531L7.33333 6.39046L5.13802 4.19531Z"/></svg>
+  <span class="progress-circle__label">Active users</span>
+</div>

@@ -1,0 +1,188 @@
+/* ============================================================
+   Content Switcher
+   Source: final/components/content-switcher/mainifest.json
+   ============================================================ */
+
+/* ===================================================
+   Container
+   =================================================== */
+
+.content-switcher {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+/* ===================================================
+   Item — Base
+   =================================================== */
+
+.content-switcher__item {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: var(--content-switcher-item-min-width);
+  cursor: pointer;
+  font-family: var(--content-switcher-font-family);
+  font-style: normal;
+  font-weight: var(--font-weight-body);
+  text-align: center;
+  white-space: nowrap;
+  background: var(--content-switcher-item-bg-default);
+  color: var(--content-switcher-item-text-default);
+  border-block: none;
+  /* Figma counts the divider inside the padding, so the padding gives it up. */
+  --_switcher-divider-start: var(--content-switcher-item-border-inline-0p5px);
+  --_switcher-divider-end: var(--content-switcher-item-border-inline-0p5px);
+  border-inline: var(--content-switcher-item-border-inline-0p5px) solid var(--content-switcher-item-border);
+}
+
+/* First item: left-cap rounding, no inline-start border */
+.content-switcher__item:first-child {
+  border-start-start-radius: var(--content-switcher-radius);
+  border-end-start-radius: var(--content-switcher-radius);
+  --_switcher-divider-start: var(--space-0);
+  border-inline-start: none;
+}
+
+/* Last item: right-cap rounding, no inline-end border */
+.content-switcher__item:last-child {
+  border-start-end-radius: var(--content-switcher-radius);
+  border-end-end-radius: var(--content-switcher-radius);
+  --_switcher-divider-end: var(--space-0);
+  border-inline-end: none;
+}
+
+/* ===================================================
+   Selected State
+   =================================================== */
+
+.content-switcher__item[aria-selected="true"] {
+  background: var(--content-switcher-item-bg-selected);
+  color: var(--content-switcher-item-text-selected);
+  --_switcher-divider-start: var(--space-0);
+  --_switcher-divider-end: var(--space-0);
+  border-inline: none;
+}
+
+/* ===================================================
+   Hover State
+   =================================================== */
+
+.content-switcher__item:not([aria-selected="true"]):not([aria-disabled="true"]):hover {
+  background: var(--content-switcher-item-bg-hovered);
+}
+
+/* ===================================================
+   Focus State
+   =================================================== */
+
+.content-switcher__item:focus {
+  outline: none;
+}
+
+.content-switcher__item:focus-visible {
+  outline: var(--border-width-thick) solid var(--content-switcher-focus-ring);
+  /* Inside the item, as in Figma: the dark ring touches the white ring. */
+  outline-offset: calc(-1 * var(--border-width-thick));
+  z-index: var(--z-content);
+}
+
+/* Inner focus ring: absolute white 1px inset ring */
+.content-switcher__item:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-2);
+  border: var(--border-width-thin) solid var(--content-switcher-focus-ring-inner);
+  border-radius: 0;
+  pointer-events: none;
+}
+
+/* Preserve cap rounding on ::after for first/last focused items */
+.content-switcher__item:first-child:focus-visible::after {
+  border-start-start-radius: calc(var(--content-switcher-radius) - var(--radius-xs));
+  border-end-start-radius: calc(var(--content-switcher-radius) - var(--radius-xs));
+}
+
+.content-switcher__item:last-child:focus-visible::after {
+  border-start-end-radius: calc(var(--content-switcher-radius) - var(--radius-xs));
+  border-end-end-radius: calc(var(--content-switcher-radius) - var(--radius-xs));
+}
+
+/* ===================================================
+   Disabled State
+   =================================================== */
+
+/* TODO: Disabled state not in manifest. Conservative opacity applied. Needs design review. */
+.content-switcher__item[aria-disabled="true"] {
+  opacity: var(--opacity-low);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ===================================================
+   Size: Small
+   =================================================== */
+
+.content-switcher--sm .content-switcher__item {
+  height: var(--content-switcher-sm-height);
+  padding-inline: calc(var(--content-switcher-sm-padding-x) - var(--_switcher-divider-start)) calc(var(--content-switcher-sm-padding-x) - var(--_switcher-divider-end));
+  font-size: var(--content-switcher-sm-font-size);
+  line-height: var(--content-switcher-sm-line-height);
+}
+
+/* ===================================================
+   Size: Medium
+   =================================================== */
+
+.content-switcher--md .content-switcher__item {
+  height: var(--content-switcher-md-height);
+  padding-inline: calc(var(--content-switcher-md-padding-x) - var(--_switcher-divider-start)) calc(var(--content-switcher-md-padding-x) - var(--_switcher-divider-end));
+  font-size: var(--content-switcher-md-font-size);
+  line-height: var(--content-switcher-md-line-height);
+}
+
+/* ===================================================
+   Size: Large
+   =================================================== */
+
+.content-switcher--lg .content-switcher__item {
+  height: var(--content-switcher-lg-height);
+  padding-inline: calc(var(--content-switcher-lg-padding-x) - var(--_switcher-divider-start)) calc(var(--content-switcher-lg-padding-x) - var(--_switcher-divider-end));
+  font-size: var(--content-switcher-lg-font-size);
+  line-height: var(--content-switcher-lg-line-height);
+}
+
+/* ===================================================
+   OnColor Mode
+   =================================================== */
+
+.content-switcher--on-color .content-switcher__item {
+  background: var(--content-switcher-item-bg-default-oncolor);
+  color: var(--content-switcher-item-text-oncolor);
+  font-size: var(--content-switcher-font-size-oncolor);
+  line-height: var(--content-switcher-line-height-oncolor);
+  --_switcher-divider-start: var(--content-switcher-item-border-inline-0p5px);
+  --_switcher-divider-end: var(--content-switcher-item-border-inline-0p5px);
+  border-inline: var(--content-switcher-item-border-inline-0p5px) solid var(--content-switcher-item-border-oncolor);
+}
+
+.content-switcher--on-color .content-switcher__item:first-child {
+  --_switcher-divider-start: var(--space-0);
+  border-inline-start: none;
+}
+
+.content-switcher--on-color .content-switcher__item:last-child {
+  --_switcher-divider-end: var(--space-0);
+  border-inline-end: none;
+}
+
+.content-switcher--on-color .content-switcher__item[aria-selected="true"] {
+  background: var(--content-switcher-item-bg-selected-oncolor);
+  color: var(--content-switcher-item-text-oncolor);
+}
+
+/* OnColor hover: no token delta — both normal and hovered map to same token */
+.content-switcher--on-color .content-switcher__item:not([aria-selected="true"]):not([aria-disabled="true"]):hover {
+  background: var(--content-switcher-item-bg-default-oncolor);
+}

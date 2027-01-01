@@ -1,0 +1,1565 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Line Chart": {
+   "id": "20470:1259",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "RTL"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~RTL": {
+      "512x277": "False",
+      "549x277": "True"
+     },
+     "sz": "HH",
+     "lay ~RTL": {
+      "V,0,0,0,0,0 MIN/MAX": "False",
+      "V,0,0,0,0,0 MIN/MIN": "True"
+     }
+    },
+    "_Legend": {
+     "t": "INSTA",
+     "wh ~RTL": {
+      "225x20": "False",
+      "183x20": "True"
+     },
+     "sz": "HF",
+     "inst ~RTL": {
+      "_Legend [RTL=No] \"Series 1\" \"Series 2\" \"Series 3\"": "False",
+      "_Legend [RTL=Yes] \"قيمة 3\" \"قيمة 2\" \"قيمة 1\"": "True"
+     }
+    },
+    "Chart": {
+     "wh ~RTL": {
+      "512x231": "False",
+      "549x231": "True"
+     },
+     "sz": "HH",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Chart/_Y-axis label": {
+     "t": "INSTA",
+     "wh": "28x215",
+     "sz": "HF",
+     "inst ~RTL": {
+      "_Y-axis label [RTL=False] \"Active users\"": "False",
+      "_Y-axis label [RTL=True] \"المستخدمين النشطين\"": "True"
+     }
+    },
+    "Chart/Chart": {
+     "wh ~RTL": {
+      "484x231": "False",
+      "521x231": "True"
+     },
+     "sz": "HF",
+     "lay ~RTL": {
+      "V,8,0,0,0,0 CENTER/MAX": "False",
+      "V,8,0,0,0,0 CENTER/MIN": "True"
+     }
+    },
+    "Chart/Chart/_Y-axis": {
+     "t": "INSTA",
+     "wh ~RTL": {
+      "484x173": "False",
+      "521x173": "True"
+     },
+     "sz": "FH",
+     "inst ~RTL": {
+      "_Y-axis [RTL=False, Label=True] \"800\" \"700\" \"600\" \"500\"": "False",
+      "_Y-axis [RTL=True, Label=True] \"800\" \"700\" \"600\" \"500\"": "True"
+     }
+    },
+    "Chart/Chart/_X-axis": {
+     "t": "INSTA",
+     "wh ~RTL": {
+      "436x20": "False",
+      "521x20": "True"
+     },
+     "sz ~RTL": {
+      "HH": "False",
+      "FH": "True"
+     },
+     "inst ~RTL": {
+      "_X-axis [RTL=Left] \"Jan\" \"Feb\" \"Mar\" \"Apr\"": "False",
+      "_X-axis [RTL=True] \"رمضان\" \"شعبان\" \"رجب\" \"جماد ||\"": "True"
+     }
+    },
+    "Chart/Chart/_Line Chart": {
+     "t": "INSTA",
+     "xy ~RTL": {
+      "48,0": "False",
+      "0,-1": "True"
+     },
+     "wh ~RTL": {
+      "436x180": "False",
+      "475x180": "True"
+     },
+     "abs": "1",
+     "inst": "_Line Chart [Style=Line Gradual]"
+    },
+    "_X-axis label": {
+     "t": "INSTA",
+     "wh ~RTL": {
+      "512x26": "False",
+      "549x26": "True"
+     },
+     "inst ~RTL": {
+      "_X-axis label [RTL=False] \"Month\"": "False",
+      "_X-axis label [RTL=True] \"الشهر\"": "True"
+     }
+    }
+   }
+  },
+  "Bar Chart": {
+   "id": "20470:1382",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "RTL"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~RTL": {
+      "606x239": "True",
+      "515x239": "False"
+     },
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MAX"
+    },
+    "_Legend": {
+     "t": "INSTA",
+     "wh ~RTL": {
+      "606x20": "True",
+      "225x20": "False"
+     },
+     "inst ~RTL": {
+      "_Legend [RTL=Yes] \"قيمة 3\" \"قيمة 2\" \"قيمة 1\"": "True",
+      "_Legend [RTL=No] \"Series 1\" \"Series 2\" \"Series 3\"": "False"
+     },
+     "sz ~RTL": {
+      "-": "True",
+      "HF": "False"
+     }
+    },
+    "Chart": {
+     "wh ~RTL": {
+      "533x191": "True",
+      "515x191": "False"
+     },
+     "sz": "FH",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Chart/Chart": {
+     "wh ~RTL": {
+      "497x191": "True",
+      "487x191": "False"
+     }
+    },
+    "Chart/Chart/_Y-axis": {
+     "t": "INSTA",
+     "xy ~RTL": {
+      "-73,0": "True",
+      "0,0": "False"
+     },
+     "wh ~RTL": {
+      "560x173": "True",
+      "487x173": "False"
+     },
+     "sz": "FH",
+     "inst ~RTL": {
+      "_Y-axis [RTL=True, Label=True] \"800\" \"700\" \"600\" \"500\"": "True",
+      "_Y-axis [RTL=False, Label=True] \"800\" \"700\" \"600\" \"500\"": "False"
+     }
+    },
+    "Chart/Chart/_Bar Chart": {
+     "t": "INSTA",
+     "xy ~RTL": {
+      "-35,12": "True",
+      "57,12": "False"
+     },
+     "wh ~RTL": {
+      "460x180": "True",
+      "392x180": "False"
+     },
+     "sz": "HF",
+     "inst ~RTL": {
+      "_Bar Chart [RTL=True] \"جماد الثاني\" \"جماد الأول\" \"ربيع ثاني\" \"ربيع أول\"": "True",
+      "_Bar Chart [RTL=False] \"Jan\" \"Fab\" \"Mar\" \"Apr\"": "False"
+     }
+    },
+    "Chart/_Y-axis label": {
+     "t": "INSTA",
+     "wh ~RTL": {
+      "36x191": "True",
+      "28x191": "False"
+     },
+     "sz": "HF",
+     "inst ~RTL": {
+      "_Y-axis label [RTL=True] \"المستخدمين النشطين\"": "True",
+      "_Y-axis label [RTL=False] \"Active users\"": "False"
+     }
+    },
+    "_X-axis label": {
+     "t": "INSTA",
+     "wh ~RTL": {
+      "606x28": "True",
+      "515x28": "False"
+     },
+     "sz": "FH",
+     "inst ~RTL": {
+      "_X-axis label [RTL=True] \"الشهر\"": "True",
+      "_X-axis label [RTL=False] \"Month\"": "False"
+     }
+    }
+   }
+  },
+  "_Line Chart": {
+   "id": "20368:860",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "438x180"
+    },
+    "Series 1": {
+     "t": "GROUP",
+     "xy ~Style": {
+      "0,23.44": "Line Wavy",
+      "0,43.13": "Line Gradual"
+     },
+     "wh ~Style": {
+      "438x156.56": "Line Wavy",
+      "438x136.88": "Line Gradual"
+     }
+    },
+    "Series 1/Background": {
+     "t": "GROUP",
+     "xy ~Style": {
+      "0,24": "Line Wavy",
+      "0,44": "Line Gradual"
+     },
+     "wh ~Style": {
+      "438x156": "Line Wavy",
+      "438x136": "Line Gradual"
+     }
+    },
+    "Series 1/Background/Mask": {
+     "xy ~Style": {
+      "0,24": "Line Wavy",
+      "0,44": "Line Gradual"
+     },
+     "wh ~Style": {
+      "438x156": "Line Wavy",
+      "438x136": "Line Gradual"
+     },
+     "fill": "GRADIENT_LINEAR:#161616@1 0,#161616@0 1"
+    },
+    "Series 1/Background/Color": {
+     "t": "VECTO",
+     "xy ~Style": {
+      "438,22.43": "Line Wavy",
+      "0,43": "Line Gradual"
+     },
+     "wh ~Style": {
+      "438x157.57": "Line Wavy",
+      "438x137": "Line Gradual"
+     },
+     "op": "0.1",
+     "rot ~Style": {
+      "-180": "Line Wavy",
+      "-": "Line Gradual"
+     },
+     "fill": "#074d31|Background/background-SA-Flag"
+    },
+    "Series 1/Line": {
+     "t": "VECTO",
+     "xy ~Style": {
+      "438,23.44": "Line Wavy",
+      "0,43.13": "Line Gradual"
+     },
+     "wh ~Style": {
+      "438x85.31": "Line Wavy",
+      "438x36.56": "Line Gradual"
+     },
+     "rot ~Style": {
+      "-180": "Line Wavy",
+      "-": "Line Gradual"
+     },
+     "str": "#074d31|Background/background-SA-Flag 2 C"
+    },
+    "Series 2": {
+     "t": "GROUP",
+     "xy ~Style": {
+      "0,88.13": "Line Wavy",
+      "0,92.81": "Line Gradual"
+     },
+     "wh ~Style": {
+      "438x44.06": "Line Wavy",
+      "438x23.29": "Line Gradual"
+     }
+    },
+    "Series 2/Line": {
+     "t": "VECTO",
+     "xy ~Style": {
+      "438,88.13": "Line Wavy",
+      "0,92.81": "Line Gradual"
+     },
+     "wh ~Style": {
+      "438x44.06": "Line Wavy",
+      "438x23.29": "Line Gradual"
+     },
+     "rot ~Style": {
+      "-180": "Line Wavy",
+      "-": "Line Gradual"
+     },
+     "str": "#1b8354|Border/border-primary 2 C"
+    },
+    "Series 3": {
+     "t": "GROUP",
+     "xy ~Style": {
+      "0,124.69": "Line Wavy",
+      "0,100.31": "Line Gradual"
+     },
+     "wh ~Style": {
+      "438x37.5": "Line Wavy",
+      "438x61.88": "Line Gradual"
+     }
+    },
+    "Series 3/Line": {
+     "t": "VECTO",
+     "xy ~Style": {
+      "438,124.69": "Line Wavy",
+      "0,100.31": "Line Gradual"
+     },
+     "wh ~Style": {
+      "438x37.5": "Line Wavy",
+      "438x61.88": "Line Gradual"
+     },
+     "rot ~Style": {
+      "-180": "Line Wavy",
+      "-": "Line Gradual"
+     },
+     "str": "#b8eacb|Border/border-primary-light 2 C"
+    }
+   }
+  },
+  "_Bar Chart": {
+   "id": "20466:5037",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "RTL"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~RTL": {
+      "392x256": "False",
+      "460x256": "True"
+     },
+     "sz": "HF",
+     "lay": "H,40,0,0,0,0 MIN/MAX"
+    },
+    "Data 1": {
+     "wh ~RTL": {
+      "32x256": "False",
+      "56x256": "True"
+     },
+     "sz": "HF",
+     "lay": "V,8,80,0,0,0 MAX/CENTER"
+    },
+    "Data 1/Bar": {
+     "wh": "32x148",
+     "sz": "HF",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Data 1/Bar/Chart bar": {
+     "wh": "32x148"
+    },
+    "Data 1/Bar/Chart bar/Series 3": {
+     "t": "VECTO",
+     "xy": "0,0",
+     "wh": "32x148",
+     "fill": "#e5e7eb|Background/background-neutral-200"
+    },
+    "Data 1/Bar/Chart bar/Series 2": {
+     "t": "VECTO",
+     "xy": "0,43.17",
+     "wh": "32x104.83",
+     "fill": "#54c08a|Background/background-primary-400"
+    },
+    "Data 1/Bar/Chart bar/Series 1": {
+     "t": "VECTO",
+     "xy": "0,92.5",
+     "wh": "32x55.5",
+     "fill": "#1b8354|Background/background-primary"
+    },
+    "Data 1/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Jan": "False",
+      "جماد الثاني": "True"
+     },
+     "font": "Plex/Regular/14/20/ CENTER"
+    },
+    " Data 2": {
+     "only RTL": "False",
+     "wh": "32x256",
+     "sz": "HF",
+     "lay": "V,8,0,0,0,0 MAX/CENTER"
+    },
+    " Data 2/Bar": {
+     "only RTL": "False",
+     "wh": "32x228",
+     "sz": "HF",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    " Data 2/Bar/Chart bar": {
+     "only RTL": "False",
+     "wh": "32x228"
+    },
+    " Data 2/Bar/Chart bar/Series 3": {
+     "only RTL": "False",
+     "t": "VECTO",
+     "xy": "0,0",
+     "wh": "32x228",
+     "fill": "#e5e7eb|Background/background-neutral-200"
+    },
+    " Data 2/Bar/Chart bar/Series 2": {
+     "only RTL": "False",
+     "t": "VECTO",
+     "xy": "0,66.5",
+     "wh": "32x161.5",
+     "fill": "#54c08a|Background/background-primary-400"
+    },
+    " Data 2/Bar/Chart bar/Series 1": {
+     "only RTL": "False",
+     "t": "VECTO",
+     "xy": "0,142.5",
+     "wh": "32x85.5",
+     "fill": "#1b8354|Background/background-primary"
+    },
+    " Data 2/text": {
+     "only RTL": "False",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "Fab",
+     "font": "Plex/Regular/14/20/ CENTER"
+    },
+    "Data 3": {
+     "wh ~RTL": {
+      "32x256": "False",
+      "41x256": "True"
+     },
+     "sz": "HF",
+     "lay": "V,8,128,0,0,0 MAX/CENTER"
+    },
+    "Data 3/Bar": {
+     "wh": "32x100",
+     "sz": "HF",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Data 3/Bar/Chart bar": {
+     "wh": "32x100"
+    },
+    "Data 3/Bar/Chart bar/Series 3": {
+     "t": "VECTO",
+     "xy": "0,0",
+     "wh": "32x100",
+     "fill": "#e5e7eb|Background/background-neutral-200"
+    },
+    "Data 3/Bar/Chart bar/Series 2": {
+     "t": "VECTO",
+     "xy": "0,29.17",
+     "wh": "32x70.83",
+     "fill": "#54c08a|Background/background-primary-400"
+    },
+    "Data 3/Bar/Chart bar/Series 1": {
+     "t": "VECTO",
+     "xy": "0,62.5",
+     "wh": "32x37.5",
+     "fill": "#1b8354|Background/background-primary"
+    },
+    "Data 3/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Mar": "False",
+      "ربيع ثاني": "True"
+     },
+     "font": "Plex/Regular/14/20/ CENTER"
+    },
+    "Data 4": {
+     "wh ~RTL": {
+      "32x256": "False",
+      "43x256": "True"
+     },
+     "sz": "HF",
+     "lay": "V,8,96,0,0,0 MAX/CENTER"
+    },
+    "Data 4/Bar": {
+     "wh": "32x132",
+     "sz": "HF",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Data 4/Bar/Chart bar": {
+     "wh": "32x132"
+    },
+    "Data 4/Bar/Chart bar/Series 3": {
+     "t": "VECTO",
+     "xy": "0,0",
+     "wh": "32x132",
+     "fill": "#e5e7eb|Background/background-neutral-200"
+    },
+    "Data 4/Bar/Chart bar/Series 2": {
+     "t": "VECTO",
+     "xy": "0,38.5",
+     "wh": "32x93.5",
+     "fill": "#54c08a|Background/background-primary-400"
+    },
+    "Data 4/Bar/Chart bar/Series 1": {
+     "t": "VECTO",
+     "xy": "0,82.5",
+     "wh": "32x49.5",
+     "fill": "#1b8354|Background/background-primary"
+    },
+    "Data 4/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Apr": "False",
+      "ربيع أول": "True"
+     },
+     "font": "Plex/Regular/14/20/ CENTER"
+    },
+    "Data 5": {
+     "wh": "32x256",
+     "sz": "HF",
+     "lay": "V,8,24,0,0,0 MAX/CENTER"
+    },
+    "Data 5/Bar": {
+     "wh": "32x204",
+     "sz": "HF",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Data 5/Bar/Chart bar": {
+     "wh": "32x204"
+    },
+    "Data 5/Bar/Chart bar/Series 3": {
+     "t": "VECTO",
+     "xy": "0,0",
+     "wh": "32x204",
+     "fill": "#e5e7eb|Background/background-neutral-200"
+    },
+    "Data 5/Bar/Chart bar/Series 2": {
+     "t": "VECTO",
+     "xy": "0,59.5",
+     "wh": "32x144.5",
+     "fill": "#54c08a|Background/background-primary-400"
+    },
+    "Data 5/Bar/Chart bar/Series 1": {
+     "t": "VECTO",
+     "xy": "0,127.5",
+     "wh": "32x76.5",
+     "fill": "#1b8354|Background/background-primary"
+    },
+    "Data 5/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "May": "False",
+      "صفر": "True"
+     },
+     "font": "Plex/Regular/14/20/ CENTER"
+    },
+    "Data 6": {
+     "wh": "32x256",
+     "sz": "HF",
+     "lay": "V,8,48,0,0,0 MAX/CENTER"
+    },
+    "Data 6/Bar": {
+     "wh": "32x180",
+     "sz": "HF",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Data 6/Bar/Chart bar": {
+     "wh": "32x180"
+    },
+    "Data 6/Bar/Chart bar/Series 3": {
+     "t": "VECTO",
+     "xy": "0,0",
+     "wh": "32x180",
+     "fill": "#e5e7eb|Background/background-neutral-200"
+    },
+    "Data 6/Bar/Chart bar/Series 2": {
+     "t": "VECTO",
+     "xy": "0,52.5",
+     "wh": "32x127.5",
+     "fill": "#54c08a|Background/background-primary-400"
+    },
+    "Data 6/Bar/Chart bar/Series 1": {
+     "t": "VECTO",
+     "xy": "0,112.5",
+     "wh": "32x67.5",
+     "fill": "#1b8354|Background/background-primary"
+    },
+    "Data 6/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Jun": "False",
+      "محرم": "True"
+     },
+     "font": "Plex/Regular/14/20/ CENTER"
+    },
+    "Data 2": {
+     "only RTL": "True",
+     "wh": "56x256",
+     "sz": "HF",
+     "lay": "V,8,0,0,0,0 MAX/CENTER"
+    },
+    "Data 2/Bar": {
+     "only RTL": "True",
+     "wh": "32x228",
+     "sz": "HF",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Data 2/Bar/Chart bar": {
+     "only RTL": "True",
+     "wh": "32x228"
+    },
+    "Data 2/Bar/Chart bar/Series 3": {
+     "only RTL": "True",
+     "t": "VECTO",
+     "xy": "0,0",
+     "wh": "32x228",
+     "fill": "#e5e7eb|Background/background-neutral-200"
+    },
+    "Data 2/Bar/Chart bar/Series 2": {
+     "only RTL": "True",
+     "t": "VECTO",
+     "xy": "0,66.5",
+     "wh": "32x161.5",
+     "fill": "#54c08a|Background/background-primary-400"
+    },
+    "Data 2/Bar/Chart bar/Series 1": {
+     "only RTL": "True",
+     "t": "VECTO",
+     "xy": "0,142.5",
+     "wh": "32x85.5",
+     "fill": "#1b8354|Background/background-primary"
+    },
+    "Data 2/text": {
+     "only RTL": "True",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "جماد الأول",
+     "font": "Plex/Regular/14/20/ CENTER"
+    }
+   }
+  },
+  "_Legend": {
+   "id": "20374:1893",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "RTL"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~RTL": {
+      "462x20": "No",
+      "378x20": "Yes"
+     },
+     "sz": "HH",
+     "lay": "H,12,0,0,0,0 MIN/MIN WRAP12"
+    },
+    "Legend series": {
+     "wh ~RTL": {
+      "67x20": "No",
+      "53x20": "Yes"
+     },
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Legend series/_Mark": {
+     "t": "INSTA",
+     "wh": "8x8",
+     "inst": "_Mark [Square=Yes]"
+    },
+    "Legend series/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Series 1": "No",
+      "قيمة 6": "Yes"
+     },
+     "font": "Plex/Regular/14/20/"
+    },
+    "Legend series#2": {
+     "wh ~RTL": {
+      "67x20": "No",
+      "53x20": "Yes"
+     },
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Legend series#2/_Mark": {
+     "t": "INSTA",
+     "wh": "8x8",
+     "inst": "_Mark [Square=Yes]"
+    },
+    "Legend series#2/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Series 2": "No",
+      "قيمة 5": "Yes"
+     },
+     "font": "Plex/Regular/14/20/"
+    },
+    "Legend series#3": {
+     "wh ~RTL": {
+      "67x20": "No",
+      "53x20": "Yes"
+     },
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Legend series#3/_Mark": {
+     "t": "INSTA",
+     "wh": "8x8",
+     "inst": "_Mark [Square=Yes]"
+    },
+    "Legend series#3/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Series 3": "No",
+      "قيمة 4": "Yes"
+     },
+     "font": "Plex/Regular/14/20/"
+    },
+    "Legend series#4": {
+     "wh ~RTL": {
+      "67x20": "No",
+      "53x20": "Yes"
+     },
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Legend series#4/_Mark": {
+     "t": "INSTA",
+     "wh": "8x8",
+     "inst": "_Mark [Square=Yes]"
+    },
+    "Legend series#4/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Series 4": "No",
+      "قيمة 3": "Yes"
+     },
+     "font": "Plex/Regular/14/20/"
+    },
+    "Legend series#5": {
+     "wh ~RTL": {
+      "67x20": "No",
+      "53x20": "Yes"
+     },
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Legend series#5/_Mark": {
+     "t": "INSTA",
+     "wh": "8x8",
+     "inst": "_Mark [Square=Yes]"
+    },
+    "Legend series#5/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Series 5": "No",
+      "قيمة 2": "Yes"
+     },
+     "font": "Plex/Regular/14/20/"
+    },
+    "Legend series#6": {
+     "wh ~RTL": {
+      "67x20": "No",
+      "53x20": "Yes"
+     },
+     "sz": "HH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Legend series#6/_Mark": {
+     "t": "INSTA",
+     "wh": "8x8",
+     "inst": "_Mark [Square=Yes]"
+    },
+    "Legend series#6/text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Series 6": "No",
+      "قيمة 1": "Yes"
+     },
+     "font": "Plex/Regular/14/20/"
+    },
+    "Legend series#7": {
+     "hidden": "1"
+    },
+    "Legend series#8": {
+     "hidden": "1"
+    },
+    "Legend series#9": {
+     "hidden": "1"
+    }
+   }
+  },
+  "_Mark": {
+   "id": "20375:2298",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "Square"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "8x8"
+    },
+    "Circle ": {
+     "only Square": "Yes",
+     "t": "ELLIP",
+     "xy": "0,0",
+     "wh": "8x8",
+     "fill": "#1b8354|Background/background-primary"
+    },
+    "Rectangle": {
+     "only Square": "No",
+     "t": "RECTA",
+     "xy": "0,0",
+     "wh": "8x8",
+     "fill": "#1b8354|Background/background-primary",
+     "rad": "2"
+    }
+   }
+  },
+  "_X-axis": {
+   "id": "20473:6563",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "RTL"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~RTL": {
+      "404x20": "Left",
+      "475x20": "True"
+     },
+     "sz": "HH",
+     "lay": "H,24,0,0,0,0 MIN/MIN"
+    },
+    "Number": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Jan": "Left",
+      "رمضان": "True"
+     },
+     "font": "Plex/Regular/14/20/ RIGHT"
+    },
+    "Number#2": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Feb": "Left",
+      "شعبان": "True"
+     },
+     "font": "Plex/Regular/14/20/ RIGHT"
+    },
+    "Number#3": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Mar": "Left",
+      "رجب": "True"
+     },
+     "font": "Plex/Regular/14/20/ RIGHT"
+    },
+    "Number#4": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Apr": "Left",
+      "جماد ||": "True"
+     },
+     "font": "Plex/Regular/14/20/ RIGHT"
+    },
+    "Number#5": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "May": "Left",
+      "جماد |": "True"
+     },
+     "font": "Plex/Regular/14/20/ RIGHT"
+    },
+    "Number#6": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Jun": "Left",
+      "ربيع ||": "True"
+     },
+     "font": "Plex/Regular/14/20/ RIGHT"
+    },
+    "Number#7": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Jul": "Left",
+      "ربيع |": "True"
+     },
+     "font": "Plex/Regular/14/20/ RIGHT"
+    },
+    "Number#8": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Aug": "Left",
+      "صفر": "True"
+     },
+     "font": "Plex/Regular/14/20/ RIGHT"
+    },
+    "Number#9": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Sep": "Left",
+      "محرم": "True"
+     },
+     "font": "Plex/Regular/14/20/ RIGHT"
+    }
+   }
+  },
+  "_Y-axis": {
+   "id": "20302:3972",
+   "filter": "",
+   "variants": 3,
+   "axes": [
+    "RTL",
+    "Label"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "1216x173",
+     "sz": "FH",
+     "lay ~Label": {
+      "V,0,0,0,0,0 CENTER/MIN": "False",
+      "V,0,0,0,0,0 MAX/MIN": "True"
+     }
+    },
+    "_Y-axis line": {
+     "t": "INSTA",
+     "wh": "1216x22",
+     "inst ~RTL·Label": {
+      "_Y-axis line [RTL=False, Label=False]": "False·False",
+      "_Y-axis line [RTL=False, Label=True] \"800\"": "False·True",
+      "_Y-axis line [RTL=True, Label=True] \"800\"": "True·True"
+     }
+    },
+    "_Y-axis line#2": {
+     "t": "INSTA",
+     "wh": "1216x22",
+     "inst ~RTL·Label": {
+      "_Y-axis line [RTL=False, Label=False]": "False·False",
+      "_Y-axis line [RTL=False, Label=True] \"700\"": "False·True",
+      "_Y-axis line [RTL=True, Label=True] \"700\"": "True·True"
+     }
+    },
+    "_Y-axis line#3": {
+     "t": "INSTA",
+     "wh": "1216x22",
+     "inst ~RTL·Label": {
+      "_Y-axis line [RTL=False, Label=False]": "False·False",
+      "_Y-axis line [RTL=False, Label=True] \"600\"": "False·True",
+      "_Y-axis line [RTL=True, Label=True] \"600\"": "True·True"
+     }
+    },
+    "_Y-axis line#4": {
+     "t": "INSTA",
+     "wh": "1216x22",
+     "inst ~RTL·Label": {
+      "_Y-axis line [RTL=False, Label=False]": "False·False",
+      "_Y-axis line [RTL=False, Label=True] \"500\"": "False·True",
+      "_Y-axis line [RTL=True, Label=True] \"500\"": "True·True"
+     }
+    },
+    "_Y-axis line#5": {
+     "t": "INSTA",
+     "wh": "1216x17",
+     "inst ~RTL·Label": {
+      "_Y-axis line [RTL=False, Label=False]": "False·False",
+      "_Y-axis line [RTL=False, Label=True] \"400\"": "False·True",
+      "_Y-axis line [RTL=True, Label=True] \"400\"": "True·True"
+     }
+    },
+    "_Y-axis line#6": {
+     "t": "INSTA",
+     "wh": "1216x17",
+     "inst ~RTL·Label": {
+      "_Y-axis line [RTL=False, Label=False]": "False·False",
+      "_Y-axis line [RTL=False, Label=True] \"300\"": "False·True",
+      "_Y-axis line [RTL=True, Label=True] \"300\"": "True·True"
+     }
+    },
+    "_Y-axis line#7": {
+     "t": "INSTA",
+     "wh": "1216x17",
+     "inst ~RTL·Label": {
+      "_Y-axis line [RTL=False, Label=False]": "False·False",
+      "_Y-axis line [RTL=False, Label=True] \"200\"": "False·True",
+      "_Y-axis line [RTL=True, Label=True] \"200\"": "True·True"
+     }
+    },
+    "_Y-axis line#8": {
+     "t": "INSTA",
+     "wh": "1216x17",
+     "inst ~RTL·Label": {
+      "_Y-axis line [RTL=False, Label=False]": "False·False",
+      "_Y-axis line [RTL=False, Label=True] \"100\"": "False·True",
+      "_Y-axis line [RTL=True, Label=True] \"100\"": "True·True"
+     }
+    },
+    "_Y-axis line#9": {
+     "t": "INSTA",
+     "wh": "1216x17",
+     "inst ~RTL·Label": {
+      "_Y-axis line [RTL=False, Label=False]": "False·False",
+      "_Y-axis line [RTL=False, Label=True] \"0\"": "False·True",
+      "_Y-axis line [RTL=True, Label=True] \"0\"": "True·True"
+     }
+    },
+    "_Y-axis line#10": {
+     "hidden": "1"
+    },
+    "_Y-axis line#11": {
+     "hidden": "1"
+    },
+    "_Y-axis line#12": {
+     "hidden": "1"
+    },
+    "_Y-axis line#13": {
+     "hidden": "1"
+    },
+    "_Y-axis line#14": {
+     "hidden": "1"
+    },
+    "_Y-axis line#15": {
+     "hidden": "1"
+    }
+   }
+  },
+  "_Y-axis line": {
+   "id": "20302:3916",
+   "filter": "",
+   "variants": 3,
+   "axes": [
+    "RTL",
+    "Label"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "1216x22",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Number": {
+     "only Label": "True",
+     "t": "TEXT",
+     "wh": "38x20",
+     "sz": "FH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt": "1,000",
+     "font ~RTL": {
+      "Plex/Regular/14/20/ RIGHT": "False",
+      "Plex/Regular/14/20/": "True"
+     }
+    },
+    "Divider": {
+     "wh ~Label": {
+      "1170x1": "True",
+      "1216x0": "False"
+     },
+     "t ~Label": {
+      "-": "True",
+      "LINE": "False"
+     },
+     "str ~Label": {
+      "-": "True",
+      "#f3f4f6|Border/border-background-white 1 C": "False"
+     }
+    },
+    "Divider/Divider": {
+     "only Label": "True",
+     "t": "LINE",
+     "xy": "0,1",
+     "wh": "1170x0",
+     "str": "#f3f4f6|Border/border-background-white 1 C"
+    }
+   }
+  },
+  "_X-axis label": {
+   "id": "20451:4912",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "RTL"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "374x28",
+     "sz": "FH",
+     "lay": "H,0,8,0,0,0 CENTER/MIN"
+    },
+    "Text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Month": "False",
+      "الشهر": "True"
+     },
+     "font": "Plex/Medium/14/20/ CENTER"
+    }
+   }
+  },
+  "_Y-axis label": {
+   "id": "20451:4915",
+   "filter": "",
+   "variants": 2,
+   "axes": [
+    "RTL"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "28x240",
+     "sz": "HF",
+     "lay ~RTL": {
+      "V,0,0,8,0,0 CENTER/MIN": "False",
+      "V,0,0,0,0,8 CENTER/MIN": "True"
+     }
+    },
+    "Text": {
+     "t": "TEXT",
+     "sz": "HH",
+     "rot": "90",
+     "fill": "#384250|Text/text-primary-paragraph",
+     "txt ~RTL": {
+      "Active users": "False",
+      "المستخدمين النشطين": "True"
+     },
+     "font": "Plex/Medium/14/20/ CENTER"
+    }
+   }
+  },
+  "Pie Chart": {
+   "id": "20335:723",
+   "filter": "RTL=No",
+   "variants": 24,
+   "axes": [
+    "Pie Chart",
+    "Hole",
+    "Style Color"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "500x284",
+     "sz": "FH",
+     "lay ~Pie Chart·Hole": {
+      "V,24,0,0,0,0 CENTER/CENTER": "Series 2·True",
+      "V,24,0,0,0,0 MIN/CENTER": "ELSE"
+     }
+    },
+    "Pie Chart": {
+     "wh": "240x240",
+     "t ~Pie Chart·Hole": {
+      "INSTA": "Series 6·True",
+      "-": "ELSE"
+     },
+     "inst ~Pie Chart·Hole": {
+      "Pie Chart [Pice Charts=series 6, Hole=50%]": "Series 6·True",
+      "-": "ELSE"
+     }
+    },
+    "Pie Chart/Series 2": {
+     "only Pie Chart": "Series 2 | Series3 | Series 1",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Pie Chart·Hole·Style Color": {
+      "#f3f4f6|Background/background-neutral-100": "Series 2·True·Brand | Series 2·True·Color",
+      "#ffffff|Background/background-white": "Series 2·False·Color | Series3·False·Color",
+      "#f7d54d|Charts/Charts-Gold": "Series3·True·Color | Series 1·True·Color | Series 1·False·Color",
+      "#1b8354|Background/background-primary": "ELSE"
+     },
+     "arc ~Pie Chart·Hole": {
+      "0,6.28,0.5": "Series 1·True",
+      "4.71,11,0.5": "Series 2·True | Series3·True",
+      "-": "ELSE"
+     }
+    },
+    "Pie Chart/Series 3": {
+     "only Pie Chart": "Series 2",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#1b8354|Background/background-primary": "Brand",
+      "#f7d54d|Charts/Charts-Gold": "Color"
+     },
+     "arc ~Hole": {
+      "4.71,7.85,0.5": "True",
+      "4.71,7.85,0": "False"
+     }
+    },
+    "Pie Chart/Series 6": {
+     "only Pie Chart": "Series 2",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#54c08a|Background/background-primary-400": "Brand",
+      "#88d8ad|Charts/Charts-Green": "Color"
+     },
+     "arc ~Hole": {
+      "1.57,4.71,0.5": "True",
+      "1.57,4.71,0": "False"
+     }
+    },
+    "_Legend": {
+     "t": "INSTA",
+     "wh ~Pie Chart": {
+      "146x20": "Series 2",
+      "383x20": "Series 5",
+      "225x20": "Series3",
+      "462x20": "Series 6",
+      "67x20": "Series 1",
+      "304x20": "Series 4"
+     },
+     "sz": "HH",
+     "inst ~Pie Chart": {
+      "_Legend [RTL=No] \"Series 1\" \"Series 2\"": "Series 2",
+      "_Legend [RTL=No] \"Series 1\" \"Series 2\" \"Series 3\"": "Series3",
+      "_Legend [RTL=No] \"Series 1\"": "Series 1",
+      "_Legend [RTL=No] \"Series 1\" \"Series 2\" \"Series 3\" \"Series 4\"": "ELSE"
+     }
+    },
+    "Pie Chart/Series 1": {
+     "only Pie Chart·Hole": "Series 5·True | Series 5·False | Series 6·False | Series 1·True | Series 1·False | Series 4·True | Series 4·False",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill": "#ffffff|Background/background-white",
+     "arc ~Pie Chart·Hole": {
+      "-": "Series 1·False | Series 4·False",
+      "4.71,11,0.5": "ELSE"
+     }
+    },
+    "Pie Chart/Series 17": {
+     "only Pie Chart": "Series 5",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#1b8354|Background/background-primary": "Brand",
+      "#f7d54d|Charts/Charts-Gold": "Color"
+     },
+     "arc ~Hole·Style Color": {
+      "4.71,7.85,0": "False·Brand",
+      "5.87,7.9,0": "False·Color",
+      "4.71,7.85,0.5": "True·Brand | True·Color"
+     }
+    },
+    "Pie Chart/Series 18": {
+     "only Pie Chart": "Series 5",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#079455|Background/background-success": "Brand",
+      "#53b1fd|Charts/Charts-Blue": "Color"
+     },
+     "arc ~Hole": {
+      "5.02,3.92,0.5": "True",
+      "5.06,3.93,0": "False"
+     }
+    },
+    "Pie Chart/Series 21": {
+     "only Pie Chart": "Series 5",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#14573a|Background/background-nav header": "Brand",
+      "#88d8ad|Charts/Charts-Green": "Color"
+     },
+     "arc ~Hole": {
+      "5.9,5.02,0.5": "True",
+      "5.9,5.02,0": "False"
+     }
+    },
+    "Pie Chart/Series 19": {
+     "only Pie Chart": "Series 5",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Hole·Style Color": {
+      "#fdb022|Charts/Charts-Yellow": "True·Color",
+      "#80519f|Charts/Charts-Lavendar": "False·Color",
+      "#54c08a|Background/background-primary-400": "True·Brand | False·Brand"
+     },
+     "arc ~Hole·Style Color": {
+      "1.57,3.44,0.5": "True·Brand",
+      "2.25,3.91,0.5": "True·Color",
+      "1.57,3.44,0": "False·Brand",
+      "1.57,2.52,0": "False·Color"
+     }
+    },
+    "Pie Chart/Series 20": {
+     "only Pie Chart": "Series 5",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Hole·Style Color": {
+      "#80519f|Charts/Charts-Lavendar": "True·Color",
+      "#fdb022|Charts/Charts-Yellow": "False·Color",
+      "#b8eacb|Charts/Charts-Green-Primary 200": "True·Brand | False·Brand"
+     },
+     "arc ~Hole·Style Color": {
+      "3.14,3.93,0.5": "True·Brand",
+      "1.57,2.26,0.5": "True·Color",
+      "3.14,3.93,0": "False·Brand",
+      "2.36,3.93,0": "False·Color"
+     }
+    },
+    "Pie Chart/Series 8": {
+     "only Pie Chart": "Series3",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#1b8354|Background/background-primary": "Brand",
+      "#f7d54d|Charts/Charts-Gold": "Color"
+     },
+     "arc ~Hole": {
+      "4.71,7.85,0.5": "True",
+      "4.71,7.85,0": "False"
+     }
+    },
+    "Pie Chart/Series 9": {
+     "only Pie Chart": "Series3",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#54c08a|Background/background-primary-400": "Brand",
+      "#88d8ad|Charts/Charts-Green": "Color"
+     },
+     "arc ~Hole": {
+      "1.57,3.44,0.5": "True",
+      "1.57,3.44,0": "False"
+     }
+    },
+    "Pie Chart/Series 10": {
+     "only Pie Chart": "Series3",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#b8eacb|Charts/Charts-Green-Primary 200": "Brand",
+      "#fdb022|Charts/Charts-Yellow": "Color"
+     },
+     "arc ~Hole": {
+      "3.14,4.71,0.5": "True",
+      "3.14,4.71,0": "False"
+     }
+    },
+    "Pie Chart/Series 23": {
+     "only Pie Chart·Hole": "Series 6·False",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#1b8354|Background/background-primary": "Brand",
+      "#fdb022|Charts/Charts-Yellow": "Color"
+     },
+     "arc": "4.71,7.85,0"
+    },
+    "Pie Chart/Series 24": {
+     "only Pie Chart·Hole": "Series 6·False",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#079455|Background/background-success": "Brand",
+      "#53b1fd|Charts/Charts-Blue": "Color"
+     },
+     "arc": "5.06,3.93,0"
+    },
+    "Pie Chart/Series 25": {
+     "only Pie Chart·Hole": "Series 6·False",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#14573a|Background/background-nav header": "Brand",
+      "#88d8ad|Charts/Charts-Green": "Color"
+     },
+     "arc": "5.9,5.02,0"
+    },
+    "Pie Chart/Series 28": {
+     "only Pie Chart·Hole": "Series 6·False",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#074d31|Background/background-SA-Flag": "Brand",
+      "#f97066|Charts/Charts-Red": "Color"
+     },
+     "arc": "0.5,-0.41,0"
+    },
+    "Pie Chart/Series 26": {
+     "only Pie Chart·Hole": "Series 6·False",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#54c08a|Background/background-primary-400": "Brand",
+      "#f7d54d|Charts/Charts-Gold": "Color"
+     },
+     "arc": "1.57,3.44,0"
+    },
+    "Pie Chart/Series 27": {
+     "only Pie Chart·Hole": "Series 6·False",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#b8eacb|Charts/Charts-Green-Primary 200": "Brand",
+      "#80519f|Charts/Charts-Lavendar": "Color"
+     },
+     "arc": "3.14,3.93,0"
+    },
+    "Pie Chart/Series 12": {
+     "only Pie Chart": "Series 4",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#1b8354|Background/background-primary": "Brand",
+      "#f7d54d|Charts/Charts-Gold": "Color"
+     },
+     "arc ~Hole": {
+      "4.71,7.85,0.5": "True",
+      "4.71,7.85,0": "False"
+     }
+    },
+    "Pie Chart/Series 15": {
+     "only Pie Chart": "Series 4",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#079455|Background/background-success": "Brand",
+      "#88d8ad|Charts/Charts-Green": "Color"
+     },
+     "arc ~Hole": {
+      "5.06,3.93,0.5": "True",
+      "5.06,3.93,0": "False"
+     }
+    },
+    "Pie Chart/Series 13": {
+     "only Pie Chart": "Series 4",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#54c08a|Background/background-primary-400": "Brand",
+      "#53b1fd|Charts/Charts-Blue": "Color"
+     },
+     "arc ~Hole": {
+      "1.57,3.44,0.5": "True",
+      "1.57,3.44,0": "False"
+     }
+    },
+    "Pie Chart/Series 14": {
+     "only Pie Chart": "Series 4",
+     "t": "ELLIP",
+     "xy": "240,0",
+     "wh": "240x240",
+     "rot": "-180",
+     "fill ~Style Color": {
+      "#b8eacb|Charts/Charts-Green-Primary 200": "Brand",
+      "#fdb022|Charts/Charts-Yellow": "Color"
+     },
+     "arc ~Hole": {
+      "3.14,3.93,0.5": "True",
+      "3.14,3.93,0": "False"
+     }
+    }
+   }
+  }
+ }
+}

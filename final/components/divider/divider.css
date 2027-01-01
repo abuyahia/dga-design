@@ -1,0 +1,48 @@
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+
+.divider {
+  display: block;
+  border: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+
+  /* Horizontal (default) */
+  height: var(--divider-thickness);
+  width: 100%;
+
+  /* Default color: Neutral */
+  background: var(--divider-color-neutral);
+}
+
+
+/* ── Direction: Vertical ───────────────────────────────────────────────────── */
+
+.divider--vertical {
+  height: 100%;
+  width: var(--divider-thickness);
+  align-self: stretch;
+}
+
+
+/* ── Color: Primary ────────────────────────────────────────────────────────── */
+
+.divider--primary {
+  background: var(--divider-color-primary);
+}
+
+
+/* ── Color: Alpha White ────────────────────────────────────────────────────── */
+
+.divider--alpha-white {
+  /* For use on dark or colored backgrounds only. */
+  background: var(--divider-color-alpha-white);
+}
+
+
+/* ── Color: White ──────────────────────────────────────────────────────────── */
+
+.divider--white {
+  /* For use on dark or colored backgrounds only. */
+  background: var(--divider-color-white);
+}

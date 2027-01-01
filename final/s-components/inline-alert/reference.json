@@ -1,0 +1,205 @@
+{
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "inline-alert",
+    "description": "A dismissible inline notification that communicates system status, feedback, or contextual information using typed severity levels (neutral, info, destructive, warning, success) and optional action buttons.",
+    "classification": "Composite"
+  },
+  "source": {
+    "figma_export": "final/s-components/inline-alert/mainifest.json",
+    "figma_node_type": "COMPONENT_SET",
+    "figma_node_name": "Inline Alert",
+    "total_figma_variants": 40
+  },
+  "axes": ["type", "background", "mobile", "rtl"],
+  "axis_values": {
+    "type": ["neutral", "info", "destructive", "warning", "success"],
+    "background": ["white", "color"],
+    "mobile": [false, true],
+    "rtl": [false, true]
+  },
+  "variants": [
+    {
+      "type": "neutral",
+      "background": "white",
+      "css_modifiers": [],
+      "description": "Default neutral alert on white background",
+  "id": "inline-alert-documented-001"
+},
+    {
+      "type": "info",
+      "background": "white",
+      "css_modifiers": ["inline-alert--info"],
+      "description": "Informational alert on white background",
+  "id": "inline-alert-documented-002"
+},
+    {
+      "type": "destructive",
+      "background": "white",
+      "css_modifiers": ["inline-alert--destructive"],
+      "description": "Error/destructive alert on white background",
+  "id": "inline-alert-documented-003"
+},
+    {
+      "type": "warning",
+      "background": "white",
+      "css_modifiers": ["inline-alert--warning"],
+      "description": "Warning alert on white background",
+  "id": "inline-alert-documented-004"
+},
+    {
+      "type": "success",
+      "background": "white",
+      "css_modifiers": ["inline-alert--success"],
+      "description": "Success alert on white background",
+  "id": "inline-alert-documented-005"
+},
+    {
+      "type": "neutral",
+      "background": "color",
+      "css_modifiers": ["inline-alert--color-bg"],
+      "description": "Neutral alert on tinted background",
+  "id": "inline-alert-documented-006"
+},
+    {
+      "type": "info",
+      "background": "color",
+      "css_modifiers": ["inline-alert--info", "inline-alert--color-bg"],
+      "description": "Informational alert on tinted background with colored border",
+  "id": "inline-alert-documented-007"
+},
+    {
+      "type": "destructive",
+      "background": "color",
+      "css_modifiers": ["inline-alert--destructive", "inline-alert--color-bg"],
+      "description": "Error/destructive alert on tinted background with colored border",
+  "id": "inline-alert-documented-008"
+},
+    {
+      "type": "warning",
+      "background": "color",
+      "css_modifiers": ["inline-alert--warning", "inline-alert--color-bg"],
+      "description": "Warning alert on tinted background with colored border",
+  "id": "inline-alert-documented-009"
+},
+    {
+      "type": "success",
+      "background": "color",
+      "css_modifiers": ["inline-alert--success", "inline-alert--color-bg"],
+      "description": "Success alert on tinted background with colored border",
+  "id": "inline-alert-documented-010"
+}
+  ],
+  "rtl_strategy": {
+    "method": "dir_attribute",
+    "selector": "[dir=\"rtl\"]",
+    "note": "RTL is handled entirely by CSS logical properties. No RTL-specific selector or modifier class is needed."
+  },
+  "mobile_strategy": {
+    "css_modifier": "inline-alert--mobile",
+    "breakpoint": "max-width: 767px",
+    "layout_changes": [
+      "Padding becomes 16px on all sides",
+      "Accent bar moves to the top edge: full width, 8px high",
+      "Header becomes flex-column with a 16px gap; the icon stays at inline-start",
+      "Close button repositioned to absolute inset-inline-end: -8px",
+      "Action buttons become full-width (align-self: stretch)",
+      "Action buttons keep the size set by their Button class"
+    ]
+  },
+  "discarded_axes": [
+    {
+      "axis": "rtl_class",
+      "reason": "RTL produces only layout direction changes achievable via CSS logical properties. No standalone CSS modifier class is needed."
+    }
+  ],
+  "anatomy": {
+    "root": ".inline-alert",
+    "accent_bar": ".inline-alert::before",
+    "header": ".inline-alert__header",
+    "icon_wrap": ".inline-alert__icon-wrap",
+    "icon": ".inline-alert__icon",
+    "content": ".inline-alert__content",
+    "title": ".inline-alert__title",
+    "body": ".inline-alert__body",
+    "close": ".inline-alert__close",
+    "actions": ".inline-alert__actions",
+    "action_primary": ".inline-alert__action.inline-alert__action--primary",
+    "action_secondary": ".inline-alert__action.inline-alert__action--secondary"
+  },
+  "type_tokens": {
+    "neutral": {
+      "icon_bg": "var(--Background-background-neutral-50, #F9FAFB)",
+      "accent_bg": "var(--Background-background-neutral-200, #E5E7EB)",
+      "root_bg_white": "var(--Background-background-notification-white, #FFF)",
+      "root_bg_color": "var(--Background-background-neutral-25, #FCFCFD)",
+      "border_white": "var(--Border-border-neutral-primary, #D2D6DB)",
+      "border_color": "var(--Border-border-neutral-primary, #D2D6DB)",
+      "title_white": "var(--Text-text-display, #1F2A37)",
+      "title_color": "var(--Text-text-display, #1F2A37)",
+      "icon_name": "help-circle"
+    },
+    "info": {
+      "icon_bg": "var(--Icon-background-info-light, #EFF8FF)",
+      "accent_bg": "var(--Background-background-info, #1570EF)",
+      "root_bg_white": "var(--Background-background-notification-white, #FFF)",
+      "root_bg_color": "var(--Background-background-info-25, #F5FAFF)",
+      "border_white": "var(--Border-border-neutral-primary, #D2D6DB)",
+      "border_color": "var(--Border-border-info-light, #B2DDFF)",
+      "title_white": "var(--Text-text-display, #1F2A37)",
+      "title_color": "var(--Text-text-info, #175CD3)",
+      "icon_name": "help-circle"
+    },
+    "destructive": {
+      "icon_bg": "var(--Icon-background-error-light, #FEF3F2)",
+      "accent_bg": "var(--Background-background-error, #D92D20)",
+      "root_bg_white": "var(--Background-background-notification-white, #FFF)",
+      "root_bg_color": "var(--Background-background-error-25, #FFFBFA)",
+      "border_white": "var(--Border-border-neutral-primary, #D2D6DB)",
+      "border_color": "var(--Border-border-error-light, #FECDCA)",
+      "title_white": "var(--Text-text-display, #1F2A37)",
+      "title_color": "var(--Text-text-error, #B42318)",
+      "icon_name": "help-circle",
+      "_note": "Destructive type uses help-circle icon per Figma manifest. Flag for design review — alert-02 or error-specific icon may be more semantically appropriate."
+    },
+    "warning": {
+      "icon_bg": "var(--Icon-background-warning-light, #FFFAEB)",
+      "accent_bg": "var(--Background-background-warning, #DC6803)",
+      "root_bg_white": "var(--Background-background-notification-white, #FFF)",
+      "root_bg_color": "var(--Background-background-warning-25, #FFFCF5)",
+      "border_white": "var(--Border-border-neutral-primary, #D2D6DB)",
+      "border_color": "var(--Border-border-warning-light, #FEDF89)",
+      "title_white": "var(--Text-text-display, #1F2A37)",
+      "title_color": "var(--Text-text-warning, #B54708)",
+      "icon_name": "alert-02"
+    },
+    "success": {
+      "icon_bg": "var(--Icon-background-success-light, #ECFDF3)",
+      "accent_bg": "var(--Background-background-success, #079455)",
+      "root_bg_white": "var(--Background-background-notification-white, #FFF)",
+      "root_bg_color": "var(--Background-background-success-25, #F6FEF9)",
+      "border_white": "var(--Border-border-neutral-primary, #D2D6DB)",
+      "border_color": "var(--Border-border-success-light, #ABEFC6)",
+      "title_white": "var(--Text-text-display, #1F2A37)",
+      "title_color": "var(--Text-text-success, #067647)",
+      "icon_name": "tick-02"
+    }
+  },
+  "dependencies": {
+    "required": ["button"],
+    "optional": []
+  },
+  "implementation_notes": [
+    "Vertical accent bar implemented as ::before pseudo-element. Desktop: inline-start edge, full height (Figma's fixed 132px is a canvas artifact). Mobile: top edge, full width, 8px high.",
+    "Close button uses .btn .btn--subtle .btn--icon-only .btn--md. The .inline-alert__close class provides layout positioning only (flex-shrink, mobile absolute position).",
+    "Action buttons use .btn .btn--primary .btn--md (primary) and .btn .btn--neutral .btn--md (secondary). No inline-alert-scoped button styles. Requires button.css loaded alongside inline-alert.css.",
+    "In mobile context, .inline-alert__actions .btn receives width: 100% from inline-alert.css. All other button sizing and visual behavior remains delegated to Button component.",
+    "Title color is --gray-800 on white and on the neutral tint; info, destructive, warning and success use their -700 step when .inline-alert--color-bg is set.",
+    "Icon is an implementation slot. Production use should use the design system icon component.",
+    "RTL uses CSS logical properties (inset-inline-start, inset-inline-end) for native RTL support.",
+    "Mobile layout reflow is triggered by .inline-alert--mobile modifier or @media (max-width: 767px).",
+    "Mobile close button uses position: absolute; inset-inline-end: -8px as per Figma exact value."
+  ],
+  "variant_coverage": "documented_subset",
+  "$schema": "../../../standards/schemas/component-reference.schema.json"
+}

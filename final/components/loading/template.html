@@ -1,0 +1,43 @@
+<!-- ============================================================
+  Loading — Reference Template
+  Contract: loading.contract.md
+  CSS:      loading.css and styles/base/accessibility.css (.sr-only); no JavaScript
+  ============================================================ -->
+
+<!-- ── Medium, Neutral (default) ───────────────────────────── -->
+<span class="loading" role="status">
+  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+    <circle class="loading__track"/>
+    <circle class="loading__indicator"/>
+  </svg>
+  <span class="sr-only">Loading</span>
+</span>
+
+<!-- ── Primary; sizes: --2xs | --xs | --sm | (medium) | --lg | --xl | --2xl ── -->
+<span class="loading loading--primary loading--lg" role="status">
+  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+    <circle class="loading__track"/>
+    <circle class="loading__indicator"/>
+  </svg>
+  <span class="sr-only">Loading</span>
+</span>
+
+<!-- ── On a coloured surface ───────────────────────────────── -->
+<span class="loading loading--on-color" role="status">
+  <svg class="loading__spinner" aria-hidden="true" focusable="false">
+    <circle class="loading__track"/>
+    <circle class="loading__indicator"/>
+  </svg>
+  <span class="sr-only">Loading</span>
+</span>
+
+<!-- ── Beside text that already says the state: the ring is decorative ── -->
+<p role="status">
+  <span class="loading loading--2xs" aria-hidden="true">
+    <svg class="loading__spinner" focusable="false">
+      <circle class="loading__track"/>
+      <circle class="loading__indicator"/>
+    </svg>
+  </span>
+  Loading results
+</p>

@@ -1,0 +1,344 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Slideout Menu": {
+   "id": "23360:17219",
+   "filter": "^(?!.*RTL=True)",
+   "variants": 4,
+   "axes": [
+    "Background Color",
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Style": {
+      "346x912": "Custom Style",
+      "346x938": "Default"
+     },
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN",
+     "fill ~Background Color": {
+      "#f3f4f6|Background/background-neutral-100": "Gray",
+      "#ffffff|Background/background-menu": "White"
+     }
+    },
+    "Border": {
+     "t": "RECTA",
+     "xy": "345,0",
+     "wh ~Style": {
+      "1x912": "Custom Style",
+      "1x938": "Default"
+     },
+     "abs": "1",
+     "fill": "#d2d6db|Border/border-neutral-primary"
+    },
+    "Slideout Menu Header": {
+     "t": "INSTA",
+     "wh": "346x78",
+     "sz": "FH",
+     "inst": "Slideout Menu Header [RTL=False] \"Title\" \"Description gose here.\""
+    },
+    "Slide out Menu Items": {
+     "wh ~Style": {
+      "346x834": "Custom Style",
+      "346x860": "Default"
+     },
+     "lay": "V,16,16,16,80,16 MIN/MIN",
+     "sz ~Style": {
+      "-": "Custom Style",
+      "FH": "Default"
+     }
+    },
+    "Slide out Menu Items/_Swap Placeholder": {
+     "only Style": "Custom Style",
+     "t": "INSTA",
+     "wh": "314x673",
+     "inst": "_Swap Placeholder [Size=Default] \"SWAP WITH CONTENT COMPONENT\nاستبدل هذا ا\""
+    },
+    "Slide out Menu Items/Divider": {
+     "t": "INSTA",
+     "wh": "314x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Slide out Menu Items/Actions": {
+     "wh": "148x32",
+     "sz": "HH",
+     "lay": "H,16,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Actions/Button": {
+     "t": "INSTA",
+     "wh": "66x32",
+     "sz": "HF",
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Secondary-Outline, Destructive=no, Icon only=False, On-color=False] \"Action\""
+    },
+    "Slide out Menu Items/Actions/Button#2": {
+     "t": "INSTA",
+     "wh": "66x32",
+     "sz": "HF",
+     "inst": "Button [RTL=False, Size=Medium, State=Default, Style=Primary, Destructive=no, Icon only=False, On-color=False] \"Action\""
+    },
+    "Slide out Menu Items/Scroll bar": {
+     "xy": "330,0",
+     "wh ~Style": {
+      "16x834": "Custom Style",
+      "16x860": "Default"
+     },
+     "abs": "1",
+     "lay": "H,8,0,4,0,4 CENTER/MIN"
+    },
+    "Slide out Menu Items/Scroll bar/Rectangle 6203": {
+     "t": "RECTA",
+     "wh": "8x100",
+     "fill": "#d2d6db|Background/background-neutral-300",
+     "rad": "9999"
+    },
+    "Slide out Menu Items/Items": {
+     "only Style": "Default",
+     "wh": "314x699",
+     "sz": "FH",
+     "lay": "V,16,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Items/Group Label": {
+     "only Style": "Default",
+     "wh": "314x150",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Items/Group Label/Text": {
+     "only Style": "Default",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "Group Label",
+     "font": "Plex/Bold/12/18/"
+    },
+    "Slide out Menu Items/Items/Group Label/Frame 11": {
+     "only Style": "Default",
+     "wh": "314x120",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Items/Group Label/Frame 11/Menu list item": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=None, State=Default] \"Item Label\""
+    },
+    "Slide out Menu Items/Items/Group Label/Frame 11/Menu list item#2": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=None, State=Default] \"Item Label\""
+    },
+    "Slide out Menu Items/Items/Group Label/Frame 11/Menu list item#3": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=None, State=Default] \"Item Label\""
+    },
+    "Slide out Menu Items/Items/Divider": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Slide out Menu Items/Items/Group Label#2": {
+     "only Style": "Default",
+     "wh": "314x150",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Items/Group Label#2/Text": {
+     "only Style": "Default",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "Group Label",
+     "font": "Plex/Bold/12/18/"
+    },
+    "Slide out Menu Items/Items/Group Label#2/Frame 11": {
+     "only Style": "Default",
+     "wh": "314x120",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Items/Group Label#2/Frame 11/Menu list item": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Text, State=Default] \"Item Label\" \"+99\""
+    },
+    "Slide out Menu Items/Items/Group Label#2/Frame 11/Menu list item#2": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Text, State=Default] \"Item Label\" \"+99\""
+    },
+    "Slide out Menu Items/Items/Group Label#2/Frame 11/Menu list item#3": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Text, State=Default] \"Item Label\" \"+99\""
+    },
+    "Slide out Menu Items/Items/Divider#2": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Slide out Menu Items/Items/Group Label#3": {
+     "only Style": "Default",
+     "wh": "314x150",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Items/Group Label#3/Text": {
+     "only Style": "Default",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "Group Label",
+     "font": "Plex/Bold/12/18/"
+    },
+    "Slide out Menu Items/Items/Group Label#3/Frame 11": {
+     "only Style": "Default",
+     "wh": "314x120",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Items/Group Label#3/Frame 11/Menu list item": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Button, State=Default] \"Item Label\""
+    },
+    "Slide out Menu Items/Items/Group Label#3/Frame 11/Menu list item#2": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Button, State=Default] \"Item Label\""
+    },
+    "Slide out Menu Items/Items/Group Label#3/Frame 11/Menu list item#3": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Button, State=Default] \"Item Label\""
+    },
+    "Slide out Menu Items/Items/Divider#3": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x1",
+     "inst": "Divider [Color=Neutral, Line Type=Horizontal]"
+    },
+    "Slide out Menu Items/Items/Group Label#4": {
+     "only Style": "Default",
+     "wh": "314x150",
+     "sz": "FH",
+     "lay": "V,12,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Items/Group Label#4/Text": {
+     "only Style": "Default",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "Group Label",
+     "font": "Plex/Bold/12/18/"
+    },
+    "Slide out Menu Items/Items/Group Label#4/Frame 11": {
+     "only Style": "Default",
+     "wh": "314x120",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Slide out Menu Items/Items/Group Label#4/Frame 11/Menu list item": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Icon, State=Default] \"Item Label\""
+    },
+    "Slide out Menu Items/Items/Group Label#4/Frame 11/Menu list item#2": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Icon, State=Default] \"Item Label\""
+    },
+    "Slide out Menu Items/Items/Group Label#4/Frame 11/Menu list item#3": {
+     "only Style": "Default",
+     "t": "INSTA",
+     "wh": "314x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Icon, State=Default] \"Item Label\""
+    }
+   }
+  },
+  "Slideout Menu Header": {
+   "id": "23521:31454",
+   "filter": "^(?!.*RTL=True)",
+   "variants": 1,
+   "axes": [],
+   "nodes": {
+    "(root)": {
+     "wh": "260x78",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN",
+     "fill": "#f9fafb|Background/background-neutral-50"
+    },
+    "Header": {
+     "wh": "260x78",
+     "sz": "FH",
+     "lay": "H,51,16,16,16,16 SPACE_BETWEEN/MIN"
+    },
+    "Header/Content": {
+     "wh": "208x46",
+     "sz": "FH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Header/Content/Featured icon": {
+     "t": "INSTA",
+     "wh": "32x32",
+     "inst": "Featured icon [Size=Small, Color=Brand, Style=Light, Circle=True]"
+    },
+    "Header/Content/Content": {
+     "wh": "168x46",
+     "lay": "V,4,0,0,0,0 CENTER/MIN"
+    },
+    "Header/Content/Content/text": {
+     "t": "TEXT",
+     "wh": "34x24",
+     "sz": "FH",
+     "fill": "#161616|Text/text-default",
+     "txt": "Title",
+     "font": "Plex/SemiBold/16/24/ RIGHT"
+    },
+    "Header/Content/Content/text#2": {
+     "t": "TEXT",
+     "wh": "168x18",
+     "sz": "FH",
+     "fill": "#6c737f|Text/text-secondary-paragraph",
+     "txt": "Description gose here.",
+     "font": "Plex/Regular/12/18/"
+    },
+    "Header/Button-Close": {
+     "t": "INSTA",
+     "wh": "20x20",
+     "inst": "Button-Close [Size=x Small, State=Default, On-color=False]"
+    },
+    "Divider": {
+     "hidden": "1"
+    }
+   }
+  }
+ }
+}

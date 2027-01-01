@@ -1,0 +1,446 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Nav Drawer Item": {
+   "id": "30150:160274",
+   "filter": "RTL=False",
+   "variants": 46,
+   "axes": [
+    "State",
+    "Type",
+    "On Color",
+    "Level",
+    "Expanded"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Type": {
+      "464x17": "Divider",
+      "224x36": "Link | Parent (Sub-menu)"
+     },
+     "sz": "FH",
+     "lay ~Level": {
+      "H,8,8,16,8,16 CENTER/CENTER": "Level 1",
+      "H,8,8,16,8,40 CENTER/CENTER": "Level 2"
+     },
+     "rad": "4",
+     "fill ~State·On Color": {
+      "#f3f4f6|Button/button-background-neutral-hovered": "Hovered·False",
+      "#ffffff@0.2|Button/button-background-transparent-hovered": "Hovered·True",
+      "#e5e7eb|Button/button-background-neutral-pressed": "Pressed·False",
+      "#ffffff@0.4|Button/button-background-transparent-pressed": "Pressed·True",
+      "#e5e7eb|Button/button-background-neutral-selected": "Selected·False",
+      "#ffffff@0.3|Button/button-background-transparent-selected": "Selected·True",
+      "-": "ELSE"
+     },
+     "str ~State·Type·On Color": {
+      "#ffffff|Border/border-white 2 I": "Focused·Link·True",
+      "#161616|Border/border-black 2 I": "Focused·Link·False | Focused·Parent (Sub-menu)·False",
+      "-": "ELSE"
+     }
+    },
+    "Icon": {
+     "only Type·Level": "Link·Level 1 | Parent (Sub-menu)·Level 1",
+     "_ !1/46": [
+      "Selected·Link·True·Level 1·False = 0"
+     ],
+     "t": "INSTA",
+     "wh": "16x16",
+     "inst": "home-05 [Style=Stroke, Type=Rounded]"
+    },
+    "Text wrapper": {
+     "only Type": "Link | Parent (Sub-menu)",
+     "wh ~Type": {
+      "126x20": "Link",
+      "144x20": "Parent (Sub-menu)"
+     },
+     "sz": "FH",
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Text wrapper/Text": {
+     "only Type": "Link | Parent (Sub-menu)",
+     "t": "TEXT",
+     "wh ~Type": {
+      "126x20": "Link",
+      "144x20": "Parent (Sub-menu)"
+     },
+     "sz": "FH",
+     "fill ~State·On Color": {
+      "#1b8354|Background/background-primary": "Selected·False",
+      "#9da4ae|Global/text-default-disabled": "Disabled·False",
+      "#ffffff@0.4|Global/text-default-oncolor-disabled": "Disabled·True",
+      "#161616|Text/text-default": "Default·False | Hovered·False | Pressed·False | Focused·False",
+      "#ffffff|Text/text-oncolor-primary": "ELSE"
+     },
+     "txt": "Link",
+     "font ~State·Level": {
+      "Plex/Regular/14/20/": "Default·Level 2 | Hovered·Level 2 | Pressed·Level 2 | Focused·Level 2 | Disabled·Level 2",
+      "Plex/SemiBold/14/20/": "ELSE"
+     }
+    },
+    "Tag": {
+     "only Type": "Link",
+     "t": "INSTA",
+     "wh": "34x20",
+     "sz": "HF",
+     "inst ~On Color": {
+      "Tag [RTL=False, Size=x Small, Style=Neutral, Outline=False, Rounded=True, Icon only=False] \"+99\"": "False",
+      "Tag [RTL=False, Size=x Small, Style=On-Color, Outline=False, Rounded=True, Icon only=False] \"+99\"": "True"
+     }
+    },
+    "Selection indicator": {
+     "only State": "Hovered | Pressed | Selected",
+     "xy": "0,0",
+     "wh": "6x36",
+     "sz": "HF",
+     "abs": "1",
+     "lay": "V,0,6,0,6,0 CENTER/CENTER"
+    },
+    "Selection indicator/Selector": {
+     "only State": "Hovered | Pressed | Selected",
+     "t": "RECTA",
+     "wh": "6x24",
+     "fill ~State·On Color": {
+      "#9da4ae|Background/background-neutral-400": "Hovered·False",
+      "#ffffff@0.4|Alpha/alpha-white-40": "Hovered·True",
+      "#1f2a37|Background/background-neutral-800": "Pressed·False",
+      "#ffffff@0.6|Alpha/alpha-white-60": "Pressed·True",
+      "#1b8354|Background/background-primary": "Selected·False",
+      "#ffffff|Background/background-white": "Selected·True"
+     },
+     "rad": "9999"
+    },
+    "Chevron": {
+     "only Type": "Parent (Sub-menu)",
+     "t": "INSTA",
+     "wh": "16x16",
+     "inst ~Expanded": {
+      "arrow-down-01 [Style=Stroke, Type=Rounded]": "False",
+      "arrow-up-01 [Style=Stroke, Type=Rounded]": "True"
+     }
+    },
+    "External Link": {
+     "only Level": "Level 2",
+     "hidden": "1"
+    },
+    "Rectangle 1": {
+     "only Type": "Divider",
+     "t": "RECTA",
+     "wh": "432x1",
+     "fill ~On Color": {
+      "#d2d6db|Border/border-neutral-primary": "False",
+      "#ffffff@0.3|Alpha/alpha-white-30": "True"
+     }
+    }
+   },
+   "rare": [
+    "home-05 in Selected·Link·True·Level 1·False"
+   ]
+  },
+  "Nav Drawer": {
+   "id": "30150:160799",
+   "filter": "RTL=False",
+   "variants": 6,
+   "axes": [
+    "Background Color",
+    "Overlay"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "256x903",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN",
+     "fill ~Background Color·Overlay": {
+      "#ffffff@0.5|Alpha/alpha-white-50": "Gray·False",
+      "#074d31|Background/background-SA-Flag": "Green·False | Green·True",
+      "#ffffff@0.8|Alpha/alpha-white-80": "ELSE"
+     },
+     "fx ~Background Color·Overlay": {
+      "DROP_SHADOW #101828@0.18 0,24 r48 s-12": "Green·True",
+      "BACKGROUND_BLUR r24 s0 ; DROP_SHADOW #000000@0.1 4,16 r24 s0": "White·True | Gray·True",
+      "-": "ELSE"
+     }
+    },
+    "Border": {
+     "only Background Color": "Gray | White",
+     "t": "RECTA",
+     "xy": "255,0",
+     "wh": "1x903",
+     "abs": "1",
+     "fill": "#d2d6db|Border/border-neutral-primary"
+    },
+    "Nav Drawer Header": {
+     "t": "INSTA",
+     "wh": "256x72",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Header [RTL=no, Background=Green] \"Platform Logo\"": "Green",
+      "Nav Drawer Header [RTL=no, Background=Gray] \"Platform Logo\"": "Gray | White"
+     }
+    },
+    "Drawer Items": {
+     "wh": "256x831",
+     "sz": "FH",
+     "lay": "V,0,16,16,80,16 MIN/MIN"
+    },
+    "Drawer Items/Nav Drawer Item": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=True, Level=Level 1, Expanded=True] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=False, Level=Level 1, Expanded=True] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#2": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#3": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#4": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#5": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=True, Level=Level 1, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=False, Level=Level 1, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#6": {
+     "t": "INSTA",
+     "wh": "224x17",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Divider, On Color=True, Level=Level 1, Expanded=False]": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Divider, On Color=False, Level=Level 1, Expanded=False]": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#7": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=True, Level=Level 1, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=False, Level=Level 1, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#8": {
+     "t": "INSTA",
+     "wh": "224x17",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Divider, On Color=True, Level=Level 1, Expanded=False]": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Divider, On Color=False, Level=Level 1, Expanded=False]": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#9": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=True, Level=Level 1, Expanded=True] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=False, Level=Level 1, Expanded=True] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#10": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#11": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#12": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#13": {
+     "t": "INSTA",
+     "wh": "224x17",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Divider, On Color=True, Level=Level 1, Expanded=False]": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Divider, On Color=False, Level=Level 1, Expanded=False]": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#14": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=True, Level=Level 1, Expanded=True] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Parent (Sub-menu), On Color=False, Level=Level 1, Expanded=True] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#15": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#16": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#17": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#18": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#19": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#20": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#21": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Nav Drawer Item#22": {
+     "t": "INSTA",
+     "wh": "224x36",
+     "sz": "FH",
+     "inst ~Background Color": {
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=True, Level=Level 2, Expanded=False] \"Link\"": "Green",
+      "Nav Drawer Item [RTL=False, State=Default, Type=Link, On Color=False, Level=Level 2, Expanded=False] \"Link\"": "Gray | White"
+     }
+    },
+    "Drawer Items/Scroll bar": {
+     "hidden": "1"
+    },
+    "Drawer Items/_Swap Placeholder": {
+     "hidden": "1"
+    }
+   }
+  },
+  "Nav Drawer Header": {
+   "id": "30150:161144",
+   "filter": "RTL=no",
+   "variants": 2,
+   "axes": [
+    "Background"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh": "256x72",
+     "sz": "FH",
+     "lay": "V,0,0,32,0,32 CENTER/CENTER",
+     "fill ~Background": {
+      "#14573a|Background/background-nav header": "Green",
+      "#f9fafb|Background/background-neutral-50": "Gray"
+     }
+    },
+    "Header Content": {
+     "wh": "192x72",
+     "sz": "FH",
+     "lay ~Background": {
+      "H,16,0,0,0,0 MIN/CENTER": "Green",
+      "H,16,0,0,0,0 SPACE_BETWEEN/CENTER": "Gray"
+     }
+    },
+    "Header Content/Logo & Menu Items": {
+     "wh": "192x72",
+     "sz": "FH",
+     "lay": "H,16,0,0,0,0 MIN/CENTER"
+    },
+    "Header Content/Logo & Menu Items/Logo & GOV Identifier": {
+     "wh": "125x72",
+     "sz": "HH",
+     "lay": "H,16,0,0,0,0 MIN/CENTER"
+    },
+    "Header Content/Logo & Menu Items/Logo & GOV Identifier/_Header Logo": {
+     "t": "INSTA",
+     "wh": "125x72",
+     "sz": "HF",
+     "inst": "_Header Logo [State=Default] \"Platform Logo\""
+    },
+    "Header Content/Logo & Menu Items/Logo & GOV Identifier/Rectangle 6202": {
+     "hidden": "1"
+    },
+    "Header Content/Logo & Menu Items/Logo & GOV Identifier/_GOV Identifier": {
+     "hidden": "1"
+    },
+    "Divider": {
+     "hidden": "1"
+    }
+   }
+  }
+ }
+}

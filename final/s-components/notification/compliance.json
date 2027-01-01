@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "notification",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-NOTIFICATION",
+      "name": "Platform Design System — Notification",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-NOTIFICATION-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "notification.css reads --notification-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "NOTIFICATION-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-NOTIFICATION-002",
+          "title": "Status messages",
+          "status": "mapped",
+          "evidence": "Role by severity.",
+          "audit_rule_ids": [
+            "NOTIFICATION-001"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-NOTIFICATION-003",
+          "title": "Name and keyboard",
+          "status": "mapped",
+          "evidence": "Native close button with a label; focus returns after dismissing.",
+          "audit_rule_ids": [
+            "NOTIFICATION-002",
+            "NOTIFICATION-003",
+            "NOTIFICATION-004",
+            "NOTIFICATION-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-NOTIFICATION-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

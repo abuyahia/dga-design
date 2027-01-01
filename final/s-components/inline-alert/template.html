@@ -1,0 +1,248 @@
+<!--
+  Inline Alert — Component Template
+  Platform Code Design System v2
+
+  Usage: copy the variant you need and replace placeholder text.
+
+  Modifiers:
+    Type:       (none) | inline-alert--info | inline-alert--destructive | inline-alert--warning | inline-alert--success
+    Background: (none) | inline-alert--color-bg
+    Layout:     (none) | inline-alert--mobile
+
+  RTL: add dir="rtl" to .inline-alert or any ancestor.
+
+  The .inline-alert__actions element is optional — omit it when no actions are needed.
+  The .inline-alert__body element is optional — omit it when only a title is needed.
+
+  Button dependency:
+    Close button  → btn btn--subtle btn--icon-only btn--md
+    Primary action → btn btn--primary btn--md
+    Secondary action → btn btn--neutral btn--md
+    Requires: button.css loaded alongside inline-alert.css
+-->
+
+
+<!-- ────────────────────────────────────────────────
+     NEUTRAL — White background (default)
+     ──────────────────────────────────────────────── -->
+<div class="inline-alert" role="alert" aria-live="polite">
+  <div class="inline-alert__header">
+    <div class="inline-alert__icon-wrap">
+      <!-- help-circle icon -->
+      <svg class="inline-alert__icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M9.99984 6.45835C9.42454 6.45835 8.95817 6.92472 8.95817 7.50002C8.95817 7.8452 8.67835 8.12502 8.33317 8.12502C7.98799 8.12502 7.70817 7.8452 7.70817 7.50002C7.70817 6.23437 8.73418 5.20835 9.99984 5.20835C11.2655 5.20835 12.2915 6.23437 12.2915 7.50002C12.2915 7.9553 12.1581 8.38133 11.928 8.73888C11.7839 8.96283 11.6154 9.17664 11.4601 9.36971L11.3763 9.47357C11.2474 9.63308 11.1291 9.77958 11.0197 9.92983C10.7501 10.3004 10.6248 10.5789 10.6248 10.8334V11.25C10.6248 11.5952 10.345 11.875 9.99984 11.875C9.65466 11.875 9.37484 11.5952 9.37484 11.25V10.8334C9.37484 10.1673 9.70185 9.6165 10.009 9.1944C10.1387 9.01605 10.2809 8.84016 10.4102 8.68021L10.4862 8.58609C10.6405 8.3943 10.7719 8.22556 10.8768 8.06248C10.981 7.90059 11.0415 7.70832 11.0415 7.50002C11.0415 6.92472 10.5751 6.45835 9.99984 6.45835Z" fill="#6B7280"/><path d="M9.99333 13.3334C9.53309 13.3334 9.15999 13.7064 9.15999 14.1667C9.15999 14.6269 9.53309 15 9.99333 15H10.0008C10.4611 15 10.8341 14.6269 10.8341 14.1667C10.8341 13.7064 10.4611 13.3334 10.0008 13.3334H9.99333Z" fill="#6B7280"/><path d="M1.0415 10C1.0415 5.05247 5.05229 1.04169 9.99984 1.04169C14.9474 1.04169 18.9582 5.05247 18.9582 10C18.9582 14.9476 14.9474 18.9584 9.99984 18.9584C5.05229 18.9584 1.0415 14.9476 1.0415 10ZM9.99984 2.29169C5.74264 2.29169 2.2915 5.74283 2.2915 10C2.2915 14.2572 5.74264 17.7084 9.99984 17.7084C14.257 17.7084 17.7082 14.2572 17.7082 10C17.7082 5.74283 14.257 2.29169 9.99984 2.29169Z" fill-rule="evenodd" clip-rule="evenodd" fill="#6B7280"/></svg>
+    </div>
+    <div class="inline-alert__content">
+      <p class="inline-alert__title">Notification/Alert message title</p>
+      <p class="inline-alert__body">When a Notification/Alert needs a further detailed explanation, it goes here.</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--icon-only btn--md inline-alert__close" aria-label="Dismiss notification">
+      <span class="btn__icon" aria-hidden="true">
+        <svg focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M4.55806 4.55806C4.80214 4.31398 5.19786 4.31398 5.44194 4.55806L10 9.11612L14.5581 4.55806C14.8021 4.31398 15.1979 4.31398 15.4419 4.55806C15.686 4.80214 15.686 5.19786 15.4419 5.44194L10.8839 10L15.4419 14.5581C15.686 14.8021 15.686 15.1979 15.4419 15.4419C15.1979 15.686 14.8021 15.686 14.5581 15.4419L10 10.8839L5.44194 15.4419C5.19786 15.686 4.80214 15.686 4.55806 15.4419C4.31398 15.1979 4.31398 14.8021 4.55806 14.5581L9.11612 10L4.55806 5.44194C4.31398 5.19786 4.31398 4.80214 4.55806 4.55806Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="inline-alert__actions">
+    <button type="button" class="btn btn--primary btn--md"><span class="btn__text">Primary Action</span></button>
+    <button type="button" class="btn btn--neutral btn--md"><span class="btn__text">Dismiss</span></button>
+  </div>
+</div>
+
+
+<!-- ────────────────────────────────────────────────
+     INFO — White background
+     ──────────────────────────────────────────────── -->
+<div class="inline-alert inline-alert--info" role="alert" aria-live="polite">
+  <div class="inline-alert__header">
+    <div class="inline-alert__icon-wrap">
+      <!-- help-circle icon -->
+      <svg class="inline-alert__icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M9.99984 6.45835C9.42454 6.45835 8.95817 6.92472 8.95817 7.50002C8.95817 7.8452 8.67835 8.12502 8.33317 8.12502C7.98799 8.12502 7.70817 7.8452 7.70817 7.50002C7.70817 6.23437 8.73418 5.20835 9.99984 5.20835C11.2655 5.20835 12.2915 6.23437 12.2915 7.50002C12.2915 7.9553 12.1581 8.38133 11.928 8.73888C11.7839 8.96283 11.6154 9.17664 11.4601 9.36971L11.3763 9.47357C11.2474 9.63308 11.1291 9.77958 11.0197 9.92983C10.7501 10.3004 10.6248 10.5789 10.6248 10.8334V11.25C10.6248 11.5952 10.345 11.875 9.99984 11.875C9.65466 11.875 9.37484 11.5952 9.37484 11.25V10.8334C9.37484 10.1673 9.70185 9.6165 10.009 9.1944C10.1387 9.01605 10.2809 8.84016 10.4102 8.68021L10.4862 8.58609C10.6405 8.3943 10.7719 8.22556 10.8768 8.06248C10.981 7.90059 11.0415 7.70832 11.0415 7.50002C11.0415 6.92472 10.5751 6.45835 9.99984 6.45835Z" fill="#1570EF"/><path d="M9.99333 13.3334C9.53309 13.3334 9.15999 13.7064 9.15999 14.1667C9.15999 14.6269 9.53309 15 9.99333 15H10.0008C10.4611 15 10.8341 14.6269 10.8341 14.1667C10.8341 13.7064 10.4611 13.3334 10.0008 13.3334H9.99333Z" fill="#1570EF"/><path d="M1.0415 10C1.0415 5.05247 5.05229 1.04169 9.99984 1.04169C14.9474 1.04169 18.9582 5.05247 18.9582 10C18.9582 14.9476 14.9474 18.9584 9.99984 18.9584C5.05229 18.9584 1.0415 14.9476 1.0415 10ZM9.99984 2.29169C5.74264 2.29169 2.2915 5.74283 2.2915 10C2.2915 14.2572 5.74264 17.7084 9.99984 17.7084C14.257 17.7084 17.7082 14.2572 17.7082 10C17.7082 5.74283 14.257 2.29169 9.99984 2.29169Z" fill-rule="evenodd" clip-rule="evenodd" fill="#1570EF"/></svg>
+    </div>
+    <div class="inline-alert__content">
+      <p class="inline-alert__title">Notification/Alert message title</p>
+      <p class="inline-alert__body">When a Notification/Alert needs a further detailed explanation, it goes here.</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--icon-only btn--md inline-alert__close" aria-label="Dismiss notification">
+      <span class="btn__icon" aria-hidden="true">
+        <svg focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M4.55806 4.55806C4.80214 4.31398 5.19786 4.31398 5.44194 4.55806L10 9.11612L14.5581 4.55806C14.8021 4.31398 15.1979 4.31398 15.4419 4.55806C15.686 4.80214 15.686 5.19786 15.4419 5.44194L10.8839 10L15.4419 14.5581C15.686 14.8021 15.686 15.1979 15.4419 15.4419C15.1979 15.686 14.8021 15.686 14.5581 15.4419L10 10.8839L5.44194 15.4419C5.19786 15.686 4.80214 15.686 4.55806 15.4419C4.31398 15.1979 4.31398 14.8021 4.55806 14.5581L9.11612 10L4.55806 5.44194C4.31398 5.19786 4.31398 4.80214 4.55806 4.55806Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="inline-alert__actions">
+    <button type="button" class="btn btn--primary btn--md"><span class="btn__text">Learn more</span></button>
+    <button type="button" class="btn btn--neutral btn--md"><span class="btn__text">Dismiss</span></button>
+  </div>
+</div>
+
+
+<!-- ────────────────────────────────────────────────
+     DESTRUCTIVE — White background
+     ──────────────────────────────────────────────── -->
+<div class="inline-alert inline-alert--destructive" role="alert" aria-live="assertive">
+  <div class="inline-alert__header">
+    <div class="inline-alert__icon-wrap">
+      <!-- help-circle icon (per Figma manifest) -->
+      <svg class="inline-alert__icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M9.99984 6.45835C9.42454 6.45835 8.95817 6.92472 8.95817 7.50002C8.95817 7.8452 8.67835 8.12502 8.33317 8.12502C7.98799 8.12502 7.70817 7.8452 7.70817 7.50002C7.70817 6.23437 8.73418 5.20835 9.99984 5.20835C11.2655 5.20835 12.2915 6.23437 12.2915 7.50002C12.2915 7.9553 12.1581 8.38133 11.928 8.73888C11.7839 8.96283 11.6154 9.17664 11.4601 9.36971L11.3763 9.47357C11.2474 9.63308 11.1291 9.77958 11.0197 9.92983C10.7501 10.3004 10.6248 10.5789 10.6248 10.8334V11.25C10.6248 11.5952 10.345 11.875 9.99984 11.875C9.65466 11.875 9.37484 11.5952 9.37484 11.25V10.8334C9.37484 10.1673 9.70185 9.6165 10.009 9.1944C10.1387 9.01605 10.2809 8.84016 10.4102 8.68021L10.4862 8.58609C10.6405 8.3943 10.7719 8.22556 10.8768 8.06248C10.981 7.90059 11.0415 7.70832 11.0415 7.50002C11.0415 6.92472 10.5751 6.45835 9.99984 6.45835Z" fill="#D92D20"/><path d="M9.99333 13.3334C9.53309 13.3334 9.15999 13.7064 9.15999 14.1667C9.15999 14.6269 9.53309 15 9.99333 15H10.0008C10.4611 15 10.8341 14.6269 10.8341 14.1667C10.8341 13.7064 10.4611 13.3334 10.0008 13.3334H9.99333Z" fill="#D92D20"/><path d="M1.0415 10C1.0415 5.05247 5.05229 1.04169 9.99984 1.04169C14.9474 1.04169 18.9582 5.05247 18.9582 10C18.9582 14.9476 14.9474 18.9584 9.99984 18.9584C5.05229 18.9584 1.0415 14.9476 1.0415 10ZM9.99984 2.29169C5.74264 2.29169 2.2915 5.74283 2.2915 10C2.2915 14.2572 5.74264 17.7084 9.99984 17.7084C14.257 17.7084 17.7082 14.2572 17.7082 10C17.7082 5.74283 14.257 2.29169 9.99984 2.29169Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D92D20"/></svg>
+    </div>
+    <div class="inline-alert__content">
+      <p class="inline-alert__title">Notification/Alert message title</p>
+      <p class="inline-alert__body">When a Notification/Alert needs a further detailed explanation, it goes here.</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--icon-only btn--md inline-alert__close" aria-label="Dismiss notification">
+      <span class="btn__icon" aria-hidden="true">
+        <svg focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M4.55806 4.55806C4.80214 4.31398 5.19786 4.31398 5.44194 4.55806L10 9.11612L14.5581 4.55806C14.8021 4.31398 15.1979 4.31398 15.4419 4.55806C15.686 4.80214 15.686 5.19786 15.4419 5.44194L10.8839 10L15.4419 14.5581C15.686 14.8021 15.686 15.1979 15.4419 15.4419C15.1979 15.686 14.8021 15.686 14.5581 15.4419L10 10.8839L5.44194 15.4419C5.19786 15.686 4.80214 15.686 4.55806 15.4419C4.31398 15.1979 4.31398 14.8021 4.55806 14.5581L9.11612 10L4.55806 5.44194C4.31398 5.19786 4.31398 4.80214 4.55806 4.55806Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="inline-alert__actions">
+    <button type="button" class="btn btn--primary btn--md"><span class="btn__text">Try again</span></button>
+    <button type="button" class="btn btn--neutral btn--md"><span class="btn__text">Cancel</span></button>
+  </div>
+</div>
+
+
+<!-- ────────────────────────────────────────────────
+     WARNING — White background
+     ──────────────────────────────────────────────── -->
+<div class="inline-alert inline-alert--warning" role="alert" aria-live="polite">
+  <div class="inline-alert__header">
+    <div class="inline-alert__icon-wrap">
+      <!-- alert-02 icon -->
+      <svg class="inline-alert__icon" aria-hidden="true" focusable="false" data-icon="alert-02" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M9.15999 13.3333C9.15999 12.8731 9.53309 12.5 9.99333 12.5H10.0008C10.4611 12.5 10.8341 12.8731 10.8341 13.3333C10.8341 13.7936 10.4611 14.1666 10.0008 14.1666H9.99333C9.53309 14.1666 9.15999 13.7936 9.15999 13.3333Z" fill="#DC6803"/><path d="M9.37484 10.8333C9.37484 11.1785 9.65466 11.4583 9.99984 11.4583C10.345 11.4583 10.6248 11.1785 10.6248 10.8333V7.49998C10.6248 7.1548 10.345 6.87498 9.99984 6.87498C9.65466 6.87498 9.37484 7.1548 9.37484 7.49998V10.8333Z" fill="#DC6803"/><path d="M8.63483 1.67915C9.52187 1.3847 10.4778 1.3847 11.3649 1.67915C12.2482 1.97237 12.9418 2.66782 13.6386 3.64494C14.3331 4.61881 15.1005 5.9767 16.0897 7.72706L16.1285 7.79578C17.1179 9.54641 17.8852 10.9042 18.3635 12.0054C18.844 13.1119 19.0833 14.0673 18.8924 14.9851C18.7001 15.9092 18.226 16.7496 17.5355 17.3847C16.8467 18.0183 15.9088 18.2856 14.7278 18.414C13.5536 18.5417 12.0175 18.5417 10.0405 18.5416H9.95922C7.98219 18.5417 6.44612 18.5417 5.27186 18.414C4.09089 18.2856 3.15299 18.0183 2.46419 17.3847C1.77369 16.7496 1.29957 15.9092 1.1073 14.9851C0.916336 14.0673 1.15567 13.1119 1.63622 12.0054C2.11443 10.9042 2.8818 9.54641 3.87115 7.79577L3.90999 7.72706C4.89918 5.9767 5.66657 4.61881 6.36106 3.64494C7.05786 2.66782 7.75145 1.97237 8.63483 1.67915ZM10.9711 2.8655C10.3397 2.65592 9.66 2.65592 9.02862 2.8655C8.53197 3.03036 8.0327 3.45373 7.37879 4.3707C6.72713 5.28451 5.99149 6.58451 4.97872 8.37659C3.96601 10.1685 3.23171 11.4696 2.78276 12.5033C2.33303 13.5389 2.22036 14.1983 2.33109 14.7305C2.47076 15.4018 2.81446 16.0085 3.31044 16.4647C3.69997 16.8231 4.30694 17.0517 5.40696 17.1713C6.50564 17.2908 7.97368 17.2916 9.99984 17.2916C12.026 17.2916 13.494 17.2908 14.5927 17.1713C15.6927 17.0517 16.2997 16.8231 16.6892 16.4647C17.1852 16.0085 17.5289 15.4018 17.6686 14.7305C17.7793 14.1983 17.6667 13.5389 17.2169 12.5033C16.768 11.4696 16.0337 10.1685 15.021 8.37659C14.0082 6.58451 13.2725 5.28451 12.6209 4.3707C11.967 3.45373 11.4677 3.03036 10.9711 2.8655Z" fill-rule="evenodd" clip-rule="evenodd" fill="#DC6803"/></svg>
+    </div>
+    <div class="inline-alert__content">
+      <p class="inline-alert__title">Notification/Alert message title</p>
+      <p class="inline-alert__body">When a Notification/Alert needs a further detailed explanation, it goes here.</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--icon-only btn--md inline-alert__close" aria-label="Dismiss notification">
+      <span class="btn__icon" aria-hidden="true">
+        <svg focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M4.55806 4.55806C4.80214 4.31398 5.19786 4.31398 5.44194 4.55806L10 9.11612L14.5581 4.55806C14.8021 4.31398 15.1979 4.31398 15.4419 4.55806C15.686 4.80214 15.686 5.19786 15.4419 5.44194L10.8839 10L15.4419 14.5581C15.686 14.8021 15.686 15.1979 15.4419 15.4419C15.1979 15.686 14.8021 15.686 14.5581 15.4419L10 10.8839L5.44194 15.4419C5.19786 15.686 4.80214 15.686 4.55806 15.4419C4.31398 15.1979 4.31398 14.8021 4.55806 14.5581L9.11612 10L4.55806 5.44194C4.31398 5.19786 4.31398 4.80214 4.55806 4.55806Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="inline-alert__actions">
+    <button type="button" class="btn btn--primary btn--md"><span class="btn__text">Resolve</span></button>
+    <button type="button" class="btn btn--neutral btn--md"><span class="btn__text">Dismiss</span></button>
+  </div>
+</div>
+
+
+<!-- ────────────────────────────────────────────────
+     SUCCESS — White background
+     ──────────────────────────────────────────────── -->
+<div class="inline-alert inline-alert--success" role="alert" aria-live="polite">
+  <div class="inline-alert__header">
+    <div class="inline-alert__icon-wrap">
+      <!-- tick-02 icon -->
+      <svg class="inline-alert__icon" aria-hidden="true" focusable="false" data-icon="tick-02" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M16.2647 4.96453C16.5144 5.20287 16.5236 5.59849 16.2853 5.84817L7.53527 15.0148C7.41907 15.1366 7.2587 15.2063 7.09044 15.2083C6.92217 15.2102 6.76022 15.1442 6.64123 15.0252L3.72456 12.1086C3.48048 11.8645 3.48048 11.4688 3.72456 11.2247C3.96864 10.9806 4.36437 10.9806 4.60845 11.2247L7.07277 13.689L15.3811 4.98508C15.6194 4.73539 16.015 4.72619 16.2647 4.96453Z" fill-rule="evenodd" clip-rule="evenodd" fill="#079455"/></svg>
+    </div>
+    <div class="inline-alert__content">
+      <p class="inline-alert__title">Notification/Alert message title</p>
+      <p class="inline-alert__body">When a Notification/Alert needs a further detailed explanation, it goes here.</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--icon-only btn--md inline-alert__close" aria-label="Dismiss notification">
+      <span class="btn__icon" aria-hidden="true">
+        <svg focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M4.55806 4.55806C4.80214 4.31398 5.19786 4.31398 5.44194 4.55806L10 9.11612L14.5581 4.55806C14.8021 4.31398 15.1979 4.31398 15.4419 4.55806C15.686 4.80214 15.686 5.19786 15.4419 5.44194L10.8839 10L15.4419 14.5581C15.686 14.8021 15.686 15.1979 15.4419 15.4419C15.1979 15.686 14.8021 15.686 14.5581 15.4419L10 10.8839L5.44194 15.4419C5.19786 15.686 4.80214 15.686 4.55806 15.4419C4.31398 15.1979 4.31398 14.8021 4.55806 14.5581L9.11612 10L4.55806 5.44194C4.31398 5.19786 4.31398 4.80214 4.55806 4.55806Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="inline-alert__actions">
+    <button type="button" class="btn btn--primary btn--md"><span class="btn__text">Continue</span></button>
+    <button type="button" class="btn btn--neutral btn--md"><span class="btn__text">View details</span></button>
+  </div>
+</div>
+
+
+<!-- ────────────────────────────────────────────────
+     INFO — Color background
+     ──────────────────────────────────────────────── -->
+<div class="inline-alert inline-alert--info inline-alert--color-bg" role="alert" aria-live="polite">
+  <div class="inline-alert__header">
+    <div class="inline-alert__icon-wrap">
+      <svg class="inline-alert__icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M9.99984 6.45835C9.42454 6.45835 8.95817 6.92472 8.95817 7.50002C8.95817 7.8452 8.67835 8.12502 8.33317 8.12502C7.98799 8.12502 7.70817 7.8452 7.70817 7.50002C7.70817 6.23437 8.73418 5.20835 9.99984 5.20835C11.2655 5.20835 12.2915 6.23437 12.2915 7.50002C12.2915 7.9553 12.1581 8.38133 11.928 8.73888C11.7839 8.96283 11.6154 9.17664 11.4601 9.36971L11.3763 9.47357C11.2474 9.63308 11.1291 9.77958 11.0197 9.92983C10.7501 10.3004 10.6248 10.5789 10.6248 10.8334V11.25C10.6248 11.5952 10.345 11.875 9.99984 11.875C9.65466 11.875 9.37484 11.5952 9.37484 11.25V10.8334C9.37484 10.1673 9.70185 9.6165 10.009 9.1944C10.1387 9.01605 10.2809 8.84016 10.4102 8.68021L10.4862 8.58609C10.6405 8.3943 10.7719 8.22556 10.8768 8.06248C10.981 7.90059 11.0415 7.70832 11.0415 7.50002C11.0415 6.92472 10.5751 6.45835 9.99984 6.45835Z" fill="#1570EF"/><path d="M9.99333 13.3334C9.53309 13.3334 9.15999 13.7064 9.15999 14.1667C9.15999 14.6269 9.53309 15 9.99333 15H10.0008C10.4611 15 10.8341 14.6269 10.8341 14.1667C10.8341 13.7064 10.4611 13.3334 10.0008 13.3334H9.99333Z" fill="#1570EF"/><path d="M1.0415 10C1.0415 5.05247 5.05229 1.04169 9.99984 1.04169C14.9474 1.04169 18.9582 5.05247 18.9582 10C18.9582 14.9476 14.9474 18.9584 9.99984 18.9584C5.05229 18.9584 1.0415 14.9476 1.0415 10ZM9.99984 2.29169C5.74264 2.29169 2.2915 5.74283 2.2915 10C2.2915 14.2572 5.74264 17.7084 9.99984 17.7084C14.257 17.7084 17.7082 14.2572 17.7082 10C17.7082 5.74283 14.257 2.29169 9.99984 2.29169Z" fill-rule="evenodd" clip-rule="evenodd" fill="#1570EF"/></svg>
+    </div>
+    <div class="inline-alert__content">
+      <p class="inline-alert__title">Notification/Alert message title</p>
+      <p class="inline-alert__body">When a Notification/Alert needs a further detailed explanation, it goes here.</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--icon-only btn--md inline-alert__close" aria-label="Dismiss notification">
+      <span class="btn__icon" aria-hidden="true">
+        <svg focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M4.55806 4.55806C4.80214 4.31398 5.19786 4.31398 5.44194 4.55806L10 9.11612L14.5581 4.55806C14.8021 4.31398 15.1979 4.31398 15.4419 4.55806C15.686 4.80214 15.686 5.19786 15.4419 5.44194L10.8839 10L15.4419 14.5581C15.686 14.8021 15.686 15.1979 15.4419 15.4419C15.1979 15.686 14.8021 15.686 14.5581 15.4419L10 10.8839L5.44194 15.4419C5.19786 15.686 4.80214 15.686 4.55806 15.4419C4.31398 15.1979 4.31398 14.8021 4.55806 14.5581L9.11612 10L4.55806 5.44194C4.31398 5.19786 4.31398 4.80214 4.55806 4.55806Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="inline-alert__actions">
+    <button type="button" class="btn btn--primary btn--md"><span class="btn__text">Learn more</span></button>
+    <button type="button" class="btn btn--neutral btn--md"><span class="btn__text">Dismiss</span></button>
+  </div>
+</div>
+
+
+<!-- ────────────────────────────────────────────────
+     TITLE ONLY (no body, no actions)
+     ──────────────────────────────────────────────── -->
+<div class="inline-alert inline-alert--info" role="alert" aria-live="polite">
+  <div class="inline-alert__header">
+    <div class="inline-alert__icon-wrap">
+      <svg class="inline-alert__icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M9.99984 6.45835C9.42454 6.45835 8.95817 6.92472 8.95817 7.50002C8.95817 7.8452 8.67835 8.12502 8.33317 8.12502C7.98799 8.12502 7.70817 7.8452 7.70817 7.50002C7.70817 6.23437 8.73418 5.20835 9.99984 5.20835C11.2655 5.20835 12.2915 6.23437 12.2915 7.50002C12.2915 7.9553 12.1581 8.38133 11.928 8.73888C11.7839 8.96283 11.6154 9.17664 11.4601 9.36971L11.3763 9.47357C11.2474 9.63308 11.1291 9.77958 11.0197 9.92983C10.7501 10.3004 10.6248 10.5789 10.6248 10.8334V11.25C10.6248 11.5952 10.345 11.875 9.99984 11.875C9.65466 11.875 9.37484 11.5952 9.37484 11.25V10.8334C9.37484 10.1673 9.70185 9.6165 10.009 9.1944C10.1387 9.01605 10.2809 8.84016 10.4102 8.68021L10.4862 8.58609C10.6405 8.3943 10.7719 8.22556 10.8768 8.06248C10.981 7.90059 11.0415 7.70832 11.0415 7.50002C11.0415 6.92472 10.5751 6.45835 9.99984 6.45835Z" fill="#1570EF"/><path d="M9.99333 13.3334C9.53309 13.3334 9.15999 13.7064 9.15999 14.1667C9.15999 14.6269 9.53309 15 9.99333 15H10.0008C10.4611 15 10.8341 14.6269 10.8341 14.1667C10.8341 13.7064 10.4611 13.3334 10.0008 13.3334H9.99333Z" fill="#1570EF"/><path d="M1.0415 10C1.0415 5.05247 5.05229 1.04169 9.99984 1.04169C14.9474 1.04169 18.9582 5.05247 18.9582 10C18.9582 14.9476 14.9474 18.9584 9.99984 18.9584C5.05229 18.9584 1.0415 14.9476 1.0415 10ZM9.99984 2.29169C5.74264 2.29169 2.2915 5.74283 2.2915 10C2.2915 14.2572 5.74264 17.7084 9.99984 17.7084C14.257 17.7084 17.7082 14.2572 17.7082 10C17.7082 5.74283 14.257 2.29169 9.99984 2.29169Z" fill-rule="evenodd" clip-rule="evenodd" fill="#1570EF"/></svg>
+    </div>
+    <div class="inline-alert__content">
+      <p class="inline-alert__title">Short informational message with no supporting text.</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--icon-only btn--md inline-alert__close" aria-label="Dismiss notification">
+      <span class="btn__icon" aria-hidden="true">
+        <svg focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M4.55806 4.55806C4.80214 4.31398 5.19786 4.31398 5.44194 4.55806L10 9.11612L14.5581 4.55806C14.8021 4.31398 15.1979 4.31398 15.4419 4.55806C15.686 4.80214 15.686 5.19786 15.4419 5.44194L10.8839 10L15.4419 14.5581C15.686 14.8021 15.686 15.1979 15.4419 15.4419C15.1979 15.686 14.8021 15.686 14.5581 15.4419L10 10.8839L5.44194 15.4419C5.19786 15.686 4.80214 15.686 4.55806 15.4419C4.31398 15.1979 4.31398 14.8021 4.55806 14.5581L9.11612 10L4.55806 5.44194C4.31398 5.19786 4.31398 4.80214 4.55806 4.55806Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      </span>
+    </button>
+  </div>
+  <!-- No .inline-alert__actions — omit when no actions needed -->
+</div>
+
+
+<!-- ────────────────────────────────────────────────
+     RTL — Neutral
+     ──────────────────────────────────────────────── -->
+<div class="inline-alert" role="alert" aria-live="polite" dir="rtl">
+  <div class="inline-alert__header">
+    <div class="inline-alert__icon-wrap">
+      <svg class="inline-alert__icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M9.99984 6.45835C9.42454 6.45835 8.95817 6.92472 8.95817 7.50002C8.95817 7.8452 8.67835 8.12502 8.33317 8.12502C7.98799 8.12502 7.70817 7.8452 7.70817 7.50002C7.70817 6.23437 8.73418 5.20835 9.99984 5.20835C11.2655 5.20835 12.2915 6.23437 12.2915 7.50002C12.2915 7.9553 12.1581 8.38133 11.928 8.73888C11.7839 8.96283 11.6154 9.17664 11.4601 9.36971L11.3763 9.47357C11.2474 9.63308 11.1291 9.77958 11.0197 9.92983C10.7501 10.3004 10.6248 10.5789 10.6248 10.8334V11.25C10.6248 11.5952 10.345 11.875 9.99984 11.875C9.65466 11.875 9.37484 11.5952 9.37484 11.25V10.8334C9.37484 10.1673 9.70185 9.6165 10.009 9.1944C10.1387 9.01605 10.2809 8.84016 10.4102 8.68021L10.4862 8.58609C10.6405 8.3943 10.7719 8.22556 10.8768 8.06248C10.981 7.90059 11.0415 7.70832 11.0415 7.50002C11.0415 6.92472 10.5751 6.45835 9.99984 6.45835Z" fill="#6B7280"/><path d="M9.99333 13.3334C9.53309 13.3334 9.15999 13.7064 9.15999 14.1667C9.15999 14.6269 9.53309 15 9.99333 15H10.0008C10.4611 15 10.8341 14.6269 10.8341 14.1667C10.8341 13.7064 10.4611 13.3334 10.0008 13.3334H9.99333Z" fill="#6B7280"/><path d="M1.0415 10C1.0415 5.05247 5.05229 1.04169 9.99984 1.04169C14.9474 1.04169 18.9582 5.05247 18.9582 10C18.9582 14.9476 14.9474 18.9584 9.99984 18.9584C5.05229 18.9584 1.0415 14.9476 1.0415 10ZM9.99984 2.29169C5.74264 2.29169 2.2915 5.74283 2.2915 10C2.2915 14.2572 5.74264 17.7084 9.99984 17.7084C14.257 17.7084 17.7082 14.2572 17.7082 10C17.7082 5.74283 14.257 2.29169 9.99984 2.29169Z" fill-rule="evenodd" clip-rule="evenodd" fill="#6B7280"/></svg>
+    </div>
+    <div class="inline-alert__content">
+      <p class="inline-alert__title">عنوان رسالة الإشعار / التنبيه</p>
+      <p class="inline-alert__body">عندما يحتاج الإشعار / التنبيه إلى شرح تفصيلي إضافي، يتم وضعه هنا.</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--icon-only btn--md inline-alert__close" aria-label="إغلاق الإشعار">
+      <span class="btn__icon" aria-hidden="true">
+        <svg focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M4.55806 4.55806C4.80214 4.31398 5.19786 4.31398 5.44194 4.55806L10 9.11612L14.5581 4.55806C14.8021 4.31398 15.1979 4.31398 15.4419 4.55806C15.686 4.80214 15.686 5.19786 15.4419 5.44194L10.8839 10L15.4419 14.5581C15.686 14.8021 15.686 15.1979 15.4419 15.4419C15.1979 15.686 14.8021 15.686 14.5581 15.4419L10 10.8839L5.44194 15.4419C5.19786 15.686 4.80214 15.686 4.55806 15.4419C4.31398 15.1979 4.31398 14.8021 4.55806 14.5581L9.11612 10L4.55806 5.44194C4.31398 5.19786 4.31398 4.80214 4.55806 4.55806Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="inline-alert__actions">
+    <button type="button" class="btn btn--primary btn--md"><span class="btn__text">الإجراء الأساسي</span></button>
+    <button type="button" class="btn btn--neutral btn--md"><span class="btn__text">إغلاق</span></button>
+  </div>
+</div>
+
+
+<!-- ────────────────────────────────────────────────
+     MOBILE — Success
+     ──────────────────────────────────────────────── -->
+<div class="inline-alert inline-alert--success inline-alert--mobile" role="alert" aria-live="polite">
+  <div class="inline-alert__header">
+    <div class="inline-alert__icon-wrap">
+      <svg class="inline-alert__icon" aria-hidden="true" focusable="false" data-icon="tick-02" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M16.2647 4.96453C16.5144 5.20287 16.5236 5.59849 16.2853 5.84817L7.53527 15.0148C7.41907 15.1366 7.2587 15.2063 7.09044 15.2083C6.92217 15.2102 6.76022 15.1442 6.64123 15.0252L3.72456 12.1086C3.48048 11.8645 3.48048 11.4688 3.72456 11.2247C3.96864 10.9806 4.36437 10.9806 4.60845 11.2247L7.07277 13.689L15.3811 4.98508C15.6194 4.73539 16.015 4.72619 16.2647 4.96453Z" fill-rule="evenodd" clip-rule="evenodd" fill="#079455"/></svg>
+    </div>
+    <div class="inline-alert__content">
+      <p class="inline-alert__title">Notification/Alert message title</p>
+      <p class="inline-alert__body">When a Notification/Alert needs a further detailed explanation, it goes here.</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--icon-only btn--md inline-alert__close" aria-label="Dismiss notification">
+      <span class="btn__icon" aria-hidden="true">
+        <svg focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 20 20" fill="none"><path d="M4.55806 4.55806C4.80214 4.31398 5.19786 4.31398 5.44194 4.55806L10 9.11612L14.5581 4.55806C14.8021 4.31398 15.1979 4.31398 15.4419 4.55806C15.686 4.80214 15.686 5.19786 15.4419 5.44194L10.8839 10L15.4419 14.5581C15.686 14.8021 15.686 15.1979 15.4419 15.4419C15.1979 15.686 14.8021 15.686 14.5581 15.4419L10 10.8839L5.44194 15.4419C5.19786 15.686 4.80214 15.686 4.55806 15.4419C4.31398 15.1979 4.31398 14.8021 4.55806 14.5581L9.11612 10L4.55806 5.44194C4.31398 5.19786 4.31398 4.80214 4.55806 4.55806Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="inline-alert__actions">
+    <button type="button" class="btn btn--primary btn--md"><span class="btn__text">Continue</span></button>
+    <button type="button" class="btn btn--neutral btn--md"><span class="btn__text">View details</span></button>
+  </div>
+</div>

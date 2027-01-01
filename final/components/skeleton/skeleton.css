@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Skeleton — grey shapes that hold the place of content while it loads
+   Figma: _Skeleton Circle/Square/Rectangle/Line (Start and End states),
+   Skeleton Circle/Square/Rectangle/Line, Skeleton Component. See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Base ───────────────────────────────────────────────────────────── */
+
+/* Two layers hold the two drawn states of the gradient. They dissolve into each
+   other: 25% hold, 25% dissolve, 25% hold, 25% dissolve back. */
+.skeleton {
+  position: relative;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  overflow: hidden;
+  max-inline-size: 100%;
+}
+
+.skeleton::before,
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: var(--skeleton-opacity);
+  animation: skeleton-dissolve var(--skeleton-duration) var(--skeleton-easing) infinite;
+}
+
+.skeleton::before { background: var(--skeleton-gradient-start); }
+
+.skeleton::after {
+  background: var(--skeleton-gradient-end);
+  animation-delay: calc(var(--skeleton-duration) / -2);
+}
+
+@keyframes skeleton-dissolve {
+  0%, 25% { opacity: var(--skeleton-opacity); }
+  50%, 75% { opacity: 0; }
+  100% { opacity: var(--skeleton-opacity); }
+}
+
+/* ── 2. Circle and square (80) ─────────────────────────────────────────── */
+
+.skeleton--circle,
+.skeleton--square {
+  inline-size: var(--skeleton-size-md);
+  block-size: var(--skeleton-size-md);
+}
+
+.skeleton--circle { border-radius: var(--skeleton-radius-circle); }
+.skeleton--square { border-radius: var(--skeleton-radius-sm); }
+
+:is(.skeleton--circle, .skeleton--square).skeleton--2xs { inline-size: var(--skeleton-size-2xs); block-size: var(--skeleton-size-2xs); }
+:is(.skeleton--circle, .skeleton--square).skeleton--xs { inline-size: var(--skeleton-size-xs); block-size: var(--skeleton-size-xs); }
+:is(.skeleton--circle, .skeleton--square).skeleton--sm { inline-size: var(--skeleton-size-sm); block-size: var(--skeleton-size-sm); }
+:is(.skeleton--circle, .skeleton--square).skeleton--lg { inline-size: var(--skeleton-size-lg); block-size: var(--skeleton-size-lg); }
+:is(.skeleton--circle, .skeleton--square).skeleton--xl { inline-size: var(--skeleton-size-xl); block-size: var(--skeleton-size-xl); }
+:is(.skeleton--circle, .skeleton--square).skeleton--2xl { inline-size: var(--skeleton-size-2xl); block-size: var(--skeleton-size-2xl); }
+
+.skeleton--square:is(.skeleton--2xs, .skeleton--xs) { border-radius: var(--skeleton-radius-xs); }
+.skeleton--square:is(.skeleton--lg, .skeleton--xl) { border-radius: var(--skeleton-radius-md); }
+.skeleton--square.skeleton--2xl { border-radius: var(--skeleton-radius-lg); }
+
+/* A wide picture, as in the ready compositions */
+.skeleton--square.skeleton--image {
+  inline-size: 100%;
+  block-size: var(--skeleton-image-height);
+  border-radius: var(--skeleton-radius-lg);
+}
+
+/* ── 3. Rectangle: buttons and fields (Medium, Long) ───────────────────── */
+
+.skeleton--rectangle {
+  inline-size: 100%;
+  max-inline-size: min(100%, var(--skeleton-rectangle-width));
+  block-size: var(--skeleton-rectangle-height-md);
+  border-radius: var(--skeleton-radius-sm);
+}
+
+.skeleton--rectangle.skeleton--short { inline-size: var(--skeleton-rectangle-short-width-md); }
+
+.skeleton--rectangle.skeleton--sm { block-size: var(--skeleton-rectangle-height-sm); }
+.skeleton--rectangle.skeleton--sm.skeleton--short { inline-size: var(--skeleton-rectangle-short-width-sm); }
+
+.skeleton--rectangle.skeleton--lg { block-size: var(--skeleton-rectangle-height-lg); }
+.skeleton--rectangle.skeleton--lg.skeleton--short { inline-size: var(--skeleton-rectangle-short-width-lg); }
+
+/* ── 4. Line: a line of text (Large) ───────────────────────────────────── */
+
+.skeleton--line {
+  inline-size: 100%;
+  max-inline-size: min(100%, var(--skeleton-line-width));
+  block-size: var(--skeleton-line-height-lg);
+  border-radius: var(--skeleton-radius-md);
+}
+
+.skeleton--line.skeleton--sm { block-size: var(--skeleton-line-height-sm); }
+
+/* ── 5. Ready compositions ─────────────────────────────────────────────── */
+
+.skeleton-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--skeleton-group-gap);
+  inline-size: 100%;
+  max-inline-size: var(--skeleton-group-width);
+}
+
+.skeleton-group__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--skeleton-group-lines-gap);
+  inline-size: 100%;
+}
+
+.skeleton-group__profile {
+  display: flex;
+  align-items: center;
+  gap: var(--skeleton-group-profile-gap);
+  inline-size: 100%;
+}
+
+.skeleton-group__profile .skeleton--line { flex: 1; max-inline-size: var(--skeleton-group-profile-width); }
+
+/* Chart and Content */
+.skeleton-group--chart { align-items: center; }
+.skeleton-group--chart .skeleton-group__lines { max-inline-size: var(--skeleton-line-width); }
+
+/* Image Button and Text */
+.skeleton-group--media {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--skeleton-group-media-gap);
+  max-inline-size: var(--skeleton-group-media-width);
+}
+
+.skeleton-group--media .skeleton-group__lines {
+  flex: 1;
+  min-inline-size: 0;
+  gap: var(--skeleton-group-media-lines-gap);
+}
+
+/* Icon and List */
+.skeleton-group--list {
+  flex-direction: row;
+  gap: var(--skeleton-group-list-gap);
+  max-inline-size: var(--skeleton-group-list-width);
+}
+
+.skeleton-group--list .skeleton-group__lines {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* ── 6. User preferences ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::before,
+  .skeleton::after {
+    animation: none;
+  }
+
+  .skeleton::after { opacity: 0; }
+}
+
+@media (forced-colors: active) {
+  .skeleton { border: var(--skeleton-outline-width) solid GrayText; }
+}

@@ -1,0 +1,294 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Menu list item": {
+   "id": "30195:21865",
+   "filter": "^(?!.*RTL=True)",
+   "variants": 36,
+   "axes": [
+    "Trail element",
+    "State"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Trail element·State": {
+      "225x50": "Switch·Default",
+      "225x40": "ELSE"
+     },
+     "sz": "FH",
+     "lay ~Trail element·State": {
+      "H,8,13,13,13,13 MIN/MIN": "Switch·Default",
+      "H,8,8,8,8,8 MIN/MIN": "ELSE"
+     },
+     "rad": "4",
+     "fill ~State": {
+      "#f3f4f6|Button/button-background-neutral-hovered": "Hovered",
+      "#e5e7eb|Button/button-background-neutral-pressed": "Pressed",
+      "#f3fcf6|Background/background-primary-50": "Selected",
+      "-": "ELSE"
+     },
+     "str ~State": {
+      "#161616|Border/border-black 2 I": "Focused",
+      "-": "ELSE"
+     }
+    },
+    "file-add": {
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "file-add [Style=Stroke, Type=Rounded]"
+    },
+    "Content Wrapper": {
+     "wh ~Trail element·State": {
+      "111x24": "Switch·Default",
+      "121x24": "Switch·Hovered | Switch·Pressed | Switch·Selected | Switch·Focused | Switch·Disabled",
+      "177x24": "None·Default | None·Hovered | None·Pressed | None·Selected | None·Focused | None·Disabled",
+      "140x24": "Text·Default | Text·Hovered | Text·Pressed | Text·Selected | Text·Focused | Text·Disabled",
+      "123x24": "Tag·Default | Tag·Hovered | Tag·Pressed | Tag·Selected | Tag·Focused | Tag·Disabled",
+      "145x24": "ELSE"
+     },
+     "sz": "FH",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Content Wrapper/Entered Text": {
+     "t": "TEXT",
+     "wh ~Trail element·State": {
+      "111x24": "Switch·Default",
+      "121x24": "Switch·Hovered | Switch·Pressed | Switch·Selected | Switch·Focused | Switch·Disabled",
+      "177x24": "None·Default | None·Hovered | None·Pressed | None·Selected | None·Focused | None·Disabled",
+      "140x24": "Text·Default | Text·Hovered | Text·Pressed | Text·Selected | Text·Focused | Text·Disabled",
+      "123x24": "Tag·Default | Tag·Hovered | Tag·Pressed | Tag·Selected | Tag·Focused | Tag·Disabled",
+      "145x24": "ELSE"
+     },
+     "sz": "FH",
+     "fill ~State": {
+      "#1b8354|Text/text-primary": "Selected",
+      "#9da4ae|Global/text-default-disabled": "Disabled",
+      "#161616|Text/text-default": "ELSE"
+     },
+     "txt": "Item Label",
+     "font": "Plex/Regular/16/24/"
+    },
+    "Trail text": {
+     "only Trail element": "Text",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~State": {
+      "#9da4ae|Global/text-default-disabled": "Disabled",
+      "#6c737f|Text/text-secondary-paragraph": "ELSE"
+     },
+     "txt": "+99",
+     "font": "Plex/Regular/16/24/ RIGHT"
+    },
+    "tick-02": {
+     "only Trail element": "Icon",
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "tick-02 [Style=Stroke, Type=Rounded]"
+    },
+    "Button": {
+     "only Trail element": "Button",
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst ~State": {
+      "Button [RTL=False, Size=Small, State=Disabled, Style=Subtle, Destructive=no, Icon only=True, On-color=False]": "Disabled",
+      "Button [RTL=False, Size=Small, State=Default, Style=Subtle, Destructive=no, Icon only=True, On-color=False]": "ELSE"
+     }
+    },
+    "Tag": {
+     "only Trail element": "Tag",
+     "t": "INSTA",
+     "wh": "46x24",
+     "sz": "HF",
+     "inst": "Tag [RTL=False, Size=Small, Style=Neutral, Outline=False, Rounded=False, Icon only=False] \"Label\"",
+     "op ~State": {
+      "0.4": "Disabled",
+      "-": "ELSE"
+     }
+    },
+    "Switch": {
+     "only Trail element": "Switch",
+     "t": "INSTA",
+     "wh": "48x24",
+     "inst ~State": {
+      "Switch [RTL=False, State=Disabled, On=False]": "Disabled",
+      "Switch [RTL=False, State=Default, On=False]": "ELSE"
+     }
+    }
+   }
+  },
+  "Menu": {
+   "id": "30195:22214",
+   "filter": "^(?!.*RTL=True)",
+   "variants": 1,
+   "axes": [],
+   "nodes": {
+    "(root)": {
+     "wh": "241x632",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN",
+     "fill": "#ffffff|Background/background-menu",
+     "str": "#d2d6db|Border/border-neutral-primary 1 I",
+     "rad": "8",
+     "fx": "DROP_SHADOW #101828@0.18 0,24 r48 s-12"
+    },
+    "Section": {
+     "wh": "241x174",
+     "sz": "FH",
+     "lay": "V,12,8,8,8,8 MIN/MIN",
+     "str": "#cbd5e1|border/border-default 0,0,1,0 I"
+    },
+    "Section/Dropdown List - Group La": {
+     "wh": "225x26",
+     "sz": "FH",
+     "lay": "H,8,8,16,0,8 MIN/MIN",
+     "rad": "4"
+    },
+    "Section/Dropdown List - Group La/Text": {
+     "wh": "201x18",
+     "sz": "FH",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Section/Dropdown List - Group La/Text/Group Label": {
+     "t": "TEXT",
+     "wh": "201x18",
+     "sz": "FH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "GROUP LABEL",
+     "font": "Plex/Bold/12/18/"
+    },
+    "Section/Items Group": {
+     "wh": "225x120",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Section/Items Group/Menu list item": {
+     "t": "INSTA",
+     "wh": "225x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Icon, State=Default] \"Item Label\""
+    },
+    "Section/Items Group/Menu list item#2": {
+     "t": "INSTA",
+     "wh": "225x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=None, State=Default] \"Item Label\""
+    },
+    "Section/Items Group/Menu list item#3": {
+     "t": "INSTA",
+     "wh": "225x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=None, State=Default] \"Item Label\""
+    },
+    "Section#2": {
+     "wh": "241x204",
+     "sz": "FH",
+     "lay": "V,12,8,8,8,8 MIN/MIN",
+     "str": "#cbd5e1|border/border-default 0,0,1,0 I"
+    },
+    "Section#2/Dropdown List - Group La": {
+     "wh": "225x26",
+     "sz": "FH",
+     "lay": "H,8,8,16,0,8 MIN/MIN",
+     "rad": "4"
+    },
+    "Section#2/Dropdown List - Group La/Text": {
+     "wh": "201x18",
+     "sz": "FH",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Section#2/Dropdown List - Group La/Text/Group Label": {
+     "t": "TEXT",
+     "wh": "201x18",
+     "sz": "FH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "GROUP LABEL",
+     "font": "Plex/Bold/12/18/"
+    },
+    "Section#2/Items Group": {
+     "wh": "225x150",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Section#2/Items Group/Menu list item": {
+     "t": "INSTA",
+     "wh": "225x50",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Switch, State=Default] \"Item Label\""
+    },
+    "Section#2/Items Group/Menu list item#2": {
+     "t": "INSTA",
+     "wh": "225x50",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Switch, State=Default] \"Item Label\""
+    },
+    "Section#2/Items Group/Menu list item#3": {
+     "t": "INSTA",
+     "wh": "225x50",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Switch, State=Default] \"Item Label\""
+    },
+    "Section#3": {
+     "wh": "241x254",
+     "sz": "FH",
+     "lay": "V,12,8,8,8,8 MIN/MIN",
+     "str": "#cbd5e1|border/border-default 0,0,1,0 I"
+    },
+    "Section#3/Dropdown List - Group La": {
+     "wh": "225x26",
+     "sz": "FH",
+     "lay": "H,8,8,16,0,8 MIN/MIN",
+     "rad": "4"
+    },
+    "Section#3/Dropdown List - Group La/Text": {
+     "wh": "201x18",
+     "sz": "FH",
+     "lay": "H,0,0,0,0,0 MIN/CENTER"
+    },
+    "Section#3/Dropdown List - Group La/Text/Group Label": {
+     "t": "TEXT",
+     "wh": "201x18",
+     "sz": "FH",
+     "fill": "#1f2a37|Text/text-display",
+     "txt": "GROUP LABEL",
+     "font": "Plex/Bold/12/18/"
+    },
+    "Section#3/Items Group": {
+     "wh": "225x200",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Section#3/Items Group/Menu list item": {
+     "t": "INSTA",
+     "wh": "225x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Tag, State=Default] \"Item Label\" \"Label\""
+    },
+    "Section#3/Items Group/Menu list item#2": {
+     "t": "INSTA",
+     "wh": "225x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Tag, State=Default] \"Item Label\" \"Label\""
+    },
+    "Section#3/Items Group/Menu list item#3": {
+     "t": "INSTA",
+     "wh": "225x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Tag, State=Default] \"Item Label\" \"Label\""
+    },
+    "Section#3/Items Group/Menu list item#4": {
+     "t": "INSTA",
+     "wh": "225x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Tag, State=Default] \"Item Label\" \"Label\""
+    },
+    "Section#3/Items Group/Menu list item#5": {
+     "t": "INSTA",
+     "wh": "225x40",
+     "sz": "FH",
+     "inst": "Menu list item [RTL=False, Trail element=Tag, State=Default] \"Item Label\" \"Label\""
+    }
+   }
+  }
+ }
+}

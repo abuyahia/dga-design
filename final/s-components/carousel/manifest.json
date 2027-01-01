@@ -1,0 +1,309 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Carousel": {
+   "id": "17242:4306",
+   "filter": "",
+   "variants": 3,
+   "axes": [
+    "Style"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Style": {
+      "1296x210": "Dots",
+      "1296x150": "Arrows",
+      "1296x20": "Dots Only"
+     },
+     "sz": "FH",
+     "lay ~Style": {
+      "V,24,0,0,0,0 MIN/CENTER": "Dots Only",
+      "V,24,32,24,32,24 MIN/CENTER": "Dots | Arrows"
+     }
+    },
+    "_Swap Placeholder": {
+     "only Style": "Dots",
+     "t": "INSTA",
+     "wh": "1248x86",
+     "sz": "FH",
+     "inst": "_Swap Placeholder [Size=Default] \"SWAP WITH CONTENT COMPONENT\nاستبدل هذا ا\"",
+     "lay": "H,8,16,16,16,16 CENTER/CENTER",
+     "fill": "#f3fcf6|Background/background-primary-50",
+     "str": "#1b8354|Border/border-primary 1 I dash2,2",
+     "rad": "4"
+    },
+    "_Swap Placeholder/Helper Text": {
+     "only Style": "Dots",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#1b8354|Text/text-primary",
+     "txt": "SWAP WITH CONTENT COMPONENT\nاستبدل هذا العنصر بأي عنصر آخر"
+    },
+    "Controls": {
+     "only Style": "Dots | Dots Only",
+     "wh ~Style": {
+      "1248x36": "Dots",
+      "1296x20": "Dots Only"
+     },
+     "sz": "FH",
+     "lay": "H,24,0,0,0,0 SPACE_BETWEEN/CENTER"
+    },
+    "Controls/Controls Container": {
+     "only Style": "Dots | Dots Only",
+     "wh ~Style": {
+      "96x36": "Dots",
+      "96x20": "Dots Only"
+     },
+     "sz": "HH",
+     "lay ~Style": {
+      "H,8,12,12,12,12 MIN/MIN": "Dots",
+      "H,8,4,12,4,12 MIN/MIN": "Dots Only"
+     },
+     "rad": "9999"
+    },
+    "Controls/Controls Container/Carousel Controls": {
+     "only Style": "Dots | Dots Only",
+     "t": "INSTA",
+     "wh": "12x12",
+     "inst": "Carousel Controls [Selected=True, Size=Mideum]",
+     "ico": "Carousel Controls F #1b8354|Stepper/stepper-button-completed"
+    },
+    "Controls/Controls Container/Carousel Controls#2": {
+     "only Style": "Dots | Dots Only",
+     "t": "INSTA",
+     "wh": "12x12",
+     "inst": "Carousel Controls [Selected=False, Size=Mideum]",
+     "ico": "Carousel Controls F #e5e7eb|Background/background-neutral-200"
+    },
+    "Controls/Controls Container/Carousel Controls#3": {
+     "only Style": "Dots | Dots Only",
+     "t": "INSTA",
+     "wh": "12x12",
+     "inst": "Carousel Controls [Selected=False, Size=Mideum]",
+     "ico": "Carousel Controls F #e5e7eb|Background/background-neutral-200"
+    },
+    "Controls/Controls Container/Carousel Controls#4": {
+     "only Style": "Dots | Dots Only",
+     "t": "INSTA",
+     "wh": "12x12",
+     "inst": "Carousel Controls [Selected=False, Size=Mideum]",
+     "ico": "Carousel Controls F #e5e7eb|Background/background-neutral-200"
+    },
+    "Content": {
+     "only Style": "Arrows",
+     "wh": "1248x86",
+     "sz": "FH",
+     "lay": "H,44,0,0,0,0 CENTER/CENTER"
+    },
+    "Content/Carousel Arrows": {
+     "only Style": "Arrows",
+     "t": "INSTA",
+     "wh": "48x48",
+     "inst": "Carousel Arrows [Direction=Left, State=Default, Style=Primary, Size=Large, Icon only=False]",
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Content/Carousel Arrows/Cricle": {
+     "only Style": "Arrows",
+     "wh": "48x48",
+     "lay": "H,10,0,0,0,0 CENTER/CENTER",
+     "fill": "#1b8354|Button/button-background-primary-default",
+     "rad": "999"
+    },
+    "Content/Carousel Arrows/Cricle/arrow-left-01": {
+     "only Style": "Arrows",
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "arrow-left-01 [Style=Stroke, Type=Rounded]",
+     "ico": "arrow-left-01 F #ffffff|Icon/icon-oncolor"
+    },
+    "Content/_Swap Placeholder": {
+     "only Style": "Arrows",
+     "t": "INSTA",
+     "wh": "1064x86",
+     "sz": "FH",
+     "inst": "_Swap Placeholder [Size=Default] \"SWAP WITH CONTENT COMPONENT\nاستبدل هذا ا\"",
+     "lay": "H,8,16,16,16,16 CENTER/CENTER",
+     "fill": "#f3fcf6|Background/background-primary-50",
+     "str": "#1b8354|Border/border-primary 1 I dash2,2",
+     "rad": "4"
+    },
+    "Content/_Swap Placeholder/Helper Text": {
+     "only Style": "Arrows",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill": "#1b8354|Text/text-primary",
+     "txt": "SWAP WITH CONTENT COMPONENT\nاستبدل هذا العنصر بأي عنصر آخر"
+    },
+    "Content/Carousel Arrows#2": {
+     "only Style": "Arrows",
+     "t": "INSTA",
+     "wh": "48x48",
+     "inst": "Carousel Arrows [Direction=Right, State=Default, Style=Primary, Size=Large, Icon only=False]",
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Content/Carousel Arrows#2/Cricle": {
+     "only Style": "Arrows",
+     "wh": "48x48",
+     "lay": "H,10,0,0,0,0 CENTER/CENTER",
+     "fill": "#1b8354|Button/button-background-primary-default",
+     "rad": "999"
+    },
+    "Content/Carousel Arrows#2/Cricle/arrow-right-01": {
+     "only Style": "Arrows",
+     "t": "INSTA",
+     "wh": "24x24",
+     "inst": "arrow-right-01 [Style=Stroke, Type=Rounded]",
+     "ico": "arrow-right-01 F #ffffff|Icon/icon-oncolor"
+    }
+   }
+  },
+  "Carousel Controls": {
+   "id": "17241:281",
+   "filter": "",
+   "variants": 6,
+   "axes": [
+    "Selected",
+    "Size"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "16x16": "Large",
+      "12x12": "Mideum",
+      "8x8": "Small"
+     },
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Dot": {
+     "t": "ELLIP",
+     "wh ~Size": {
+      "16x16": "Large",
+      "12x12": "Mideum",
+      "8x8": "Small"
+     },
+     "fill ~Selected": {
+      "#1b8354|Stepper/stepper-button-completed": "True",
+      "#e5e7eb|Background/background-neutral-200": "False"
+     }
+    }
+   }
+  },
+  "Carousel Arrows": {
+   "id": "17241:286",
+   "filter": "",
+   "variants": 60,
+   "axes": [
+    "Direction",
+    "State",
+    "Style",
+    "Size",
+    "Icon only"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "40x40": "Medium",
+      "48x48": "Large",
+      "32x32": "Small"
+     },
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Cricle": {
+     "wh ~Size": {
+      "40x40": "Medium",
+      "48x48": "Large",
+      "32x32": "Small"
+     },
+     "lay": "H,10,0,0,0,0 CENTER/CENTER",
+     "fill ~State·Style": {
+      "#166a45|Button/button-background-primary-hovered": "Hovered·Primary",
+      "#104631|Button/button-background-primary-pressed": "Pressed·Primary",
+      "#e5e7eb|Global/background-disabled": "Disabled·Primary",
+      "#f3f4f6|Button/button-background-neutral-hovered": "Hovered·Subtle",
+      "#e5e7eb|Button/button-background-neutral-pressed": "Pressed·Subtle",
+      "#1b8354|Button/button-background-primary-default": "Default·Primary | Focused·Primary",
+      "-": "ELSE"
+     },
+     "fill !1/60": [
+      "Right·Focused·Primary·Large·False = #1b8354|Button/button-background-primary-focused"
+     ],
+     "rad": "999"
+    },
+    "Cricle/arrow-right-01": {
+     "only Direction": "Right",
+     "t": "INSTA",
+     "wh ~Size": {
+      "24x24": "Large",
+      "16x16": "Medium | Small"
+     },
+     "inst": "arrow-right-01 [Style=Stroke, Type=Rounded]",
+     "ico ~State·Style": {
+      "arrow-right-01 F #9da4ae|Global/icon-default-disabled": "Disabled·Primary | Disabled·Subtle",
+      "arrow-right-01 F #ffffff|Icon/icon-oncolor": "Default·Primary | Hovered·Primary | Pressed·Primary | Focused·Primary",
+      "arrow-right-01 F #161616|Icon/icon-default": "ELSE"
+     }
+    },
+    "Focus outline": {
+     "only State·Style·Size": "Focused·Primary·Medium | Focused·Primary·Large | Focused·Subtle·Large | Focused·Primary·Small | Focused·Subtle·Small",
+     "_ !1/60": [
+      "Right·Disabled·Primary·Large·False = 1"
+     ],
+     "t ~State": {
+      "RECTA": "Focused",
+      "-": "Disabled"
+     },
+     "xy ~State": {
+      "-5,-5": "Focused",
+      "-": "Disabled"
+     },
+     "wh ~State·Size": {
+      "50x50": "Focused·Medium",
+      "58x58": "Focused·Large",
+      "-": "Disabled·Large",
+      "42x42": "Focused·Small"
+     },
+     "abs ~State": {
+      "1": "Focused",
+      "-": "Disabled"
+     },
+     "str ~State": {
+      "#161616|Icon/icon-default 3 I": "Focused",
+      "-": "Disabled"
+     },
+     "rad ~State": {
+      "9999": "Focused",
+      "-": "Disabled"
+     },
+     "hidden ~State": {
+      "1": "Disabled",
+      "-": "Focused"
+     }
+    },
+    "Cricle/Focus outline": {
+     "only State·Style·Size": "Focused·Subtle·Medium",
+     "t": "RECTA",
+     "xy": "-5,-5",
+     "wh": "50x50",
+     "abs": "1",
+     "str": "#161616|Icon/icon-default 3 I",
+     "rad": "9999"
+    },
+    "Cricle/arrow-left-01": {
+     "only Direction": "Left",
+     "t": "INSTA",
+     "wh ~Size": {
+      "24x24": "Large",
+      "16x16": "Medium | Small"
+     },
+     "inst": "arrow-left-01 [Style=Stroke, Type=Rounded]",
+     "ico ~State·Style": {
+      "arrow-left-01 F #9da4ae|Global/icon-default-disabled": "Disabled·Primary | Disabled·Subtle",
+      "arrow-left-01 F #ffffff|Icon/icon-oncolor": "Default·Primary | Hovered·Primary | Pressed·Primary | Focused·Primary",
+      "arrow-left-01 F #161616|Icon/icon-default": "ELSE"
+     }
+    }
+   }
+  }
+ }
+}

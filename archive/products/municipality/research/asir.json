@@ -1,0 +1,365 @@
+{
+  "site": {
+    "key": "asir",
+    "name": "أمانة منطقة عسير",
+    "url": "https://ars.gov.sa/ar",
+    "organization_type": "regional municipality (أمانة منطقة) with ~20 affiliated governorate/city municipalities (بلديات)",
+    "platform_notes": "ASP.NET Core MVC (CfDJ8 anti-forgery tokens, /ar/Content/{Page} and /ar/Content/Single{Type}/{slug} routing). Uses the DGA Platforms Code design system (dga.css, dgadirection.css, DGAResponsive.css, dga-btn, dga-tabs, dga-breadcrumb, dga-featured-icon, dga-icon web components, Hugeicons) mixed with Tailwind-style arbitrary utility classes and some Bootstrap/jQuery. Arabic default with English version via /en/Content/SetLanguage. Raqmi (DGA) digital stamp/platform-license link in top bar. Seasonal National Day 96 hero slider with custom 'Saudi Web' font. Chatbot widget and accessibility widget present. Page-level 'هل كانت هذه الصفحة مفيدة؟' feedback form and 'تاريخ آخر تعديل' stamp on every page.",
+    "fetched_at": "2026-09-30"
+  },
+  "evidence": {
+    "method": "curl",
+    "pages_visited": [
+      { "url": "https://ars.gov.sa/ar", "page_type": "homepage" },
+      { "url": "https://ars.gov.sa/ar/Content/SiteMap", "page_type": "sitemap" },
+      { "url": "https://ars.gov.sa/ar/Content/AboutUs", "page_type": "about" },
+      { "url": "https://ars.gov.sa/ar/Content/Services", "page_type": "e-services listing" },
+      { "url": "https://ars.gov.sa/ar/Content/SingleService/الإستعلام-عن-معاملة", "page_type": "service detail" },
+      { "url": "https://ars.gov.sa/ar/Content/SingleService/مركز-التمكين-الاستثماري", "page_type": "service detail" },
+      { "url": "https://ars.gov.sa/ar/Content/Posts", "page_type": "news listing" },
+      { "url": "https://ars.gov.sa/ar/Content/SinglePost/أمانة-عسير-تحتفي-باليوم-الوطني-وتستحضر-مسيرة-وطن", "page_type": "news detail" },
+      { "url": "https://ars.gov.sa/ar/Content/Events", "page_type": "events listing" },
+      { "url": "https://ars.gov.sa/ar/Content/SingleEvent/دماؤنا،،،عطاءٌ-يحيي-الآخرين", "page_type": "event detail" },
+      { "url": "https://ars.gov.sa/ar/Content/Adv", "page_type": "announcements listing (investment opportunities)" },
+      { "url": "https://ars.gov.sa/ar/Content/SingleAdv/طرح-فرصة-استثمارية-لإنشاء-وتشغيل-وصيانة-مستشفى-خاص", "page_type": "announcement detail" },
+      { "url": "https://ars.gov.sa/ar/InteractiveMap", "page_type": "interactive map of municipalities" },
+      { "url": "https://ars.gov.sa/Content/GetByBaladyIdByAjax?id=1..34", "page_type": "sub-municipality data (JSON endpoint behind map)" },
+      { "url": "https://ars.gov.sa/ar/Content/Eparticipation", "page_type": "e-participation hub" },
+      { "url": "https://ars.gov.sa/ar/Content/EConsultations", "page_type": "e-consultations" },
+      { "url": "https://ars.gov.sa/ar/content/VoiceoftheBeneficiaryReports", "page_type": "voice of beneficiary reports" },
+      { "url": "https://ars.gov.sa/ar/content/WebsiteAndServicesStatistics", "page_type": "website & services statistics" },
+      { "url": "https://ars.gov.sa/ar/content/SocialMedia", "page_type": "social media channels" },
+      { "url": "https://ars.gov.sa/ar/Content/Competitions", "page_type": "competitions & procurement" },
+      { "url": "https://ars.gov.sa/ar/Movables", "page_type": "movables (surplus items) platform listing" },
+      { "url": "https://ars.gov.sa/ar/Content/library", "page_type": "legal digital library hub" },
+      { "url": "https://ars.gov.sa/content/PdfFiles", "page_type": "regulations files (document table)" },
+      { "url": "https://ars.gov.sa/ar/VoluntaryActionPaths/Apply", "page_type": "community participation request start" },
+      { "url": "https://ars.gov.sa/Training/Apply", "page_type": "volunteer training request start" },
+      { "url": "https://ars.gov.sa/ar/OpenData/AboutOpenData", "page_type": "open data about/policy" },
+      { "url": "https://ars.gov.sa/ar/OpenData", "page_type": "open data library" },
+      { "url": "https://ars.gov.sa/ar/OpenData/Apply", "page_type": "data sharing request start" },
+      { "url": "https://ars.gov.sa/ar/Idea/Apply", "page_type": "submit idea start" },
+      { "url": "https://ars.gov.sa/InQuary/Apply", "page_type": "transaction inquiry (login gate)" },
+      { "url": "https://ars.gov.sa/InQuary/GetVistInfo", "page_type": "violations inquiry form" },
+      { "url": "https://ars.gov.sa/MunPartner/apply", "page_type": "municipality partners center start" },
+      { "url": "https://ars.gov.sa/ar/Content/Links", "page_type": "useful links" },
+      { "url": "https://ars.gov.sa/ar/Content/FAQ", "page_type": "FAQ" },
+      { "url": "https://ars.gov.sa/ar/Content/Hiring", "page_type": "careers" },
+      { "url": "https://ars.gov.sa/ar/Content/VisualIdentity", "page_type": "visual identity" },
+      { "url": "https://ars.gov.sa/ar/Content/PrivacyPolicy", "page_type": "policy page" },
+      { "url": "https://ars.gov.sa/ContactUs", "page_type": "contact (redirects to SSO/Nafath login)" }
+    ],
+    "limits": [
+      "/sitemap.xml returns 302 (no XML sitemap); used the HTML خريطة الموقع page, which only mirrors the main navigation.",
+      "/ContactUs redirects to sso.ars.gov.sa (Nafath identity verification) — contact form fields not observable without login.",
+      "/InQuary/Apply, /MunPartner/apply, /Idea/Apply, /OpenData/Apply, /VoluntaryActionPaths/Apply, /Training/Apply are start pages whose actual forms sit behind SSO login; field lists not observed.",
+      "WebsiteAndServicesStatistics page rendered an empty body via curl (likely JS/embedded content); Chrome DevTools was not used.",
+      "Homepage hero is a seasonal National Day slider ('عِزّنا ...' slides), not a permanent hero pattern.",
+      "Partners section (شركاؤنا) is a logo carousel with images lacking descriptive alt text — partner names not recorded.",
+      "Voice of Beneficiary reports page lists quarter labels only; linked files not downloaded.",
+      "No leadership / Mayor (الأمين) page, no projects page, no urban planning/building permit pages exist in the navigation; those services are delegated to Balady/Furas.",
+      "AllCard (كرت معايدة) link from روابط تهمك returned an error redirect."
+    ]
+  },
+  "information_architecture": {
+    "top_bar": [
+      "DGA digital stamp: موقع حكومي رسمي تابع لحكومة المملكة العربية السعودية (expandable, gov.sa + HTTPS explanations)",
+      "Raqmi platform license number link (raqmi.dga.gov.sa)",
+      "English (language switch)",
+      "بحث (search overlay)",
+      "بريد الموظفين (mail.ars.gov.sa)",
+      "بوابة الموظفين (sso.ars.gov.sa)"
+    ],
+    "main_navigation": [
+      { "label": "الرئيسية", "url": "/" },
+      {
+        "label": "عن الأمانة",
+        "children": [
+          { "label": "عن الأمانة", "url": "/ar/Content/AboutUs" },
+          { "label": "خريطة الامانة التفاعلية", "url": "/ar/InteractiveMap" },
+          {
+            "label": "المشاركة الالكترونية",
+            "url": "/ar/Content/Eparticipation",
+            "children": [
+              { "label": "سياسة مشاركة البيانات", "url": "/ar/Content/DataSharingPolicy" },
+              { "label": "الإستشارات الإلكترونية", "url": "/ar/Content/EConsultations" },
+              { "label": "أضف فكرة", "url": "/ar/Idea/Apply" },
+              { "label": "البيانات المفتوحة", "url": "/ar/OpenData/AboutOpenData" },
+              { "label": "تواصل معنا", "url": "/ContactUs" },
+              { "label": "تقارير صوت المستفيد", "url": "/ar/content/VoiceoftheBeneficiaryReports" },
+              { "label": "إحصائيات الموقع والخدمات", "url": "/ar/content/WebsiteAndServicesStatistics" },
+              { "label": "وسائل التواصل الاجتماعي", "url": "/ar/content/SocialMedia" }
+            ]
+          },
+          { "label": "المنافسة والمشتريات", "url": "/ar/Content/Competitions" }
+        ]
+      },
+      { "label": "المستكشف الجغرافي", "url": "https://mapservice.ars.gov.sa" },
+      {
+        "label": "المركز الأعلامي",
+        "children": [
+          { "label": "الأخبار", "url": "/ar/Content/Posts" },
+          { "label": "الفعاليات", "url": "/ar/Content/Events" },
+          { "label": "الإعلانات", "url": "/ar/Content/Adv" },
+          { "label": "أضف فكرة", "url": "/ar/Idea/Apply" },
+          { "label": "الهوية البصرية", "url": "/ar/Content/VisualIdentity" }
+        ]
+      },
+      {
+        "label": "البرامج",
+        "children": [
+          { "label": "منصة المنقولات", "url": "/ar/Movables" },
+          { "label": "المكتبة الرقمية القانونية", "url": "/ar/Content/library" },
+          { "label": "المشاركة المجتمعية", "url": "/ar/VoluntaryActionPaths/Apply" }
+        ]
+      },
+      {
+        "label": "البيانات المفتوحة",
+        "children": [
+          { "label": "عن البيانات المفتوحة", "url": "/ar/OpenData/AboutOpenData" },
+          { "label": "مكتبة البيانات المفتوحة", "url": "/ar/OpenData" },
+          { "label": "طلب مشاركة بيانات", "url": "/ar/OpenData/Apply" },
+          { "label": "استعلام عن طلب مشاركة بيانات", "url": "/ar/OpenData/OpenDataQuary" }
+        ]
+      },
+      { "label": "روابط تهمك", "url": "/ar/Content/Links" }
+    ],
+    "footer": {
+      "columns": [
+        { "title": "الملخص", "links": ["عن الأمانة", "سياسة الخصوصية", "سياسة إمكانية الوصول", "شروط الاستخدام", "سياسة حرية البيانات", "سياسة مشاركة البيانات", "سياسة حقوق الملكية والنشر"] },
+        { "title": "روابط تهمك", "links": ["روابط تهمك", "الأسئلة الشائعة", "التوظيف"] },
+        { "title": "للإتصال والدعم", "links": ["Contact@ars.gov.sa", "0172244799", "تواصل معنا", "بلاغ رقمي (my.gov.sa digital-complaint)"] },
+        { "title": "تابعنا على", "links": ["Facebook", "Snapchat", "X", "LinkedIn", "Instagram", "YouTube"] },
+        { "title": "أدوات الأتاحة والوصول", "links": ["خريطة الموقع", "accessibility tool buttons (icon buttons)"] }
+      ],
+      "other": [
+        "جميع الحقوق محفوظة لـ أمانة منطقة عسير - 2026",
+        "تم تطويره وصيانته بواسطة أمانة منطقة عسير",
+        "تاريخ آخر تعديل: date stamp",
+        "Logo row: National Day logo, Asir municipality white logo, AI logo, Saudi Vision 2030",
+        "DGA logo in footer"
+      ]
+    },
+    "taxonomies": {
+      "service_audience_tags": ["أفراد", "أعمال"],
+      "service_metadata_fields": ["الفئة المستهدفة", "مدة الخدمة", "نطاق الخدمة (داخلي/خارجي)", "تكلفة الخدمة", "دليل المستخدم"],
+      "service_detail_tabs": ["خطوات التقديم", "شروط الاستخدام", "المستندات المطلوبة"],
+      "e_services": ["مركز التمكين الاستثماري", "الإستعلام عن معاملة", "الاستعلام عن المخالفات", "طلب مشاركة بيانات", "أضف فكرة", "استعلام عن طلب مشاركة البيانات", "المشاركة المجتمعية", "خدمة النقل والإعارة"],
+      "media_types": ["الأخبار", "الفعاليات", "الإعلانات"],
+      "faq_categories": ["عامة", "العقود الاستثمارية", "الخدمات الإلكترونية"],
+      "sub_municipalities": ["أمانة منطقة عسير-أبها", "بلدية خميس مشيط", "بلدية محايل", "بلدية بيشة", "بلدية احد رفيدة", "بلدية الامواه", "بلدية البرك", "بلدية الحرجه", "بلدية الربوعة", "بلدية المجاردة", "بلدية النماص", "بلدية بلقرن", "بلدية بللحمر", "بلدية بللسمر", "بلدية تثليث", "بلدية تنومه", "بلدية رجال المع", "بلدية سراة عبيدة", "بلدية طريب", "بلدية ظهران الجنوب", "بلدية بارق"],
+      "homepage_stats_indicators": ["خدمة المواعيد الالكتروية", "اجمالي رخص الحفريات الصادرة", "التدريب التطوعي", "اجمالي الرخص التجارية السارية", "اجمالي الرخص التجارية الصادرة", "بلاغات 940 - المغلقة"],
+      "open_data_dataset_topics": ["الأشجار والزهور", "المراكز الحضرية", "لجان العمل الداخلية والخارجية", "المباني المملوكة والمباني المستأجرة", "تصريف مياه الامطار", "نزع الملكية", "الحدائق والمنتزهات والمسطحات الخضراء", "الملاعب البلدية", "الجسور والأنفاق وعبارات المشاة", "الشوارع المسماة والعقارات المرقمة", "تصاريح السكن الجماعي (ربعي)", "تراخيص مرافق الإيواء السياحي (ربعي)", "أنشطة التفتيش الصحي", "العينات المحللة في المختبرات", "أعمال ردم المستنقعات"],
+      "movables_status": ["منتهية"],
+      "legal_library_sections": ["مدونة الاستشارات القانونية", "اللوائح والانظمة"],
+      "regulation_files": ["اشتراطات الحاضنات البلدية للباعة الجائلين", "دليل تسوية الأراضي الفضاء", "دليل إجراءات شهادة امتثال المباني", "الدليل الشامل لأعمال الحفر", "خطة معالجة التشوه البصري على مستوى المملكة", "دليل الرصد لمظاهر التشوه البصري", "العمارة السعودية"]
+    }
+  },
+  "homepage": {
+    "sections": [
+      { "order": 1, "name": "Hero slider (National Day 'عِزّنا بطبعنا')", "purpose": "Seasonal national campaign messaging", "presentation": "full-width stacked-card slider with dots, custom pattern background; slides: عِزّنا / بجودنا / بكرم / بهمّتنا / بشجاعتنا / بأصالتنا", "items_count": "6 slides" },
+      { "order": 2, "name": "الأمانة فى أرقام", "purpose": "Show operational scale and performance KPIs", "presentation": "stats grid — large numbers with featured circle icons and labels, section title + description", "items_count": "6 (appointments, excavation permits, volunteer training, active commercial licenses, issued commercial licenses, closed 940 reports)" },
+      { "order": 3, "name": "الخدمات الإلكترونية", "purpose": "Direct access to the entity's own e-services", "presentation": "carousel of service cards: title, description excerpt, audience tag (أفراد/أعمال), two buttons", "items_count": "8", "ctas": ["عرض الكل", "تفاصيل الخدمة", "إبدا الخدمة"] },
+      { "order": 4, "name": "أخبار الأمانة", "purpose": "Latest news", "presentation": "cards with image, title, relative time (منذ ساعة / منذ يومين), excerpt", "items_count": "3", "ctas": ["عرض الكل", "قراءة المزيد"] },
+      { "order": 5, "name": "شركاؤنا", "purpose": "Partner entities", "presentation": "logo carousel (embla)", "items_count": "~11 logos" },
+      { "order": 6, "name": "Page feedback + last modified", "purpose": "DGA-required page rating", "presentation": "'هل كانت هذه الصفحة مفيدة؟' نعم/لا with reasons checkboxes, comment, gender radio; 'تاريخ آخر تعديل' timestamp" }
+    ],
+    "priority_actions": ["إبدا الخدمة (e-service start)", "الاستعلام عن المخالفات", "الإستعلام عن معاملة", "بلاغ رقمي", "المستكشف الجغرافي", "بحث"],
+    "audience_segmentation": ["أفراد", "أعمال", "موظفو الجهات الحكومية (خدمة النقل والإعارة)", "المستثمرون (مركز التمكين الاستثماري)", "الموظفون الداخليون (بريد/بوابة الموظفين)"]
+  },
+  "page_inventory": [
+    { "page_type": "About (vision, mission, goals, values)", "family": "institutional", "example_url": "https://ars.gov.sa/ar/Content/AboutUs" },
+    { "page_type": "Interactive municipalities map", "family": "institutional", "example_url": "https://ars.gov.sa/ar/InteractiveMap", "notes": "SVG map of governorates; click loads municipality name, description and numbers (population, schools) via AJAX" },
+    { "page_type": "Visual identity", "family": "institutional", "example_url": "https://ars.gov.sa/ar/Content/VisualIdentity", "notes": "logo philosophy, downloadable logos, colors, font download" },
+    { "page_type": "Careers", "family": "institutional", "example_url": "https://ars.gov.sa/ar/Content/Hiring", "notes": "text page linking to المنصة الوطنية الموحدة للتوظيف" },
+    { "page_type": "E-services listing", "family": "e-services", "example_url": "https://ars.gov.sa/ar/Content/Services" },
+    { "page_type": "Service detail", "family": "e-services", "example_url": "https://ars.gov.sa/ar/Content/SingleService/الإستعلام-عن-معاملة" },
+    { "page_type": "Service start / login gate", "family": "e-services", "example_url": "https://ars.gov.sa/InQuary/Apply", "notes": "short card: title, one line, 'تسجيل دخول' via unified SSO/Nafath" },
+    { "page_type": "Violations inquiry form", "family": "e-services", "example_url": "https://ars.gov.sa/InQuary/GetVistInfo", "notes": "single field رقم الهوية / السجل التجاري, SADAD biller 084 note" },
+    { "page_type": "News listing", "family": "media", "example_url": "https://ars.gov.sa/ar/Content/Posts", "notes": "9 per page, numbered pagination (11 pages)" },
+    { "page_type": "News detail", "family": "media", "example_url": "https://ars.gov.sa/ar/Content/SinglePost/أمانة-عسير-تحتفي-باليوم-الوطني-وتستحضر-مسيرة-وطن" },
+    { "page_type": "Events listing + detail", "family": "media", "example_url": "https://ars.gov.sa/ar/Content/Events" },
+    { "page_type": "Announcements (investment opportunities) listing + detail", "family": "investment", "example_url": "https://ars.gov.sa/ar/Content/Adv", "notes": "detail has area m², opportunity number, envelope opening date" },
+    { "page_type": "Municipality partners / investment enablement center", "family": "investment", "example_url": "https://ars.gov.sa/MunPartner/apply" },
+    { "page_type": "Competitions & procurement", "family": "investment", "example_url": "https://ars.gov.sa/ar/Content/Competitions", "notes": "intro text + handoff to Etimad" },
+    { "page_type": "Movables platform (surplus items)", "family": "other", "example_url": "https://ars.gov.sa/ar/Movables", "notes": "cards: status badge, title, description, contact name, phone" },
+    { "page_type": "Legal digital library hub", "family": "resources", "example_url": "https://ars.gov.sa/ar/Content/library" },
+    { "page_type": "Regulations files table", "family": "resources", "example_url": "https://ars.gov.sa/content/PdfFiles", "notes": "table: اسم الملف / تحميل" },
+    { "page_type": "Open data about", "family": "open-data", "example_url": "https://ars.gov.sa/ar/OpenData/AboutOpenData" },
+    { "page_type": "Open data library", "family": "open-data", "example_url": "https://ars.gov.sa/ar/OpenData" },
+    { "page_type": "Data sharing request start / status inquiry", "family": "open-data", "example_url": "https://ars.gov.sa/ar/OpenData/Apply" },
+    { "page_type": "E-participation hub", "family": "participation", "example_url": "https://ars.gov.sa/ar/Content/Eparticipation", "notes": "card grid of 8 participation channels" },
+    { "page_type": "E-consultations", "family": "participation", "example_url": "https://ars.gov.sa/ar/Content/EConsultations", "notes": "links to national consultation platforms (استطلاع, تفاعل)" },
+    { "page_type": "Voice of beneficiary reports", "family": "participation", "example_url": "https://ars.gov.sa/ar/content/VoiceoftheBeneficiaryReports", "notes": "quarterly report list" },
+    { "page_type": "Website & services statistics", "family": "participation", "example_url": "https://ars.gov.sa/ar/content/WebsiteAndServicesStatistics" },
+    { "page_type": "Submit idea / community participation / volunteer training start pages", "family": "participation", "example_url": "https://ars.gov.sa/ar/Idea/Apply" },
+    { "page_type": "Social media channels", "family": "contact", "example_url": "https://ars.gov.sa/ar/content/SocialMedia" },
+    { "page_type": "Contact us (behind SSO)", "family": "contact", "example_url": "https://ars.gov.sa/ContactUs" },
+    { "page_type": "FAQ", "family": "utility", "example_url": "https://ars.gov.sa/ar/Content/FAQ" },
+    { "page_type": "Useful links", "family": "utility", "example_url": "https://ars.gov.sa/ar/Content/Links" },
+    { "page_type": "Policy pages (privacy, accessibility, terms, data freedom, data sharing, copyright)", "family": "utility", "example_url": "https://ars.gov.sa/ar/Content/PrivacyPolicy" },
+    { "page_type": "HTML sitemap", "family": "utility", "example_url": "https://ars.gov.sa/ar/Content/SiteMap" },
+    { "page_type": "External GIS explorer", "family": "urban-planning", "example_url": "https://mapservice.ars.gov.sa", "notes": "top-level nav item linking to external geoportal" }
+  ],
+  "page_analyses": [
+    {
+      "page_type": "Homepage",
+      "url": "https://ars.gov.sa/ar",
+      "purpose": "Entry to e-services, KPIs and news",
+      "primary_user_need": "Start or inquire about a municipal e-service",
+      "sections": ["Digital stamp + top utility bar — strip", "Header with mega-dropdown nav — header", "National Day hero — stacked card slider", "الأمانة فى أرقام — 6-stat grid", "الخدمات الإلكترونية — service card carousel", "أخبار الأمانة — 3 news cards", "شركاؤنا — logo carousel", "Page feedback — rating form", "Footer — 5 columns + logo row"],
+      "fields": ["stat number", "stat label", "service title", "service excerpt", "audience tag", "news image", "news relative date", "news excerpt"],
+      "ctas": ["عرض الكل", "تفاصيل الخدمة", "إبدا الخدمة", "قراءة المزيد"]
+    },
+    {
+      "page_type": "E-services listing",
+      "url": "https://ars.gov.sa/ar/Content/Services",
+      "purpose": "List all the entity's own e-services",
+      "primary_user_need": "Find a service and start it",
+      "sections": ["Breadcrumb + page title — page intro", "Service cards grid — cards (title, 2-line excerpt, audience tag, two buttons)", "Page feedback"],
+      "fields": ["title", "excerpt", "audience tag (أفراد/أعمال)"],
+      "filters_search": ["none observed"],
+      "ctas": ["تفاصيل الخدمة", "إبدا الخدمة"]
+    },
+    {
+      "page_type": "Service detail",
+      "url": "https://ars.gov.sa/ar/Content/SingleService/مركز-التمكين-الاستثماري",
+      "purpose": "Explain one e-service and hand off to start",
+      "primary_user_need": "Know steps, conditions and required documents before starting",
+      "sections": ["Service title + primary 'بدء الخدمة' button + audience tag — header block", "Description paragraphs — text", "خطوات التقديم / شروط الاستخدام / المستندات المطلوبة — DGA horizontal tabs with numbered/bulleted lists", "Service metadata sidebar/card — key-value list", "دليل المستخدم — download button", "خدمات ذات صلة — service card carousel with عرض الكل", "Page feedback"],
+      "fields": ["الفئة المستهدفة", "مدة الخدمة", "نطاق الخدمة", "تكلفة الخدمة", "دليل المستخدم"],
+      "ctas": ["بدء الخدمة", "تحميل (دليل المستخدم)", "عرض الكل"],
+      "related_content": ["خدمات ذات صلة"],
+      "downloads_media": ["دليل المستخدم (user guide file)"]
+    },
+    {
+      "page_type": "News listing",
+      "url": "https://ars.gov.sa/ar/Content/Posts",
+      "purpose": "Browse municipal news",
+      "sections": ["Breadcrumb + title — page intro", "News card grid — image, title, relative date, excerpt, قراءة المزيد", "Numbered pagination — 1 2 3 4 5 … 11", "Page feedback"],
+      "fields": ["image", "title", "relative date", "excerpt"],
+      "filters_search": ["none observed"],
+      "ctas": ["قراءة المزيد"]
+    },
+    {
+      "page_type": "News detail",
+      "url": "https://ars.gov.sa/ar/Content/SinglePost/أمانة-عسير-تحتفي-باليوم-الوطني-وتستحضر-مسيرة-وطن",
+      "purpose": "Read a news article",
+      "sections": ["Breadcrumb (الرئيسية / الأخبار) — page intro", "Headline — h1", "Lead image — image", "Body paragraphs — text", "Share bar — URL + منصة X / واتساب / فيس بوك / LinkedIn / نسخ الرابط", "Page feedback"],
+      "fields": ["title", "image", "body"],
+      "ctas": ["share buttons", "نسخ الرابط"],
+      "related_content": ["none observed"]
+    },
+    {
+      "page_type": "Investment announcement detail",
+      "url": "https://ars.gov.sa/ar/Content/SingleAdv/طرح-فرصة-استثمارية-لإنشاء-وتشغيل-وصيانة-مستشفى-خاص",
+      "purpose": "Announce an investment opportunity tender",
+      "primary_user_need": "Know the opportunity scope, number and dates to bid via Furas",
+      "sections": ["Breadcrumb — page intro", "Title — h1", "Body — text containing area, opportunity number, envelope opening date", "Share bar"],
+      "fields": ["المساحة (m²)", "رقم الفرصة", "تاريخ فتح المظاريف"],
+      "ctas": ["share"]
+    },
+    {
+      "page_type": "Interactive municipalities map",
+      "url": "https://ars.gov.sa/ar/InteractiveMap",
+      "purpose": "Explore the regional municipality and its affiliated municipalities geographically",
+      "primary_user_need": "Find information about a specific governorate municipality",
+      "sections": ["Breadcrumb + title", "SVG region map with clickable governorate areas — map (half width)", "Selected municipality panel — name, description, stat tiles (عدد السكان, عدد المدارس) with icons, قراءة المزيد"],
+      "fields": ["nameAr/nameEn", "description", "baladyaNumbers (label, number, icon)"],
+      "filters_search": ["map area click (MapClick)", "fillSearch search helper"]
+    },
+    {
+      "page_type": "Open data library",
+      "url": "https://ars.gov.sa/ar/OpenData",
+      "purpose": "Publish municipal datasets",
+      "primary_user_need": "View and download a dataset",
+      "sections": ["Breadcrumb + title (تسجيل طلبات مشاركة البيانات)", "Survey invitation banner — text + انقر هنا", "Dataset cards (~26) — title, inline preview table of indicator columns with year, view/download counters, Excel download + API link"],
+      "fields": ["dataset title", "indicator columns", "السنة", "views count", "downloads count"],
+      "ctas": ["انقر هنا (survey)", "Download Excel", "API (/api/PortalAPI?id=...)"],
+      "downloads_media": ["Excel", "API JSON"]
+    },
+    {
+      "page_type": "Movables platform",
+      "url": "https://ars.gov.sa/ar/Movables",
+      "purpose": "Advertise surplus/returned items from sub-municipalities to other government entities",
+      "sections": ["Breadcrumb + title", "Card grid — status badge (منتهية), title (اصناف رجيع بلدية …), description, contact person name, phone"],
+      "fields": ["status", "title", "description", "contact name", "phone"]
+    },
+    {
+      "page_type": "FAQ",
+      "url": "https://ars.gov.sa/ar/Content/FAQ",
+      "purpose": "Answer common citizen and investor questions",
+      "sections": ["Breadcrumb + title", "Category switcher — عامة / العقود الاستثمارية / الخدمات الإلكترونية", "Q&A list (~27 items; question + answer, collapsible pattern not confirmed)"],
+      "filters_search": ["category tabs"],
+      "related_content": ["answers link out to Balady, Furas, 940, nvg.gov.sa"]
+    },
+    {
+      "page_type": "E-participation hub",
+      "url": "https://ars.gov.sa/ar/Content/Eparticipation",
+      "purpose": "Gather all DGA e-participation channels",
+      "sections": ["Breadcrumb (الرئيسية / عن الأمانة / المشاركة الالكترونية)", "Card grid of 8 channel links"],
+      "ctas": ["سياسة مشاركة البيانات", "الإستشارات الإلكترونية", "أضف فكرة", "البيانات المفتوحة", "تواصل معنا", "تقارير صوت المستفيد", "إحصائيات الموقع والخدمات", "وسائل التواصل الاجتماعي"]
+    }
+  ],
+  "journeys": [
+    { "name": "Inquire about violations and pay", "steps": ["Homepage الخدمات الإلكترونية carousel", "الاستعلام عن المخالفات card → إبدا الخدمة", "Enter رقم الهوية / السجل التجاري → إستعلام", "Pay via SADAD biller 084"] },
+    { "name": "Track a transaction", "steps": ["Services listing or homepage card", "تفاصيل الخدمة (steps, conditions, docs, duration 1 يوم, free)", "بدء الخدمة → login gate", "Unified SSO / Nafath verification", "Enter ID → استعلام"] },
+    { "name": "Investor raises a challenge", "steps": ["مركز التمكين الاستثماري card (أعمال)", "Read conditions (official company representative, PDF supporting docs)", "MunPartner/apply → إضافة", "Nafath login → submit challenge"] },
+    { "name": "Find an investment opportunity", "steps": ["المركز الأعلامي → الإعلانات", "Opportunity card → detail (area, opportunity number, envelope date)", "Apply on Furas (furas.momah.gov.sa) — referenced in FAQ"] },
+    { "name": "Request a dataset", "steps": ["البيانات المفتوحة → مكتبة البيانات المفتوحة (download Excel/API)", "If missing: طلب مشاركة بيانات → تسجيل طلب (login)", "استعلام عن طلب مشاركة بيانات to follow status"] },
+    { "name": "Submit a complaint / report", "steps": ["Footer بلاغ رقمي → my.gov.sa digital complaint", "Or 940 via Balady (روابط تهمك / FAQ)"] },
+    { "name": "Learn about a governorate municipality", "steps": ["عن الأمانة → خريطة الامانة التفاعلية", "Click governorate on SVG map", "Read description and numbers (population, schools)"] }
+  ],
+  "patterns": {
+    "sector_specific": [
+      "KPI strip uses municipal operational indicators: excavation permits (رخص الحفريات), commercial licenses active/issued, e-appointments, closed 940 reports",
+      "Interactive SVG map of ~20 affiliated governorate municipalities (بلديات) with per-municipality numbers loaded on click — sub-municipalities are represented as map data, not separate pages",
+      "Violations inquiry with SADAD biller number 084 (أمانة منطقة عسير)",
+      "Investment opportunity announcements (فرص استثمارية) with opportunity number, area and envelope-opening date; bidding handed to Furas; procurement handed to Etimad",
+      "Movables platform (منصة المنقولات) listing surplus items from each sub-municipality with contact person",
+      "Legal digital library + regulations files (visual distortion guides, excavation guide, building compliance certificate, vacant land leveling, street vendor incubators)",
+      "Open data library with municipal datasets (trees/flowers, rain drainage, expropriation, parks, collective housing permits, tourism accommodation licenses, health inspections) each with Excel + API",
+      "Core municipal licensing (building permits, commercial licenses, 940) is not hosted — delegated to Balady; site keeps only entity-specific e-services",
+      "External geoportal (المستكشف الجغرافي mapservice.ars.gov.sa) as a top-level nav item",
+      "Employee transfer/secondment e-service (خدمة النقل والإعارة) for other government employees"
+    ],
+    "shared_archetypes": [
+      "Listing with card grid + numbered pagination (news, events, announcements, movables)",
+      "Content detail with share bar (news, event, announcement)",
+      "Service detail: title + start button + tabs (steps/conditions/documents) + metadata card + user guide download + related services",
+      "Service start/login gate page (short card + single CTA to SSO/Nafath)",
+      "Hub page of link cards (e-participation, legal library, e-consultations)",
+      "Document table (file name + download)",
+      "FAQ with category tabs + accordion",
+      "Standard text/policy page",
+      "Stats grid with featured icons",
+      "Page feedback form + last-modified stamp on every page (DGA)"
+    ],
+    "outliers": [
+      "Seasonal National Day stacked-card hero slider with custom font — should not be a default hero",
+      "Open data listing renders full inline tables per dataset instead of a catalog with detail pages",
+      "Contact us requires Nafath login before viewing",
+      "Mixed-language breadcrumb on event detail ('Event' in English)",
+      "'أضف فكرة' duplicated under المركز الأعلامي and المشاركة الالكترونية",
+      "No leadership, projects, or urban planning sections despite FAQ referencing a projects gallery",
+      "Page title of open data library says 'تسجيل طلبات مشاركة البيانات' (label mismatch)"
+    ],
+    "external_platforms": [
+      "Balady (balady.gov.sa) — licenses, appointments, municipal services",
+      "940 customer service system (via Balady SSO)",
+      "Furas (furas.momah.gov.sa) — investment opportunities",
+      "Etimad (tenders.etimad.sa) — competitions/procurement",
+      "my.gov.sa — بلاغ رقمي (digital complaint), المنصة الوطنية",
+      "Nafath / unified SSO (sso.ars.gov.sa)",
+      "mapservice.ars.gov.sa — geo explorer",
+      "momah.gov.sa — regulations, ministry",
+      "Saudi Building Code (sbc.gov.sa)",
+      "National Competitiveness Center (ncc.gov.sa)",
+      "business.sa — Saudi Business Center",
+      "Jadarat / المنصة الوطنية الموحدة للتوظيف",
+      "استطلاع / تفاعل — national e-consultation platforms",
+      "nvg.gov.sa — national volunteering platform",
+      "raqmi.dga.gov.sa — platform license"
+    ]
+  }
+}

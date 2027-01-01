@@ -1,0 +1,63 @@
+<!-- ============================================================
+  Carousel — Reference Template
+  Contract: carousel.contract.md
+  CSS:      carousel.css
+  JS:       carousel.js adds the dots and shows the arrows; swiping works without it
+  Any content can stand in a slide. The cards are an example (card.css).
+  ============================================================ -->
+
+<!-- ── Dots ── -->
+<section class="carousel" data-carousel aria-roledescription="carousel" aria-label="Topics" data-dot-label="Go to slide {n}" data-status-label="Slide {n} of {total}">
+  <div class="carousel__stage">
+    <div class="carousel__track" role="group" aria-label="Slides" tabindex="0">
+      <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+        <div class="card">
+          <div class="card__content">
+            <p class="card__title">Digital services</p>
+            <p class="card__body">Open a request and follow it online.</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+        <div class="card">
+          <div class="card__content">
+            <p class="card__title">Open data</p>
+            <p class="card__body">Download the published data sets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel__controls" role="group" aria-label="Choose a slide"></div>
+</section>
+
+<!-- ── Arrows ── -->
+<section class="carousel carousel--arrows" data-carousel aria-roledescription="carousel" aria-label="Topics" data-dot-label="Go to slide {n}" data-status-label="Slide {n} of {total}">
+  <div class="carousel__stage">
+    <button class="carousel__arrow carousel__arrow--previous" type="button" aria-label="Previous slide" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.445 6.604C15.283 6.726 14.802 7.09 14.524 7.306C13.968 7.74 13.229 8.334 12.492 8.973C11.751 9.616 11.03 10.292 10.499 10.892C10.234 11.193 10.032 11.457 9.9 11.675C9.776 11.88 9.751 12.002 9.751 12.002C9.751 12.002 9.776 12.119 9.9 12.325C10.032 12.543 10.234 12.807 10.499 13.108C11.03 13.708 11.751 14.383 12.492 15.026C13.229 15.666 13.968 16.26 14.524 16.694C14.802 16.91 15.283 17.274 15.444 17.395C15.778 17.641 15.849 18.111 15.604 18.445C15.358 18.778 14.889 18.849 14.555 18.604L14.553 18.602C14.383 18.474 13.884 18.097 13.601 17.876C13.032 17.432 12.271 16.822 11.508 16.159C10.749 15.5 9.97 14.774 9.376 14.101C9.079 13.765 8.812 13.425 8.615 13.099C8.431 12.793 8.25 12.407 8.25 12C8.25 11.593 8.431 11.206 8.615 10.901C8.812 10.575 9.079 10.235 9.376 9.899C9.97 9.226 10.749 8.5 11.508 7.841C12.271 7.178 13.032 6.568 13.601 6.124C13.885 5.903 14.384 5.526 14.553 5.398L14.555 5.396C14.888 5.151 15.358 5.222 15.604 5.555C15.849 5.889 15.778 6.358 15.445 6.604Z"/></svg></button>
+    <div class="carousel__track" role="group" aria-label="Slides" tabindex="0">
+      <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+        <div class="card">
+          <div class="card__content">
+            <p class="card__title">Digital services</p>
+            <p class="card__body">Open a request and follow it online.</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+        <div class="card">
+          <div class="card__content">
+            <p class="card__title">Open data</p>
+            <p class="card__body">Download the published data sets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next slide" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.557 17.396C8.718 17.275 9.2 16.911 9.478 16.694C10.034 16.26 10.773 15.667 11.51 15.027C12.251 14.384 12.972 13.708 13.502 13.108C13.768 12.807 13.97 12.543 14.102 12.325C14.225 12.12 14.251 11.998 14.251 11.998C14.251 11.998 14.225 11.881 14.102 11.676C13.97 11.458 13.768 11.193 13.502 10.892C12.972 10.292 12.251 9.617 11.51 8.974C10.773 8.334 10.034 7.741 9.478 7.307C9.2 7.09 8.719 6.727 8.558 6.605C8.224 6.359 8.152 5.889 8.398 5.555C8.643 5.222 9.113 5.151 9.447 5.396L9.449 5.398C9.618 5.526 10.117 5.903 10.401 6.124C10.969 6.568 11.73 7.178 12.493 7.841C13.253 8.5 14.032 9.226 14.626 9.899C14.923 10.235 15.19 10.575 15.386 10.901C15.57 11.207 15.752 11.594 15.752 12C15.752 12.407 15.57 12.794 15.386 13.099C15.19 13.425 14.923 13.766 14.626 14.101C14.032 14.775 13.253 15.5 12.493 16.16C11.73 16.822 10.969 17.432 10.401 17.876C10.117 18.098 9.618 18.475 9.449 18.602L9.447 18.604C9.114 18.849 8.644 18.779 8.398 18.445C8.152 18.111 8.224 17.642 8.557 17.396Z"/></svg></button>
+  </div>
+</section>
+
+<!-- ── Dots only: controls a row that stands elsewhere on the page ── -->
+<div class="carousel carousel--dots-only" data-carousel data-track="topics-row" data-dot-label="Go to slide {n}" data-status-label="Slide {n} of {total}">
+  <div class="carousel__controls" role="group" aria-label="Choose a topic"></div>
+</div>

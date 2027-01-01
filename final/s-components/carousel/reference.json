@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "carousel",
+    "description": "A row of slides that is moved by swiping, dots or arrows."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Carousel",
+      "Carousel Controls",
+      "Carousel Arrows"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "carousel",
+    "carousel__stage",
+    "carousel__track",
+    "carousel__slide",
+    "carousel__arrow",
+    "carousel__controls",
+    "carousel__dot",
+    "carousel__status"
+  ],
+  "axes": [
+    "style",
+    "dot_size",
+    "dot_selected",
+    "arrow_direction",
+    "arrow_style",
+    "arrow_size",
+    "state"
+  ],
+  "axis_values": {
+    "style": [
+      "dots",
+      "arrows",
+      "dots-only"
+    ],
+    "dot_size": [
+      "large",
+      "medium",
+      "small"
+    ],
+    "dot_selected": [
+      "true",
+      "false"
+    ],
+    "arrow_direction": [
+      "right",
+      "left"
+    ],
+    "arrow_style": [
+      "primary",
+      "subtle"
+    ],
+    "arrow_size": [
+      "large",
+      "medium",
+      "small"
+    ],
+    "state": [
+      "default",
+      "hovered",
+      "pressed",
+      "focused",
+      "disabled"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Style=Dots": ".carousel with .carousel__controls",
+    "Style=Arrows": ".carousel--arrows",
+    "Style=Dots Only": ".carousel--dots-only",
+    "Selected=True": "[aria-current=\"true\"]",
+    "Carousel Controls Size=Large": ".carousel__controls--lg",
+    "Carousel Controls Size=Small": ".carousel__controls--sm",
+    "Direction=Left": ".carousel__arrow--previous",
+    "Direction=Right": ".carousel__arrow--next",
+    "Style=Subtle, Icon only=True": ".carousel__arrow--subtle",
+    "Size=Medium": ".carousel__arrow--md",
+    "Size=Small": ".carousel__arrow--sm",
+    "State=Disabled": "[aria-disabled=\"true\"]",
+    "Content Swap": "content of .carousel__slide"
+  },
+  "figma_exceptions": [
+    "No RTL version in Figma: the row starts at the reading start and the arrows are mirrored.",
+    "Below 768px the arrows stand under the slides; Figma has no narrow version.",
+    "Figma has no focused dot; the ring of the arrows is used."
+  ]
+}

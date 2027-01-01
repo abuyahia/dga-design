@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Modal — Showcase</title>
+
+    <!-- 1. Design tokens -->
+    <link rel="stylesheet" href="../../../../assets/fonts/fonts.css"/>
+    <link rel="stylesheet" href="../../../../token.css"/>
+    <!-- 2. Component styles -->
+    <link rel="stylesheet" href="../../../components/button/button.css"/>
+    <link rel="stylesheet" href="../modal.css"/>
+    <!-- 3. Shared showcase infrastructure -->
+    <link rel="stylesheet" href="../../../components/_showcase/showcase.css"/>
+    <script src="../../../components/_showcase/showcase.js" defer></script>
+    <script src="../modal.js" defer></script>
+  </head>
+
+  <body data-showcase data-current-component="modal" data-showcase-title="Modal Showcase">
+    <div data-showcase-shell>
+      <main data-showcase-content class="page">
+        <section class="variant">
+          <h2 class="variant__title">Default</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Center Align=False, Content=Text">
+              <span class="showcase__label">Text</span>
+              <div class="showcase__item">
+                <div class="modal" id="s1" role="group" aria-labelledby="s1-title" aria-describedby="s1-text">
+                  <div class="modal__header">
+                    <span class="modal__icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(1.04167 1.04167)"><path d="M8.53436 8.75099C8.47648 8.75005 8.40955 8.75003 8.32699 8.75003C7.98181 8.75003 7.70199 8.4702 7.70199 8.12503C7.70199 7.77985 7.98181 7.50002 8.32699 7.50002L8.35569 7.50002C8.52662 7.49995 8.71145 7.49988 8.86746 7.52085C9.05023 7.54543 9.28372 7.60862 9.48022 7.80512C9.67672 8.00162 9.73992 8.23511 9.76449 8.41788C9.78547 8.5739 9.78539 8.75872 9.78533 8.92965L9.78532 13.125C9.78532 13.4702 9.5055 13.75 9.16032 13.75C8.81514 13.75 8.53532 13.4702 8.53532 13.125V8.95836C8.53532 8.87579 8.53529 8.80887 8.53436 8.75099Z"/><path d="M8.95199 4.79168C8.49175 4.79168 8.11865 5.16477 8.11865 5.62501C8.11865 6.08525 8.49175 6.45834 8.95199 6.45834H8.95947C9.41971 6.45834 9.7928 6.08525 9.7928 5.62501C9.7928 5.16477 9.41971 4.79168 8.95947 4.79168H8.95199Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.000162765 8.95834C0.000162765 13.9059 4.01095 17.9167 8.9585 17.9167C13.906 17.9167 17.9168 13.9059 17.9168 8.95834C17.9168 4.01079 13.906 1.01775e-05 8.9585 1.01775e-05C4.01095 1.01775e-05 0.000162765 4.01079 0.000162765 8.95834ZM8.9585 16.6667C4.7013 16.6667 1.25016 13.2155 1.25016 8.95834C1.25016 4.70115 4.7013 1.25001 8.9585 1.25001C13.2157 1.25001 16.6668 4.70115 16.6668 8.95834C16.6668 13.2155 13.2157 16.6667 8.9585 16.6667Z"/></g></svg></span>
+                    <h3 class="modal__title" id="s1-title">Title goes here</h3>
+                    <button class="btn-close modal__close" type="button" aria-label="Close">
+                      <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="modal__body" id="s1-text">
+                    <p>When a Modal needs a further detailed explanation, it goes here.</p>
+                  </div>
+                  <div class="modal__actions">
+                    <button class="btn btn--secondary-outline btn--md modal__tertiary" type="button"><span class="btn__text">Button</span></button>
+                    <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">Button</span></button>
+                    <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Button</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Center Align=True, Content=Text">
+              <span class="showcase__label">Centred</span>
+              <div class="showcase__item">
+                <div class="modal modal--center" id="s2" role="group" aria-labelledby="s2-title" aria-describedby="s2-text">
+                  <div class="modal__header">
+                    <span class="modal__icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(1.04167 1.04167)"><path d="M8.53436 8.75099C8.47648 8.75005 8.40955 8.75003 8.32699 8.75003C7.98181 8.75003 7.70199 8.4702 7.70199 8.12503C7.70199 7.77985 7.98181 7.50002 8.32699 7.50002L8.35569 7.50002C8.52662 7.49995 8.71145 7.49988 8.86746 7.52085C9.05023 7.54543 9.28372 7.60862 9.48022 7.80512C9.67672 8.00162 9.73992 8.23511 9.76449 8.41788C9.78547 8.5739 9.78539 8.75872 9.78533 8.92965L9.78532 13.125C9.78532 13.4702 9.5055 13.75 9.16032 13.75C8.81514 13.75 8.53532 13.4702 8.53532 13.125V8.95836C8.53532 8.87579 8.53529 8.80887 8.53436 8.75099Z"/><path d="M8.95199 4.79168C8.49175 4.79168 8.11865 5.16477 8.11865 5.62501C8.11865 6.08525 8.49175 6.45834 8.95199 6.45834H8.95947C9.41971 6.45834 9.7928 6.08525 9.7928 5.62501C9.7928 5.16477 9.41971 4.79168 8.95947 4.79168H8.95199Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.000162765 8.95834C0.000162765 13.9059 4.01095 17.9167 8.9585 17.9167C13.906 17.9167 17.9168 13.9059 17.9168 8.95834C17.9168 4.01079 13.906 1.01775e-05 8.9585 1.01775e-05C4.01095 1.01775e-05 0.000162765 4.01079 0.000162765 8.95834ZM8.9585 16.6667C4.7013 16.6667 1.25016 13.2155 1.25016 8.95834C1.25016 4.70115 4.7013 1.25001 8.9585 1.25001C13.2157 1.25001 16.6668 4.70115 16.6668 8.95834C16.6668 13.2155 13.2157 16.6667 8.9585 16.6667Z"/></g></svg></span>
+                    <h3 class="modal__title" id="s2-title">Title goes here</h3>
+                    <button class="btn-close modal__close" type="button" aria-label="Close">
+                      <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="modal__body" id="s2-text">
+                    <p>When a Modal needs a further detailed explanation, it goes here.</p>
+                  </div>
+                  <div class="modal__actions modal__actions--center">
+                    <button class="btn btn--secondary-outline btn--md modal__tertiary" type="button"><span class="btn__text">Button</span></button>
+                    <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">Button</span></button>
+                    <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Button</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Content=Placeholder">
+              <span class="showcase__label">Custom content</span>
+              <div class="showcase__item">
+                <div class="modal" id="s3" role="group" aria-labelledby="s3-title">
+                  <div class="modal__header">
+                    <span class="modal__icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(1.04167 1.04167)"><path d="M8.53436 8.75099C8.47648 8.75005 8.40955 8.75003 8.32699 8.75003C7.98181 8.75003 7.70199 8.4702 7.70199 8.12503C7.70199 7.77985 7.98181 7.50002 8.32699 7.50002L8.35569 7.50002C8.52662 7.49995 8.71145 7.49988 8.86746 7.52085C9.05023 7.54543 9.28372 7.60862 9.48022 7.80512C9.67672 8.00162 9.73992 8.23511 9.76449 8.41788C9.78547 8.5739 9.78539 8.75872 9.78533 8.92965L9.78532 13.125C9.78532 13.4702 9.5055 13.75 9.16032 13.75C8.81514 13.75 8.53532 13.4702 8.53532 13.125V8.95836C8.53532 8.87579 8.53529 8.80887 8.53436 8.75099Z"/><path d="M8.95199 4.79168C8.49175 4.79168 8.11865 5.16477 8.11865 5.62501C8.11865 6.08525 8.49175 6.45834 8.95199 6.45834H8.95947C9.41971 6.45834 9.7928 6.08525 9.7928 5.62501C9.7928 5.16477 9.41971 4.79168 8.95947 4.79168H8.95199Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.000162765 8.95834C0.000162765 13.9059 4.01095 17.9167 8.9585 17.9167C13.906 17.9167 17.9168 13.9059 17.9168 8.95834C17.9168 4.01079 13.906 1.01775e-05 8.9585 1.01775e-05C4.01095 1.01775e-05 0.000162765 4.01079 0.000162765 8.95834ZM8.9585 16.6667C4.7013 16.6667 1.25016 13.2155 1.25016 8.95834C1.25016 4.70115 4.7013 1.25001 8.9585 1.25001C13.2157 1.25001 16.6668 4.70115 16.6668 8.95834C16.6668 13.2155 13.2157 16.6667 8.9585 16.6667Z"/></g></svg></span>
+                    <h3 class="modal__title" id="s3-title">Title goes here</h3>
+                    <button class="btn-close modal__close" type="button" aria-label="Close">
+                      <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="modal__body modal__body--custom" id="s3-text">
+                    <div class="swap-placeholder">
+                      <span lang="en" dir="ltr">SWAP WITH CONTENT COMPONENT</span>
+                      <span lang="ar" dir="rtl">استبدل هذا العنصر بأي عنصر آخر</span>
+                    </div>
+                  </div>
+                  <div class="modal__actions">
+                    <button class="btn btn--secondary-outline btn--md modal__tertiary" type="button"><span class="btn__text">Button</span></button>
+                    <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">Button</span></button>
+                    <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Button</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Header options</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Show Featured Icon=False">
+              <span class="showcase__label">No icon</span>
+              <div class="showcase__item">
+                <div class="modal" id="s4" role="group" aria-labelledby="s4-title" aria-describedby="s4-text">
+                  <div class="modal__header">
+                    <h3 class="modal__title" id="s4-title">Title goes here</h3>
+                    <button class="btn-close modal__close" type="button" aria-label="Close">
+                      <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="modal__body" id="s4-text">
+                    <p>When a Modal needs a further detailed explanation, it goes here.</p>
+                  </div>
+                  <div class="modal__actions">
+                    <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">Button</span></button>
+                    <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Button</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Close Button=False">
+              <span class="showcase__label">No close button</span>
+              <div class="showcase__item">
+                <div class="modal" id="s5" role="group" aria-labelledby="s5-title" aria-describedby="s5-text">
+                  <div class="modal__header">
+                    <span class="modal__icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(1.04167 1.04167)"><path d="M8.53436 8.75099C8.47648 8.75005 8.40955 8.75003 8.32699 8.75003C7.98181 8.75003 7.70199 8.4702 7.70199 8.12503C7.70199 7.77985 7.98181 7.50002 8.32699 7.50002L8.35569 7.50002C8.52662 7.49995 8.71145 7.49988 8.86746 7.52085C9.05023 7.54543 9.28372 7.60862 9.48022 7.80512C9.67672 8.00162 9.73992 8.23511 9.76449 8.41788C9.78547 8.5739 9.78539 8.75872 9.78533 8.92965L9.78532 13.125C9.78532 13.4702 9.5055 13.75 9.16032 13.75C8.81514 13.75 8.53532 13.4702 8.53532 13.125V8.95836C8.53532 8.87579 8.53529 8.80887 8.53436 8.75099Z"/><path d="M8.95199 4.79168C8.49175 4.79168 8.11865 5.16477 8.11865 5.62501C8.11865 6.08525 8.49175 6.45834 8.95199 6.45834H8.95947C9.41971 6.45834 9.7928 6.08525 9.7928 5.62501C9.7928 5.16477 9.41971 4.79168 8.95947 4.79168H8.95199Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.000162765 8.95834C0.000162765 13.9059 4.01095 17.9167 8.9585 17.9167C13.906 17.9167 17.9168 13.9059 17.9168 8.95834C17.9168 4.01079 13.906 1.01775e-05 8.9585 1.01775e-05C4.01095 1.01775e-05 0.000162765 4.01079 0.000162765 8.95834ZM8.9585 16.6667C4.7013 16.6667 1.25016 13.2155 1.25016 8.95834C1.25016 4.70115 4.7013 1.25001 8.9585 1.25001C13.2157 1.25001 16.6668 4.70115 16.6668 8.95834C16.6668 13.2155 13.2157 16.6667 8.9585 16.6667Z"/></g></svg></span>
+                    <h3 class="modal__title" id="s5-title">Title goes here</h3>
+                  </div>
+                  <div class="modal__body" id="s5-text">
+                    <p>When a Modal needs a further detailed explanation, it goes here.</p>
+                  </div>
+                  <div class="modal__actions">
+                    <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Button</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Actions</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Fill Container=False, Stack=False, Center Align=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="modal__actions">
+                  <button class="btn btn--secondary-outline btn--md modal__tertiary" type="button"><span class="btn__text">Button</span></button>
+                  <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">Button</span></button>
+                  <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Button</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Fill Container=False, Stack=False, Center Align=True">
+              <span class="showcase__label">Centred</span>
+              <div class="showcase__item">
+                <div class="modal__actions modal__actions--center">
+                  <button class="btn btn--secondary-outline btn--md modal__tertiary" type="button"><span class="btn__text">Button</span></button>
+                  <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">Button</span></button>
+                  <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Button</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Fill Container=True, Stack=False, Center Align=True">
+              <span class="showcase__label">Fill</span>
+              <div class="showcase__item">
+                <div class="modal__actions modal__actions--center modal__actions--fill">
+                  <button class="btn btn--secondary-outline btn--md modal__tertiary" type="button"><span class="btn__text">Button</span></button>
+                  <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">Button</span></button>
+                  <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Button</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Fill Container=True, Stack=True, Center Align=True">
+              <span class="showcase__label">Stacked</span>
+              <div class="showcase__item">
+                <div class="modal__actions modal__actions--stack">
+                  <button class="btn btn--secondary-outline btn--md modal__tertiary" type="button"><span class="btn__text">Button</span></button>
+                  <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">Button</span></button>
+                  <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Button</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Swap placeholder</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Size=Default">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item">
+                <div class="swap-placeholder">
+                  <span lang="en" dir="ltr">SWAP WITH CONTENT COMPONENT</span>
+                  <span lang="ar" dir="rtl">استبدل هذا العنصر بأي عنصر آخر</span>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Size=Small">
+              <span class="showcase__label">Small</span>
+              <div class="showcase__item">
+                <div class="swap-placeholder swap-placeholder--sm">
+                  <span lang="en" dir="ltr">SWAP WITH CONTENT COMPONENT</span>
+                  <span lang="ar" dir="rtl">استبدل هذا العنصر بأي عنصر آخر</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">RTL — العربية</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="RTL=True, Center Align=False">
+              <span class="showcase__label">Default</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="modal" id="r1" role="group" aria-labelledby="r1-title" aria-describedby="r1-text">
+                  <div class="modal__header">
+                    <span class="modal__icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(1.04167 1.04167)"><path d="M8.53436 8.75099C8.47648 8.75005 8.40955 8.75003 8.32699 8.75003C7.98181 8.75003 7.70199 8.4702 7.70199 8.12503C7.70199 7.77985 7.98181 7.50002 8.32699 7.50002L8.35569 7.50002C8.52662 7.49995 8.71145 7.49988 8.86746 7.52085C9.05023 7.54543 9.28372 7.60862 9.48022 7.80512C9.67672 8.00162 9.73992 8.23511 9.76449 8.41788C9.78547 8.5739 9.78539 8.75872 9.78533 8.92965L9.78532 13.125C9.78532 13.4702 9.5055 13.75 9.16032 13.75C8.81514 13.75 8.53532 13.4702 8.53532 13.125V8.95836C8.53532 8.87579 8.53529 8.80887 8.53436 8.75099Z"/><path d="M8.95199 4.79168C8.49175 4.79168 8.11865 5.16477 8.11865 5.62501C8.11865 6.08525 8.49175 6.45834 8.95199 6.45834H8.95947C9.41971 6.45834 9.7928 6.08525 9.7928 5.62501C9.7928 5.16477 9.41971 4.79168 8.95947 4.79168H8.95199Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.000162765 8.95834C0.000162765 13.9059 4.01095 17.9167 8.9585 17.9167C13.906 17.9167 17.9168 13.9059 17.9168 8.95834C17.9168 4.01079 13.906 1.01775e-05 8.9585 1.01775e-05C4.01095 1.01775e-05 0.000162765 4.01079 0.000162765 8.95834ZM8.9585 16.6667C4.7013 16.6667 1.25016 13.2155 1.25016 8.95834C1.25016 4.70115 4.7013 1.25001 8.9585 1.25001C13.2157 1.25001 16.6668 4.70115 16.6668 8.95834C16.6668 13.2155 13.2157 16.6667 8.9585 16.6667Z"/></g></svg></span>
+                    <h3 class="modal__title" id="r1-title">عنوان الرسالة يُكتب هنا</h3>
+                    <button class="btn-close modal__close" type="button" aria-label="إغلاق">
+                      <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="modal__body" id="r1-text">
+                    <p>يُكتب المحتوى الاضافي هنا في حال أن رسالة الاشعار أو التنبيه تحتاج الى شرح أو تفصيل.</p>
+                  </div>
+                  <div class="modal__actions">
+                    <button class="btn btn--secondary-outline btn--md modal__tertiary" type="button"><span class="btn__text">إجراء</span></button>
+                    <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">إجراء</span></button>
+                    <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">إجراء</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Center Align=True">
+              <span class="showcase__label">Centred</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="modal modal--center" id="r2" role="group" aria-labelledby="r2-title" aria-describedby="r2-text">
+                  <div class="modal__header">
+                    <span class="modal__icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(1.04167 1.04167)"><path d="M8.53436 8.75099C8.47648 8.75005 8.40955 8.75003 8.32699 8.75003C7.98181 8.75003 7.70199 8.4702 7.70199 8.12503C7.70199 7.77985 7.98181 7.50002 8.32699 7.50002L8.35569 7.50002C8.52662 7.49995 8.71145 7.49988 8.86746 7.52085C9.05023 7.54543 9.28372 7.60862 9.48022 7.80512C9.67672 8.00162 9.73992 8.23511 9.76449 8.41788C9.78547 8.5739 9.78539 8.75872 9.78533 8.92965L9.78532 13.125C9.78532 13.4702 9.5055 13.75 9.16032 13.75C8.81514 13.75 8.53532 13.4702 8.53532 13.125V8.95836C8.53532 8.87579 8.53529 8.80887 8.53436 8.75099Z"/><path d="M8.95199 4.79168C8.49175 4.79168 8.11865 5.16477 8.11865 5.62501C8.11865 6.08525 8.49175 6.45834 8.95199 6.45834H8.95947C9.41971 6.45834 9.7928 6.08525 9.7928 5.62501C9.7928 5.16477 9.41971 4.79168 8.95947 4.79168H8.95199Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.000162765 8.95834C0.000162765 13.9059 4.01095 17.9167 8.9585 17.9167C13.906 17.9167 17.9168 13.9059 17.9168 8.95834C17.9168 4.01079 13.906 1.01775e-05 8.9585 1.01775e-05C4.01095 1.01775e-05 0.000162765 4.01079 0.000162765 8.95834ZM8.9585 16.6667C4.7013 16.6667 1.25016 13.2155 1.25016 8.95834C1.25016 4.70115 4.7013 1.25001 8.9585 1.25001C13.2157 1.25001 16.6668 4.70115 16.6668 8.95834C16.6668 13.2155 13.2157 16.6667 8.9585 16.6667Z"/></g></svg></span>
+                    <h3 class="modal__title" id="r2-title">عنوان الرسالة يُكتب هنا</h3>
+                    <button class="btn-close modal__close" type="button" aria-label="إغلاق">
+                      <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="modal__body" id="r2-text">
+                    <p>يُكتب المحتوى الاضافي هنا في حال أن رسالة الاشعار أو التنبيه تحتاج الى شرح أو تفصيل.</p>
+                  </div>
+                  <div class="modal__actions modal__actions--center">
+                    <button class="btn btn--secondary-outline btn--md modal__tertiary" type="button"><span class="btn__text">إجراء</span></button>
+                    <button class="btn btn--secondary-outline btn--md" type="button"><span class="btn__text">إجراء</span></button>
+                    <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">إجراء</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Open">
+              <span class="showcase__label">Open</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <button class="btn btn--neutral btn--md" type="button" aria-haspopup="dialog" data-modal-open="d3"><span class="btn__text">حذف الطلب</span></button>
+                <dialog class="modal" id="d3" data-modal data-modal-dismiss="backdrop" aria-labelledby="d3-title" aria-describedby="d3-text">
+                  <div class="modal__header">
+                    <span class="modal__icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(1.04167 1.04167)"><path d="M8.53436 8.75099C8.47648 8.75005 8.40955 8.75003 8.32699 8.75003C7.98181 8.75003 7.70199 8.4702 7.70199 8.12503C7.70199 7.77985 7.98181 7.50002 8.32699 7.50002L8.35569 7.50002C8.52662 7.49995 8.71145 7.49988 8.86746 7.52085C9.05023 7.54543 9.28372 7.60862 9.48022 7.80512C9.67672 8.00162 9.73992 8.23511 9.76449 8.41788C9.78547 8.5739 9.78539 8.75872 9.78533 8.92965L9.78532 13.125C9.78532 13.4702 9.5055 13.75 9.16032 13.75C8.81514 13.75 8.53532 13.4702 8.53532 13.125V8.95836C8.53532 8.87579 8.53529 8.80887 8.53436 8.75099Z"/><path d="M8.95199 4.79168C8.49175 4.79168 8.11865 5.16477 8.11865 5.62501C8.11865 6.08525 8.49175 6.45834 8.95199 6.45834H8.95947C9.41971 6.45834 9.7928 6.08525 9.7928 5.62501C9.7928 5.16477 9.41971 4.79168 8.95947 4.79168H8.95199Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.000162765 8.95834C0.000162765 13.9059 4.01095 17.9167 8.9585 17.9167C13.906 17.9167 17.9168 13.9059 17.9168 8.95834C17.9168 4.01079 13.906 1.01775e-05 8.9585 1.01775e-05C4.01095 1.01775e-05 0.000162765 4.01079 0.000162765 8.95834ZM8.9585 16.6667C4.7013 16.6667 1.25016 13.2155 1.25016 8.95834C1.25016 4.70115 4.7013 1.25001 8.9585 1.25001C13.2157 1.25001 16.6668 4.70115 16.6668 8.95834C16.6668 13.2155 13.2157 16.6667 8.9585 16.6667Z"/></g></svg></span>
+                    <h2 class="modal__title" id="d3-title">حذف الطلب؟</h2>
+                    <button class="btn-close modal__close" type="button" aria-label="إغلاق" data-modal-close>
+                      <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="modal__body" id="d3-text">
+                    <p>سيُحذف الطلب ومرفقاته نهائيًا، ولا يمكن التراجع عن ذلك.</p>
+                  </div>
+                  <div class="modal__actions">
+                    <button class="btn btn--secondary-outline btn--md" type="button" data-modal-close value="cancel"><span class="btn__text">إلغاء</span></button>
+                    <button class="btn btn--primary btn--destructive btn--md" type="button" data-modal-close value="delete"><span class="btn__text">حذف</span></button>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Interactive</h2>
+          <div class="interactive">
+            <p class="interactive__title">Open, then press Tab, Escape or the backdrop</p>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-16)">
+              <button class="btn btn--neutral btn--md" type="button" aria-haspopup="dialog" data-modal-open="d1"><span class="btn__text">Delete request</span></button>
+              <button class="btn btn--secondary-outline btn--md" type="button" aria-haspopup="dialog" data-modal-open="d2"><span class="btn__text">Long text</span></button>
+            </div>
+            <dialog class="modal" id="d1" data-modal data-modal-dismiss="backdrop" aria-labelledby="d1-title" aria-describedby="d1-text">
+              <div class="modal__header">
+                <span class="modal__icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(1.04167 1.04167)"><path d="M8.53436 8.75099C8.47648 8.75005 8.40955 8.75003 8.32699 8.75003C7.98181 8.75003 7.70199 8.4702 7.70199 8.12503C7.70199 7.77985 7.98181 7.50002 8.32699 7.50002L8.35569 7.50002C8.52662 7.49995 8.71145 7.49988 8.86746 7.52085C9.05023 7.54543 9.28372 7.60862 9.48022 7.80512C9.67672 8.00162 9.73992 8.23511 9.76449 8.41788C9.78547 8.5739 9.78539 8.75872 9.78533 8.92965L9.78532 13.125C9.78532 13.4702 9.5055 13.75 9.16032 13.75C8.81514 13.75 8.53532 13.4702 8.53532 13.125V8.95836C8.53532 8.87579 8.53529 8.80887 8.53436 8.75099Z"/><path d="M8.95199 4.79168C8.49175 4.79168 8.11865 5.16477 8.11865 5.62501C8.11865 6.08525 8.49175 6.45834 8.95199 6.45834H8.95947C9.41971 6.45834 9.7928 6.08525 9.7928 5.62501C9.7928 5.16477 9.41971 4.79168 8.95947 4.79168H8.95199Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.000162765 8.95834C0.000162765 13.9059 4.01095 17.9167 8.9585 17.9167C13.906 17.9167 17.9168 13.9059 17.9168 8.95834C17.9168 4.01079 13.906 1.01775e-05 8.9585 1.01775e-05C4.01095 1.01775e-05 0.000162765 4.01079 0.000162765 8.95834ZM8.9585 16.6667C4.7013 16.6667 1.25016 13.2155 1.25016 8.95834C1.25016 4.70115 4.7013 1.25001 8.9585 1.25001C13.2157 1.25001 16.6668 4.70115 16.6668 8.95834C16.6668 13.2155 13.2157 16.6667 8.9585 16.6667Z"/></g></svg></span>
+                <h2 class="modal__title" id="d1-title">Delete this request?</h2>
+                <button class="btn-close modal__close" type="button" aria-label="Close" data-modal-close>
+                  <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                </button>
+              </div>
+              <div class="modal__body" id="d1-text">
+                <p>The request and its attachments are removed. This cannot be undone.</p>
+              </div>
+              <div class="modal__actions">
+                <button class="btn btn--secondary-outline btn--md" type="button" data-modal-close value="cancel"><span class="btn__text">Cancel</span></button>
+                <button class="btn btn--primary btn--destructive btn--md" type="button" data-modal-close value="delete"><span class="btn__text">Delete</span></button>
+              </div>
+            </dialog>
+            <dialog class="modal" id="d2" data-modal aria-labelledby="d2-title" aria-describedby="d2-text">
+              <div class="modal__header">
+                <h2 class="modal__title" id="d2-title">Terms of use</h2>
+                <button class="btn-close modal__close" type="button" aria-label="Close" data-modal-close>
+                  <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                </button>
+              </div>
+              <div class="modal__body" id="d2-text">
+                <p>1. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>2. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>3. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>4. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>5. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>6. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>7. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>8. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>9. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>10. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>11. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+                <p>12. The service is offered to registered users. Keep your account details private and report any change in your data within thirty days.</p>
+              </div>
+              <div class="modal__actions">
+                <button class="btn btn--secondary-outline btn--md" type="button" data-modal-close value="decline"><span class="btn__text">Decline</span></button>
+                <button class="btn btn--neutral btn--md" type="button" data-modal-close value="accept"><span class="btn__text">Accept</span></button>
+              </div>
+            </dialog>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

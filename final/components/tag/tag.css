@@ -1,0 +1,375 @@
+/* =============================================================
+   Tag + Status Tag  ·  Reference: tag/reference.json
+   Two display-only label components sharing the Tag token
+   namespace. Non-interactive. No state layer.
+   ============================================================= */
+
+
+/* =============================================================
+   TAG
+   ============================================================= */
+
+/* ── Base ──────────────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  height: var(--tag-height);
+  /* Figma measures padding from the outer edge, so the border is part of it. */
+  --_tag-border-width: var(--border-width-thin);
+  padding: 0 calc(var(--tag-padding-inline) - var(--_tag-border-width));
+  justify-content: center;
+  align-items: center;
+  gap: var(--tag-gap);
+  border-radius: var(--tag-radius);
+  border: var(--_tag-border-width) solid var(--tag-neutral-border);
+  background: var(--tag-neutral-bg);
+  font-family: var(--tag-font-family);
+  font-size: var(--tag-font-size);
+  font-weight: var(--tag-font-weight);
+  line-height: var(--tag-line-height);
+  font-style: normal;
+  color: var(--tag-neutral-text);
+  white-space: nowrap;
+  box-sizing: border-box;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ── Icon slot ─────────────────────────────────────────────── */
+.tag__icon {
+  width: var(--tag-icon-size);
+  height: var(--tag-icon-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tag__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Text slot ─────────────────────────────────────────────── */
+.tag__text {
+  display: inline;
+}
+
+/* =============================================================
+   TAG — Size modifiers
+   Default (no modifier) = Medium
+   ============================================================= */
+
+.tag--xs {
+  height: var(--tag-xs-height);
+  padding: 0 calc(var(--tag-xs-padding-inline) - var(--_tag-border-width));
+  gap: var(--tag-xs-gap);
+  font-size: var(--tag-xs-font-size);
+  font-weight: var(--tag-xs-font-weight);
+  line-height: var(--tag-xs-line-height);
+}
+
+.tag--xs .tag__icon {
+  width: var(--tag-xs-icon-size);
+  height: var(--tag-xs-icon-size);
+}
+
+.tag--sm {
+  height: var(--tag-sm-height);
+  padding: 0 calc(var(--tag-sm-padding-inline) - var(--_tag-border-width));
+  gap: var(--tag-sm-gap);
+  font-size: var(--tag-sm-font-size);
+  font-weight: var(--tag-sm-font-weight);
+  line-height: var(--tag-sm-line-height);
+}
+
+.tag--sm .tag__icon {
+  width: var(--tag-sm-icon-size);
+  height: var(--tag-sm-icon-size);
+}
+
+/* =============================================================
+   TAG — Rounded modifier
+   ============================================================= */
+
+.tag--rounded {
+  border-radius: var(--tag-radius-rounded);
+}
+
+/* =============================================================
+   TAG — Icon-only modifier
+   Combine with size modifiers for smaller square tags.
+   ============================================================= */
+
+.tag--icon-only {
+  display: inline-flex;
+  width: var(--tag-height);
+  min-width: var(--tag-height);
+  padding: 0 var(--tag-icon-only-padding);
+}
+
+.tag--icon-only.tag--xs {
+  width: var(--tag-xs-height);
+  min-width: var(--tag-xs-height);
+}
+
+.tag--icon-only.tag--sm {
+  width: var(--tag-sm-height);
+  min-width: var(--tag-sm-height);
+}
+
+/* =============================================================
+   TAG — Style modifiers (color variants)
+   Default = neutral (defined on .tag base)
+   ============================================================= */
+
+/* Error */
+.tag--error {
+  background: var(--tag-error-bg);
+  border-color: var(--tag-error-border);
+  color: var(--tag-error-text);
+}
+
+/* Info */
+.tag--info {
+  background: var(--tag-info-bg);
+  border-color: var(--tag-info-border);
+  color: var(--tag-info-text);
+}
+
+/* Success */
+.tag--success {
+  background: var(--tag-success-bg);
+  border-color: var(--tag-success-border);
+  color: var(--tag-success-text);
+}
+
+/* Warning */
+.tag--warning {
+  background: var(--tag-warning-bg);
+  border-color: var(--tag-warning-border);
+  color: var(--tag-warning-text);
+}
+
+/* On-Color — no border in default state */
+.tag--on-color {
+  background: var(--tag-on-color-bg);
+  --_tag-border-width: var(--space-0);
+  border: none;
+  color: var(--tag-on-color-text);
+}
+
+/* =============================================================
+   TAG — Outline modifier
+   Removes background, applies darker border per style.
+   Combine with style modifiers.
+   ============================================================= */
+
+.tag--outline {
+  background: none;
+  border-color: var(--tag-neutral-border-outline);
+}
+
+.tag--outline.tag--error {
+  background: none;
+  border-color: var(--tag-error-border-outline);
+}
+
+.tag--outline.tag--info {
+  background: none;
+  border-color: var(--tag-info-border-outline);
+}
+
+.tag--outline.tag--success {
+  background: none;
+  border-color: var(--tag-success-border-outline);
+}
+
+.tag--outline.tag--warning {
+  background: none;
+  border-color: var(--tag-warning-border-outline);
+}
+
+.tag--outline.tag--on-color {
+  background: none;
+  --_tag-border-width: var(--border-width-thin);
+  border: var(--_tag-border-width) solid var(--tag-on-color-border-outline);
+}
+
+/* TAG — RTL needs no rule: the flex row follows the text direction, so the
+   icon starts on the right. row-reverse would flip it back to the left. */
+
+
+/* =============================================================
+   STATUS TAG
+   ============================================================= */
+
+/* ── Base ──────────────────────────────────────────────────── */
+.status-tag {
+  display: inline-flex;
+  height: var(--status-tag-height);
+  padding: 0 var(--status-tag-padding-inline);
+  align-items: center;
+  gap: var(--status-tag-gap);
+  border-radius: var(--status-tag-radius);
+  background: var(--status-tag-neutral-subtle-bg);
+  font-family: var(--status-tag-font-family);
+  font-size: var(--status-tag-font-size);
+  font-weight: var(--status-tag-font-weight);
+  line-height: var(--status-tag-line-height);
+  font-style: normal;
+  color: var(--status-tag-neutral-subtle-text);
+  white-space: nowrap;
+  box-sizing: border-box;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ── Dot slot ──────────────────────────────────────────────── */
+.status-tag__dot {
+  width: var(--status-tag-dot-size);
+  height: var(--status-tag-dot-size);
+  min-width: var(--status-tag-dot-size);
+  border-radius: 50%;
+  background: var(--status-tag-neutral-subtle-dot);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ── Text slot ─────────────────────────────────────────────── */
+.status-tag__text {
+  display: inline;
+}
+
+/* =============================================================
+   STATUS TAG — Size modifiers
+   Default (no modifier) = Medium
+   ============================================================= */
+
+.status-tag--xs {
+  height: var(--status-tag-xs-height);
+  padding: 0 var(--status-tag-xs-padding-inline);
+  gap: var(--status-tag-xs-gap);
+  font-size: var(--status-tag-xs-font-size);
+  font-weight: var(--status-tag-xs-font-weight);
+  line-height: var(--status-tag-xs-line-height);
+}
+
+.status-tag--xs .status-tag__dot {
+  width: var(--status-tag-xs-dot-size);
+  height: var(--status-tag-xs-dot-size);
+  min-width: var(--status-tag-xs-dot-size);
+}
+
+.status-tag--sm {
+  height: var(--status-tag-sm-height);
+  padding: 0 var(--status-tag-sm-padding-inline);
+  gap: var(--status-tag-sm-gap);
+  font-size: var(--status-tag-sm-font-size);
+  font-weight: var(--status-tag-sm-font-weight);
+  line-height: var(--status-tag-sm-line-height);
+}
+
+.status-tag--sm .status-tag__dot {
+  width: var(--status-tag-sm-dot-size);
+  height: var(--status-tag-sm-dot-size);
+  min-width: var(--status-tag-sm-dot-size);
+}
+
+/* =============================================================
+   STATUS TAG — Style modifiers
+   Default = neutral (defined on .status-tag base)
+   ============================================================= */
+
+/* Blue */
+.status-tag--blue {
+  background: var(--status-tag-blue-subtle-bg);
+  color: var(--status-tag-blue-subtle-text);
+}
+.status-tag--blue .status-tag__dot {
+  background: var(--status-tag-blue-subtle-dot);
+}
+
+/* Green */
+.status-tag--green {
+  background: var(--status-tag-green-subtle-bg);
+  color: var(--status-tag-green-subtle-text);
+}
+.status-tag--green .status-tag__dot {
+  background: var(--status-tag-green-subtle-dot);
+}
+
+/* Red */
+.status-tag--red {
+  background: var(--status-tag-red-subtle-bg);
+  color: var(--status-tag-red-subtle-text);
+}
+.status-tag--red .status-tag__dot {
+  background: var(--status-tag-red-subtle-dot);
+}
+
+/* Yellow */
+.status-tag--yellow {
+  background: var(--status-tag-yellow-subtle-bg);
+  color: var(--status-tag-yellow-subtle-text);
+}
+.status-tag--yellow .status-tag__dot {
+  background: var(--status-tag-yellow-subtle-dot);
+}
+
+/* =============================================================
+   STATUS TAG — Status modifiers
+   Default = subtle (defined on .status-tag base + style)
+   ============================================================= */
+
+/* Ghost — removes background and inline padding (all sizes), dot keeps style color, text → neutral */
+.status-tag--ghost {
+  padding-inline: 0;
+  background: none;
+  color: var(--status-tag-ghost-text);
+}
+
+/* Inverted — dark style bg, dot → semi-transparent white, text → white */
+.status-tag--inverted {
+  background: var(--status-tag-neutral-inverted-bg);
+  color: var(--status-tag-inverted-text);
+}
+.status-tag--inverted .status-tag__dot {
+  background: var(--status-tag-neutral-inverted-dot);
+}
+
+.status-tag--blue.status-tag--inverted {
+  background: var(--status-tag-blue-inverted-bg);
+}
+.status-tag--blue.status-tag--inverted .status-tag__dot {
+  background: var(--status-tag-blue-inverted-dot);
+}
+
+.status-tag--green.status-tag--inverted {
+  background: var(--status-tag-green-inverted-bg);
+}
+.status-tag--green.status-tag--inverted .status-tag__dot {
+  background: var(--status-tag-green-inverted-dot);
+}
+
+.status-tag--red.status-tag--inverted {
+  background: var(--status-tag-red-inverted-bg);
+}
+.status-tag--red.status-tag--inverted .status-tag__dot {
+  background: var(--status-tag-red-inverted-dot);
+}
+
+.status-tag--yellow.status-tag--inverted {
+  background: var(--status-tag-yellow-inverted-bg);
+}
+.status-tag--yellow.status-tag--inverted .status-tag__dot {
+  background: var(--status-tag-yellow-inverted-dot);
+}
+
+/* STATUS TAG — RTL needs no rule: the flex row follows the text direction, so the
+   dot starts on the right. row-reverse would flip it back to the left. */
+
+/* =============================================================
+   Utility: Screen-reader only text
+   Use inside icon-only tags for accessible label.
+   ============================================================= */

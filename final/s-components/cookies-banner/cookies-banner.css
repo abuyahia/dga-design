@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Cookies Banner — asks for the cookie choice, three views
+   Figma: Cookies Banner (6 variants). See analysis.md.
+   Uses: button, link, switch.
+   ========================================================================== */
+
+/* ── 1. Box ────────────────────────────────────────────────────────────── */
+
+.cookies-banner {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--cookies-banner-padding);
+  background: var(--cookies-banner-bg);
+  color: var(--cookies-banner-text-color);
+  font-family: var(--font-sans);
+}
+
+.cookies-banner__view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cookies-banner-gap);
+}
+
+.cookies-banner[hidden],
+.cookies-banner__view[hidden] { display: none; }
+
+/* ── 2. Header ─────────────────────────────────────────────────────────── */
+
+.cookies-banner__header {
+  display: flex;
+  align-items: center;
+  gap: var(--cookies-banner-inner-gap);
+}
+
+.cookies-banner__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--cookies-banner-icon-box-size);
+  block-size: var(--cookies-banner-icon-box-size);
+  border-radius: var(--radius-full);
+  background: var(--cookies-banner-icon-bg);
+  color: var(--cookies-banner-icon-color);
+}
+
+.cookies-banner__icon svg {
+  inline-size: var(--cookies-banner-icon-size);
+  block-size: var(--cookies-banner-icon-size);
+}
+
+.cookies-banner__title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--cookies-banner-title-color);
+  font-size: var(--fs-text-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--lh-text-lg);
+}
+
+/* The script moves focus here when the view changes; it is not a control. */
+.cookies-banner__title:focus { outline: none; }
+
+.cookies-banner__close { flex: none; }
+
+/* ── 3. Content ────────────────────────────────────────────────────────── */
+
+.cookies-banner__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cookies-banner-inner-gap);
+}
+
+.cookies-banner__text {
+  margin: 0;
+  color: var(--cookies-banner-text-color);
+  font-size: var(--fs-text-md);
+  line-height: var(--lh-text-md);
+}
+
+.cookies-banner__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cookies-banner-gap);
+}
+
+.cookies-banner__options .switch-field { max-inline-size: none; }
+
+/* ── 4. Actions ────────────────────────────────────────────────────────── */
+
+.cookies-banner__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cookies-banner-inner-gap);
+}
+
+.cookies-banner__actions .btn { inline-size: 100%; }
+
+/* ── 5. At the bottom of the screen ────────────────────────────────────── */
+
+.cookies-banner--fixed {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--z-overlay);
+  max-block-size: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block-start: var(--border-width-thin) solid var(--cookies-banner-border-color);
+}
+
+.cookies-banner--fixed .cookies-banner__view {
+  max-inline-size: var(--cookies-banner-max-width);
+  margin-inline: auto;
+}
+
+/* ── 6. Narrow screens and preferences ─────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .cookies-banner { padding: var(--cookies-banner-padding-mobile); }
+}
+
+@media print {
+  .cookies-banner--fixed { display: none; }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "number-input",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-NUMBER-INPUT",
+      "name": "Platform Design System — Number Input",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-NUMBER-INPUT-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "number-input.css reads --number-input-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "NUMBER-INPUT-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-NUMBER-INPUT-002",
+          "title": "Semantic elements and names",
+          "status": "mapped",
+          "evidence": "Native number input and buttons with accessible names.",
+          "audit_rule_ids": [
+            "NUMBER-INPUT-001",
+            "NUMBER-INPUT-002",
+            "NUMBER-INPUT-003"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-NUMBER-INPUT-003",
+          "title": "Keyboard focus and disabled behaviour",
+          "status": "mapped",
+          "evidence": "Native arrow keys, visible focus, focus moves to the field when a focused button reaches its limit.",
+          "audit_rule_ids": [
+            "NUMBER-INPUT-004",
+            "NUMBER-INPUT-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-NUMBER-INPUT-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

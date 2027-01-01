@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "charts",
+    "description": "Line, bar and pie charts drawn from an accessible HTML table."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Line Chart",
+      "Bar Chart",
+      "Pie Chart",
+      "_Line Chart",
+      "_Bar Chart",
+      "_Legend",
+      "_Mark",
+      "_X-axis",
+      "_Y-axis",
+      "_Y-axis line",
+      "_X-axis label",
+      "_Y-axis label"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "charts",
+    "charts__view",
+    "charts__legend",
+    "charts__legend-item",
+    "charts__mark",
+    "charts__plot",
+    "charts__pie",
+    "charts__grid-line",
+    "charts__tick",
+    "charts__label",
+    "charts__title",
+    "charts__line",
+    "charts__area",
+    "charts__segment",
+    "charts__slice",
+    "charts__data"
+  ],
+  "axes": [
+    "type",
+    "line_style",
+    "hole",
+    "pie_colour",
+    "series"
+  ],
+  "axis_values": {
+    "type": [
+      "line",
+      "bar",
+      "pie"
+    ],
+    "line_style": [
+      "gradual",
+      "wavy"
+    ],
+    "hole": [
+      "false",
+      "true"
+    ],
+    "pie_colour": [
+      "brand",
+      "color"
+    ],
+    "series": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Style=Line Gradual": ".charts--line",
+    "Style=Line Wavy": ".charts--line.charts--wavy",
+    "Bar Chart": ".charts--bar",
+    "Pie Chart": ".charts--pie",
+    "Hole=True": ".charts--donut",
+    "Style Color=Color": ".charts--color",
+    "Pie Chart=Series n": "number of rows in the table",
+    "_Mark Square": ".charts--square",
+    "Show Data": "data-legend",
+    "RTL=True": "dir=\"rtl\" on a parent"
+  },
+  "figma_exceptions": [
+    "The y axis is linear; the grid lines in the Figma sample are unevenly spaced.",
+    "Line legend marks use the colour of their line; all three are the same green in Figma.",
+    "Bars stand in equal bands; the sample bars in Figma start 11px from the axis with free space at the end.",
+    "Colours 4 to 6 of line and bar charts are not in Figma; they reuse brand chart colours.",
+    "Coloured pies keep the slice order of the brand pies."
+  ]
+}

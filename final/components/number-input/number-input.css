@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Number Input — native number input with increase and decrease buttons
+   Figma: Number Input (288 variants) + Input Prefix-Suffix (48 variants).
+   See analysis.md. Uses: label.css
+   ========================================================================== */
+
+/* ── 1. Layout ─────────────────────────────────────────────────────────── */
+
+/* At least the Figma width; a long value makes the field wider, never wider
+   than its container. */
+.number-input {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--number-input-gap);
+  inline-size: fit-content;
+  min-inline-size: min(var(--number-input-min-width), 100%);
+  max-inline-size: 100%;
+  font-family: var(--number-input-font-family);
+}
+
+/* Texts wrap at the field width instead of widening it. */
+.number-input > :not(.number-input__field) {
+  box-sizing: border-box;
+  inline-size: 0;
+  min-inline-size: 100%;
+}
+
+.number-input__field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  inline-size: 100%;
+  block-size: var(--number-input-lg-height);
+  overflow: hidden;
+  border-radius: var(--number-input-radius);
+  background: var(--number-input-bg-default);
+  transition: background-color var(--number-input-transition), box-shadow var(--number-input-transition);
+}
+
+/* The border is drawn over the buttons, as in Figma. */
+.number-input__field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-content);
+  box-sizing: border-box;
+  border: var(--number-input-border-width) solid var(--number-input-border-default);
+  border-radius: inherit;
+  transition: border-color var(--number-input-transition);
+  pointer-events: none;
+}
+
+/* Underline for pressed and focused */
+.number-input__field::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--z-content);
+  block-size: var(--number-input-underline-height);
+  background: var(--number-input-underline-color);
+  transform: scaleX(0);
+  transition: transform var(--number-input-underline-transition);
+  pointer-events: none;
+}
+
+/* Numbers and their sign read left to right in every language; only the
+   alignment follows the page direction. */
+.number-input__input {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  field-sizing: content;
+  inline-size: var(--number-input-value-width);
+  min-inline-size: var(--number-input-value-width);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  padding-inline: var(--number-input-padding-inline);
+  border: 0;
+  outline: 0;
+  appearance: textfield;
+  background: transparent;
+  color: var(--number-input-text-default);
+  direction: ltr;
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+  font-family: inherit;
+  font-size: var(--number-input-lg-font-size);
+  font-weight: var(--number-input-font-weight);
+  line-height: var(--number-input-lg-line-height);
+}
+
+@supports (field-sizing: content) {
+  .number-input__input { inline-size: auto; }
+}
+
+.number-input__input::-webkit-inner-spin-button,
+.number-input__input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.number-input__input::placeholder {
+  color: var(--number-input-text-placeholder);
+  opacity: 1;
+}
+
+/* ── 2. Buttons ────────────────────────────────────────────────────────── */
+
+.number-input__button {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--number-input-button-width);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--number-input-button-bg);
+  color: var(--number-input-icon-color);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.number-input__icon {
+  flex: none;
+  inline-size: var(--number-input-icon-size);
+  block-size: var(--number-input-icon-size);
+  pointer-events: none;
+}
+
+.number-input__button:focus-visible {
+  outline: var(--number-input-button-focus-width) solid var(--number-input-button-focus-color);
+  outline-offset: calc(-1 * var(--number-input-button-focus-width));
+}
+
+/* ── 3. Helper text ────────────────────────────────────────────────────── */
+
+.number-input__helper {
+  margin: 0;
+  padding-block: var(--number-input-helper-padding-block);
+  color: var(--number-input-helper-color);
+  font-size: var(--number-input-helper-font-size);
+  font-weight: var(--number-input-font-weight);
+  line-height: var(--number-input-helper-line-height);
+  overflow-wrap: anywhere;
+}
+
+/* ── 4. Size and style ─────────────────────────────────────────────────── */
+
+.number-input--md .number-input__field {
+  block-size: var(--number-input-md-height);
+}
+
+.number-input--md .number-input__input {
+  font-size: var(--number-input-md-font-size);
+  line-height: var(--number-input-md-line-height);
+}
+
+.number-input--filled-darker .number-input__field {
+  background: var(--number-input-bg-darker);
+}
+
+.number-input--filled-lighter .number-input__field {
+  background: var(--number-input-bg-lighter);
+}
+
+:is(.number-input--filled-darker, .number-input--filled-lighter) .number-input__field::before {
+  border-color: transparent;
+}
+
+.number-input--filled-lighter .number-input__button {
+  background: transparent;
+}
+
+/* ── 5. States (each block overrides the ones before it) ───────────────── */
+
+/* Hovered */
+.number-input__field:hover::before {
+  border-color: var(--number-input-border-hovered);
+}
+
+:is(.number-input--filled-darker, .number-input--filled-lighter) .number-input__field:hover::before {
+  border-color: var(--number-input-border-default);
+}
+
+.number-input .number-input__button:hover {
+  background: var(--number-input-button-bg);
+}
+
+.number-input .number-input__button:active {
+  background: var(--number-input-button-bg-pressed);
+}
+
+/* Focused */
+.number-input .number-input__field:has(.number-input__input:focus) {
+  box-shadow: var(--number-input-shadow-focused);
+}
+
+.number-input .number-input__field:has(.number-input__input:focus)::before {
+  border-color: var(--number-input-border-default);
+}
+
+.number-input--filled-darker .number-input__field:has(.number-input__input:focus) {
+  background: var(--number-input-bg-default);
+}
+
+.number-input .number-input__field:has(.number-input__input:focus)::after {
+  transform: scaleX(1);
+}
+
+.number-input .number-input__field .number-input__input:focus {
+  color: var(--number-input-text-active);
+}
+
+/* The underline marks focus. A read-only field has none, so it shows the keyboard ring. */
+.number-input__field:has(.number-input__input[readonly]:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Error */
+.number-input .number-input__field:has(.number-input__input[aria-invalid="true"])::before {
+  border-color: var(--number-input-error-color);
+}
+
+.number-input__field:has(.number-input__input[aria-invalid="true"])::after {
+  background: var(--number-input-error-color);
+}
+
+.number-input:has(.number-input__input[aria-invalid="true"]) .number-input__helper {
+  color: var(--number-input-error-color);
+}
+
+/* Pressed (the border loses the error colour, as in Figma) */
+.number-input .number-input__field:has(.number-input__input:active) {
+  background: var(--number-input-bg-pressed);
+  box-shadow: none;
+}
+
+.number-input .number-input__field:has(.number-input__input:active)::before {
+  border-color: var(--number-input-border-default);
+}
+
+.number-input--filled-lighter .number-input__field:has(.number-input__input:active)::before {
+  border-color: var(--number-input-border-inactive);
+}
+
+.number-input .number-input__field:has(.number-input__input:active)::after {
+  transform: scaleX(var(--number-input-underline-pressed-scale));
+}
+
+.number-input .number-input__field .number-input__input:active {
+  color: var(--number-input-text-active);
+}
+
+/* Read-only and disabled */
+.number-input .number-input__field:has(.number-input__input[readonly]),
+.number-input .number-input__field:has(.number-input__input:disabled) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.number-input .number-input__field:has(.number-input__input[readonly])::before,
+.number-input .number-input__field:has(.number-input__input:disabled)::before {
+  border-color: var(--number-input-border-inactive);
+}
+
+.number-input .number-input__field:has(.number-input__input[readonly])::after,
+.number-input .number-input__field:has(.number-input__input:disabled)::after {
+  transform: scaleX(0);
+}
+
+.number-input .number-input__field .number-input__input[readonly] {
+  color: var(--number-input-text-default);
+}
+
+/* A button is disabled at a limit or together with the field. A read-only
+   field keeps the normal button look, as in Figma. */
+.number-input__button:disabled {
+  color: var(--number-input-color-disabled);
+  cursor: not-allowed;
+}
+
+.number-input:not(.number-input--filled-lighter) .number-input__button:disabled {
+  background: var(--number-input-button-bg-disabled);
+}
+
+.number-input.number-input--filled-lighter .number-input__button:disabled {
+  background: transparent;
+}
+
+.number-input .number-input__field:has(.number-input__input[readonly]) .number-input__button:disabled {
+  color: var(--number-input-icon-color);
+}
+
+.number-input:not(.number-input--filled-lighter) .number-input__field:has(.number-input__input[readonly]) .number-input__button:disabled {
+  background: var(--number-input-button-bg);
+}
+
+.number-input .number-input__field .number-input__input:disabled,
+.number-input__input:disabled::placeholder {
+  color: var(--number-input-color-disabled);
+  cursor: not-allowed;
+}
+
+/* Safari keeps its own fill colour on disabled inputs. */
+.number-input__input:disabled {
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+.number-input:has(.number-input__input:disabled) .number-input__helper {
+  color: var(--number-input-color-disabled);
+}
+
+/* ── 6. User preferences ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .number-input__field,
+  .number-input__field::before,
+  .number-input__field::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .number-input__field::before { border-color: CanvasText; }
+  .number-input__field::after { background: Highlight; }
+  .number-input__button:disabled { color: GrayText; }
+}

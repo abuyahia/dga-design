@@ -1,0 +1,197 @@
+/* =============================================================
+   Quote Component  ·  Reference: reference.json
+   ============================================================= */
+
+/* ── Internal design tokens ─────────────────────────────────── */
+.quote {
+  --_quote-padding: var(--quote-padding);
+  --_quote-gap: var(--quote-gap);
+  --_quote-radius: var(--quote-radius);
+  --_quote-bg: var(--quote-bg);
+  --_quote-body-padding-x: var(--quote-body-padding-x);
+  --_quote-body-gap: var(--quote-body-gap);
+  --_quote-author-gap: var(--quote-author-gap);
+  --_quote-author-info-gap: var(--quote-author-info-gap);
+  --_quote-title-color: var(--quote-title-color);
+  --_quote-title-font-family: var(--quote-title-font-family);
+  --_quote-title-font-size: var(--quote-title-font-size);
+  --_quote-title-line-height: var(--quote-title-line-height);
+  --_quote-text-color: var(--quote-text-color);
+  --_quote-text-font-family: var(--quote-text-font-family);
+  --_quote-text-font-size: var(--quote-text-font-size);
+  --_quote-text-line-height: var(--quote-text-line-height);
+  --_quote-author-name-font-size: var(--quote-author-name-font-size);
+  --_quote-author-name-line-height: var(--quote-author-name-line-height);
+  --_quote-author-description-font-size: var(--quote-author-description-font-size);
+  --_quote-author-description-line-height: var(--quote-author-description-line-height);
+  --_quote-mark-color: var(--quote-mark-color);
+  --_quote-mark-font-size: var(--quote-mark-font-size);
+  --_quote-width: var(--quote-width-lg);
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+.quote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--_quote-padding);
+  gap: var(--_quote-gap);
+  border-radius: var(--_quote-radius);
+  width: var(--_quote-width);
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* ── Decorative quotation marks ──────────────────────────────── */
+/* Rendered as pseudo-elements. Not in HTML. Visual-only layers from Figma. */
+/* content alt text ("/ """) suppresses announcement by modern screen readers. */
+.quote::before,
+.quote::after {
+  position: absolute;
+  color: var(--_quote-mark-color);
+  font-family: var(--_quote-text-font-family);
+  font-size: var(--_quote-mark-font-size);
+  font-weight: var(--font-weight-body);
+  font-style: normal;
+  line-height: var(--lh-display-xs);
+  /* Figma leading-trim: offsets are measured from the cap height and the baseline */
+  text-box: trim-both cap alphabetic;
+  pointer-events: none;
+}
+
+/* Same position where text-box is not supported (IBM Plex Sans Arabic metrics) */
+@supports not (text-box: trim-both cap alphabetic) {
+  .quote::before { margin-block-start: var(--quote-mark-top-shift); }
+  .quote::after { margin-block-end: var(--quote-mark-bottom-shift); }
+}
+
+/* LTR Large: opening mark top-left (Figma glyphs: ” opens, “ closes) */
+.quote::before {
+  content: "\201D" / "";
+  inset-inline-start: var(--quote-before-left);
+  top: var(--space-20);
+}
+
+/* LTR Large: closing mark bottom-right */
+.quote::after {
+  content: "\201C" / "";
+  inset-inline-end: var(--quote-after-right);
+  bottom: var(--quote-after-bottom);
+}
+
+/* ── Body ────────────────────────────────────────────────────── */
+.quote__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  padding: 0 var(--_quote-body-padding-x);
+  gap: var(--_quote-body-gap);
+}
+
+/* ── Title ──────────────────────────────────────────────────── */
+.quote__title {
+  align-self: stretch;
+  margin: 0;
+  color: var(--_quote-title-color);
+  font-family: var(--_quote-title-font-family);
+  font-size: var(--_quote-title-font-size);
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  line-height: var(--_quote-title-line-height);
+}
+
+/* ── Text ──────────────────────────────────────────────────── */
+.quote__text {
+  align-self: stretch;
+  margin: 0;
+  color: var(--_quote-text-color);
+  font-family: var(--_quote-text-font-family);
+  font-size: var(--_quote-text-font-size);
+  font-style: normal;
+  font-weight: var(--font-weight-body);
+  line-height: var(--_quote-text-line-height);
+}
+
+/* ── Author Details ──────────────────────────────────────────── */
+/* Hugs its content, so it sits at the start side: left in LTR, right in RTL */
+.quote__author-details {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--_quote-author-gap);
+  padding: 0;
+}
+
+/* ── Author Info ─────────────────────────────────────────────── */
+.quote__author-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--_quote-author-info-gap);
+  min-height: var(--quote-author-info-min-height);
+}
+
+/* ── Author Name ─────────────────────────────────────────────── */
+/* <cite> browser default is italic — overridden to match Figma */
+.quote__author-name {
+  display: block;
+  font-style: normal;
+  /* text-align: right intentional for both LTR and RTL per Figma specification */
+  text-align: right;
+  color: var(--_quote-title-color);
+  font-family: var(--_quote-text-font-family);
+  font-size: var(--_quote-author-name-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--_quote-author-name-line-height);
+}
+
+/* ── Author Description ──────────────────────────────────────── */
+/* text-align: right intentional for both LTR and RTL per Figma specification */
+.quote__author-description {
+  display: block;
+  text-align: right;
+  color: var(--_quote-text-color);
+  font-family: var(--_quote-text-font-family);
+  font-size: var(--_quote-author-description-font-size);
+  font-style: normal;
+  font-weight: var(--font-weight-body);
+  line-height: var(--_quote-author-description-line-height);
+}
+
+/* ── Size: Small ─────────────────────────────────────────────── */
+.quote--sm {
+  /* Note: Figma token 'width-lg' used for 'Small' size — upstream naming inconsistency. */
+  --_quote-width: var(--quote-width-sm);
+}
+
+/* LTR Small: opening mark shifts 1px left */
+.quote--sm::before {
+  inset-inline-start: var(--quote-sm-before-left);
+}
+
+/* LTR Small: closing mark shifts right and bottom relative to Large */
+.quote--sm::after {
+  inset-inline-end: var(--quote-sm-after-right);
+  bottom: var(--space-36);
+}
+
+/* ── Background: White ───────────────────────────────────────── */
+.quote--white-bg {
+  background: var(--_quote-bg);
+}
+
+/* ── RTL ─────────────────────────────────────────────────────── */
+/* Alignment follows the text direction by itself (flex-start / logical insets).
+   Only the mark offsets differ in Figma; they are the same for Large and Small.
+   :dir() covers dir="rtl" on the component root or on any ancestor. */
+.quote:dir(rtl)::before {
+  inset-inline-start: var(--quote-before-rtl-right);
+}
+
+.quote:dir(rtl)::after {
+  inset-inline-end: var(--quote-after-rtl-left);
+  bottom: var(--quote-after-rtl-bottom);
+}

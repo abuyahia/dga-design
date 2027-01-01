@@ -1,0 +1,677 @@
+/* ==========================================================================
+   Date Picker — date field with a calendar, for one date or a range
+   Figma: Date Picker (6 variants), Date cell (41), _Date field (144),
+   _Year Dropdown (4). See analysis.md. Uses: label.css, button.css, menu.css
+   ========================================================================== */
+
+/* ── 1. Layout ─────────────────────────────────────────────────────────── */
+
+.date-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--date-picker-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--date-picker-max-width);
+  font-family: var(--date-picker-font-family);
+}
+
+.date-picker--inline {
+  max-inline-size: none;
+}
+
+.date-picker__fields {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--date-picker-fields-gap);
+}
+
+.date-picker__group {
+  display: flex;
+  flex: 1 1 var(--date-picker-group-min-width);
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--date-picker-gap);
+  min-inline-size: 0;
+}
+
+/* ── 2. Field ──────────────────────────────────────────────────────────── */
+
+.date-picker__field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  block-size: var(--date-picker-field-height);
+  overflow: hidden;
+  border-radius: var(--date-picker-field-radius);
+  background: var(--date-picker-field-bg-default);
+  transition: background-color var(--date-picker-transition), box-shadow var(--date-picker-transition);
+}
+
+.date-picker__field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: var(--date-picker-field-border-width) solid var(--date-picker-field-border-default);
+  border-radius: inherit;
+  transition: border-color var(--date-picker-transition);
+  pointer-events: none;
+}
+
+/* Underline for pressed and focused */
+.date-picker__field::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--date-picker-underline-height);
+  background: var(--date-picker-underline-color);
+  transform: scaleX(0);
+  transition: transform var(--date-picker-underline-transition);
+  pointer-events: none;
+}
+
+.date-picker__input {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  inline-size: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  padding-inline: var(--date-picker-field-padding-inline);
+  border: 0;
+  outline: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--date-picker-text-default);
+  text-align: start;
+  font-family: inherit;
+  font-size: var(--date-picker-font-size);
+  font-weight: var(--date-picker-font-weight);
+  line-height: var(--date-picker-line-height);
+}
+
+.date-picker__input::placeholder {
+  color: var(--date-picker-text-placeholder);
+  opacity: 1;
+}
+
+/* Optional calendar button in the Leading Icon place */
+.date-picker__toggle {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  inline-size: calc(var(--date-picker-field-padding-inline) + var(--date-picker-field-icon-size));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--date-picker-icon-color);
+  cursor: pointer;
+}
+
+.date-picker__toggle svg {
+  flex: none;
+  inline-size: var(--date-picker-field-icon-size);
+  block-size: var(--date-picker-field-icon-size);
+}
+
+.date-picker__toggle + .date-picker__input {
+  padding-inline-start: var(--date-picker-field-gap);
+}
+
+.date-picker__helper {
+  margin: 0;
+  padding-block-start: var(--date-picker-helper-padding);
+  color: var(--date-picker-helper-color);
+  font-size: var(--date-picker-helper-font-size);
+  font-weight: var(--date-picker-font-weight);
+  line-height: var(--date-picker-helper-line-height);
+  overflow-wrap: anywhere;
+}
+
+/* ── 3. Field styles and states (later blocks override earlier ones) ───── */
+
+.date-picker--filled-darker .date-picker__field {
+  background: var(--date-picker-field-bg-darker);
+}
+
+.date-picker--filled-lighter .date-picker__field {
+  background: var(--date-picker-field-bg-lighter);
+}
+
+:is(.date-picker--filled-darker, .date-picker--filled-lighter) .date-picker__field::before {
+  border-color: transparent;
+}
+
+.date-picker__field:hover::before {
+  border-color: var(--date-picker-field-border-hovered);
+}
+
+:is(.date-picker--filled-darker, .date-picker--filled-lighter) .date-picker__field:hover::before {
+  border-color: var(--date-picker-field-border-default);
+}
+
+.date-picker .date-picker__field:has(.date-picker__input:focus) {
+  background: var(--date-picker-field-bg-default);
+  box-shadow: var(--date-picker-field-shadow-focused);
+}
+
+.date-picker .date-picker__field:has(.date-picker__input:focus)::before {
+  border-color: var(--date-picker-field-border-default);
+}
+
+.date-picker .date-picker__field:has(.date-picker__input:focus)::after {
+  transform: scaleX(1);
+}
+
+/* The underline marks focus. A read-only field has none, so it shows the keyboard ring. */
+.date-picker__field:has(.date-picker__input[readonly]:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.date-picker .date-picker__field:has(.date-picker__input:active) {
+  background: var(--date-picker-field-bg-pressed);
+  box-shadow: none;
+}
+
+.date-picker .date-picker__field:has(.date-picker__input:active)::before {
+  border-color: var(--date-picker-field-border-default);
+}
+
+.date-picker .date-picker__field:has(.date-picker__input:active)::after {
+  transform: scaleX(var(--date-picker-underline-pressed-scale));
+}
+
+.date-picker .date-picker__field:has(.date-picker__input[aria-invalid="true"])::before {
+  border-color: var(--date-picker-error-color);
+}
+
+.date-picker__field:has(.date-picker__input[aria-invalid="true"])::after {
+  background: var(--date-picker-error-color);
+}
+
+.date-picker:has(.date-picker__input[aria-invalid="true"]:not([readonly], :disabled)) .date-picker__helper {
+  color: var(--date-picker-error-color);
+}
+
+.date-picker .date-picker__field:has(.date-picker__input:is([readonly], :disabled)) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.date-picker .date-picker__field:has(.date-picker__input:is([readonly], :disabled))::before {
+  border-color: var(--date-picker-field-border-default);
+}
+
+.date-picker .date-picker__field:has(.date-picker__input:is([readonly], :disabled))::after {
+  transform: scaleX(0);
+}
+
+.date-picker__input[readonly]::placeholder {
+  color: var(--date-picker-text-default);
+}
+
+.date-picker__input:disabled,
+.date-picker__input:disabled::placeholder {
+  color: var(--date-picker-text-disabled);
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+.date-picker__field :is(.date-picker__input, .date-picker__toggle):disabled {
+  cursor: not-allowed;
+}
+
+/* ── 4. Popup ──────────────────────────────────────────────────────────── */
+
+.date-picker__popup {
+  position: absolute;
+  inset-block-start: calc(100% + var(--date-picker-popup-offset));
+  inset-inline-start: 0;
+  z-index: var(--z-dropdown);
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 2 * var(--date-picker-popup-padding));
+  border-radius: var(--date-picker-popup-radius);
+  background: var(--date-picker-popup-bg);
+  box-shadow: var(--date-picker-popup-shadow);
+  color: var(--date-picker-text-default);
+  text-align: start;
+}
+
+.date-picker__popup[hidden] {
+  display: none;
+}
+
+/* date-picker.js moves the popup to the top layer, so no parent can clip it,
+   and measures its place. The rules above are for browsers without popover. */
+.date-picker__popup[popover] {
+  --_popup-x: 0;
+  --_popup-y: 0;
+  position: fixed;
+  inset-block: 0 auto;
+  inset-inline: 0 auto;
+  block-size: auto;
+  max-block-size: calc(100dvh - 2 * var(--date-picker-popup-gap));
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  scroll-margin-block: var(--date-picker-popup-gap) var(--date-picker-popup-offset); /* read by date-picker.js */
+  translate: var(--_popup-x) var(--_popup-y);
+}
+
+.date-picker--inline .date-picker__popup {
+  position: static;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+.date-picker__body {
+  display: flex;
+}
+
+.date-picker__calendars {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: center; /* only shows when a second month wraps */
+  gap: var(--date-picker-calendars-gap);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--date-picker-popup-padding);
+}
+
+/* The size container: the date cells shrink with it. */
+.date-picker__calendar {
+  container-type: inline-size;
+  inline-size: var(--date-picker-calendar-width);
+  max-inline-size: 100%;
+}
+
+.date-picker__presets {
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--date-picker-presets-width);
+  padding: var(--date-picker-popup-padding);
+}
+
+.date-picker__presets-label {
+  margin: 0;
+  padding-block-start: var(--date-picker-presets-label-padding);
+  padding-inline: var(--date-picker-presets-label-padding);
+  color: var(--date-picker-presets-label-color);
+  font-size: var(--date-picker-presets-label-font-size);
+  font-weight: var(--date-picker-presets-label-font-weight);
+  line-height: var(--date-picker-presets-label-line-height);
+}
+
+.date-picker__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--date-picker-actions-gap);
+  padding: var(--date-picker-popup-padding);
+  padding-block-start: calc(var(--date-picker-popup-padding) - var(--date-picker-actions-border-width));
+  border-block-start: var(--date-picker-actions-border-width) solid var(--date-picker-actions-border-color);
+}
+
+/* ── 5. Month and year ─────────────────────────────────────────────────── */
+
+.date-picker__nav {
+  display: flex;
+  align-items: center;
+  block-size: var(--date-picker-nav-height);
+}
+
+.date-picker__month {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  margin: 0;
+  padding-inline: var(--date-picker-month-padding-inline) 0;
+  color: var(--date-picker-text-default);
+  font-size: var(--date-picker-font-size);
+  font-weight: var(--date-picker-month-font-weight);
+  line-height: var(--date-picker-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.date-picker__year {
+  position: relative;
+  flex: none;
+}
+
+.date-picker__year .btn__icon {
+  inline-size: var(--date-picker-year-arrow-size);
+  block-size: var(--date-picker-year-arrow-size);
+}
+
+.date-picker__nav > .btn {
+  flex: none;
+}
+
+.date-picker__year + .btn {
+  margin-inline-start: auto;
+}
+
+/* The arrows point to the previous and next month in reading direction. */
+.date-picker__nav .btn__icon svg:dir(rtl) {
+  scale: -1 1;
+}
+
+.date-picker__years {
+  position: absolute;
+  inset-block-start: calc(100% + var(--date-picker-popup-offset));
+  inset-inline-start: 0;
+  z-index: var(--z-dropdown);
+  box-sizing: border-box;
+  inline-size: var(--date-picker-years-width);
+  max-block-size: var(--date-picker-years-height);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: calc(var(--date-picker-years-padding) - var(--date-picker-years-border-width));
+  border: var(--date-picker-years-border-width) solid var(--date-picker-years-border-color);
+  border-radius: var(--date-picker-years-radius);
+  background: var(--date-picker-popup-bg);
+  box-shadow: var(--date-picker-years-shadow);
+  list-style: none;
+  scrollbar-color: var(--date-picker-years-border-color) transparent;
+  scrollbar-width: thin;
+}
+
+.date-picker__years[hidden] {
+  display: none;
+}
+
+.date-picker__year-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--date-picker-year-gap);
+  box-sizing: border-box;
+  min-block-size: var(--date-picker-year-height);
+  margin: 0;
+  padding: var(--date-picker-year-padding);
+  border-radius: var(--date-picker-years-radius);
+  color: var(--date-picker-text-default);
+  font-size: var(--date-picker-year-font-size);
+  font-weight: var(--date-picker-font-weight);
+  line-height: var(--date-picker-year-line-height);
+  cursor: pointer;
+}
+
+.date-picker__year-option:hover {
+  background: var(--date-picker-year-bg-hover);
+}
+
+.date-picker__year-option:active {
+  background: var(--date-picker-year-bg-pressed);
+}
+
+.date-picker__year-option:focus-visible {
+  outline: var(--date-picker-focus-width) solid var(--date-picker-focus-color);
+  outline-offset: calc(-1 * var(--date-picker-focus-width));
+}
+
+.date-picker__year-option svg {
+  flex: none;
+  inline-size: var(--date-picker-year-icon-size);
+  block-size: var(--date-picker-year-icon-size);
+}
+
+/* ── 6. Date grid ──────────────────────────────────────────────────────── */
+
+.date-picker__grid {
+  --_cell: min(var(--date-picker-cell-size), 100cqi / 7);
+  inline-size: calc(var(--_cell) * 7);
+  margin-block: 0;
+  margin-inline: auto;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+/* Whole pixels, so the range band has no gaps between narrow cells */
+@supports (inline-size: round(down, 1em, 1em)) {
+  .date-picker__grid {
+    --_cell: min(var(--date-picker-cell-size), round(down, 100cqi / 7, var(--border-width-thin)));
+  }
+}
+
+.date-picker__weekday {
+  box-sizing: border-box;
+  inline-size: var(--_cell);
+  block-size: var(--date-picker-weekday-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--date-picker-weekday-color);
+  font-size: min(var(--date-picker-weekday-font-size), var(--_cell) * var(--date-picker-weekday-scale));
+  font-weight: var(--date-picker-font-weight);
+  line-height: var(--date-picker-weekday-line-height);
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.date-picker__cell {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--_cell);
+  block-size: var(--_cell);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Range band behind the dates: half a cell at both ends */
+.date-picker__cell[data-range]::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--date-picker-day-inset);
+  inset-inline: 0;
+  background: var(--date-picker-range-bg);
+}
+
+/* Reaches under the next cell, so no line shows between them at 110% or 150% zoom */
+.date-picker__cell[data-range]:not([data-range="end"], :last-child)::before {
+  inset-inline-end: calc(-1 * var(--border-width-thin));
+}
+
+.date-picker__cell[data-range="start"]::before {
+  inset-inline-start: 50%;
+}
+
+.date-picker__cell[data-range="end"]::before {
+  inset-inline-end: 50%;
+}
+
+.date-picker__day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--_cell);
+  block-size: var(--_cell);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--date-picker-day-focus-radius);
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--date-picker-font-size);
+  font-weight: var(--date-picker-font-weight);
+  line-height: var(--date-picker-line-height);
+  cursor: pointer;
+}
+
+.date-picker__day:focus {
+  outline: 0;
+}
+
+.date-picker__day:focus-visible {
+  z-index: var(--z-content);
+  outline: var(--date-picker-focus-width) solid var(--date-picker-focus-color);
+}
+
+.date-picker__date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: calc(100% - 2 * var(--date-picker-day-inset));
+  block-size: calc(100% - 2 * var(--date-picker-day-inset));
+  border-radius: var(--radius-full);
+  color: var(--date-picker-text-default);
+  transition: background-color var(--date-picker-transition);
+}
+
+/* States. :where() keeps every rule equally strong, so the order decides. */
+
+:where(.date-picker__day:hover) .date-picker__date {
+  background: var(--date-picker-day-bg-hover);
+}
+
+:where(.date-picker__day:active) .date-picker__date {
+  background: var(--date-picker-day-bg-pressed);
+}
+
+/* Previous or next month */
+:where(.date-picker__day[data-outside]) .date-picker__date {
+  color: var(--date-picker-day-color-outside);
+}
+
+:where(.date-picker__day[data-outside]:hover) .date-picker__date {
+  background: var(--date-picker-day-outside-bg-hover);
+}
+
+:where(.date-picker__day[data-outside]:active) .date-picker__date {
+  background: var(--date-picker-day-outside-bg-pressed);
+}
+
+/* Today */
+:where(.date-picker__day[aria-current]) .date-picker__date {
+  border: var(--date-picker-today-border-width) solid var(--date-picker-today-color);
+  color: var(--date-picker-today-color);
+  font-weight: var(--date-picker-today-font-weight);
+}
+
+:where(.date-picker__day[aria-current]:hover) .date-picker__date {
+  background: var(--date-picker-today-bg-hover);
+}
+
+:where(.date-picker__day[aria-current]:active) .date-picker__date {
+  background: var(--date-picker-today-bg-pressed);
+}
+
+/* Selected */
+:where(.date-picker__day[data-selected]) .date-picker__date {
+  border: 0;
+  outline-color: var(--date-picker-selected-bg);
+  background: var(--date-picker-selected-bg);
+  color: var(--date-picker-selected-color);
+}
+
+:where(.date-picker__day[data-selected]:hover) .date-picker__date {
+  outline-color: var(--date-picker-selected-bg-hover);
+  background: var(--date-picker-selected-bg-hover);
+}
+
+:where(.date-picker__day[data-selected]:active) .date-picker__date {
+  outline-color: var(--date-picker-selected-bg-pressed);
+  background: var(--date-picker-selected-bg-pressed);
+}
+
+:where(.date-picker__day[data-selected][data-outside]) .date-picker__date {
+  outline-color: var(--date-picker-selected-outside-bg);
+  background: var(--date-picker-selected-outside-bg);
+  color: var(--date-picker-selected-outside-color);
+}
+
+/* Today and selected: a second ring in the colour of the fill */
+:where(.date-picker__day[data-selected][aria-current]) .date-picker__date {
+  outline-style: solid;
+  outline-width: var(--date-picker-today-border-width);
+  outline-offset: var(--date-picker-today-ring-offset);
+}
+
+/* Disabled */
+.date-picker__day[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+:where(.date-picker__day[aria-disabled="true"]) .date-picker__date {
+  border-color: var(--date-picker-text-disabled);
+  background: transparent;
+  color: var(--date-picker-text-disabled);
+}
+
+:where(.date-picker__day[aria-disabled="true"][data-selected]) .date-picker__date {
+  outline-color: var(--date-picker-selected-bg-disabled);
+  background: var(--date-picker-selected-bg-disabled);
+  color: var(--date-picker-selected-color);
+}
+
+/* ── 7. Small screens and user preferences ─────────────────────────────── */
+
+@media (max-width: 767px) {
+  .date-picker__body {
+    flex-direction: column;
+  }
+
+  .date-picker__presets {
+    inline-size: 100%;
+    padding-block-end: 0;
+  }
+
+  .date-picker__month {
+    padding-inline-start: var(--date-picker-month-padding-inline-narrow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .date-picker__field,
+  .date-picker__field::before,
+  .date-picker__field::after,
+  .date-picker__date {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .date-picker__popup,
+  .date-picker__years {
+    border: var(--border-width-thin) solid CanvasText;
+  }
+
+  .date-picker__field::after {
+    background: CanvasText;
+  }
+
+  .date-picker__cell[data-range]::before {
+    border-block: var(--border-width-thin) solid Highlight;
+  }
+
+  :where(.date-picker__day[data-selected]) .date-picker__date {
+    forced-color-adjust: none;
+    outline-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :where(.date-picker__day[aria-disabled="true"]) .date-picker__date,
+  .date-picker__input:disabled {
+    color: GrayText;
+  }
+}

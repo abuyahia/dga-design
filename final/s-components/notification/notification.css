@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Notification — page-wide message strip in five styles
+   Figma: Notification (10 variants). Uses Button, Close button and Link.
+   See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Base (Neutral) ─────────────────────────────────────────────────── */
+
+.notification {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-block: var(--notification-padding-block);
+  padding-inline: calc(var(--notification-padding-inline) + var(--notification-content-inset));
+  overflow: hidden;
+  border-radius: var(--notification-radius);
+  background: var(--notification-bg-neutral);
+  color: var(--notification-color-neutral);
+  font-family: var(--notification-font-family);
+  font-size: var(--notification-font-size);
+  font-weight: var(--notification-font-weight);
+  line-height: var(--notification-line-height);
+}
+
+.notification[hidden] { display: none; }
+
+/* Line along the bottom edge */
+.notification::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--notification-line-width);
+  background: var(--notification-line-color-neutral);
+  opacity: var(--notification-line-opacity);
+}
+
+/* ── 2. Content ────────────────────────────────────────────────────────── */
+
+.notification__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--notification-gap);
+  min-block-size: var(--notification-content-height);
+}
+
+.notification__icon {
+  flex: none;
+  inline-size: var(--notification-icon-size);
+  block-size: var(--notification-icon-size);
+}
+
+.notification__icon-mark { fill: var(--notification-icon-mark-color); }
+
+.notification__lead { font-weight: var(--notification-lead-font-weight); }
+
+/* Takes the free space. When little is left beside the lead text, the message
+   moves to its own line. */
+.notification__message {
+  flex: 1 1 var(--notification-message-basis);
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.notification__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--notification-gap);
+}
+
+.notification__close {
+  position: absolute;
+  inset-block-start: var(--notification-close-offset-block);
+  inset-inline-end: var(--notification-close-offset-inline);
+}
+
+/* ── 3. Styles ─────────────────────────────────────────────────────────── */
+
+.notification--critical { background: var(--notification-bg-critical); color: var(--notification-color-critical); }
+.notification--critical::after { background: var(--notification-line-color-critical); opacity: var(--notification-line-opacity-critical); }
+
+.notification--warning { background: var(--notification-bg-warning); color: var(--notification-color-warning); }
+.notification--warning::after { background: var(--notification-line-color-warning); }
+
+.notification--success { background: var(--notification-bg-success); color: var(--notification-color-success); }
+.notification--success::after { background: var(--notification-line-color-success); }
+
+.notification--info { background: var(--notification-bg-info); color: var(--notification-color-info); }
+.notification--info::after { background: var(--notification-line-color-info); }
+
+/* ── 4. User preferences ───────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .notification::after { background: CanvasText; opacity: 1; forced-color-adjust: none; }
+  .notification__icon-mark { fill: Canvas; }
+}

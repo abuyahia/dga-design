@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "second-nav-header",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-SECOND-NAV-HEADER",
+      "name": "Platform Design System — Second Nav Header",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-SECOND-NAV-HEADER-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "second-nav-header.css reads --second-nav-header-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "SECOND-NAV-HEADER-004"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SECOND-NAV-HEADER-002",
+          "title": "Structure and names",
+          "status": "mapped",
+          "evidence": "Labelled section, list, time elements and named tools.",
+          "audit_rule_ids": [
+            "SECOND-NAV-HEADER-001",
+            "SECOND-NAV-HEADER-002",
+            "SECOND-NAV-HEADER-003"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SECOND-NAV-HEADER-003",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        },
+        {
+          "id": "PLATFORM-CODE-SECOND-NAV-HEADER-004",
+          "title": "No overflow on narrow screens",
+          "status": "mapped",
+          "evidence": "Items wrap; checked at 320, 375, 768 and 1280px.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

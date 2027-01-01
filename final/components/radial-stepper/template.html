@@ -1,0 +1,69 @@
+<!-- ============================================================
+  Radial Stepper — Reference Template
+  Contract: radial-stepper.contract.md
+  CSS:      radial-stepper.css; no JavaScript
+  ============================================================ -->
+
+<!-- ── 64, Primary; sizes --xs | --sm | (64) | --lg | --xl ───────── -->
+
+<div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+  <span class="radial-stepper__circle">
+    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+      <circle class="radial-stepper__track"/>
+      <circle class="radial-stepper__arc"/>
+    </svg>
+    <span class="radial-stepper__count">1 of 4</span>
+  </span>
+  <div class="radial-stepper__text">
+    <p class="radial-stepper__name">Step One</p>
+    <p class="radial-stepper__description">this is step description</p>
+    <p class="radial-stepper__next">Next: Step Two</p>
+  </div>
+</div>
+
+<!-- ── Neutral, with the previous step ───────────────────────────── -->
+
+<div class="radial-stepper radial-stepper--lg radial-stepper--neutral" role="group" aria-label="Application steps" style="--radial-stepper-value: 2; --radial-stepper-total: 4">
+  <span class="radial-stepper__circle">
+    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+      <circle class="radial-stepper__track"/>
+      <circle class="radial-stepper__arc"/>
+    </svg>
+    <span class="radial-stepper__count">2 of 4</span>
+  </span>
+  <div class="radial-stepper__text">
+    <p class="radial-stepper__previous">Previous: Step One</p>
+    <p class="radial-stepper__name">Step Two</p>
+    <p class="radial-stepper__description">this is step description</p>
+    <p class="radial-stepper__next">Next: Step Three</p>
+  </div>
+</div>
+
+<!-- ── On a coloured surface ─────────────────────────────────────── -->
+
+<div class="radial-stepper radial-stepper--on-color" role="group" aria-label="Application steps" style="--radial-stepper-value: 1; --radial-stepper-total: 4">
+  <span class="radial-stepper__circle">
+    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+      <circle class="radial-stepper__track"/>
+      <circle class="radial-stepper__arc"/>
+    </svg>
+    <span class="radial-stepper__count">1 of 4</span>
+  </span>
+  <div class="radial-stepper__text">
+    <p class="radial-stepper__name">Step One</p>
+    <p class="radial-stepper__description">this is step description</p>
+    <p class="radial-stepper__next">Next: Step Two</p>
+  </div>
+</div>
+
+<!-- ── Ring only (Circular Stepper) ──────────────────────────────── -->
+
+<div class="radial-stepper" role="group" aria-label="Application steps" style="--radial-stepper-value: 3; --radial-stepper-total: 4">
+  <span class="radial-stepper__circle">
+    <svg class="radial-stepper__ring" aria-hidden="true" focusable="false">
+      <circle class="radial-stepper__track"/>
+      <circle class="radial-stepper__arc"/>
+    </svg>
+    <span class="radial-stepper__count">3 of 4</span>
+  </span>
+</div>

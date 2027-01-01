@@ -1,0 +1,147 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "\"prop ~Axis\": {value: axis values}; ELSE = every other value. lay = direction,gap,paddingTop,Right,Bottom,Left; str = stroke width align; wh = width x height.",
+ "component_sets": {
+  "Button-menu": {
+   "id": "411:4377",
+   "filter": "RTL=False",
+   "variants": 216,
+   "axes": [
+    "Size",
+    "State",
+    "Style",
+    "Icon only"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size·Icon only": {
+      "106x40": "Large·False",
+      "88x32": "Medium·False",
+      "70x24": "Small·False",
+      "80x40": "Large·True",
+      "64x32": "Medium·True",
+      "48x24": "Small·True"
+     },
+     "sz": "HF",
+     "lay ~Size": {
+      "H,4,0,16,0,16 CENTER/CENTER": "Large",
+      "H,4,0,12,0,12 CENTER/CENTER": "Medium",
+      "H,4,0,8,0,8 CENTER/CENTER": "Small"
+     },
+     "fill ~State·Style": {
+      "#1b8354|Button/button-background-primary-default": "Default·Primary",
+      "#0d121c|Button/button-background-black-default": "Default·Neutral",
+      "#f3f4f6|Button/button-background-neutral-default": "Default·Secondary-Solid",
+      "#166a45|Button/button-background-primary-hovered": "Hovered·Primary",
+      "#1f2a37|Button/button-background-black-hovered": "Hovered·Neutral",
+      "#104631|Button/button-background-primary-pressed": "Pressed·Primary",
+      "#4d5761|Button/button-background-black-pressed": "Pressed·Neutral",
+      "#14573a|Button/button-background-primary-selected": "Selected·Primary",
+      "#384250|Button/button-background-black-selected": "Selected·Neutral",
+      "#1b8354|Button/button-background-primary-focused": "Focused·Primary",
+      "#0d121c|Button/button-background-black-focused": "Focused·Neutral",
+      "#f3f4f6|Button/button-background-neutral-focused": "Focused·Secondary-Solid",
+      "#f3f4f6|Button/button-background-neutral-hovered": "Hovered·Secondary-Solid | Hovered·Secondary-Outline | Hovered·Subtle",
+      "#e5e7eb|Button/button-background-neutral-pressed": "Pressed·Secondary-Solid | Pressed·Secondary-Outline | Pressed·Subtle",
+      "#e5e7eb|Button/button-background-neutral-selected": "Selected·Secondary-Solid | Selected·Secondary-Outline | Selected·Subtle",
+      "#e5e7eb|Global/background-disabled": "Disabled·Primary | Disabled·Neutral | Disabled·Secondary-Solid",
+      "-": "ELSE"
+     },
+     "rad": "4",
+     "str ~State·Style": {
+      "#e5e7eb|Border/border-neutral-secondary 1 I": "Disabled·Secondary-Outline",
+      "#d2d6db|Border/border-neutral-primary 1 I": "Default·Secondary-Outline | Hovered·Secondary-Outline | Pressed·Secondary-Outline | Selected·Secondary-Outline",
+      "#161616|Border/border-black 2 I": "Focused·Primary | Focused·Neutral | Focused·Secondary-Solid | Focused·Secondary-Outline | Focused·Subtle | Focused·Transparent",
+      "-": "ELSE"
+     }
+    },
+    "Leading Icon": {
+     "hidden ~Icon only": {
+      "1": "False",
+      "-": "True"
+     },
+     "t ~Icon only": {
+      "-": "False",
+      "INSTA": "True"
+     },
+     "wh ~Size·Icon only": {
+      "24x24": "Large·True",
+      "20x20": "Medium·True",
+      "16x16": "Small·True",
+      "-": "ELSE"
+     },
+     "ico ~State·Style·Icon only": {
+      "Leading Icon F #166a45|Button/button-background-primary-hovered": "Hovered·Transparent·True",
+      "Leading Icon F #104631|Button/button-background-primary-pressed": "Pressed·Transparent·True",
+      "Leading Icon F #14573a|Button/button-background-primary-selected": "Selected·Transparent·True",
+      "Leading Icon F #9da4ae|Global/icon-default-disabled": "Disabled·Primary·True | Disabled·Neutral·True | Disabled·Secondary-Solid·True | Disabled·Secondary-Outline·True | Disabled·Subtle·True | Disabled·Transparent·True",
+      "Leading Icon F #ffffff|Icon/icon-oncolor": "Default·Primary·True | Default·Neutral·True | Hovered·Primary·True | Hovered·Neutral·True | Pressed·Primary·True | Pressed·Neutral·True | Selected·Primary·True | Selected·Neutral·True | Focused·Primary·True | Focused·Neutral·True",
+      "Leading Icon F #161616|Icon/icon-default": "Default·Secondary-Solid·True | Default·Secondary-Outline·True | Default·Subtle·True | Default·Transparent·True | Hovered·Secondary-Solid·True | Hovered·Secondary-Outline·True | Hovered·Subtle·True | Pressed·Secondary-Solid·True | Pressed·Secondary-Outline·True | Pressed·Subtle·True | Selected·Secondary-Solid·True | Selected·Secondary-Outline·True | Selected·Subtle·True | Focused·Secondary-Solid·True | Focused·Secondary-Outline·True | Focused·Subtle·True | Focused·Transparent·True",
+      "-": "ELSE"
+     }
+    },
+    "Text wrapper": {
+     "only Icon only": "False",
+     "wh ~Size": {
+      "50x24": "Large",
+      "44x20": "Medium",
+      "38x18": "Small"
+     },
+     "sz": "HH",
+     "lay": "H,0,0,0,0,0 CENTER/CENTER"
+    },
+    "Text wrapper/Text": {
+     "only Icon only": "False",
+     "t": "TEXT",
+     "sz": "HH",
+     "fill ~State·Style": {
+      "#166a45|Button/button-background-primary-hovered": "Hovered·Transparent",
+      "#104631|Button/button-background-primary-pressed": "Pressed·Transparent",
+      "#14573a|Button/button-background-primary-selected": "Selected·Transparent",
+      "#9da4ae|Global/text-default-disabled": "Disabled·Primary | Disabled·Neutral | Disabled·Secondary-Solid | Disabled·Secondary-Outline | Disabled·Subtle | Disabled·Transparent",
+      "#ffffff|Text/text-oncolor-primary": "Default·Primary | Default·Neutral | Hovered·Primary | Hovered·Neutral | Pressed·Primary | Pressed·Neutral | Selected·Primary | Selected·Neutral | Focused·Primary | Focused·Neutral",
+      "#161616|Text/text-default": "ELSE"
+     },
+     "txt": "Button",
+     "font ~Size": {
+      "Plex/Medium/16/24/": "Large",
+      "Plex/Medium/14/20/": "Medium",
+      "Plex/Medium/12/18/": "Small"
+     }
+    },
+    "arrow-down-01": {
+     "t": "INSTA",
+     "wh ~Size": {
+      "20x20": "Large",
+      "16x16": "Medium",
+      "12x12": "Small"
+     },
+     "ico ~State·Style": {
+      "arrow-down-01 F #166a45|Button/button-background-primary-hovered": "Hovered·Transparent",
+      "arrow-down-01 F #104631|Button/button-background-primary-pressed": "Pressed·Transparent",
+      "arrow-down-01 F #14573a|Button/button-background-primary-selected": "Selected·Transparent",
+      "arrow-down-01 F #9da4ae|Global/icon-default-disabled": "Disabled·Primary | Disabled·Neutral | Disabled·Secondary-Solid | Disabled·Secondary-Outline | Disabled·Subtle | Disabled·Transparent",
+      "arrow-down-01 F #ffffff|Icon/icon-oncolor": "Default·Primary | Default·Neutral | Hovered·Primary | Hovered·Neutral | Pressed·Primary | Pressed·Neutral | Selected·Primary | Selected·Neutral | Focused·Primary | Focused·Neutral",
+      "arrow-down-01 F #161616|Icon/icon-default": "ELSE"
+     }
+    },
+    "Focus outline": {
+     "only State·Style": "Focused·Primary | Focused·Neutral",
+     "t": "RECTA",
+     "xy": "0,0",
+     "wh ~Size·Icon only": {
+      "106x40": "Large·False",
+      "88x32": "Medium·False",
+      "70x24": "Small·False",
+      "80x40": "Large·True",
+      "64x32": "Medium·True",
+      "48x24": "Small·True"
+     },
+     "abs": "1",
+     "str": "#ffffff|Alpha/alpha-white-100 3 I",
+     "rad": "4"
+    }
+   }
+  }
+ }
+}

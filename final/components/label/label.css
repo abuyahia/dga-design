@@ -1,0 +1,75 @@
+/* =============================================================
+   label  ·  Reference: label/reference.json
+   ============================================================= */
+
+/* ── Component tokens ───────────────────────────────────────── */
+
+/* ── Base ──────────────────────────────────────────────────── */
+.label {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--label-gap);
+  font-family: var(--label-font-family);
+  font-size: var(--label-font-size-md);
+  font-weight: var(--label-font-weight-regular);
+  line-height: var(--label-line-height-md);
+  font-style: normal;
+  cursor: default;
+}
+
+/* ── Children ───────────────────────────────────────────────── */
+.label__text {
+  color: var(--label-text-color);
+}
+
+.label__required {
+  color: var(--label-required-color);
+}
+
+/* =============================================================
+   Size modifier — default is Medium
+   ============================================================= */
+
+.label--large {
+  font-size: var(--label-font-size-lg);
+  line-height: var(--label-line-height-lg);
+}
+
+/* =============================================================
+   Type modifier — default is Regular
+   ============================================================= */
+
+.label--semibold {
+  font-weight: var(--label-font-weight-semibold);
+}
+
+/* =============================================================
+   Disabled state
+   <label> has no native :disabled — use class + aria-disabled
+   ============================================================= */
+
+.label--disabled,
+.label[aria-disabled="true"] {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.label--disabled .label__text,
+.label[aria-disabled="true"] .label__text {
+  color: var(--label-text-color-disabled);
+}
+
+.label--disabled .label__required,
+.label[aria-disabled="true"] .label__required {
+  color: var(--label-required-color-disabled);
+}
+
+/* =============================================================
+   RTL
+   No component-level CSS needed. Inherit direction from
+   [dir="rtl"] ancestor. inline-flex child order reverses
+   automatically: [.label__required, .label__text] renders as
+   "Text Asterisk" in RTL (asterisk at logical start = right).
+   ============================================================= */
+
+.label, .label__text { max-inline-size: 100%; min-inline-size: 0; overflow-wrap: anywhere; }

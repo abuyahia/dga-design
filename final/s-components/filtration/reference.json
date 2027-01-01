@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "filtration",
+    "description": "Filter button with applied filters and a filter panel built as a GET form."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Filtration",
+      "_Filtration list",
+      "_Multi Select Checkbox Filter",
+      "_Text Range"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "filtration",
+    "filtration__trigger",
+    "filtration__results",
+    "filtration__panel",
+    "filtration__section",
+    "filtration__divider",
+    "filtration__options",
+    "filtration__option",
+    "filtration__check",
+    "filtration__radio",
+    "filtration__chips",
+    "filtration__chip",
+    "filtration__slider",
+    "filtration__range",
+    "filtration__custom",
+    "filtration__actions"
+  ],
+  "axes": [
+    "open",
+    "result",
+    "placement",
+    "overlay"
+  ],
+  "axis_values": {
+    "open": [
+      "false",
+      "true"
+    ],
+    "result": [
+      "false",
+      "true"
+    ],
+    "placement": [
+      "left",
+      "center",
+      "right"
+    ],
+    "overlay": [
+      "false",
+      "true"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Open=Yes": "aria-expanded=\"true\" on the trigger; panel shown",
+    "Result=Yes": ".filtration__results with items",
+    "Placement=Left": "default in LTR, .filtration--end in RTL",
+    "Placement=Center": ".filtration--center",
+    "Placement=Right": ".filtration--end in LTR, default in RTL",
+    "Overlay=True": ".filtration--overlay",
+    "more options=True": "data-filtration-search and data-filtration-more",
+    "RTL=Yes": "dir=\"rtl\" on a parent"
+  },
+  "figma_exceptions": [
+    "Placement is a physical side in Figma and does not mirror in RTL.",
+    "LTR slider shows the high value on the left; RTL is correct and is followed.",
+    "The checkbox section uses a 16px gap in LTR and 20px in RTL; 16px is used.",
+    "Selected chips differ from unselected ones by icon only."
+  ]
+}

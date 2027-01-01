@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Nav Drawer — side navigation panel, in the page or as a modal dialog
+   Figma: Nav Drawer Item (90 variants), Nav Drawer (12), Nav Drawer Header (4).
+   See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Panel ──────────────────────────────────────────────────────────── */
+
+.nav-drawer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--nav-drawer-width);
+  background: var(--nav-drawer-bg-white);
+  font-family: var(--nav-drawer-font-family);
+}
+
+/* The line at the reading end. It takes no space, as in Figma. */
+.nav-drawer::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--nav-drawer-border-width);
+  background: var(--nav-drawer-border-color);
+  pointer-events: none;
+}
+
+.nav-drawer--gray {
+  background: var(--nav-drawer-bg-gray);
+}
+
+.nav-drawer--green {
+  background: var(--nav-drawer-bg-green);
+}
+
+.nav-drawer--green::after {
+  content: none;
+}
+
+/* ── 2. Overlay ────────────────────────────────────────────────────────── */
+
+.nav-drawer--overlay {
+  background: var(--nav-drawer-bg-overlay);
+  box-shadow: var(--nav-drawer-shadow);
+  backdrop-filter: blur(var(--nav-drawer-blur));
+}
+
+.nav-drawer--overlay.nav-drawer--green {
+  background: var(--nav-drawer-bg-green);
+  box-shadow: var(--nav-drawer-shadow-green);
+  backdrop-filter: none;
+}
+
+dialog.nav-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+dialog.nav-drawer:not([open]) {
+  display: none;
+}
+
+/* Figma draws no scrim behind the overlay. */
+dialog.nav-drawer::backdrop {
+  background: var(--nav-drawer-backdrop);
+}
+
+/* ── 3. Header ─────────────────────────────────────────────────────────── */
+
+.nav-drawer__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nav-drawer-header-gap);
+  box-sizing: border-box;
+  block-size: var(--nav-drawer-header-height);
+  padding-inline: var(--nav-drawer-header-padding);
+  background: var(--nav-drawer-header-bg);
+}
+
+.nav-drawer--green .nav-drawer__header {
+  background: var(--nav-drawer-header-bg-green);
+}
+
+.nav-drawer__logo {
+  display: inline-flex;
+  min-inline-size: 0;
+  border-radius: var(--nav-drawer-item-radius);
+  color: inherit;
+}
+
+.nav-drawer__logo img,
+.nav-drawer__logo svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+.nav-drawer__logo:focus-visible {
+  outline: var(--nav-drawer-focus-width) solid var(--nav-drawer-focus-color);
+  outline-offset: var(--nav-drawer-focus-width);
+}
+
+.nav-drawer--green .nav-drawer__logo:focus-visible {
+  outline-color: var(--nav-drawer-on-color);
+}
+
+/* ── 4. Item list ──────────────────────────────────────────────────────── */
+
+.nav-drawer__nav {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  scrollbar-color: var(--nav-drawer-scrollbar-color) transparent;
+  padding: var(--nav-drawer-padding) var(--nav-drawer-padding) var(--nav-drawer-padding-end);
+}
+
+.nav-drawer__list,
+.nav-drawer__sublist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-drawer__divider {
+  padding: var(--nav-drawer-divider-padding) var(--nav-drawer-item-padding-inline);
+}
+
+.nav-drawer__divider::before {
+  content: '';
+  display: block;
+  block-size: var(--nav-drawer-border-width);
+  background: var(--nav-drawer-border-color);
+}
+
+.nav-drawer--green .nav-drawer__divider::before {
+  background: var(--nav-drawer-divider-color-green);
+}
+
+/* ── 5. Item ───────────────────────────────────────────────────────────── */
+
+.nav-drawer__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--nav-drawer-item-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--nav-drawer-item-padding-block) var(--nav-drawer-item-padding-inline);
+  border: 0;
+  border-radius: var(--nav-drawer-item-radius);
+  background: transparent;
+  color: var(--nav-drawer-item-color);
+  font-family: inherit;
+  font-size: var(--nav-drawer-item-font-size);
+  font-weight: var(--nav-drawer-item-font-weight);
+  line-height: var(--nav-drawer-item-line-height);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-drawer__sublist .nav-drawer__item {
+  padding-inline-start: var(--nav-drawer-subitem-padding-start);
+  font-weight: var(--nav-drawer-subitem-font-weight);
+}
+
+/* Selection indicator at the reading start */
+.nav-drawer__item::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(50% - var(--nav-drawer-indicator-height) / 2);
+  inset-inline-start: 0;
+  inline-size: var(--nav-drawer-indicator-width);
+  block-size: var(--nav-drawer-indicator-height);
+  border-radius: var(--nav-drawer-indicator-radius);
+  background: transparent;
+}
+
+.nav-drawer__icon,
+.nav-drawer__chevron {
+  flex: none;
+  inline-size: var(--nav-drawer-icon-size);
+  block-size: var(--nav-drawer-icon-size);
+}
+
+.nav-drawer__label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── 6. Expanded and collapsed groups ──────────────────────────────────── */
+
+.nav-drawer__item[aria-expanded="true"] .nav-drawer__chevron {
+  transform: scaleY(-1);
+}
+
+.nav-drawer__item[aria-expanded="false"] + .nav-drawer__sublist {
+  display: none;
+}
+
+/* ── 7. Hovered, pressed, selected ─────────────────────────────────────── */
+
+.nav-drawer__item:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--nav-drawer-item-bg-hover);
+}
+
+.nav-drawer__item:hover:not(:disabled, [aria-disabled="true"])::before {
+  background: var(--nav-drawer-indicator-color-hover);
+}
+
+.nav-drawer__item:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--nav-drawer-item-bg-pressed);
+}
+
+.nav-drawer__item:active:not(:disabled, [aria-disabled="true"])::before {
+  background: var(--nav-drawer-indicator-color-pressed);
+}
+
+.nav-drawer__item[aria-current="page"]:not([aria-disabled="true"]) {
+  background: var(--nav-drawer-item-bg-selected);
+  color: var(--nav-drawer-item-color-selected);
+  font-weight: var(--nav-drawer-item-font-weight);
+}
+
+.nav-drawer__item[aria-current="page"]:not([aria-disabled="true"])::before {
+  background: var(--nav-drawer-indicator-color-selected);
+}
+
+/* In Figma the selected label is green and its icon stays dark. */
+.nav-drawer__item[aria-current="page"] .nav-drawer__icon {
+  color: var(--nav-drawer-item-color);
+}
+
+/* ── 8. Focused ────────────────────────────────────────────────────────── */
+
+.nav-drawer__item:focus-visible {
+  outline: var(--nav-drawer-focus-width) solid var(--nav-drawer-focus-color);
+  outline-offset: calc(-1 * var(--nav-drawer-focus-width));
+}
+
+/* ── 9. On colour (green panel) ────────────────────────────────────────── */
+
+.nav-drawer--green .nav-drawer__item,
+.nav-drawer--green .nav-drawer__item[aria-current="page"]:not([aria-disabled="true"]),
+.nav-drawer--green .nav-drawer__item .nav-drawer__icon {
+  color: var(--nav-drawer-on-color);
+}
+
+.nav-drawer--green .nav-drawer__item:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--nav-drawer-on-color-bg-hover);
+}
+
+.nav-drawer--green .nav-drawer__item:hover:not(:disabled, [aria-disabled="true"])::before {
+  background: var(--nav-drawer-on-color-indicator-hover);
+}
+
+.nav-drawer--green .nav-drawer__item:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--nav-drawer-on-color-bg-pressed);
+}
+
+.nav-drawer--green .nav-drawer__item:active:not(:disabled, [aria-disabled="true"])::before {
+  background: var(--nav-drawer-on-color-indicator-pressed);
+}
+
+.nav-drawer--green .nav-drawer__item[aria-current="page"]:not([aria-disabled="true"]) {
+  background: var(--nav-drawer-on-color-bg-selected);
+}
+
+.nav-drawer--green .nav-drawer__item[aria-current="page"]:not([aria-disabled="true"])::before {
+  background: var(--nav-drawer-on-color);
+}
+
+.nav-drawer--green .nav-drawer__item:focus-visible {
+  outline-color: var(--nav-drawer-on-color);
+}
+
+/* ── 10. Disabled ──────────────────────────────────────────────────────── */
+
+.nav-drawer__item:disabled,
+.nav-drawer__item[aria-disabled="true"],
+.nav-drawer__item[aria-disabled="true"] .nav-drawer__icon {
+  color: var(--nav-drawer-item-color-disabled);
+  cursor: not-allowed;
+}
+
+.nav-drawer--green .nav-drawer__item:disabled,
+.nav-drawer--green .nav-drawer__item:disabled .nav-drawer__icon,
+.nav-drawer--green .nav-drawer__item[aria-disabled="true"],
+.nav-drawer--green .nav-drawer__item[aria-disabled="true"] .nav-drawer__icon {
+  color: var(--nav-drawer-on-color-disabled);
+}
+
+/* ── 11. User preferences ──────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .nav-drawer--overlay { outline: var(--nav-drawer-border-width) solid CanvasText; }
+  .nav-drawer__divider::before { background: CanvasText; }
+  .nav-drawer__item[aria-current="page"]::before { background: Highlight; forced-color-adjust: none; }
+  .nav-drawer__item:focus-visible { outline-color: Highlight; }
+  .nav-drawer__item:disabled,
+  .nav-drawer__item[aria-disabled="true"] { color: GrayText; }
+}

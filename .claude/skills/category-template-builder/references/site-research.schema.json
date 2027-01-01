@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Category reference site research",
+  "type": "object",
+  "required": [
+    "site",
+    "evidence",
+    "information_architecture",
+    "homepage",
+    "page_inventory",
+    "page_analyses",
+    "journeys",
+    "patterns"
+  ],
+  "properties": {
+    "site": {
+      "type": "object",
+      "required": [
+        "key",
+        "name",
+        "url",
+        "organization_type",
+        "fetched_at"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "organization_type": {
+          "type": "string",
+          "description": "e.g. regional municipality (أمانة منطقة), city municipality, governorate municipality"
+        },
+        "platform_notes": {
+          "type": "string",
+          "description": "CMS / DGA design system usage / language versions, if observable"
+        },
+        "fetched_at": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "method",
+        "pages_visited",
+        "limits"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "curl",
+            "chrome-devtools",
+            "mixed"
+          ]
+        },
+        "pages_visited": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "url",
+              "page_type"
+            ],
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "page_type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "information_architecture": {
+      "type": "object",
+      "required": [
+        "main_navigation",
+        "footer"
+      ],
+      "properties": {
+        "top_bar": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "utility links above the header"
+        },
+        "main_navigation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "children": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "footer": {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "links": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "other": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "social, apps, certifications, contact, DGA footer items"
+            }
+          }
+        },
+        "taxonomies": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "service categories, audiences, news types, municipality/sub-municipality lists, etc."
+        }
+      }
+    },
+    "homepage": {
+      "type": "object",
+      "required": [
+        "sections"
+      ],
+      "properties": {
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "order",
+              "name",
+              "purpose",
+              "presentation"
+            ],
+            "properties": {
+              "order": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "presentation": {
+                "type": "string",
+                "description": "hero/slider/cards/grid/stats/tabs/map/list..."
+              },
+              "items_count": {
+                "type": "string"
+              },
+              "ctas": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "priority_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audience_segmentation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "page_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "page_type",
+          "family",
+          "example_url"
+        ],
+        "properties": {
+          "page_type": {
+            "type": "string"
+          },
+          "family": {
+            "enum": [
+              "institutional",
+              "leadership",
+              "services",
+              "e-services",
+              "media",
+              "projects",
+              "investment",
+              "urban-planning",
+              "resources",
+              "open-data",
+              "participation",
+              "contact",
+              "utility",
+              "other"
+            ]
+          },
+          "example_url": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "page_analyses": {
+      "type": "array",
+      "description": "Detailed analysis for the 5-10 most important page types",
+      "items": {
+        "type": "object",
+        "required": [
+          "page_type",
+          "url",
+          "purpose",
+          "sections"
+        ],
+        "properties": {
+          "page_type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "primary_user_need": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "in order, each 'name — presentation'"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "metadata / data fields shown"
+          },
+          "filters_search": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ctas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_content": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "downloads_media": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "journeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "steps"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "patterns": {
+      "type": "object",
+      "properties": {
+        "sector_specific": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "things specific to municipalities (e.g. building permits, Balady links, sub-municipalities, 940 reports)"
+        },
+        "shared_archetypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outliers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "unusual features that should not become defaults"
+        },
+        "external_platforms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "external platforms services hand off to"
+        }
+      }
+    },
+    "benchmark_findings": {
+      "type": "array",
+      "description": "Benchmark mode only: answers to the focus questions, each with evidence URL and a transferable recommendation",
+      "items": {
+        "type": "object",
+        "required": [
+          "topic",
+          "observation",
+          "evidence_url",
+          "recommendation"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "fields_or_structure": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_url": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "strength": {
+            "enum": [
+              "strong",
+              "moderate",
+              "weak"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

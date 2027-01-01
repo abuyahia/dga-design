@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "handoff": {"platform": "بلدي / 940", "label": "أبلغ"},
+  "emergency": "للحالات التي تهدد السلامة اتصل فورًا بـ 940 أو الدفاع المدني 998.",
+  "after_report": [
+    "يصلك رقم البلاغ فور تسجيله في منصة بلدي.",
+    "تُحال الملاحظة إلى البلدية المختصة وفق موقعها.",
+    "تتابع حالة البلاغ وتقيّم المعالجة بعد إغلاقه."
+  ],
+  "categories": [
+    {"id": "roads", "title": "الطرق والأرصفة", "issues": [
+      {"id": "pothole", "title": "حفرة في الطريق"},
+      {"id": "damaged-sidewalk", "title": "رصيف متضرر"},
+      {"id": "illegal-bump", "title": "مطب غير نظامي"}
+    ]},
+    {"id": "cleanliness", "title": "النظافة", "issues": [
+      {"id": "waste", "title": "تراكم نفايات"},
+      {"id": "container", "title": "حاوية ممتلئة أو متضررة"},
+      {"id": "construction-waste", "title": "مخلفات بناء"}
+    ]},
+    {"id": "lighting", "title": "الإنارة", "issues": [
+      {"id": "broken-light", "title": "عمود إنارة معطل"},
+      {"id": "daylight-on", "title": "إنارة مضاءة نهارًا"},
+      {"id": "exposed-wires", "title": "أسلاك مكشوفة"}
+    ]},
+    {"id": "parks", "title": "الحدائق والمرافق", "issues": [
+      {"id": "playground", "title": "ألعاب أطفال متضررة"},
+      {"id": "irrigation", "title": "ري متوقف أو تسرب مياه"},
+      {"id": "public-toilets", "title": "دورات مياه عامة"}
+    ]},
+    {"id": "visual", "title": "التشوه البصري", "issues": [
+      {"id": "sign", "title": "لوحة تجارية مخالفة"},
+      {"id": "abandoned-building", "title": "مبنى مهجور"},
+      {"id": "abandoned-car", "title": "سيارة تالفة أو مهملة"}
+    ]},
+    {"id": "floods", "title": "السيول والأمطار", "issues": [
+      {"id": "water-pooling", "title": "تجمع مياه"},
+      {"id": "blocked-drain", "title": "فتحة تصريف مسدودة"},
+      {"id": "erosion", "title": "انجراف أو هبوط"}
+    ]}
+  ]
+}

@@ -1,0 +1,353 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "Per layer and property. \"prop ~Axis\": {value: axis values}; ELSE = every other value of the axis; \"prop !n/m\" lists Figma variants that deviate from the rule. lay = direction,gap,paddingTop,Right,Bottom,Left justify/align; str = stroke width align(I inside); wh = width x height; sz F fixed/fill, H hug; colours = value|variable.",
+ "component_sets": {
+  "Structured List Header Cell": {
+   "id": "9192:5451",
+   "filter": "RTL=No",
+   "variants": 1,
+   "axes": [],
+   "nodes": {
+    "(root)": {
+     "wh": "228x48",
+     "sz": "FH",
+     "lay": "H,8,0,16,0,16 CENTER/CENTER"
+    },
+    "Col divider": {
+     "t": "RECTA",
+     "xy": "227,0",
+     "wh": "1x48",
+     "abs": "1",
+     "fill": "#d2d6db|Table/table-cell-border"
+    },
+    "file-01": {
+     "hidden": "1"
+    },
+    "Cell content": {
+     "wh": "196x18",
+     "sz": "FH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Cell content/placeholder": {
+     "hidden": "1"
+    },
+    "Cell content/Text wrapper": {
+     "wh": "196x18",
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Cell content/Text wrapper/text": {
+     "t": "TEXT",
+     "wh": "196x18",
+     "sz": "FH",
+     "fill": "#384250|Table/table-text-head",
+     "txt": "Row",
+     "font": "Plex/Medium/12/18/"
+    },
+    "Cell content/Help Icon": {
+     "hidden": "1"
+    },
+    "Cell content/Table Header Cell - Filt": {
+     "hidden": "1"
+    },
+    "Cell content/Table Header Cell - Sort": {
+     "hidden": "1"
+    },
+    "Feedback Icon": {
+     "hidden": "1"
+    },
+    "Divider": {
+     "t": "LINE",
+     "xy": "228,48",
+     "wh": "228x0",
+     "rot": "-180",
+     "abs": "1",
+     "str": "#d2d6db|Table/table-cell-border 1 C"
+    }
+   }
+  },
+  "Structured List Row Cell": {
+   "id": "9192:5705",
+   "filter": "RTL=No",
+   "variants": 18,
+   "axes": [
+    "State",
+    "Compact",
+    "Selectable",
+    "Selected"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Compact": {
+      "228x64": "No",
+      "228x48": "Yes"
+     },
+     "sz ~State·Compact": {
+      "HH": "Default·No",
+      "FH": "ELSE"
+     },
+     "lay": "H,8,8,16,8,16 CENTER/CENTER",
+     "fill ~State": {
+      "#f9fafb|Table/table-background-hover-selected": "Hovered (Selectable)",
+      "#e5e7eb|Table/table-background-disabled": "Disabled (Selectable)",
+      "-": "ELSE"
+     },
+     "str ~State": {
+      "#161616|Table/table-cell-border-inverse 2 I": "Focused (Selectable)",
+      "-": "ELSE"
+     }
+    },
+    "Cell content": {
+     "wh ~State": {
+      "196x24": "Default",
+      "168x24": "ELSE"
+     },
+     "sz": "FH",
+     "lay": "H,8,0,0,0,0 MIN/CENTER"
+    },
+    "Cell content/Avatar": {
+     "hidden": "1"
+    },
+    "Cell content/Text wrapper": {
+     "wh ~State": {
+      "196x24": "Default",
+      "168x24": "ELSE"
+     },
+     "sz": "FH",
+     "lay": "V,0,0,0,0,0 MIN/MIN"
+    },
+    "Cell content/Text wrapper/text": {
+     "t": "TEXT",
+     "wh ~State": {
+      "196x24": "Default",
+      "168x24": "ELSE"
+     },
+     "sz": "FH",
+     "fill ~State": {
+      "#9da4ae|Global/table-text-disabled": "Disabled (Selectable)",
+      "#161616|Table/table-text-body": "ELSE"
+     },
+     "txt": "Row",
+     "font": "Plex/Regular/16/24/"
+    },
+    "Cell content/Text wrapper/text#2": {
+     "hidden": "1"
+    },
+    "Col divider": {
+     "only State": "Default | Default (Selectable) | Hovered (Selectable) | Disabled (Selectable)",
+     "t": "RECTA",
+     "xy": "227,0",
+     "wh ~Compact": {
+      "1x64": "No",
+      "1x48": "Yes"
+     },
+     "abs": "1",
+     "fill": "#d2d6db|Table/table-cell-border"
+    },
+    "Divider": {
+     "only State": "Default | Default (Selectable) | Hovered (Selectable) | Disabled (Selectable)",
+     "t": "LINE",
+     "xy ~Compact": {
+      "228,64": "No",
+      "228,48": "Yes"
+     },
+     "wh": "228x0",
+     "rot": "-180",
+     "abs": "1",
+     "str": "#d2d6db|Table/table-cell-border 1 C"
+    },
+    "Checkbox": {
+     "only State": "Default (Selectable) | Hovered (Selectable) | Focused (Selectable) | Disabled (Selectable)",
+     "t": "INSTA",
+     "wh": "20x20",
+     "inst ~State·Selected": {
+      "Checkbox [Checked=False, Indeterminate=False, State=Disabled, Size=Small, Style=Primary]": "Disabled (Selectable)·No",
+      "Checkbox [Checked=True, Indeterminate=False, State=Disabled, Size=Small, Style=Primary]": "Disabled (Selectable)·Yes",
+      "Checkbox [Checked=False, Indeterminate=False, State=Default, Size=Small, Style=Primary]": "Default (Selectable)·No | Hovered (Selectable)·No | Focused (Selectable)·No",
+      "Checkbox [Checked=True, Indeterminate=False, State=Default, Size=Small, Style=Primary]": "ELSE"
+     }
+    },
+    "Col divider#2": {
+     "only State·Compact": "Default·Yes",
+     "hidden": "1"
+    }
+   }
+  },
+  "Structured List Header": {
+   "id": "9261:6628",
+   "filter": "RTL=No",
+   "variants": 1,
+   "axes": [],
+   "nodes": {
+    "(root)": {
+     "wh": "684x48",
+     "sz": "HH",
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Structured List Header C": {
+     "t": "INSTA",
+     "wh": "228x48",
+     "inst": "Structured List Header Cell [RTL=No] \"Row\""
+    },
+    "Structured List Header C#2": {
+     "t": "INSTA",
+     "wh": "228x48",
+     "sz": "FH",
+     "inst": "Structured List Header Cell [RTL=No] \"Row\""
+    },
+    "Structured List Header C#3": {
+     "t": "INSTA",
+     "wh": "228x48",
+     "inst": "Structured List Header Cell [RTL=No] \"Row\""
+    }
+   }
+  },
+  "Structured List Row": {
+   "id": "9261:6903",
+   "filter": "RTL=No",
+   "variants": 2,
+   "axes": [
+    "Compact"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Compact": {
+      "684x64": "No",
+      "684x48": "Yes"
+     },
+     "sz": "HH",
+     "lay": "H,0,0,0,0,0 MIN/MIN"
+    },
+    "Structured List Row Cell": {
+     "t": "INSTA",
+     "wh ~Compact": {
+      "228x64": "No",
+      "228x48": "Yes"
+     },
+     "sz ~Compact": {
+      "HF": "No",
+      "-": "Yes"
+     },
+     "inst ~Compact": {
+      "Structured List Row Cell [RTL=No, State=Default, Compact=No, Selectable=No, Selected=No] \"Row\"": "No",
+      "Structured List Row Cell [RTL=No, State=Default, Compact=Yes, Selectable=No, Selected=No] \"Row\"": "Yes"
+     }
+    },
+    "Structured List Row Cell#2": {
+     "t": "INSTA",
+     "wh ~Compact": {
+      "228x64": "No",
+      "228x48": "Yes"
+     },
+     "sz ~Compact": {
+      "HF": "No",
+      "-": "Yes"
+     },
+     "inst ~Compact": {
+      "Structured List Row Cell [RTL=No, State=Default, Compact=No, Selectable=No, Selected=No] \"Row\"": "No",
+      "Structured List Row Cell [RTL=No, State=Default, Compact=Yes, Selectable=No, Selected=No] \"Row\"": "Yes"
+     }
+    },
+    "Structured List Row Cell#3": {
+     "t": "INSTA",
+     "wh ~Compact": {
+      "228x64": "No",
+      "228x48": "Yes"
+     },
+     "sz ~Compact": {
+      "HF": "No",
+      "-": "Yes"
+     },
+     "inst ~Compact": {
+      "Structured List Row Cell [RTL=No, State=Default, Compact=No, Selectable=No, Selected=No] \"Row\"": "No",
+      "Structured List Row Cell [RTL=No, State=Default, Compact=Yes, Selectable=No, Selected=No] \"Row\"": "Yes"
+     }
+    }
+   }
+  },
+  "Structured List": {
+   "id": "9261:7435",
+   "filter": "RTL=No",
+   "variants": 32,
+   "axes": [
+    "Compact",
+    "Contained",
+    "Row divider",
+    "Col divider",
+    "Selectable"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Compact": {
+      "684x304": "No",
+      "684x240": "Yes"
+     },
+     "sz": "HH",
+     "lay": "V,0,0,0,0,0 MIN/MIN",
+     "str ~Contained": {
+      "-": "No",
+      "#d2d6db|Table/table-cell-border 1 I": "Yes"
+     },
+     "rad ~Contained": {
+      "8": "Yes",
+      "-": "No"
+     }
+    },
+    "Structured List Header": {
+     "t": "INSTA",
+     "wh": "684x48",
+     "sz": "HH",
+     "inst": "Structured List Header [RTL=No] \"Row\" \"Row\" \"Row\""
+    },
+    "Structured List Row": {
+     "t": "INSTA",
+     "wh ~Compact": {
+      "684x64": "No",
+      "684x48": "Yes"
+     },
+     "sz": "HH",
+     "inst ~Compact": {
+      "Structured List Row [RTL=No, Compact=No] \"Row\" \"Row\" \"Row\"": "No",
+      "Structured List Row [RTL=No, Compact=Yes] \"Row\" \"Row\" \"Row\"": "Yes"
+     }
+    },
+    "Structured List Row#2": {
+     "t": "INSTA",
+     "wh ~Compact": {
+      "684x64": "No",
+      "684x48": "Yes"
+     },
+     "sz": "HH",
+     "inst ~Compact": {
+      "Structured List Row [RTL=No, Compact=No] \"Row\" \"Row\" \"Row\"": "No",
+      "Structured List Row [RTL=No, Compact=Yes] \"Row\" \"Row\" \"Row\"": "Yes"
+     }
+    },
+    "Structured List Row#3": {
+     "t": "INSTA",
+     "wh ~Compact": {
+      "684x64": "No",
+      "684x48": "Yes"
+     },
+     "sz": "HH",
+     "inst ~Compact": {
+      "Structured List Row [RTL=No, Compact=No] \"Row\" \"Row\" \"Row\"": "No",
+      "Structured List Row [RTL=No, Compact=Yes] \"Row\" \"Row\" \"Row\"": "Yes"
+     }
+    },
+    "Structured List Row#4": {
+     "t": "INSTA",
+     "wh ~Compact": {
+      "684x64": "No",
+      "684x48": "Yes"
+     },
+     "sz": "HH",
+     "inst ~Compact": {
+      "Structured List Row [RTL=No, Compact=No] \"Row\" \"Row\" \"Row\"": "No",
+      "Structured List Row [RTL=No, Compact=Yes] \"Row\" \"Row\" \"Row\"": "Yes"
+     }
+    }
+   }
+  }
+ }
+}

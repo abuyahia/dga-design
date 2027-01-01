@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "modal",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-MODAL",
+      "name": "Platform Design System — Modal",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-MODAL-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "modal.css reads component tokens defined in token.css.",
+          "audit_rule_ids": [
+            "MODAL-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-MODAL-002",
+          "title": "Dialog semantics and name",
+          "status": "mapped",
+          "evidence": "Native modal dialog named by its title.",
+          "audit_rule_ids": [
+            "MODAL-001",
+            "MODAL-002",
+            "MODAL-003"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-MODAL-003",
+          "title": "Keyboard behaviour",
+          "status": "mapped",
+          "evidence": "Browser focus containment and Escape; focus returns to the opener.",
+          "audit_rule_ids": [
+            "MODAL-004",
+            "MODAL-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-MODAL-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

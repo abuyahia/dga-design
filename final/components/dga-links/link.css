@@ -1,0 +1,203 @@
+/* =============================================================
+   link  ·  Reference: _figma/
+   ============================================================= */
+
+/* ── Base ──────────────────────────────────────────────────── */
+.link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  gap: var(--space-8);
+  font-family: var(--font-sans);
+  font-size: var(--fs-text-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-text-md);
+  font-style: normal;
+  text-decoration: none;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+  cursor: pointer;
+  outline: none;
+  border: var(--border-width-thick) solid transparent;
+  border-radius: var(--radius-xs);
+  transition: color var(--transition-feedback) var(--ease-default), border-color var(--transition-feedback) var(--ease-default);
+  box-sizing: border-box;
+  width: max-content;
+}
+
+/* ── Icon ───────────────────────────────────────────────────── */
+.link__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-20);
+  height: var(--space-20);
+  flex-shrink: 0;
+}
+
+.link__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Small size ─────────────────────────────────────────────── */
+.link--sm {
+  gap: var(--space-4);
+  font-size: var(--fs-text-sm);
+  line-height: var(--lh-text-sm);
+}
+
+.link--sm .link__icon {
+  width: var(--space-16);
+  height: var(--space-16);
+}
+
+/* ── Inline modifier (always underlined) ────────────────────── */
+.link--inline {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+}
+
+/* =============================================================
+   Primary variant
+   ============================================================= */
+
+.link--primary {
+  color: var(--sa-600);
+}
+
+.link--primary:hover:not([aria-disabled="true"]):not(.is-disabled) {
+  color: var(--sa-400);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+}
+
+.link--primary:focus,
+.link--primary:focus-visible,
+.link--primary.is-focused {
+  color: var(--sa-600);
+  border-color: var(--color-text-strong);
+  text-decoration: none;
+}
+
+.link--primary:active:not([aria-disabled="true"]):not(.is-disabled),
+.link--primary.is-pressed {
+  color: var(--sa-300);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  border-color: transparent;
+}
+
+.link--primary:visited,
+.link--primary.is-visited {
+  color: var(--sa-800);
+}
+
+.link--primary[aria-disabled="true"],
+.link--primary.is-disabled {
+  color: var(--gray-400);
+  text-decoration: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* =============================================================
+   Neutral variant
+   ============================================================= */
+
+.link--neutral {
+  color: var(--gray-700);
+}
+
+.link--neutral:hover:not([aria-disabled="true"]):not(.is-disabled) {
+  color: var(--gray-500);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+}
+
+.link--neutral:focus,
+.link--neutral:focus-visible,
+.link--neutral.is-focused {
+  color: var(--gray-700);
+  border-color: var(--color-text-strong);
+  text-decoration: none;
+}
+
+.link--neutral:active:not([aria-disabled="true"]):not(.is-disabled),
+.link--neutral.is-pressed {
+  color: var(--gray-400);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  border-color: transparent;
+}
+
+.link--neutral:visited,
+.link--neutral.is-visited {
+  color: var(--sa-800);
+}
+
+.link--neutral[aria-disabled="true"],
+.link--neutral.is-disabled {
+  color: var(--gray-400);
+  text-decoration: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* =============================================================
+   On-Color variant  (for use on colored/dark backgrounds)
+   ============================================================= */
+
+.link--on-color {
+  color: var(--white);
+}
+
+.link--on-color:hover:not([aria-disabled="true"]):not(.is-disabled) {
+  color: var(--color-white-alpha-80);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+}
+
+.link--on-color:focus,
+.link--on-color:focus-visible,
+.link--on-color.is-focused {
+  color: var(--white);
+  border-color: var(--white);
+  text-decoration: none;
+}
+
+.link--on-color:active:not([aria-disabled="true"]):not(.is-disabled),
+.link--on-color.is-pressed {
+  color: var(--color-white-alpha-60);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  border-color: transparent;
+}
+
+.link--on-color:visited,
+.link--on-color.is-visited {
+  color: var(--color-white-alpha-90);
+}
+
+.link--on-color[aria-disabled="true"],
+.link--on-color.is-disabled {
+  color: var(--color-white-alpha-30);
+  text-decoration: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}

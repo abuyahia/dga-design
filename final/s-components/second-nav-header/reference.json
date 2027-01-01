@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "second-nav-header",
+    "description": "Thin information bar with page tools above the main navigation."
+  },
+  "source": {
+    "type": "figma",
+    "library": "Components Library - Platforms Code (Community)",
+    "component_sets": [
+      "Second Nav Header",
+      "sub-header-Item"
+    ],
+    "values": "manifest.json"
+  },
+  "anatomy": [
+    "second-nav-header",
+    "second-nav-header__content",
+    "second-nav-header__item",
+    "second-nav-header__icon",
+    "second-nav-header__actions"
+  ],
+  "axes": [
+    "style",
+    "divider"
+  ],
+  "axis_values": {
+    "style": [
+      "gray",
+      "primary"
+    ],
+    "divider": [
+      "true",
+      "false"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "figma_to_css": {
+    "Style=Gray": "default",
+    "Style=Primary": ".second-nav-header--primary",
+    "Style=On-color": ".second-nav-header--primary",
+    "Show Divider=False": ".second-nav-header--no-divider",
+    "RTL=Yes": "dir=\"rtl\" on a parent"
+  },
+  "figma_exceptions": [
+    "Tools keep their LTR order in the RTL variants; here they follow the reading direction.",
+    "The RTL time icon is time-02, the LTR one time-04; time-04 is used."
+  ]
+}

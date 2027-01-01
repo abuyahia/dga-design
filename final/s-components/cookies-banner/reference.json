@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "cookies-banner",
+    "description": "Banner that asks the visitor for the cookie choice and lets them change it."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Cookies Banner Template - Platforms Code (Community)",
+    "url": "https://www.figma.com/design/rcI7gWqYd8oA8YTBn0E3d1/?node-id=84-1607",
+    "component_sets": [
+      "Cookies Banner"
+    ]
+  },
+  "axes": [
+    "direction",
+    "type"
+  ],
+  "axis_values": {
+    "direction": [
+      "ltr",
+      "rtl"
+    ],
+    "type": [
+      "default",
+      "manage",
+      "message"
+    ]
+  },
+  "variants": [
+    {
+      "id": "84:1592",
+      "axes": {
+        "direction": "ltr",
+        "type": "default"
+      }
+    },
+    {
+      "id": "84:1608",
+      "axes": {
+        "direction": "ltr",
+        "type": "manage"
+      }
+    },
+    {
+      "id": "84:1770",
+      "axes": {
+        "direction": "ltr",
+        "type": "message"
+      }
+    },
+    {
+      "id": "84:1903",
+      "axes": {
+        "direction": "rtl",
+        "type": "default"
+      }
+    },
+    {
+      "id": "84:1927",
+      "axes": {
+        "direction": "rtl",
+        "type": "manage"
+      }
+    },
+    {
+      "id": "84:1998",
+      "axes": {
+        "direction": "rtl",
+        "type": "message"
+      }
+    }
+  ],
+  "variant_coverage": "complete",
+  "figma_to_css": {
+    "Type=Default": "[data-cookies-view=\"default\"]",
+    "Type=Manage Cookies": "[data-cookies-view=\"manage\"]",
+    "Type=Message": "[data-cookies-view=\"message\"]",
+    "RTL=Yes": "dir=\"rtl\" on a parent",
+    "Show Link, Show Secondary Action, Show Tertiary Action, Show Button Close = False": "omit the element"
+  }
+}

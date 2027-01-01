@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Switch — Showcase</title>
+
+    <!-- 1. Design tokens -->
+    <link rel="stylesheet" href="../../../../assets/fonts/fonts.css"/>
+    <link rel="stylesheet" href="../../../../token.css"/>
+    <!-- 2. Component styles -->
+    <link rel="stylesheet" href="../switch.css"/>
+    <!-- 3. Shared showcase infrastructure -->
+    <link rel="stylesheet" href="../../_showcase/showcase.css"/>
+    <script src="../../_showcase/showcase.js" defer></script>
+  </head>
+
+  <body data-showcase data-current-component="switch" data-showcase-title="Switch Showcase">
+    <div data-showcase-shell>
+      <main data-showcase-content class="page">
+        <section class="variant">
+          <h2 class="variant__title">Off / On</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="State=Default, On=False">
+              <span class="showcase__label">Off</span>
+              <div class="showcase__item">
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" role="switch" aria-label="Off example">
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="State=Default, On=True">
+              <span class="showcase__label">On</span>
+              <div class="showcase__item">
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" role="switch" aria-label="On example" checked>
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Disabled</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="State=Disabled, On=False">
+              <span class="showcase__label">Off</span>
+              <div class="showcase__item">
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" role="switch" aria-label="Disabled off example" disabled>
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="State=Disabled, On=True">
+              <span class="showcase__label">On</span>
+              <div class="showcase__item">
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" role="switch" aria-label="Disabled on example" checked disabled>
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">With label — leading switch</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Trail switch=False">
+              <span class="showcase__label">Label</span>
+              <div class="showcase__item">
+                <div class="switch-field">
+                  <label class="switch-field__row">
+                    <span class="switch">
+                      <input class="switch__input" type="checkbox" role="switch">
+                      <span class="switch__track" aria-hidden="true"></span>
+                    </span>
+                    <span class="switch-field__label">Switch Label</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Trail switch=False">
+              <span class="showcase__label">Helper text</span>
+              <div class="showcase__item">
+                <div class="switch-field">
+                  <label class="switch-field__row">
+                    <span class="switch">
+                      <input class="switch__input" type="checkbox" role="switch" aria-describedby="sc-b-helper">
+                      <span class="switch__track" aria-hidden="true"></span>
+                    </span>
+                    <span class="switch-field__label">Switch Label</span>
+                  </label>
+                  <p class="switch-field__helper" id="sc-b-helper">When a selection needs a further detailed explanation, it goes here.</p>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Trail switch=False">
+              <span class="showcase__label">Error</span>
+              <div class="showcase__item">
+                <div class="switch-field">
+                  <label class="switch-field__row">
+                    <span class="switch">
+                      <input class="switch__input" type="checkbox" role="switch" aria-describedby="sc-c-helper sc-c-error" aria-invalid="true">
+                      <span class="switch__track" aria-hidden="true"></span>
+                    </span>
+                    <span class="switch-field__label">Switch Label</span>
+                  </label>
+                  <p class="switch-field__helper" id="sc-c-helper">When a selection needs a further detailed explanation, it goes here.</p>
+                  <p class="switch-field__error" id="sc-c-error">
+                    <svg class="switch-field__error-icon" aria-hidden="true" focusable="false" data-icon="feedback-error-exclamation-icon-only" viewBox="0 0 16 16" fill="none"><path d="M8 5.33333V8M8 10.6667H8.00666M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+                    <span>Error/Warning message</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">With label — trailing switch</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Trail switch=True">
+              <span class="showcase__label">Label</span>
+              <div class="showcase__item">
+                <div class="switch-field switch-field--trailing">
+                  <label class="switch-field__row">
+                    <span class="switch-field__label">Switch Label</span>
+                    <span class="switch">
+                      <input class="switch__input" type="checkbox" role="switch">
+                      <span class="switch__track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Trail switch=True">
+              <span class="showcase__label">Helper and error</span>
+              <div class="showcase__item">
+                <div class="switch-field switch-field--trailing">
+                  <label class="switch-field__row">
+                    <span class="switch-field__label">Switch Label</span>
+                    <span class="switch">
+                      <input class="switch__input" type="checkbox" role="switch" aria-describedby="sc-e-helper sc-e-error" aria-invalid="true">
+                      <span class="switch__track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                  <p class="switch-field__helper" id="sc-e-helper">When a selection needs a further detailed explanation, it goes here.</p>
+                  <p class="switch-field__error" id="sc-e-error">
+                    <svg class="switch-field__error-icon" aria-hidden="true" focusable="false" data-icon="feedback-error-exclamation-icon-only" viewBox="0 0 16 16" fill="none"><path d="M8 5.33333V8M8 10.6667H8.00666M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+                    <span>Error/Warning message</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">RTL — العربية</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="RTL=True, On=True">
+              <span class="showcase__label">Switch</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" role="switch" aria-label="مثال التشغيل" checked>
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Trail switch=False">
+              <span class="showcase__label">Leading</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="switch-field">
+                  <label class="switch-field__row">
+                    <span class="switch">
+                      <input class="switch__input" type="checkbox" role="switch" aria-describedby="sc-f-helper sc-f-error" aria-invalid="true">
+                      <span class="switch__track" aria-hidden="true"></span>
+                    </span>
+                    <span class="switch-field__label">عنوان المفتاح</span>
+                  </label>
+                  <p class="switch-field__helper" id="sc-f-helper">يكتب المحتوى الإضافي هنا في حال ان عنوان الاختيار يحتاج الى شرح أو تفصيل.</p>
+                  <p class="switch-field__error" id="sc-f-error">
+                    <svg class="switch-field__error-icon" aria-hidden="true" focusable="false" data-icon="feedback-error-exclamation-icon-only" viewBox="0 0 16 16" fill="none"><path d="M8 5.33333V8M8 10.6667H8.00666M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+                    <span>رسالة خطأ أو تحذير</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Trail switch=True">
+              <span class="showcase__label">Trailing</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="switch-field switch-field--trailing">
+                  <label class="switch-field__row">
+                    <span class="switch-field__label">عنوان المفتاح</span>
+                    <span class="switch">
+                      <input class="switch__input" type="checkbox" role="switch" aria-describedby="sc-g-helper sc-g-error" aria-invalid="true">
+                      <span class="switch__track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                  <p class="switch-field__helper" id="sc-g-helper">يكتب المحتوى الإضافي هنا في حال ان عنوان الاختيار يحتاج الى شرح أو تفصيل.</p>
+                  <p class="switch-field__error" id="sc-g-error">
+                    <svg class="switch-field__error-icon" aria-hidden="true" focusable="false" data-icon="feedback-error-exclamation-icon-only" viewBox="0 0 16 16" fill="none"><path d="M8 5.33333V8M8 10.6667H8.00666M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+                    <span>رسالة خطأ أو تحذير</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

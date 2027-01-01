@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Page frame shared by the templates of final/t-components: container, header
+   and footer placement, last-modified line. Controls keep their component CSS.
+   Used through scripts/template_frame.py.
+   ========================================================================== */
+
+:root { --t-gutter: var(--space-32); }
+
+.t-page main { display: block; outline: none; color: var(--color-text-strong); }
+.t-container { inline-size: 100%; max-inline-size: var(--service-container-width); margin-inline: auto; padding-inline: var(--t-gutter); }
+
+/* Icon files are drawn at their Figma size and centred in their box. */
+.t-icon { display: inline-grid; grid-template: 100% / 100%; place-items: center; flex: none; inline-size: var(--space-24); block-size: var(--space-24); }
+.t-icon--sm { inline-size: var(--space-20); block-size: var(--space-20); }
+.t-icon img,
+.t-page .btn__icon > img,
+.t-page .inline-alert__icon { inline-size: 100%; block-size: 100%; object-fit: scale-down; }
+.t-flip img { transform: scaleX(-1); }
+
+.t-header { position: relative; z-index: var(--z-dropdown); }
+.t-header::after { content: ""; position: absolute; inset-block-end: 0; inset-inline: 0; z-index: var(--z-dropdown); block-size: var(--border-width-thin); background: var(--gray-300); pointer-events: none; }
+.digital-stamp + .second-nav-header { box-shadow: inset 0 var(--border-width-thin) var(--gray-300); }
+.t-brand { gap: var(--space-8); padding: var(--space-4); color: var(--gray-500); font-size: var(--fs-text-sm); font-weight: var(--font-weight-medium); line-height: var(--lh-text-sm); text-decoration: none; white-space: nowrap; }
+
+.t-card__actions { justify-content: flex-end; }
+.t-arrow:dir(rtl) { transform: scaleX(-1); }
+
+.t-updated { padding-block: var(--space-16); color: var(--color-text-strong); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.t-updated p { margin: 0; }
+.t-updated--end { text-align: end; }
+
+.t-footer { --footer-logo-opacity: 1; }
+.t-footer__date { margin-block-start: var(--space-8); }
+
+/* The longest English link passes its column by two pixels and stays on one line in Figma. */
+@media (min-width: 1280px) {
+  .t-footer .ds-footer__links:lang(en) { margin-inline-end: calc(-1 * var(--space-8)); }
+}
+
+/* Seven menu items and three actions stay on one line below the 1440px of Figma. */
+@media (min-width: 961px) and (max-width: 1365px) {
+  .t-header .nav-header { --nav-header-item-padding: var(--space-8); }
+}
+@media (min-width: 961px) and (max-width: 1279px) {
+  .t-header .nav-header__bar { gap: var(--space-8); padding-inline: var(--space-16); }
+  .t-header .nav-header__action { min-inline-size: var(--space-40); }
+  .t-header .nav-header__action > .nav-header__label { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); }
+}
+
+@media (max-width: 767px) {
+  :root { --t-gutter: var(--container-padding-mobile); }
+  .t-header .nav-header__bar { padding-inline: var(--t-gutter); }
+}
+@media (max-width: 599px) {
+  /* The mobile frames of Figma have no second header; the footer keeps the page tools. */
+  .t-page > .second-nav-header,
+  .t-header::after { display: none; }
+}

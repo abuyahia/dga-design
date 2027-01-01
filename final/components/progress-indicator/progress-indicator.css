@@ -1,0 +1,171 @@
+.progress-indicator {
+  inline-size: 100%;
+  padding: var(--space-40);
+  border-radius: var(--radius-lg);
+  background: var(--gray-50);
+}
+
+.progress-indicator__steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-indicator__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--space-32) minmax(0, 1fr);
+  gap: var(--space-8);
+  min-block-size: var(--space-128);
+}
+
+.progress-indicator__item:last-child { min-block-size: 0; }
+
+.progress-indicator__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--space-32);
+  inset-inline-start: calc(var(--space-16) - var(--border-width-thin));
+  inline-size: var(--border-width-thick);
+  block-size: calc(100% - var(--space-32));
+  background: var(--gray-300);
+}
+
+.progress-indicator__item.is-complete:not(:last-child)::after { background: var(--sa-600); }
+
+.progress-indicator__marker {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--space-32);
+  block-size: var(--space-32);
+  border: var(--border-width-thick) solid var(--gray-300);
+  border-radius: var(--radius-full);
+  background: var(--white);
+  color: var(--gray-300);
+  font-size: var(--fs-text-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-text-md);
+}
+
+.progress-indicator__item.is-current .progress-indicator__marker {
+  border-color: var(--sa-600);
+  color: var(--sa-600);
+}
+
+.progress-indicator__item.is-complete .progress-indicator__marker {
+  border-color: var(--sa-600);
+  background: var(--sa-600);
+  color: var(--white);
+}
+
+.progress-indicator__check { display: none; }
+.progress-indicator__item.is-complete .progress-indicator__check { display: block; }
+.progress-indicator__item.is-complete .progress-indicator__number { display: none; }
+
+.progress-indicator__copy {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.progress-indicator__copy strong {
+  color: var(--gray-800);
+  font-size: var(--fs-text-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-text-md);
+}
+
+.progress-indicator__copy span {
+  color: var(--gray-700);
+  font-size: var(--fs-text-sm);
+  line-height: var(--lh-text-sm);
+}
+
+.progress-indicator__compact { display: none; }
+
+@media (max-width: 767px) {
+  .progress-indicator { padding: var(--space-24) var(--space-16); }
+  .progress-indicator__steps { display: none; }
+  .progress-indicator__compact {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+  }
+  .progress-indicator__radial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    inline-size: var(--space-64);
+    block-size: var(--space-64);
+    border: var(--border-width-heavy) solid var(--sa-600);
+    border-inline-start-color: var(--gray-300);
+    border-radius: var(--radius-full);
+    color: var(--gray-800);
+    font-size: var(--fs-text-sm);
+    direction: ltr;
+  }
+  .progress-indicator__compact-copy { display: grid; gap: var(--space-4); }
+  .progress-indicator__compact-copy strong { font-size: var(--fs-text-md); font-weight: var(--font-weight-medium); line-height: var(--lh-text-md); }
+  .progress-indicator__compact-copy span { color: var(--gray-700); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+}
+
+/* Status variant: a read-only phase display (projects, consultations).
+   Not navigation: rendered as div[role=group]; the full list stays visible on
+   every viewport and the compact radial summary is not used. */
+.progress-indicator--status { padding: var(--space-24); }
+.progress-indicator--status .progress-indicator__item { min-block-size: var(--space-64); }
+.progress-indicator--status .progress-indicator__item:last-child { min-block-size: 0; }
+
+@media (max-width: 767px) {
+  .progress-indicator--status { padding: var(--space-16); }
+  .progress-indicator--status .progress-indicator__steps { display: grid; }
+  .progress-indicator--status .progress-indicator__compact { display: none; }
+}
+
+/* Rich read-only items (card-item.html): a heading, a text, an optional action and
+   optional details beside the marker. Always used together with --status. */
+.progress-indicator__content { display: grid; align-content: start; justify-items: start; min-inline-size: 0; }
+.progress-indicator__action { display: flex; align-self: start; }
+.progress-indicator__item:has(> .progress-indicator__action) { grid-template-columns: var(--space-32) minmax(0, 1fr) auto; }
+.progress-indicator__title { min-inline-size: 0; margin: 0; color: var(--gray-800); font-size: var(--fs-text-md); font-weight: var(--font-weight-medium); line-height: var(--lh-text-md); overflow-wrap: anywhere; }
+.progress-indicator__text { margin: 0; color: var(--gray-700); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+
+.progress-indicator--cards,
+.progress-indicator--linked { padding: var(--space-0); border-radius: var(--radius-none); background: transparent; }
+
+/* Cards: every step is a bordered card and the connector is not drawn. */
+.progress-indicator--cards .progress-indicator__steps { gap: var(--space-12); }
+.progress-indicator--cards .progress-indicator__item,
+.progress-indicator--cards .progress-indicator__item:last-child {
+  gap: var(--space-12);
+  min-block-size: 0;
+  padding: calc(var(--space-16) - var(--border-width-thin)) calc(var(--space-12) - var(--border-width-thin));
+  border: var(--border-width-thin) solid var(--gray-300);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+.progress-indicator--cards .progress-indicator__item::after { content: none; }
+.progress-indicator--cards .progress-indicator__title { font-size: var(--fs-text-lg); font-weight: var(--font-weight-heading); line-height: var(--lh-text-lg); }
+.progress-indicator--cards .progress-indicator__text { margin-block-start: var(--space-8); color: var(--gray-800); font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+.progress-indicator--cards.progress-indicator--raised .progress-indicator__item { border-color: transparent; box-shadow: var(--progress-indicator-card-shadow); }
+
+/* Linked: a numbered chain of equal items, drawn in the brand colour. */
+.progress-indicator--linked .progress-indicator__item { min-block-size: var(--space-128); }
+.progress-indicator--linked .progress-indicator__item:last-child { min-block-size: var(--space-160); }
+.progress-indicator--linked .progress-indicator__text { margin-block-start: var(--space-4); }
+.progress-indicator--linked .progress-indicator__item:not(:last-child)::after { background: var(--sa-600); }
+
+@media (max-width: 767px) {
+  .progress-indicator--cards,
+  .progress-indicator--linked { padding: var(--space-0); }
+  /* The action moves below the text. */
+  .progress-indicator__item:has(> .progress-indicator__action) { grid-template-columns: var(--space-32) minmax(0, 1fr); }
+  .progress-indicator__item > .progress-indicator__action { grid-column: 2; }
+}
+@media (forced-colors: active) {
+  .progress-indicator--cards.progress-indicator--raised .progress-indicator__item { border-color: CanvasText; }
+}

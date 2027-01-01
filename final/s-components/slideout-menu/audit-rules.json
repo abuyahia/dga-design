@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../standards/schemas/component-audit.schema.json",
+  "schema_version": "1.1.0",
+  "component_id": "slideout-menu",
+  "rule_types_registry": "../../../standards/audit-rule-types.json",
+  "rules": [
+    {
+      "id": "SLIDEOUT-MENU-001",
+      "rule_type": "semantic_element_required",
+      "severity": "error",
+      "title": "Native dialog",
+      "check": "The panel is a dialog element opened with showModal().",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SLIDEOUT-MENU-002",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Accessible name",
+      "check": "dialog.slideout-menu has aria-labelledby with the id of its title.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SLIDEOUT-MENU-003",
+      "rule_type": "semantic_element_required",
+      "severity": "error",
+      "title": "Links in lists",
+      "check": "Navigation rows are links in ul lists inside a nav, without menu roles.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SLIDEOUT-MENU-004",
+      "rule_type": "aria_attribute_required",
+      "severity": "error",
+      "title": "Close button has a name",
+      "check": "The close button has data-modal-close and aria-label in the page language.",
+      "validation_status": "not_run"
+    },
+    {
+      "id": "SLIDEOUT-MENU-005",
+      "rule_type": "token_used",
+      "severity": "warning",
+      "title": "Component tokens only",
+      "check": "slideout-menu.css reads --slideout-menu-* tokens and no raw values.",
+      "validation_status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Table of Contents</title><link rel="stylesheet" href="../../../components/_showcase/showcase.css"><script src="../../../components/_showcase/showcase.js" defer></script><link rel="stylesheet" href="../../../../token.css"><link rel="stylesheet" href="../../../../styles/base/global.css"><link rel="stylesheet" href="../../../../assets/fonts/fonts.css"><link rel="stylesheet" href="../../../../final/components/table-of-contents/table-of-contents.css"><style>
+/* Showcase layout only: the component leaves its placement to the parent. */
+.toc-demo { display: grid; gap: var(--space-32); }
+.toc-demo__article, .toc-demo__article section { display: grid; gap: var(--space-16); align-content: start; }
+.toc-demo__article > section { min-block-size: 60dvh; }
+@media (min-width: 1280px) {
+  .toc-demo { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  .toc-demo__nav { position: sticky; inset-block-start: var(--space-24); align-self: start; }
+}
+</style></head><body data-showcase data-current-component="table-of-contents" data-showcase-title="Table of Contents Showcase"><div data-showcase-shell><main data-showcase-content class="page"><section class="variant"><h2 class="variant__title">Default</h2><p>قائمة بمستوى واحد. روابطها تنقل إلى أقسام المثال الحي أسفل الصفحة.</p><div class="showcase" dir="rtl"><div class="showcase__row"><div class="showcase__item"><nav class="table-of-contents" aria-label="فهرس بمستوى واحد" data-table-of-contents>
+  <div class="table-of-contents__header">
+    <span class="table-of-contents__eyebrow">في هذه الصفحة</span>
+    <strong class="table-of-contents__title">فهرس المحتويات</strong>
+  </div>
+  <ol class="table-of-contents__list"><li class="table-of-contents__list-item">
+  <a class="table-of-contents__link" href="#purpose" aria-current="location">الغرض</a>
+</li>
+<li class="table-of-contents__list-item">
+  <a class="table-of-contents__link" href="#structure">البنية</a>
+</li>
+<li class="table-of-contents__list-item">
+  <a class="table-of-contents__link" href="#behavior">السلوك</a>
+</li>
+<li class="table-of-contents__list-item">
+  <a class="table-of-contents__link" href="#accessibility">إتاحة الوصول</a>
+</li>
+</ol>
+</nav>
+</div></div></div></section><section class="variant"><h2 class="variant__title">Nested — live example</h2><p>قائمة بعناصر فرعية؛ مرّر الصفحة أو انقر رابطًا ليتغير العنصر النشط.</p><div class="toc-demo"><div class="toc-demo__nav"><nav class="table-of-contents" aria-label="فهرس المثال الحي" data-table-of-contents>
+  <div class="table-of-contents__header">
+    <span class="table-of-contents__eyebrow">في هذه الصفحة</span>
+    <strong class="table-of-contents__title">فهرس المحتويات</strong>
+  </div>
+  <ol class="table-of-contents__list"><li class="table-of-contents__list-item">
+  <a class="table-of-contents__link" href="#purpose" aria-current="location">الغرض</a>
+</li>
+<li class="table-of-contents__list-item">
+  <a class="table-of-contents__link" href="#structure">البنية</a>
+</li>
+<li class="table-of-contents__list-item table-of-contents__list-item--nested">
+  <a class="table-of-contents__link" href="#structure-header">الترويسة</a>
+</li>
+<li class="table-of-contents__list-item table-of-contents__list-item--nested">
+  <a class="table-of-contents__link" href="#structure-nested">العناصر الفرعية</a>
+</li>
+<li class="table-of-contents__list-item">
+  <a class="table-of-contents__link" href="#behavior">السلوك</a>
+</li>
+<li class="table-of-contents__list-item">
+  <a class="table-of-contents__link" href="#accessibility">إتاحة الوصول</a>
+</li>
+</ol>
+</nav>
+</div><div class="toc-demo__article"><section id="purpose" tabindex="-1"><h3>الغرض</h3><p>فهرس داخل الصفحة للمحتوى الطويل، وكل عنصر رابط إلى قسم في الصفحة نفسها.</p></section><section id="structure" tabindex="-1"><h3>البنية</h3><p>ترويسة تحمل عنوان الصفحة، ثم قائمة مرتبة من الروابط.</p><section id="structure-header" tabindex="-1"><h4>الترويسة</h4><p>تعرض تسمية السياق وعنوان الصفحة.</p></section><section id="structure-nested" tabindex="-1"><h4>العناصر الفرعية</h4><p>تتميز بخط جانبي محايد على حافة بداية السطر.</p></section></section><section id="behavior" tabindex="-1"><h3>السلوك</h3><p>يتحدث العنصر النشط عند النقر أو التمرير، وتعمل الروابط دون JavaScript.</p></section><section id="accessibility" tabindex="-1"><h3>إتاحة الوصول</h3><p>رابط واحد فقط يحمل aria-current في كل وقت.</p></section></div></div></section></main></div><script src="../table-of-contents.js"></script></body></html>

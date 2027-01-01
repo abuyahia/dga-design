@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "filtration",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-FILTRATION",
+      "name": "Platform Design System — Filtration",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-FILTRATION-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "filtration.css reads --filtration-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "FILTRATION-008"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-FILTRATION-002",
+          "title": "Works without JavaScript",
+          "status": "mapped",
+          "evidence": "GET form with the panel visible and all options listed.",
+          "audit_rule_ids": [
+            "FILTRATION-001",
+            "FILTRATION-007"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-FILTRATION-003",
+          "title": "Names, roles and states",
+          "status": "mapped",
+          "evidence": "Labelled groups, native inputs, aria-expanded on the trigger.",
+          "audit_rule_ids": [
+            "FILTRATION-002",
+            "FILTRATION-003",
+            "FILTRATION-004"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-FILTRATION-004",
+          "title": "Keyboard use",
+          "status": "mapped",
+          "evidence": "Native keys for all controls; Escape closes the floating panel and returns focus.",
+          "audit_rule_ids": [
+            "FILTRATION-003",
+            "FILTRATION-004",
+            "FILTRATION-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-FILTRATION-005",
+          "title": "Disabled state",
+          "status": "mapped",
+          "evidence": "Native disabled inputs with gray text.",
+          "audit_rule_ids": [
+            "FILTRATION-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-FILTRATION-006",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

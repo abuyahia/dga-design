@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "switch",
+  "official_compliance_claim": false,
+  "overall_status": "pending_audit",
+  "_note": "'mapped' = internal mapping only; no WCAG or external compliance claim.",
+  "standards": [
+    {
+      "id": "PLATFORM-CODE-SWITCH",
+      "name": "Platform Design System — Switch",
+      "source_status": "internal_mapping",
+      "official_reference": null,
+      "criteria": [
+        {
+          "id": "PLATFORM-CODE-SWITCH-001",
+          "title": "Design tokens for all visual values",
+          "status": "mapped",
+          "evidence": "switch.css reads --switch-* tokens defined in token.css.",
+          "audit_rule_ids": [
+            "SWITCH-006"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SWITCH-002",
+          "title": "Semantic element and name",
+          "status": "mapped",
+          "evidence": "Native checkbox with role=switch inside a label.",
+          "audit_rule_ids": [
+            "SWITCH-001",
+            "SWITCH-002",
+            "SWITCH-003"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SWITCH-003",
+          "title": "Keyboard focus and disabled behaviour",
+          "status": "mapped",
+          "evidence": "Native focus and disabled handling with a :focus-visible ring.",
+          "audit_rule_ids": [
+            "SWITCH-004",
+            "SWITCH-005"
+          ]
+        },
+        {
+          "id": "PLATFORM-CODE-SWITCH-004",
+          "title": "RTL support",
+          "status": "mapped",
+          "evidence": "Logical properties only; checked in both directions.",
+          "audit_rule_ids": []
+        }
+      ]
+    }
+  ]
+}

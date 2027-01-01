@@ -1,0 +1,278 @@
+/* ── Root ─────────────────────────────────────────────────────────────────── */
+
+.slider {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--slider-gap);
+  font-family: var(--slider-label-font-family);
+  box-sizing: border-box;
+}
+
+
+/* ── Label ────────────────────────────────────────────────────────────────── */
+
+.slider__label-text {
+  display: block;
+  color: var(--slider-label-color);
+  font-family: var(--slider-label-font-family);
+  font-size: var(--slider-sm-label-font-size);
+  font-weight: var(--font-weight-body);
+  line-height: var(--slider-sm-label-line-height);
+}
+
+
+/* ── Track row ────────────────────────────────────────────────────────────── */
+
+.slider__track-row {
+  display: flex;
+  align-items: center;
+  gap: var(--slider-track-row-gap);
+  width: 100%;
+}
+
+
+/* ── Value / Percentage text ──────────────────────────────────────────────── */
+
+.slider__value {
+  color: var(--slider-value-color);
+  font-family: var(--slider-label-font-family);
+  font-size: var(--fs-text-xs);
+  font-weight: var(--font-weight-body);
+  line-height: var(--lh-text-xs);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+/* ── Control wrapper ──────────────────────────────────────────────────────── */
+
+.slider__control-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+
+/* ── Track background ─────────────────────────────────────────────────────── */
+
+.slider__track {
+  position: absolute;
+  inset-inline: 0;
+  height: var(--slider-sm-track-height);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-bg);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+
+/* ── Fill ─────────────────────────────────────────────────────────────────── */
+
+.slider__fill {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  height: 100%;
+  width: var(--fill, 0%);
+  background: var(--slider-fill-bg);
+  border-radius: var(--slider-track-radius);
+  pointer-events: none;
+  transition: width var(--transition-fast) var(--ease-default);
+}
+
+/* Range fill: positioned between start and end thumbs */
+.slider--range .slider__fill {
+  inset-inline-start:  var(--fill-start, 0%);
+  width: calc(var(--fill-end, 100%) - var(--fill-start, 0%));
+}
+
+
+/* ── Native range input (transparent, full-width) ─────────────────────────── */
+
+.slider__input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  z-index: var(--z-decoration);
+  width: 100%;
+  height: var(--slider-sm-track-height);
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+}
+
+/* Range mode: end input sits above start input */
+.slider__input--end {
+  position: absolute;
+  z-index: var(--z-control);
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+
+/* ── Thumb — WebKit/Blink ─────────────────────────────────────────────────── */
+
+.slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--slider-sm-thumb-size);
+  height: var(--slider-sm-thumb-size);
+  border-radius: 50%;
+  background: var(--slider-thumb-fill);
+  border: var(--border-width-thin) solid var(--slider-thumb-stroke);
+  cursor: pointer;
+  position: relative;
+  z-index: var(--z-decoration);
+  transition: transform var(--transition-feedback) var(--ease-default);
+  box-sizing: border-box;
+}
+
+.slider__input::-webkit-slider-runnable-track {
+  background: transparent;
+  border: none;
+}
+
+
+/* ── Thumb — Firefox ──────────────────────────────────────────────────────── */
+
+.slider__input::-moz-range-thumb {
+  width: var(--slider-sm-thumb-size);
+  height: var(--slider-sm-thumb-size);
+  border-radius: 50%;
+  background: var(--slider-thumb-fill);
+  border: var(--border-width-thin) solid var(--slider-thumb-stroke);
+  cursor: pointer;
+  transition: transform var(--transition-feedback) var(--ease-default);
+  box-sizing: border-box;
+}
+
+.slider__input::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+
+/* ── Range hit areas ──────────────────────────────────────────────────────────
+   The end input covers the whole track, so only the thumbs take the pointer.
+   A press on the track reaches .slider__control-wrap (see the JavaScript contract). */
+
+.slider--range .slider__control-wrap {
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.slider--range .slider__input {
+  pointer-events: none;
+}
+
+.slider--range:not([aria-disabled="true"]) .slider__input::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.slider--range:not([aria-disabled="true"]) .slider__input::-moz-range-thumb {
+  pointer-events: auto;
+}
+
+
+/* ── Hover state ──────────────────────────────────────────────────────────── */
+
+.slider__input:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.slider__input:hover::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
+
+/* ── Focus visible state ──────────────────────────────────────────────────── */
+
+.slider__input:focus-visible {
+  outline: var(--slider-focus-ring-width) solid var(--slider-focus-ring-color);
+  outline-offset: var(--slider-focus-ring-offset);
+  border-radius: var(--radius-xs);
+}
+
+
+/* ── Helper text ──────────────────────────────────────────────────────────── */
+
+.slider__helper {
+  display: flex;
+  align-items: center;
+  gap: var(--slider-helper-gap);
+  padding: 0;
+}
+
+.slider__helper-icon {
+  display: flex;
+  width: var(--space-16);
+  height: var(--space-16);
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.slider__helper-text {
+  color: var(--slider-helper-color);
+  font-family: var(--slider-label-font-family);
+  font-size: var(--slider-sm-helper-font-size);
+  font-weight: var(--font-weight-body);
+  line-height: var(--slider-sm-helper-line-height);
+}
+
+
+/* ── Size modifier: Medium ────────────────────────────────────────────────── */
+
+.slider--md .slider__label-text {
+  font-size: var(--slider-md-label-font-size);
+  line-height: var(--slider-md-label-line-height);
+}
+
+.slider--md .slider__track {
+  height: var(--slider-md-track-height);
+}
+
+.slider--md .slider__input {
+  height: var(--slider-md-track-height);
+}
+
+.slider--md .slider__input::-webkit-slider-thumb {
+  width: var(--slider-md-thumb-size);
+  height: var(--slider-md-thumb-size);
+}
+
+.slider--md .slider__input::-moz-range-thumb {
+  width: var(--slider-md-thumb-size);
+  height: var(--slider-md-thumb-size);
+}
+
+.slider--md .slider__helper-text {
+  font-size: var(--slider-md-helper-font-size);
+  line-height: var(--slider-md-helper-line-height);
+}
+
+
+/* ── Disabled state ───────────────────────────────────────────────────────── */
+
+.slider[aria-disabled="true"] {
+  opacity: var(--slider-disabled-opacity);
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.slider[aria-disabled="true"] .slider__input {
+  cursor: not-allowed;
+}
+
+
+/* ── Direction ────────────────────────────────────────────────────────────────
+   No [dir="rtl"] rules: the flex rows, the logical insets and the native range
+   input already follow the inherited direction. Reversing them again flips the
+   layout back. */

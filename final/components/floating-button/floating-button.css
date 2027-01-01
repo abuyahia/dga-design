@@ -1,0 +1,218 @@
+/* =============================================================
+   Floating Button (fab)  ·  reference: reference.json
+   Classification: Primitive
+   ============================================================= */
+
+/* =============================================================
+   Base
+   ============================================================= */
+.fab {
+  /* ── Local state variables — overridden by style/context modifiers ── */
+  --_fab-bg: var(--fab-bg-primary-neutral-default);
+  --_fab-bg-hover: var(--fab-bg-primary-neutral-hovered);
+  --_fab-bg-focus: var(--fab-bg-primary-neutral-default);
+  --_fab-bg-active: var(--fab-bg-primary-neutral-pressed);
+  --_fab-bg-selected: var(--fab-bg-primary-neutral-selected);
+  --_fab-bg-disabled: var(--fab-bg-disabled);
+  --_fab-text: var(--fab-text-primary-neutral);
+  --_fab-text-disabled: var(--fab-text-disabled);
+  --_fab-focus-ring: var(--fab-focus-ring-color);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fab-gap);
+  padding: var(--fab-padding-sm);
+  border: 0;
+  border-radius: var(--fab-radius);
+  background: var(--_fab-bg);
+  color: var(--_fab-text);
+  font-family: var(--fab-label-font-family);
+  font-size: var(--fab-label-font-size);
+  font-weight: var(--fab-label-font-weight);
+  line-height: var(--fab-label-line-height);
+  font-style: normal;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background var(--transition-fast) var(--ease-in-out);
+  outline: none;
+  -webkit-appearance: none;
+  white-space: nowrap;
+  user-select: none;
+  width: max-content;
+}
+
+/* ── Icon slot ──────────────────────────────────────────────── */
+.fab__icon {
+  width: var(--fab-icon-size);
+  height: var(--fab-icon-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.fab__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Label slot ─────────────────────────────────────────────── */
+.fab__label {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* =============================================================
+   Size: Large
+   Default (no modifier) = Small
+   ============================================================= */
+.fab--lg {
+  padding: var(--fab-padding-lg);
+}
+
+/* =============================================================
+   Style: Primary-Brand
+   ============================================================= */
+.fab--primary-brand {
+  --_fab-bg: var(--fab-bg-primary-brand-default);
+  --_fab-bg-hover: var(--fab-bg-primary-brand-hovered);
+  --_fab-bg-focus: var(--fab-bg-primary-brand-default);
+  --_fab-bg-active: var(--fab-bg-primary-brand-pressed);
+  --_fab-bg-selected: var(--fab-bg-primary-brand-selected);
+  --_fab-text: var(--fab-text-primary-brand);
+}
+
+/* =============================================================
+   Style: Secondary-Solid
+   ============================================================= */
+.fab--secondary-solid {
+  --_fab-bg: var(--fab-bg-secondary-solid-default);
+  --_fab-bg-hover: var(--fab-bg-secondary-solid-hovered);
+  --_fab-bg-focus: var(--fab-bg-secondary-solid-default);
+  --_fab-bg-active: var(--fab-bg-secondary-solid-pressed);
+  --_fab-bg-selected: var(--fab-bg-secondary-solid-selected);
+  --_fab-text: var(--fab-text-secondary-solid);
+}
+
+/* =============================================================
+   On-Color Context
+   Primary-Neutral on a colored / dark background.
+   The white focus ring set here applies to all three styles.
+   ============================================================= */
+.fab--on-color {
+  --_fab-bg: var(--fab-bg-primary-neutral-on-color-default);
+  --_fab-bg-hover: var(--fab-bg-primary-neutral-on-color-hovered);
+  --_fab-bg-focus: var(--fab-bg-primary-neutral-on-color-focused);
+  --_fab-bg-active: var(--fab-bg-primary-neutral-on-color-pressed);
+  --_fab-bg-selected: var(--fab-bg-primary-neutral-on-color-selected);
+  --_fab-bg-disabled: var(--fab-bg-disabled-on-color);
+  --_fab-text: var(--fab-text-primary-neutral-on-color);
+  --_fab-text-disabled: var(--fab-text-disabled-on-color);
+  --_fab-focus-ring: var(--fab-focus-ring-color-on-color);
+}
+
+/* Primary-Brand on a colored / dark background
+   Figma: backgrounds are identical to non-on-color Primary-Brand. */
+.fab--primary-brand.fab--on-color {
+  --_fab-bg: var(--fab-bg-primary-brand-default);
+  --_fab-bg-hover: var(--fab-bg-primary-brand-hovered);
+  --_fab-bg-focus: var(--fab-bg-primary-brand-default);
+  --_fab-bg-active: var(--fab-bg-primary-brand-pressed);
+  --_fab-bg-selected: var(--fab-bg-primary-brand-selected);
+  --_fab-bg-disabled: var(--fab-bg-disabled-on-color);
+  --_fab-text: var(--fab-text-primary-brand);
+  --_fab-text-disabled: var(--fab-text-disabled-on-color);
+}
+
+/* Secondary-Solid on a colored / dark background */
+.fab--secondary-solid.fab--on-color {
+  --_fab-bg: var(--fab-bg-secondary-solid-on-color-default);
+  --_fab-bg-hover: var(--fab-bg-secondary-solid-on-color-hovered);
+  --_fab-bg-focus: var(--fab-bg-secondary-solid-on-color-focused);
+  --_fab-bg-active: var(--fab-bg-secondary-solid-on-color-pressed);
+  --_fab-bg-selected: var(--fab-bg-secondary-solid-on-color-selected);
+  --_fab-bg-disabled: var(--fab-bg-disabled-on-color);
+  --_fab-text: var(--fab-text-secondary-solid-on-color);
+  --_fab-text-disabled: var(--fab-text-disabled-on-color);
+}
+
+/* =============================================================
+   States
+   ============================================================= */
+
+/* ── Hovered ──────────────────────────────────────────────── */
+.fab:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--_fab-bg-hover);
+}
+
+/* ── Focused ──────────────────────────────────────────────── */
+.fab:focus,
+.fab:focus-visible,
+.fab.is-focused {
+  background: var(--_fab-bg-focus);
+}
+
+/* Focus ring — ::after
+   Figma: Focus outline RECTANGLE, position absolute, left: -5px, top: -5px,
+   border: 3px solid, border-radius: full.
+   Color: #161616, or #FFF when On color=Yes. */
+.fab::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--fab-focus-ring-offset));
+  border-radius: var(--fab-radius);
+  border: var(--fab-focus-ring-width) solid var(--_fab-focus-ring);
+  opacity: var(--fab-after-opacity);
+  pointer-events: none;
+  z-index: var(--z-decoration);
+}
+
+.fab:focus::after,
+.fab:focus-visible::after,
+.fab.is-focused::after {
+  opacity: var(--opacity-full);
+}
+
+/* ── Pressed ──────────────────────────────────────────────── */
+.fab:active:not(:disabled):not([aria-disabled="true"]),
+.fab.is-pressed {
+  background: var(--_fab-bg-active);
+}
+
+/* Pressed cancels focus ring (Figma: Focused and Pressed are mutually exclusive) */
+.fab:active::after,
+.fab.is-pressed::after {
+  opacity: var(--fab-after-opacity);
+}
+
+/* ── Selected ─────────────────────────────────────────────── */
+.fab[aria-pressed="true"],
+.fab.is-selected {
+  background: var(--_fab-bg-selected);
+}
+
+/* ── Disabled ─────────────────────────────────────────────── */
+.fab:disabled,
+.fab[aria-disabled="true"] {
+  background: var(--_fab-bg-disabled);
+  color: var(--_fab-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.fab:disabled::after,
+.fab[aria-disabled="true"]::after {
+  display: none;
+}
+
+/* =============================================================
+   RTL — no rule needed
+   The flex row follows the text direction, so in labeled mode the
+   icon starts on the right. row-reverse would flip it back.
+   ============================================================= */

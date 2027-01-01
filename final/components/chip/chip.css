@@ -1,0 +1,271 @@
+/* ── Base ──────────────────────────────────────────────────────── */
+.chip {
+  position: relative;
+  display: inline-flex;
+  height: var(--chip-lg-height);
+  min-height: var(--chip-lg-height);
+  max-height: var(--chip-lg-height);
+  padding-inline: var(--chip-padding-inline);
+  padding-block: 0;
+  gap: var(--chip-gap);
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--chip-radius-default);
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  font-family: var(--chip-font-family);
+  font-style: normal;
+  font-size: var(--chip-lg-font-size);
+  line-height: var(--chip-lg-line-height);
+  font-weight: var(--chip-lg-font-weight);
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background var(--chip-transition-duration) var(--chip-transition-easing);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+/* ── Label ─────────────────────────────────────────────────────── */
+.chip__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+
+/* =============================================================
+   Size modifiers  ·  Default (no modifier) = Large
+   ============================================================= */
+
+.chip--sm {
+  height: var(--chip-sm-height);
+  min-height: var(--chip-sm-height);
+  max-height: var(--chip-sm-height);
+  font-size: var(--chip-sm-font-size);
+  line-height: var(--chip-sm-line-height);
+  font-weight: var(--chip-sm-font-weight);
+}
+
+.chip--md {
+  height: var(--chip-md-height);
+  min-height: var(--chip-md-height);
+  max-height: var(--chip-md-height);
+  font-size: var(--chip-md-font-size);
+  line-height: var(--chip-md-line-height);
+  font-weight: var(--chip-md-font-weight);
+}
+
+
+/* =============================================================
+   Rounded modifier
+   ============================================================= */
+
+.chip--rounded {
+  border-radius: var(--chip-radius-rounded);
+}
+
+
+/* =============================================================
+   PRIMARY variant
+   ============================================================= */
+
+/* Default ---------------------------------------------------- */
+.chip--primary {
+  background: var(--chip-primary-bg-default);
+  color: var(--chip-text-primary);
+}
+
+/* Hovered — a selected chip keeps its selected look (white text) -- */
+.chip--primary:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-selected="true"], .is-selected, .chip--selected) {
+  background: var(--chip-primary-bg-hovered);
+}
+
+/* Focused ---------------------------------------------------- */
+.chip--primary:focus,
+.chip--primary:focus-visible,
+.chip--primary.is-focused {
+  background: var(--chip-primary-bg-default);
+}
+
+.chip--primary:focus::after,
+.chip--primary:focus-visible::after,
+.chip--primary.is-focused::after {
+  content: "";
+  position: absolute;
+  inset: var(--chip-focus-inset);
+  /* DEVIATION: var(--chip-focus-inset) used instead of Figma fixed pixel widths (55/59/68px).
+     Reason: supports dynamic label length and responsive content.
+     See chip.contract.md §Focus Behavior. */
+  border-radius: inherit;
+  border: var(--chip-focus-outline-width) solid var(--chip-focus-outline-color);
+  pointer-events: none;
+}
+
+/* Pressed ---------------------------------------------------- */
+.chip--primary:active:not(:disabled):not([aria-disabled="true"]),
+.chip--primary.is-pressed {
+  background: var(--chip-primary-bg-pressed);
+  color: var(--chip-text-primary-pressed);
+}
+
+.chip--primary:active::after,
+.chip--primary.is-pressed::after {
+  display: none;
+}
+
+/* Selected --------------------------------------------------- */
+.chip--primary[aria-pressed="true"],
+.chip--primary[aria-selected="true"],
+.chip--primary.is-selected,
+.chip--primary.chip--selected {
+  background: var(--chip-primary-bg-selected);
+  color: var(--chip-text-on-selected);
+}
+
+/* Disabled --------------------------------------------------- */
+.chip--primary:disabled,
+.chip--primary[aria-disabled="true"],
+.chip--primary.chip--disabled {
+  background: var(--chip-bg-disabled);
+  color: var(--chip-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+
+/* =============================================================
+   NEUTRAL variant
+   ============================================================= */
+
+/* Default ---------------------------------------------------- */
+.chip--neutral {
+  background: var(--chip-neutral-bg-default);
+  color: var(--chip-text-neutral);
+}
+
+/* Hovered — a selected chip keeps its selected look (white text) -- */
+.chip--neutral:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-selected="true"], .is-selected, .chip--selected) {
+  background: var(--chip-neutral-bg-hovered);
+}
+
+/* Focused ---------------------------------------------------- */
+.chip--neutral:focus,
+.chip--neutral:focus-visible,
+.chip--neutral.is-focused {
+  background: var(--chip-neutral-bg-default);
+}
+
+.chip--neutral:focus::after,
+.chip--neutral:focus-visible::after,
+.chip--neutral.is-focused::after {
+  content: "";
+  position: absolute;
+  inset: var(--chip-focus-inset);
+  border-radius: inherit;
+  border: var(--chip-focus-outline-width) solid var(--chip-focus-outline-color);
+  pointer-events: none;
+}
+
+/* Pressed ---------------------------------------------------- */
+.chip--neutral:active:not(:disabled):not([aria-disabled="true"]),
+.chip--neutral.is-pressed {
+  background: var(--chip-neutral-bg-pressed);
+  color: var(--chip-text-neutral);
+}
+
+.chip--neutral:active::after,
+.chip--neutral.is-pressed::after {
+  display: none;
+}
+
+/* Selected --------------------------------------------------- */
+.chip--neutral[aria-pressed="true"],
+.chip--neutral[aria-selected="true"],
+.chip--neutral.is-selected,
+.chip--neutral.chip--selected {
+  background: var(--chip-neutral-bg-selected);
+  color: var(--chip-text-on-selected);
+}
+
+/* Disabled --------------------------------------------------- */
+.chip--neutral:disabled,
+.chip--neutral[aria-disabled="true"],
+.chip--neutral.chip--disabled {
+  background: var(--chip-bg-disabled);
+  color: var(--chip-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+
+/* =============================================================
+   ON-COLOR modifier  ·  .chip--on-color
+   Applies to both Primary and Neutral when placed on colored/dark
+   backgrounds. Combine: .chip.chip--primary.chip--on-color
+                      or .chip.chip--neutral.chip--on-color
+   Overrides the style-specific surface with the on-color token set.
+   ============================================================= */
+
+/* Default ---------------------------------------------------- */
+.chip--on-color {
+  background: var(--chip-on-color-bg-default);
+  color: var(--chip-on-color-text);
+}
+
+/* Hovered ---------------------------------------------------- */
+.chip--on-color:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--chip-on-color-bg-hovered);
+}
+
+/* Focused ---------------------------------------------------- */
+.chip--on-color:focus,
+.chip--on-color:focus-visible,
+.chip--on-color.is-focused {
+  background: var(--chip-on-color-bg-focused);
+}
+
+.chip--on-color:focus::after,
+.chip--on-color:focus-visible::after,
+.chip--on-color.is-focused::after {
+  content: "";
+  position: absolute;
+  inset: var(--chip-focus-inset);
+  border-radius: inherit;
+  border: var(--chip-focus-outline-width) solid var(--chip-focus-outline-color);
+  pointer-events: none;
+}
+
+/* Pressed ---------------------------------------------------- */
+.chip--on-color:active:not(:disabled):not([aria-disabled="true"]),
+.chip--on-color.is-pressed {
+  background: var(--chip-on-color-bg-pressed);
+  color: var(--chip-on-color-text);
+}
+
+.chip--on-color:active::after,
+.chip--on-color.is-pressed::after {
+  display: none;
+}
+
+/* Selected --------------------------------------------------- */
+.chip--on-color[aria-pressed="true"],
+.chip--on-color[aria-selected="true"],
+.chip--on-color.is-selected,
+.chip--on-color.chip--selected {
+  background: var(--chip-on-color-bg-selected);
+  color: var(--chip-on-color-text);
+}
+
+/* Disabled --------------------------------------------------- */
+.chip--on-color:disabled,
+.chip--on-color[aria-disabled="true"],
+.chip--on-color.chip--disabled {
+  background: var(--chip-on-color-bg-disabled);
+  color: var(--chip-on-color-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}

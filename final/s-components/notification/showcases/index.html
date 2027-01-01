@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Notification — Showcase</title>
+
+    <!-- 1. Design tokens -->
+    <link rel="stylesheet" href="../../../../assets/fonts/fonts.css"/>
+    <link rel="stylesheet" href="../../../../token.css"/>
+    <!-- 2. Component styles -->
+    <link rel="stylesheet" href="../../../components/button/button.css"/>
+    <link rel="stylesheet" href="../../../components/link/link.css"/>
+    <link rel="stylesheet" href="../notification.css"/>
+    <!-- 3. Shared showcase infrastructure -->
+    <link rel="stylesheet" href="../../../components/_showcase/showcase.css"/>
+    <script src="../../../components/_showcase/showcase.js" defer></script>
+    <script src="../notification.js" defer></script>
+  </head>
+
+  <body data-showcase data-current-component="notification" data-showcase-title="Notification Showcase">
+    <div data-showcase-shell>
+      <main data-showcase-content class="page">
+        <section class="variant">
+          <h2 class="variant__title">Styles</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Style=Critical">
+              <span class="showcase__label">Critical</span>
+              <div class="showcase__item">
+                <div class="notification notification--critical" role="alert" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 6C10.4477 6 10 6.44772 10 7V11C10 11.5523 10.4477 12 11 12C11.5523 12 12 11.5523 12 11V7C12 6.44772 11.5523 6 11 6ZM11 14C10.4477 14 10 14.4477 10 15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15C12 14.4477 11.5523 14 11 14Z"/></svg>
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Style=Warning">
+              <span class="showcase__label">Warning</span>
+              <div class="showcase__item">
+                <div class="notification notification--warning" role="alert" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-0.76465 -2.47 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M12.0928 0.485504C11.7044 -0.161835 10.7663 -0.161835 10.3779 0.485504L0.144052 17.5419C-0.255863 18.2084 0.224249 19.0563 1.00154 19.0563H21.4692C22.2465 19.0563 22.7266 18.2084 22.3267 17.5419L12.0928 0.485504Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.0928 0.485504C11.7044 -0.161835 10.7663 -0.161835 10.3779 0.485504L0.144052 17.5419C-0.255863 18.2084 0.224249 19.0563 1.00154 19.0563H21.4692C22.2465 19.0563 22.7266 18.2084 22.3267 17.5419L12.0928 0.485504ZM11.2354 6.05635C10.6831 6.05635 10.2354 6.50406 10.2354 7.05635V11.0563C10.2354 11.6086 10.6831 12.0563 11.2354 12.0563C11.7876 12.0563 12.2354 11.6086 12.2354 11.0563V7.05635C12.2354 6.50406 11.7876 6.05635 11.2354 6.05635ZM11.2354 14.0563C10.6831 14.0563 10.2354 14.5041 10.2354 15.0563C10.2354 15.6086 10.6831 16.0563 11.2354 16.0563C11.7876 16.0563 12.2354 15.6086 12.2354 15.0563C12.2354 14.5041 11.7876 14.0563 11.2354 14.0563Z"/></svg>
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Style=Success">
+              <span class="showcase__label">Success</span>
+              <div class="showcase__item">
+                <div class="notification notification--success" role="status" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM6.05022 10.1213C5.65969 10.5118 5.65969 11.145 6.05022 11.5355L8.87864 14.364C9.26917 14.7545 9.90233 14.7545 10.2929 14.364L15.9497 8.70711C16.3402 8.31658 16.3402 7.68342 15.9497 7.29289C15.5592 6.90237 14.926 6.90237 14.5355 7.29289L9.58575 12.2426L7.46443 10.1213C7.07391 9.7308 6.44074 9.7308 6.05022 10.1213Z"/></svg>
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Style=Info">
+              <span class="showcase__label">Info</span>
+              <div class="showcase__item">
+                <div class="notification notification--info" role="status" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 10C10.4477 10 10 10.4477 10 11V15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15V11C12 10.4477 11.5523 10 11 10ZM11 6C10.4477 6 10 6.44772 10 7C10 7.55228 10.4477 8 11 8C11.5523 8 12 7.55228 12 7C12 6.44772 11.5523 6 11 6Z"/></svg>
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Style=Neutral">
+              <span class="showcase__label">Neutral</span>
+              <div class="showcase__item">
+                <div class="notification" role="status" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 10C10.4477 10 10 10.4477 10 11V15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15V11C12 10.4477 11.5523 10 11 10ZM11 6C10.4477 6 10 6.44772 10 7C10 7.55228 10.4477 8 11 8C11.5523 8 12 7.55228 12 7C12 6.44772 11.5523 6 11 6Z"/></svg>
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Content options</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="Link=True">
+              <span class="showcase__label">Link</span>
+              <div class="showcase__item">
+                <div class="notification notification--info" role="status" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 10C10.4477 10 10 10.4477 10 11V15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15V11C12 10.4477 11.5523 10 11 10ZM11 6C10.4477 6 10 6.44772 10 7C10 7.55228 10.4477 8 11 8C11.5523 8 12 7.55228 12 7C12 6.44772 11.5523 6 11 6Z"/></svg>
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                    <div class="notification__actions">
+                      <a class="link link--neutral link--md link--inline" href="#">Read more</a>
+                    </div>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Button=True">
+              <span class="showcase__label">Button</span>
+              <div class="showcase__item">
+                <div class="notification notification--warning" role="alert" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-0.76465 -2.47 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M12.0928 0.485504C11.7044 -0.161835 10.7663 -0.161835 10.3779 0.485504L0.144052 17.5419C-0.255863 18.2084 0.224249 19.0563 1.00154 19.0563H21.4692C22.2465 19.0563 22.7266 18.2084 22.3267 17.5419L12.0928 0.485504Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.0928 0.485504C11.7044 -0.161835 10.7663 -0.161835 10.3779 0.485504L0.144052 17.5419C-0.255863 18.2084 0.224249 19.0563 1.00154 19.0563H21.4692C22.2465 19.0563 22.7266 18.2084 22.3267 17.5419L12.0928 0.485504ZM11.2354 6.05635C10.6831 6.05635 10.2354 6.50406 10.2354 7.05635V11.0563C10.2354 11.6086 10.6831 12.0563 11.2354 12.0563C11.7876 12.0563 12.2354 11.6086 12.2354 11.0563V7.05635C12.2354 6.50406 11.7876 6.05635 11.2354 6.05635ZM11.2354 14.0563C10.6831 14.0563 10.2354 14.5041 10.2354 15.0563C10.2354 15.6086 10.6831 16.0563 11.2354 16.0563C11.7876 16.0563 12.2354 15.6086 12.2354 15.0563C12.2354 14.5041 11.7876 14.0563 11.2354 14.0563Z"/></svg>
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                    <div class="notification__actions">
+                      <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Review</span></button>
+                    </div>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Link=True, Button=True">
+              <span class="showcase__label">Link and button</span>
+              <div class="showcase__item">
+                <div class="notification notification--critical" role="alert" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 6C10.4477 6 10 6.44772 10 7V11C10 11.5523 10.4477 12 11 12C11.5523 12 12 11.5523 12 11V7C12 6.44772 11.5523 6 11 6ZM11 14C10.4477 14 10 14.4477 10 15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15C12 14.4477 11.5523 14 11 14Z"/></svg>
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                    <div class="notification__actions">
+                      <a class="link link--neutral link--md link--inline" href="#">Read more</a>
+                      <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">Try again</span></button>
+                    </div>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Lead Text=False">
+              <span class="showcase__label">No lead text</span>
+              <div class="showcase__item">
+                <div class="notification notification--success" role="status" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM6.05022 10.1213C5.65969 10.5118 5.65969 11.145 6.05022 11.5355L8.87864 14.364C9.26917 14.7545 9.90233 14.7545 10.2929 14.364L15.9497 8.70711C16.3402 8.31658 16.3402 7.68342 15.9497 7.29289C15.5592 6.90237 14.926 6.90237 14.5355 7.29289L9.58575 12.2426L7.46443 10.1213C7.07391 9.7308 6.44074 9.7308 6.05022 10.1213Z"/></svg>
+                    <p class="notification__message">Your changes were saved.</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Icon=False">
+              <span class="showcase__label">No icon</span>
+              <div class="showcase__item">
+                <div class="notification" role="status" data-notification>
+                  <div class="notification__content">
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="Dismissible=False">
+              <span class="showcase__label">Not dismissible</span>
+              <div class="showcase__item">
+                <div class="notification notification--info" role="status" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 10C10.4477 10 10 10.4477 10 11V15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15V11C12 10.4477 11.5523 10 11 10ZM11 6C10.4477 6 10 6.44772 10 7C10 7.55228 10.4477 8 11 8C11.5523 8 12 7.55228 12 7C12 6.44772 11.5523 6 11 6Z"/></svg>
+                    <strong class="notification__lead">Important:</strong>
+                    <p class="notification__message">This is a very important banner message that requires attention</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">RTL — العربية</h2>
+          <div class="showcase">
+            <div class="showcase__row" data-props="RTL=True, Style=Critical">
+              <span class="showcase__label">Critical</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="notification notification--critical" role="alert" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 6C10.4477 6 10 6.44772 10 7V11C10 11.5523 10.4477 12 11 12C11.5523 12 12 11.5523 12 11V7C12 6.44772 11.5523 6 11 6ZM11 14C10.4477 14 10 14.4477 10 15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15C12 14.4477 11.5523 14 11 14Z"/></svg>
+                    <strong class="notification__lead">مهم:</strong>
+                    <p class="notification__message">هذه رسالة تنبيهية مهمة للغاية تستدعي التركيز.</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="إغلاق الإشعار">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Style=Warning">
+              <span class="showcase__label">Warning</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="notification notification--warning" role="alert" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-0.76465 -2.47 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M12.0928 0.485504C11.7044 -0.161835 10.7663 -0.161835 10.3779 0.485504L0.144052 17.5419C-0.255863 18.2084 0.224249 19.0563 1.00154 19.0563H21.4692C22.2465 19.0563 22.7266 18.2084 22.3267 17.5419L12.0928 0.485504Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.0928 0.485504C11.7044 -0.161835 10.7663 -0.161835 10.3779 0.485504L0.144052 17.5419C-0.255863 18.2084 0.224249 19.0563 1.00154 19.0563H21.4692C22.2465 19.0563 22.7266 18.2084 22.3267 17.5419L12.0928 0.485504ZM11.2354 6.05635C10.6831 6.05635 10.2354 6.50406 10.2354 7.05635V11.0563C10.2354 11.6086 10.6831 12.0563 11.2354 12.0563C11.7876 12.0563 12.2354 11.6086 12.2354 11.0563V7.05635C12.2354 6.50406 11.7876 6.05635 11.2354 6.05635ZM11.2354 14.0563C10.6831 14.0563 10.2354 14.5041 10.2354 15.0563C10.2354 15.6086 10.6831 16.0563 11.2354 16.0563C11.7876 16.0563 12.2354 15.6086 12.2354 15.0563C12.2354 14.5041 11.7876 14.0563 11.2354 14.0563Z"/></svg>
+                    <strong class="notification__lead">مهم:</strong>
+                    <p class="notification__message">هذه رسالة تنبيهية مهمة للغاية تستدعي التركيز.</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="إغلاق الإشعار">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Style=Success">
+              <span class="showcase__label">Success</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="notification notification--success" role="status" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM6.05022 10.1213C5.65969 10.5118 5.65969 11.145 6.05022 11.5355L8.87864 14.364C9.26917 14.7545 9.90233 14.7545 10.2929 14.364L15.9497 8.70711C16.3402 8.31658 16.3402 7.68342 15.9497 7.29289C15.5592 6.90237 14.926 6.90237 14.5355 7.29289L9.58575 12.2426L7.46443 10.1213C7.07391 9.7308 6.44074 9.7308 6.05022 10.1213Z"/></svg>
+                    <strong class="notification__lead">مهم:</strong>
+                    <p class="notification__message">هذه رسالة تنبيهية مهمة للغاية تستدعي التركيز.</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="إغلاق الإشعار">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Style=Info">
+              <span class="showcase__label">Info</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="notification notification--info" role="status" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 10C10.4477 10 10 10.4477 10 11V15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15V11C12 10.4477 11.5523 10 11 10ZM11 6C10.4477 6 10 6.44772 10 7C10 7.55228 10.4477 8 11 8C11.5523 8 12 7.55228 12 7C12 6.44772 11.5523 6 11 6Z"/></svg>
+                    <strong class="notification__lead">مهم:</strong>
+                    <p class="notification__message">هذه رسالة تنبيهية مهمة للغاية تستدعي التركيز.</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="إغلاق الإشعار">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Style=Neutral">
+              <span class="showcase__label">Neutral</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="notification" role="status" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 10C10.4477 10 10 10.4477 10 11V15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15V11C12 10.4477 11.5523 10 11 10ZM11 6C10.4477 6 10 6.44772 10 7C10 7.55228 10.4477 8 11 8C11.5523 8 12 7.55228 12 7C12 6.44772 11.5523 6 11 6Z"/></svg>
+                    <strong class="notification__lead">مهم:</strong>
+                    <p class="notification__message">هذه رسالة تنبيهية مهمة للغاية تستدعي التركيز.</p>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="إغلاق الإشعار">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase__row" data-props="RTL=True, Link=True, Button=True">
+              <span class="showcase__label">Actions</span>
+              <div class="showcase__item" dir="rtl" lang="ar">
+                <div class="notification notification--warning" role="alert" data-notification>
+                  <div class="notification__content">
+                    <svg class="notification__icon" viewBox="-0.76465 -2.47 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M12.0928 0.485504C11.7044 -0.161835 10.7663 -0.161835 10.3779 0.485504L0.144052 17.5419C-0.255863 18.2084 0.224249 19.0563 1.00154 19.0563H21.4692C22.2465 19.0563 22.7266 18.2084 22.3267 17.5419L12.0928 0.485504Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.0928 0.485504C11.7044 -0.161835 10.7663 -0.161835 10.3779 0.485504L0.144052 17.5419C-0.255863 18.2084 0.224249 19.0563 1.00154 19.0563H21.4692C22.2465 19.0563 22.7266 18.2084 22.3267 17.5419L12.0928 0.485504ZM11.2354 6.05635C10.6831 6.05635 10.2354 6.50406 10.2354 7.05635V11.0563C10.2354 11.6086 10.6831 12.0563 11.2354 12.0563C11.7876 12.0563 12.2354 11.6086 12.2354 11.0563V7.05635C12.2354 6.50406 11.7876 6.05635 11.2354 6.05635ZM11.2354 14.0563C10.6831 14.0563 10.2354 14.5041 10.2354 15.0563C10.2354 15.6086 10.6831 16.0563 11.2354 16.0563C11.7876 16.0563 12.2354 15.6086 12.2354 15.0563C12.2354 14.5041 11.7876 14.0563 11.2354 14.0563Z"/></svg>
+                    <strong class="notification__lead">مهم:</strong>
+                    <p class="notification__message">هذه رسالة تنبيهية مهمة للغاية تستدعي التركيز.</p>
+                    <div class="notification__actions">
+                      <a class="link link--neutral link--md link--inline" href="#">اقرأ المزيد</a>
+                      <button class="btn btn--neutral btn--md" type="button"><span class="btn__text">مراجعة</span></button>
+                    </div>
+                  </div>
+                  <button class="btn-close notification__close" type="button" aria-label="إغلاق الإشعار">
+                    <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="variant">
+          <h2 class="variant__title">Interactive</h2>
+          <div class="interactive">
+            <p class="interactive__title">Dismiss and show again</p>
+            <div class="notification notification--critical" id="demo-critical" role="alert" data-notification hidden>
+              <div class="notification__content">
+                <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM11 6C10.4477 6 10 6.44772 10 7V11C10 11.5523 10.4477 12 11 12C11.5523 12 12 11.5523 12 11V7C12 6.44772 11.5523 6 11 6ZM11 14C10.4477 14 10 14.4477 10 15C10 15.5523 10.4477 16 11 16C11.5523 16 12 15.5523 12 15C12 14.4477 11.5523 14 11 14Z"/></svg>
+                <strong class="notification__lead">Service stopped:</strong>
+                <p class="notification__message">The payment service is not available. Try again later.</p>
+              </div>
+              <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+              </button>
+            </div>
+            <div class="notification notification--success" id="demo-success" role="status" data-notification hidden>
+              <div class="notification__content">
+                <svg class="notification__icon" viewBox="-1 -1 24 24" aria-hidden="true" focusable="false"><path class="notification__icon-mark" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22ZM6.05022 10.1213C5.65969 10.5118 5.65969 11.145 6.05022 11.5355L8.87864 14.364C9.26917 14.7545 9.90233 14.7545 10.2929 14.364L15.9497 8.70711C16.3402 8.31658 16.3402 7.68342 15.9497 7.29289C15.5592 6.90237 14.926 6.90237 14.5355 7.29289L9.58575 12.2426L7.46443 10.1213C7.07391 9.7308 6.44074 9.7308 6.05022 10.1213Z"/></svg>
+                <strong class="notification__lead">Saved:</strong>
+                <p class="notification__message">Your changes were saved.</p>
+              </div>
+              <button class="btn-close notification__close" type="button" aria-label="Dismiss notification">
+                <svg class="btn-close__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(5.25 5.25)" fill-rule="evenodd" d="M0.21967 0.21967C0.512563 -0.0732233 0.987437 -0.0732233 1.28033 0.21967L6.75 5.68934L12.2197 0.21967C12.5126 -0.0732229 12.9874 -0.0732229 13.2803 0.21967C13.5732 0.512563 13.5732 0.987437 13.2803 1.28033L7.81066 6.75L13.2803 12.2197C13.5732 12.5126 13.5732 12.9874 13.2803 13.2803C12.9874 13.5732 12.5126 13.5732 12.2197 13.2803L6.75 7.81066L1.28033 13.2803C0.987437 13.5732 0.512563 13.5732 0.21967 13.2803C-0.0732233 12.9874 -0.0732233 12.5126 0.21967 12.2197L5.68934 6.75L0.21967 1.28033C-0.0732229 0.987437 -0.0732229 0.512563 0.21967 0.21967Z"/></svg>
+              </button>
+            </div>
+            <div>
+              <button class="btn btn--secondary-outline btn--md" type="button" data-show="demo-critical"><span class="btn__text">Show critical</span></button>
+              <button class="btn btn--secondary-outline btn--md" type="button" data-show="demo-success"><span class="btn__text">Show success</span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      document.addEventListener('click', event => {
+        const button = event.target.closest('[data-show]');
+        if (button) PlatformNotification.mount(document.getElementById(button.dataset.show)).show();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+/* ==========================================================================
+   e-Participation: layout of the template only.
+   Every control comes from final/components and final/s-components; the page
+   frame comes from final/t-components/_shared/template.css.
+   Figma: e-Participation Template (see reference.json).
+   ========================================================================== */
+
+:root {
+  --ep-short-height: 533px;
+  --ep-legend-width: 440px;
+  --ep-chart-width: 512px;
+  --ep-chart-width-ar: 549px;
+  --ep-filter-space: 112px;
+  --ep-stat-icon: 28px;
+  --ep-table-column: 132px;
+}
+
+/* ── 1. Introduction ───────────────────────────────────────────────────── */
+
+.ep-hero { padding-block: var(--space-40); background: var(--sa-50); }
+.ep-hero__content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
+.ep h1,
+.ep-intro h2 { margin: 0; font: var(--font-weight-heading) var(--fs-display-sm) / var(--lh-display-sm) var(--font-sans); letter-spacing: var(--trk-display-sm); }
+.ep main p { margin: 0; }
+/* Figma: 32px above the Arabic text and 24px above the English one. */
+.ep-hero p { padding-block-start: var(--space-24); }
+.ep-hero p:lang(en) { padding-block-start: var(--space-16); }
+
+/* ── 2. Content ────────────────────────────────────────────────────────── */
+
+.ep-content { display: flex; flex-direction: column; gap: var(--space-32); padding-block: var(--space-40); }
+.ep-content--short { min-block-size: var(--ep-short-height); }
+.ep-intro,
+.ep-text { display: flex; flex-direction: column; gap: var(--space-16); }
+.ep-text h2 { margin: 0; font-size: var(--fs-text-md); font-weight: var(--font-weight-semibold); line-height: var(--lh-text-md); }
+.ep-list { gap: var(--space-16); }
+
+/* ── 3. Cards ──────────────────────────────────────────────────────────── */
+
+.ep-cards { display: grid; gap: var(--space-24); margin: 0; padding: var(--space-8) 0; list-style: none; }
+.ep-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ep-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ep-cards--1 { grid-template-columns: minmax(0, var(--card-width)); padding: 0; }
+.ep-cards--fixed { grid-template-columns: repeat(3, minmax(0, var(--card-width))); }
+.ep-cards--fixed:lang(ar) { row-gap: var(--space-32); }
+.ep-social { gap: var(--space-24); padding-block-end: var(--space-48); }
+.ep-social:lang(en) { gap: var(--space-16); }
+
+/* ── 4. Open data tabs ─────────────────────────────────────────────────── */
+
+.ep-tabs { align-self: flex-start; max-inline-size: 100%; }
+/* A link to a section stops below the tab list. */
+.ep-tab-panel { scroll-margin-block-start: var(--space-80); }
+.ep-tab-panel > h2 { margin: 0; font: var(--font-weight-medium) var(--fs-display-xs) / var(--lh-display-xs) var(--font-sans); }
+.ep-tab-panel:not([hidden]) { display: flex; flex-direction: column; gap: var(--space-24); outline-offset: var(--space-4); }
+
+/* ── 5. Statistics ─────────────────────────────────────────────────────── */
+
+.ep-statistics { display: flex; flex-direction: column; gap: var(--space-80); padding-block: var(--space-40); }
+.ep-section { display: flex; flex-direction: column; gap: var(--space-32); min-inline-size: 0; }
+.ep-section > h2 { margin: 0; font: var(--font-weight-medium) var(--fs-display-xs) / var(--lh-display-xs) var(--font-sans); }
+.ep-figures { white-space: nowrap; }
+.ep-feedback { display: flex; flex-direction: column; gap: var(--space-16); }
+.ep-feedback h3 { margin: 0; font-size: var(--fs-text-xl); font-weight: var(--font-weight-medium); line-height: var(--lh-text-xl); }
+.ep-feedback p { font-size: var(--fs-text-lg); line-height: var(--lh-text-lg); }
+
+.ep-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-24); margin: 0; padding: 0; list-style: none; }
+.ep-stat { display: flex; flex-direction: column; align-items: center; padding: var(--space-16); text-align: center; }
+.ep-stat__icon { display: grid; place-items: center; inline-size: var(--space-56); block-size: var(--space-56); margin-block-end: var(--space-24); border-radius: var(--radius-full); background: var(--sa-50); }
+.ep-stat__icon img { inline-size: var(--ep-stat-icon); block-size: var(--ep-stat-icon); object-fit: scale-down; }
+.ep .ep-stat__value { color: var(--sa-800); font-size: var(--fs-display-lg); line-height: var(--lh-display-lg); letter-spacing: var(--trk-display-lg); }
+.ep .ep-stat__label { margin-block-start: var(--space-8); color: var(--gray-800); }
+
+.ep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-32) var(--space-24); }
+/* Figma measures the padding from the outer edge, border included. */
+.ep-panel { display: flex; flex-direction: column; gap: var(--space-16); min-inline-size: 0; padding: calc(var(--space-16) - var(--border-width-thin)); border: var(--border-width-thin) solid var(--gray-300); border-radius: var(--radius-lg); }
+.ep-panel__title { margin: 0; font-size: var(--fs-text-xl); font-weight: var(--font-weight-body); line-height: var(--lh-text-xl); text-align: center; }
+.ep-panel__title small { color: var(--gray-700); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.ep-panel--chart .charts { max-inline-size: var(--ep-chart-width); margin-inline: auto; }
+/* Figma: the Arabic charts are wider, and the Arabic bars fill the panel. */
+.ep-panel--chart .charts--line:lang(ar) { max-inline-size: var(--ep-chart-width-ar); }
+.ep-panel--chart .charts--bar:lang(ar) { max-inline-size: none; }
+/* Figma: this chart stands at the inline end; its Arabic legend starts at the panel edge, outside the chart. */
+.ep-panel--visited { container-type: inline-size; }
+.ep-panel--visited .charts { margin-inline: auto 0; }
+.ep-panel--visited .charts__view:lang(ar) { overflow: visible; }
+.ep-panel--visited .charts__legend:lang(ar) { justify-content: flex-start; margin-inline-start: min(0px, calc(var(--ep-chart-width-ar) - 100cqi)); }
+.ep-panel--reasons .charts__legend { max-inline-size: var(--ep-legend-width); margin-inline: auto; }
+/* Room for the longest English word beside the cell padding. */
+.ep-tables .table--equal { --table-cell-min-width: var(--ep-table-column); }
+.ep-tables { display: flex; flex-direction: column; gap: var(--space-24); }
+
+/* The title and the filter share one row; the open panel covers the chart. */
+.ep-panel__head { display: grid; }
+.ep-panel__head > * { grid-area: 1 / 1; }
+.ep-panel__head .ep-panel__title { align-self: start; padding-block: calc((var(--space-40) - var(--lh-text-xl)) / 2); padding-inline-end: var(--ep-filter-space); text-align: start; }
+.ep-panel__head .filtration { justify-self: end; pointer-events: none; }
+/* Figma: the small button at the height of the large one. */
+.ep-panel__head .filtration__trigger { block-size: var(--space-40); }
+.ep-panel__head .filtration > * { pointer-events: auto; }
+
+/* ── 6. Narrower screens: Figma has no frames below 1440px ─────────────── */
+
+@media (max-width: 1279px) {
+  .ep-tabs { overflow-x: auto; }
+  /* The scrolling list clips an outer ring, so the focus ring is drawn inside the tab. */
+  .ep-tabs > .tab:focus { box-shadow: inset 0 0 0 var(--tab-box-shadow-3px) var(--tab-indicator-color-dark); }
+}
+@media (max-width: 1023px) {
+  .ep-cards--4,
+  .ep-cards--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ep-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .ep-cards--4,
+  .ep-cards--3,
+  .ep-cards--1 { grid-template-columns: minmax(0, 1fr); }
+  .ep-content--short { min-block-size: 0; }
+  .ep-statistics { gap: var(--space-48); }
+}
+@media print {
+  .ep-cards > .card,
+  .ep-panel,
+  .ep-stats { break-inside: avoid; }
+  .ep-section > h2 { break-after: avoid; }
+}

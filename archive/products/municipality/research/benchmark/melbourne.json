@@ -1,0 +1,759 @@
+{
+  "site": {
+    "key": "melbourne",
+    "name": "City of Melbourne",
+    "url": "https://www.melbourne.vic.gov.au/",
+    "organization_type": "Capital-city council (local government area covering 10+ neighbourhoods) — benchmark for أمانة مدينة (city profile)",
+    "platform_notes": "Drupal main site (node/taxonomy URLs, 'ON THIS PAGE' anchors, mega menu with featured card per group); 18-language machine-translation switcher incl. Arabic; engagement on separate Social Pinpoint platform (participate.melbourne.vic.gov.au); open data on Opendatasoft (data.melbourne.vic.gov.au); tenders on Tenderlink; bookings/reports on services.melbourne.vic.gov.au and contractor portals.",
+    "fetched_at": "2026-09-30"
+  },
+  "evidence": {
+    "method": "mixed",
+    "pages_visited": [
+      {
+        "url": "https://www.melbourne.vic.gov.au/",
+        "page_type": "homepage"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/projects-and-capital-works",
+        "page_type": "projects hub"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/city-projects",
+        "page_type": "projects listing (filtered)"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/flinders-lane-streetscape-upgrade",
+        "page_type": "project detail (capital works)"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/greenline-project",
+        "page_type": "project detail (major project)"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/carlton",
+        "page_type": "neighbourhood page"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/public-notices",
+        "page_type": "public notices listing"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/proposed-discontinuance-cl1593",
+        "page_type": "public notice detail (statutory)"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/planning-permit-register",
+        "page_type": "planning application register search"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/planning-permit-register-search-results?AdvertisingOnly=on",
+        "page_type": "planning register results (on public notice)"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/planning-permit-register-search-results?appid=425428",
+        "page_type": "planning application detail"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/current-contracts-and-future-tenders",
+        "page_type": "contracts register"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/pay-report-request",
+        "page_type": "service catalogue hub"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/hard-waste",
+        "page_type": "service detail (book/report handoff)"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/bins-and-collections",
+        "page_type": "service detail (information + map + report)"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/our-performance",
+        "page_type": "performance hub"
+      },
+      {
+        "url": "https://www.melbourne.vic.gov.au/council-plan-vision",
+        "page_type": "council plan + quarterly report cards"
+      },
+      {
+        "url": "https://data.melbourne.vic.gov.au/pages/home/",
+        "page_type": "open data portal"
+      },
+      {
+        "url": "https://participate.melbourne.vic.gov.au/projects",
+        "page_type": "consultation listing (list/map, status filter)"
+      },
+      {
+        "url": "https://participate.melbourne.vic.gov.au/heritage-strategy",
+        "page_type": "consultation detail (closed, with outcome)"
+      },
+      {
+        "url": "https://participate.melbourne.vic.gov.au/heritage-strategy/community-consultation",
+        "page_type": "engagement outcome report (what we heard)"
+      },
+      {
+        "url": "https://participate.melbourne.vic.gov.au/data-centres",
+        "page_type": "consultation detail (open)"
+      }
+    ],
+    "limits": [
+      "www.melbourne.vic.gov.au returns HTTP 202/empty to curl (bot protection); Chrome DevTools fallback WORKED for all main-site pages via navigate + evaluate_script extraction.",
+      "participate.melbourne.vic.gov.au: curl returns 200 but project cards are JS-rendered; browser used. One navigation aborted (ERR_ABORTED) and the tab closed; reopened in a new tab successfully.",
+      "Quarterly Services Dashboard is referenced on /our-performance but no dashboard page was located; performance reporting observed as PDF/DOCX quarterly report cards only.",
+      "No idea-submission tool observed on Participate Melbourne during this visit; not recorded as a feature.",
+      "Project detail pages have no structured metadata panel observed (status/budget/contractor are in prose), so those 'fields' are gaps, not observed fields.",
+      "Mega menu captured for Community and residents, Building and development, About Council; other top-level groups captured only as labels."
+    ]
+  },
+  "information_architecture": {
+    "top_bar": [
+      "Language switcher (18 languages incl. العربية)",
+      "Contact us",
+      "Melbourne News",
+      "I want to pay, report, request"
+    ],
+    "main_navigation": [
+      {
+        "label": "Community and residents",
+        "url": "/community-and-residents",
+        "children": [
+          {
+            "label": "Home and neighbourhood (incl. 10 neighbourhood pages)"
+          },
+          {
+            "label": "Waste and recycling for residents"
+          },
+          {
+            "label": "Rates"
+          },
+          {
+            "label": "Pets"
+          },
+          {
+            "label": "Children and families"
+          },
+          {
+            "label": "Health and wellbeing"
+          },
+          {
+            "label": "Inclusion and support services"
+          },
+          {
+            "label": "International students"
+          },
+          {
+            "label": "Support for community organisations"
+          },
+          {
+            "label": "Safety and emergencies"
+          }
+        ]
+      },
+      {
+        "label": "Business and investment",
+        "url": "/business"
+      },
+      {
+        "label": "Places and activities",
+        "url": "/places-and-activities"
+      },
+      {
+        "label": "Arts and culture",
+        "url": "/arts-and-culture"
+      },
+      {
+        "label": "Building and development",
+        "url": "/building-and-development",
+        "children": [
+          {
+            "label": "Planning services and permits"
+          },
+          {
+            "label": "Building services"
+          },
+          {
+            "label": "Construction management"
+          },
+          {
+            "label": "Road works and public infrastructure"
+          },
+          {
+            "label": "Property enquiries and valuations"
+          },
+          {
+            "label": "Sustainable building"
+          },
+          {
+            "label": "Urban planning and design"
+          },
+          {
+            "label": "Heritage and planning"
+          },
+          {
+            "label": "Projects and capital works"
+          },
+          {
+            "label": "Planning permit register"
+          }
+        ]
+      },
+      {
+        "label": "Parking and transport",
+        "url": "/parking-and-transport"
+      },
+      {
+        "label": "About Council",
+        "url": "/about-council",
+        "children": [
+          {
+            "label": "Who we are"
+          },
+          {
+            "label": "Council meetings and committees"
+          },
+          {
+            "label": "Vision and goals"
+          },
+          {
+            "label": "Our performance"
+          },
+          {
+            "label": "Governance and transparency (incl. Public notices, Registers for inspection)"
+          },
+          {
+            "label": "Grants and sponsorships"
+          },
+          {
+            "label": "Advocacy"
+          },
+          {
+            "label": "Sustainability and climate action"
+          },
+          {
+            "label": "Tenders, contracts and suppliers"
+          },
+          {
+            "label": "Work with us"
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "columns": [
+        {
+          "title": "Primary sections",
+          "links": [
+            "Community and residents",
+            "Business and investment",
+            "Places and activities",
+            "Arts and culture",
+            "Building and development",
+            "Parking and transport",
+            "About Council"
+          ]
+        },
+        {
+          "title": "Quick links",
+          "links": [
+            "I want to pay, report, request",
+            "Melbourne News",
+            "Newsletters",
+            "Participate Melbourne",
+            "What's On Melbourne",
+            "Contact us",
+            "Accessibility",
+            "Interpreting services"
+          ]
+        }
+      ],
+      "other": [
+        "Social: Facebook, Instagram, LinkedIn, TikTok, YouTube",
+        "Disclaimer, Sitemap, Privacy, Copyright"
+      ]
+    },
+    "taxonomies": {
+      "service_actions (نوع الإجراء)": [
+        "Pay",
+        "Request",
+        "Report"
+      ],
+      "service_groups": [
+        "Waste, cleaning and maintenance",
+        "Parking",
+        "Resident and community services",
+        "Planning, building and construction",
+        "Business services and permits",
+        "Libraries, recreation and facilities",
+        "Arts and events"
+      ],
+      "neighbourhoods (الأحياء)": [
+        "Carlton",
+        "CBD",
+        "Docklands",
+        "East Melbourne",
+        "Kensington",
+        "North Melbourne",
+        "Parkville",
+        "Southbank",
+        "South Yarra",
+        "West Melbourne"
+      ],
+      "project_global_tags": [
+        "Biodiversity and greening",
+        "Planning and building",
+        "Transport and roads",
+        "Recreation and open space",
+        "Community",
+        "Culture and heritage",
+        "Energy and waste",
+        "Water",
+        "…(24 total)"
+      ],
+      "consultation_status": [
+        "Open",
+        "Active",
+        "Closed"
+      ],
+      "planning_application_status_examples": [
+        "Public notice of application"
+      ]
+    }
+  },
+  "homepage": {
+    "sections": [
+      {
+        "order": 1,
+        "name": "Welcome + search",
+        "purpose": "Greeting (Wominjeka) and task search",
+        "presentation": "hero with single search field 'How can we help?'"
+      },
+      {
+        "order": 2,
+        "name": "Popular pages",
+        "purpose": "Top tasks",
+        "presentation": "card carousel (7) + 'More' text-link row",
+        "items_count": "7 cards + 6 links",
+        "ctas": [
+          "View your parking fine",
+          "Road closures",
+          "Hard waste collections",
+          "Melbourne Planning Scheme",
+          "How to pay your rates",
+          "Kerbside parking and fees"
+        ]
+      },
+      {
+        "order": 3,
+        "name": "Latest from the City of Melbourne",
+        "purpose": "Campaign/feature promos",
+        "presentation": "3 large feature banners",
+        "items_count": "3"
+      },
+      {
+        "order": 4,
+        "name": "News",
+        "purpose": "Latest news",
+        "presentation": "3 cards",
+        "items_count": "3"
+      },
+      {
+        "order": 5,
+        "name": "Events",
+        "purpose": "Upcoming events",
+        "presentation": "3 cards",
+        "items_count": "3"
+      },
+      {
+        "order": 6,
+        "name": "Help shape your city",
+        "purpose": "Open consultations",
+        "presentation": "cards linking to Participate + register for updates",
+        "items_count": "3 + 1"
+      },
+      {
+        "order": 7,
+        "name": "Neighbourhoods",
+        "purpose": "Route to area pages",
+        "presentation": "promo block with CTA",
+        "ctas": [
+          "Explore your neighbourhood"
+        ]
+      },
+      {
+        "order": 8,
+        "name": "For businesses",
+        "purpose": "Audience segment",
+        "presentation": "3 cards",
+        "items_count": "3"
+      },
+      {
+        "order": 9,
+        "name": "Council and committee meetings",
+        "purpose": "Democratic transparency",
+        "presentation": "3 cards: recordings, upcoming, getting involved"
+      },
+      {
+        "order": 10,
+        "name": "More to explore",
+        "purpose": "Audience/topic hubs",
+        "presentation": "carousel",
+        "items_count": "6"
+      }
+    ],
+    "priority_actions": [
+      "Search 'How can we help?'",
+      "I want to pay, report, request (header)",
+      "Bins and collections",
+      "Street cleaning report",
+      "Planning permit register",
+      "Pay rates",
+      "Parking fine"
+    ],
+    "audience_segmentation": [
+      "Community and residents",
+      "Businesses",
+      "International students",
+      "Older people",
+      "Aboriginal Melbourne",
+      "Neighbourhood residents"
+    ]
+  },
+  "page_inventory": [
+    {
+      "page_type": "Service catalogue (Pay/Request/Report)",
+      "family": "services",
+      "example_url": "https://www.melbourne.vic.gov.au/pay-report-request"
+    },
+    {
+      "page_type": "Service detail",
+      "family": "services",
+      "example_url": "https://www.melbourne.vic.gov.au/hard-waste"
+    },
+    {
+      "page_type": "Projects hub",
+      "family": "projects",
+      "example_url": "https://www.melbourne.vic.gov.au/projects-and-capital-works"
+    },
+    {
+      "page_type": "Projects listing",
+      "family": "projects",
+      "example_url": "https://www.melbourne.vic.gov.au/city-projects"
+    },
+    {
+      "page_type": "Project detail",
+      "family": "projects",
+      "example_url": "https://www.melbourne.vic.gov.au/greenline-project"
+    },
+    {
+      "page_type": "Neighbourhood page",
+      "family": "other",
+      "example_url": "https://www.melbourne.vic.gov.au/carlton",
+      "notes": "district/area aggregator"
+    },
+    {
+      "page_type": "Public notices",
+      "family": "resources",
+      "example_url": "https://www.melbourne.vic.gov.au/public-notices"
+    },
+    {
+      "page_type": "Planning permit register",
+      "family": "urban-planning",
+      "example_url": "https://www.melbourne.vic.gov.au/planning-permit-register"
+    },
+    {
+      "page_type": "Contracts register",
+      "family": "investment",
+      "example_url": "https://www.melbourne.vic.gov.au/current-contracts-and-future-tenders"
+    },
+    {
+      "page_type": "Council plan & quarterly report cards",
+      "family": "institutional",
+      "example_url": "https://www.melbourne.vic.gov.au/council-plan-vision"
+    },
+    {
+      "page_type": "Open data portal",
+      "family": "open-data",
+      "example_url": "https://data.melbourne.vic.gov.au/pages/home/"
+    },
+    {
+      "page_type": "Consultation listing",
+      "family": "participation",
+      "example_url": "https://participate.melbourne.vic.gov.au/projects"
+    },
+    {
+      "page_type": "Consultation detail",
+      "family": "participation",
+      "example_url": "https://participate.melbourne.vic.gov.au/data-centres"
+    },
+    {
+      "page_type": "Engagement outcome report",
+      "family": "participation",
+      "example_url": "https://participate.melbourne.vic.gov.au/heritage-strategy/community-consultation"
+    }
+  ],
+  "page_analyses": [
+    {
+      "page_type": "Planning application detail",
+      "url": "https://www.melbourne.vic.gov.au/planning-permit-register-search-results?appid=425428",
+      "purpose": "Statutory record of an advertised application",
+      "primary_user_need": "Understand a nearby proposal and object/support before deadline",
+      "sections": [
+        "Register intro — text",
+        "Record — label/value list",
+        "Advertised documents — file list with sizes",
+        "Actions — buttons"
+      ],
+      "fields": [
+        "Application number (TP-YYYY-NNN)",
+        "Date received",
+        "Address",
+        "Proposal",
+        "Planning officer",
+        "Objections received (count)",
+        "Public notice commenced on",
+        "Status"
+      ],
+      "filters_search": [
+        "Tabs: Application number | Address (street no. from/to, street, suburb) | Date range (received/decision) | Public notice (suburb)",
+        "Checkbox: show only applications on public notice",
+        "Map search via City of Melbourne maps"
+      ],
+      "ctas": [
+        "Support application",
+        "Object to application",
+        "Search again"
+      ],
+      "downloads_media": [
+        "Planning register document",
+        "Application form and title documents",
+        "Plans",
+        "Technical reports"
+      ]
+    },
+    {
+      "page_type": "Neighbourhood page",
+      "url": "https://www.melbourne.vic.gov.au/carlton",
+      "purpose": "Area-filtered aggregator",
+      "primary_user_need": "See what is happening in my area",
+      "sections": [
+        "Intro + ON THIS PAGE anchors",
+        "Area description + Did you know (Indigenous name)",
+        "Updates — carousel",
+        "Events — 3 cards + More events (pre-filtered) + submit event",
+        "News — 3 cards + More news (pre-filtered)",
+        "Active projects and consultations — carousel from Participate (location filter)",
+        "Neighbourhood priorities — survey link",
+        "Quick facts — stat list with comparison and source",
+        "Neighbourhood Partner — named contact person + chat"
+      ],
+      "fields": [
+        "Residents",
+        "Businesses",
+        "Local jobs",
+        "Median age",
+        "% born overseas",
+        "% other language",
+        "% apartments",
+        "% renting",
+        "each with city comparison and data source/year"
+      ]
+    },
+    {
+      "page_type": "Consultation detail",
+      "url": "https://participate.melbourne.vic.gov.au/heritage-strategy",
+      "purpose": "Engagement lifecycle page",
+      "sections": [
+        "Summary",
+        "Status banner (Consultation closed/open)",
+        "Latest updates → What we heard",
+        "News — follow for email updates",
+        "Timeline — stages with complete/active/incomplete state and dates, linked to council meeting papers",
+        "Related resources — accordion",
+        "Contact us"
+      ],
+      "ctas": [
+        "Share your feedback",
+        "Follow project",
+        "Get in touch"
+      ]
+    },
+    {
+      "page_type": "Projects listing",
+      "url": "https://www.melbourne.vic.gov.au/city-projects",
+      "purpose": "Capital works portfolio",
+      "sections": [
+        "Intro with annual portfolio figure (~$280m p.a.)",
+        "Filters",
+        "Card grid (16/page, paginated)",
+        "Past projects (collapsed list)"
+      ],
+      "filters_search": [
+        "Neighbourhood",
+        "Global tag (topic)",
+        "Archived projects? (Yes/No)"
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "name": "Object to a nearby development",
+      "steps": [
+        "Homepage popular page 'Planning permit register'",
+        "Public notice tab → suburb",
+        "Results table (Application, Received, Address, Proposal, Status)",
+        "Application detail → documents",
+        "Object to application"
+      ]
+    },
+    {
+      "name": "Book hard waste",
+      "steps": [
+        "Pay, report, request → Request filter",
+        "Hard waste service page (eligibility, rules)",
+        "Book (external contractor portal)",
+        "Report missed collection (external report form)"
+      ]
+    },
+    {
+      "name": "Have your say",
+      "steps": [
+        "Homepage 'Help shape your city' or neighbourhood page",
+        "Participate project page (open)",
+        "Survey / submission",
+        "Follow updates",
+        "Outcome: What we heard report + council decision on timeline"
+      ]
+    }
+  ],
+  "patterns": {
+    "sector_specific": [
+      "Pay / Request / Report as first-class service action facet",
+      "Neighbourhood pages aggregating news/events/projects/consultations/stats per area",
+      "Statutory planning register with object/support actions",
+      "Public notices citing legal basis and submission deadline",
+      "Contracts register with value bands and expiry",
+      "Council meeting recordings on homepage",
+      "Bin collection calendar per area + collection-days map"
+    ],
+    "shared_archetypes": [
+      "Filtered listing",
+      "Rich content detail",
+      "Hub page with explore cards",
+      "Data register table + detail",
+      "Engagement lifecycle timeline"
+    ],
+    "outliers": [
+      "Neighbourhood Partner named staff contact",
+      "Acknowledgement of Country content (locale-specific)",
+      "18-language machine translation"
+    ],
+    "external_platforms": [
+      "Participate Melbourne (Social Pinpoint)",
+      "Tenderlink",
+      "Opendatasoft open data portal",
+      "services.melbourne.vic.gov.au (report/ask forms)",
+      "Contractor booking portal (Cleanaway)",
+      "Snap Send Solve",
+      "profile.id community profiles",
+      "What's On Melbourne"
+    ]
+  },
+  "benchmark_findings": [
+    {
+      "topic": "projects",
+      "observation": "Projects hub separates Council 'City projects', flagship 'Major projects' and 'External projects' (state-led works affecting the city). The listing filters by Neighbourhood, topic tag and archived flag, paginated card grid (title + one-line summary), with Past projects collapsed. Detail pages are narrative, not structured: 'What will be delivered?', 'Next steps' (expected start date, contractor will notify affected properties), design-plan PDF, FAQ accordion, contact email, link to the related Participate consultation ('we made updates based on your feedback'). Major projects add a photo gallery, 'What's next?' (funding secured), 'What's already happened?' accordion of milestones/documents (business case, master plan), subscribe-to-updates, and a project team email. No status badge, budget, phase or contractor fields were observed.",
+      "fields_or_structure": [
+        "Listing filters: Neighbourhood (الحي), Topic tag (الموضوع), Archived (مؤرشف)",
+        "Hub groups: City projects / Major projects / External projects (مشاريع جهات أخرى)",
+        "Detail: summary, What will be delivered (المخرجات), Next steps (الخطوات القادمة), What's already happened (ما تم إنجازه), gallery, documents, FAQ, contact, subscribe",
+        "Link-back to consultation outcome",
+        "Portfolio-level figure on listing (annual capital works ≈ $280m)"
+      ],
+      "evidence_url": "https://www.melbourne.vic.gov.au/city-projects",
+      "recommendation": "Keep the Portfolio contract but add a structured metadata panel Melbourne lacks: الحالة (مخطط/قيد التنفيذ/مكتمل)، المرحلة، البلدية/الحي، الفترة الزمنية، التكلفة التقديرية، المقاول، آخر تحديث. Adopt Melbourne's narrative blocks (ما سيُنفَّذ، الخطوات القادمة، ما تم إنجازه كخط زمني)، روابط الاستشارة المرتبطة، اشتراك في التحديثات. Listing filters: الحي/البلدية الفرعية، التصنيف، الحالة، مع تبويب 'مشاريع مكتملة'. Add an 'مشاريع جهات أخرى' group for national/state projects affecting the city.",
+      "strength": "strong"
+    },
+    {
+      "topic": "districts",
+      "observation": "10 neighbourhood pages listed in the mega menu (under Home and neighbourhood) and promoted on the homepage ('Explore your neighbourhood'). Each page is an area-filtered aggregator with ON THIS PAGE anchors: description + Indigenous place name, updates carousel, events (pre-filtered 'More events' link + submit an event), news (pre-filtered), active projects & consultations pulled from Participate by location, neighbourhood priorities survey, Quick facts (9 stats each with city-wide comparison and cited source/year), and a named Neighbourhood Partner contact. The same neighbourhood taxonomy is used as a filter on projects, events, news and consultations.",
+      "fields_or_structure": [
+        "Anchors: Updates / Events / News / Projects and consultations / Quick facts / Contact",
+        "Quick facts: residents, businesses, jobs, median age, born overseas %, other language %, apartments %, renting %, mental health % — each 'compared with city' + source",
+        "Named local contact (Neighbourhood Partner)",
+        "Shared taxonomy filter across content types"
+      ],
+      "evidence_url": "https://www.melbourne.vic.gov.au/carlton",
+      "recommendation": "Upgrade the البلدية الفرعية record from a directory card to an area page template: نبذة، أرقام سريعة (مع المقارنة بالمدينة والمصدر وسنة البيانات)، مشاريع الحي، إعلانات واستشارات الحي، أخبار وفعاليات مفلترة، جهة التواصل ومقر البلدية. Make الحي/البلدية a global taxonomy used as a filter in projects, notices, news and consultations so the area page is generated by filtering, not by hand.",
+      "strength": "strong"
+    },
+    {
+      "topic": "notices",
+      "observation": "Three separate structures. (1) Public notices page: short list of current statutory notices (e.g., proposed road discontinuance and sale) plus Tenders block linking to Tenderlink and a Contracts register. Notice detail cites the legal section, shows a plan image, submission rules with a hard deadline, address/email for submissions, right to be heard, privacy note, contact team. (2) Planning permit register: tabbed search (application number / address / date range / on public notice), results table and a detail record with officer, objections count, notice start date, status, advertised documents with file sizes, and Support/Object actions. (3) Contracts register table of awarded contracts >$1m with provider, number, annual value band, expiry; 'Future tenders' points to alert registration.",
+      "fields_or_structure": [
+        "Notice: type, title, reference (CL1593), legal basis (السند النظامي), description, plan/map, submission deadline (آخر موعد للاعتراض), submission channels, hearing rights, contact",
+        "Planning application: number, received date, address, proposal, officer, objections count, notice start date, status, documents",
+        "Contract: title, provider, number, annual value band, expiry date",
+        "Search: tabs by number/address/date/notice-only + suburb"
+      ],
+      "evidence_url": "https://www.melbourne.vic.gov.au/planning-permit-register-search-results?appid=425428",
+      "recommendation": "Confirms the local finding that الإعلان البلدي is its own record family. Add to its schema: السند النظامي، رقم مرجعي، الموقع/مخطط، آخر موعد للاعتراض أو التقديم، قنوات التقديم، الحالة. Add a separate 'سجل الطلبات المعلنة' (planning/building applications on notice) pattern with a tabbed search and a detail record ending in 'تأييد/اعتراض'، and a 'سجل العقود' table (العنوان، المتعاقد، القيمة كنطاق، تاريخ الانتهاء). Tender submission stays a handoff to فرص/اعتماد.",
+      "strength": "strong"
+    },
+    {
+      "topic": "services",
+      "observation": "'I want to pay, report, request' is a header utility link and the service catalogue: a Pay/Request/Report/All filter with featured top tasks (each card tagged with its action), then 7 domain groups with 6 links each and 'View all' (faceted search), plus dedicated 'Report an issue' and 'Make a payment' groups and 'Get involved'. Service pages use breadcrumb, eligibility and rules up front, a boxed primary action ('Book a hard waste collection → Book, External link'), accordion/tab content (Will/Won't be collected), secondary 'Report a missed collection' handoff, alternatives, and 'You might also like'. Transactions run on external portals clearly marked 'External link'.",
+      "fields_or_structure": [
+        "Action facet: Pay (دفع) / Request (طلب) / Report (بلاغ)",
+        "Top tasks cards with action tag",
+        "Domain groups with View all",
+        "Service detail: eligibility, primary action box with external marker, what's included (tabs), secondary report action, alternatives, related services",
+        "Downloadable calendars + area map for location-dependent info"
+      ],
+      "evidence_url": "https://www.melbourne.vic.gov.au/pay-report-request",
+      "recommendation": "Add an action facet (ادفع / اطلب / بلّغ / قدّم) to the service taxonomy alongside الجمهور × المجال, and a header utility link 'أريد أن…' to the catalogue. On service detail keep a single boxed primary handoff (بلدي/فرص/940) with an explicit 'منصة خارجية' marker, plus a secondary action (متابعة/بلاغ) and 'خدمات ذات صلة'. Put eligibility first.",
+      "strength": "strong"
+    },
+    {
+      "topic": "participation",
+      "observation": "Engagement lives on Participate Melbourne. Listing: search, filter by Location/Category/Status (Open/Active/Closed), list/map toggle; cards show status badge, 'Updated' date, closing date in the summary, and area tags. Detail: status banner, Get involved tiles (read draft / share feedback), News with 'Follow this page', and a Timeline whose stages are marked complete/active/incomplete with dates and links to council meeting papers. Closed projects publish a 'What we heard' outcome page: The conversation, Gathering insights (methods), Who we reached (numbers per channel), What we heard, Examples, Impact, Next steps, downloadable engagement report; the main project page then states how feedback changed the final plan. Advisory committee recruitment and EOIs use the same model. No open idea-submission tool was observed.",
+      "fields_or_structure": [
+        "Listing filters: location, category, status; list/map",
+        "Card: title, status, updated date, closing date, areas",
+        "Detail: status, get involved, news/follow, stage timeline (complete/active/upcoming), contact",
+        "Outcome report: conversation, methods, reach numbers, what we heard, impact, next steps, report download"
+      ],
+      "evidence_url": "https://participate.melbourne.vic.gov.au/heritage-strategy/community-consultation",
+      "recommendation": "Model استشارة as a record with الحالة (مفتوحة/قيد الدراسة/مغلقة)، تاريخ الإغلاق، الأحياء، ومسار مراحل (timeline) مرتبط بقرار المجلس. Make 'ماذا سمعنا وماذا فعلنا' a required section for closed consultations: المشاركون بالأرقام، أبرز الآراء، الأثر على القرار، الخطوات التالية، التقرير. Keep idea submission (منصة الأفكار) from local references as a separate, lighter pattern, since Melbourne does not provide one.",
+      "strength": "strong"
+    },
+    {
+      "topic": "transparency",
+      "observation": "About Council → Our performance links the Annual Report and a 'Quarterly Services Dashboard' (not located). The Council Plan page gives an 'At a glance' of Vision / Council Plan / Financial Plan / Asset Plan, strategic priorities in an accordion, and quarterly report cards as PDF+DOCX per quarter, with archives of previous plans. Open data is a separate Opendatasoft portal (categories: Transportation, Sensors, Business, Environment, People, Property, City Council; API; data stories). Governance and transparency groups public notices, registers for inspection, policies, local laws, access to information; council meetings (livestream, recordings, agendas) are promoted on the homepage.",
+      "fields_or_structure": [
+        "Plan hierarchy: vision → 4-year plan → financial plan → asset plan",
+        "Quarterly report card per quarter (PDF + accessible DOCX)",
+        "Open data categories + API + data stories",
+        "Meetings: recordings, upcoming, how to participate"
+      ],
+      "evidence_url": "https://www.melbourne.vic.gov.au/council-plan-vision",
+      "recommendation": "A transparency hub (الشفافية والأداء) with: الخطة الاستراتيجية وأولوياتها، تقارير الأداء الدورية (كل ربع سنة، PDF + صيغة قابلة للوصول)، مؤشرات تشغيلية مختارة على الصفحة (Melbourne relies on PDFs; on-page KPI tiles marked as demo data would be stronger)، رابط البيانات المفتوحة بتصنيفات، الميزانية، أرشيف التقارير. Link consultation timelines to council decisions.",
+      "strength": "moderate"
+    },
+    {
+      "topic": "homepage",
+      "observation": "Order: welcome + one search box ('How can we help?') → Popular pages (7 task cards + 6 quick text links: parking fine, road closures, hard waste, planning scheme, pay rates, parking fees) → 3 campaign features → News (3) → Events (3) → Help shape your city (consultations + register) → Neighbourhoods CTA → For businesses → Council and committee meetings → More to explore (audience hubs). Header carries a persistent 'I want to pay, report, request' utility link. Tasks and search come before news; participation and area routing appear mid-page.",
+      "fields_or_structure": [
+        "Hero = search, not slider",
+        "Top tasks: cards + quick links",
+        "News/events capped at 3 each",
+        "Participation, neighbourhoods, business, meetings as fixed bands"
+      ],
+      "evidence_url": "https://www.melbourne.vic.gov.au/",
+      "recommendation": "For the city profile: search-first hero ('كيف نخدمك؟')، روابط المعاملات السريعة ككروت + روابط نصية، ثم الإعلانات البلدية (المقابل المحلي لـ Public notices)، ثم الأخبار (3)، الاستشارات المفتوحة، مدخل البلديات/الأحياء، الأعمال والاستثمار، وجلسات/قرارات المجلس البلدي. Put news below tasks, and add a persistent 'أريد أن…' link to the service catalogue in the header utility area.",
+      "strength": "strong"
+    }
+  ]
+}

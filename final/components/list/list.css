@@ -1,0 +1,182 @@
+/* =============================================================================
+   List Component
+   manifest: final/components/list/manifest.json + mainifest-2.json
+   Variants: 18 container (2 RTL × 3 Style × 3 Type)
+             36 item atom (2 RTL × 3 Type × 2 Level × 3 Style)
+
+   Marker strategy:
+   - Ordered / Unordered: CSS counters + ::before
+     No marker HTML element. The CSS generates the marker automatically.
+   - With Icon: flex child span.list__icon, first in the row.
+   - RTL: the row follows the text direction, so markers start on the right.
+   ============================================================================= */
+
+/* ---- Arabic alphabetic counter for RTL Level Two -------------------------- */
+/*
+ * Requires @counter-style support: Chrome 91+, Firefox 33+, Safari 17+.
+ * TODO: verify minimum Safari version requirement for this project.
+ * If Safari < 17 must be supported, replace with a static fallback or
+ * JS-based counter injection.
+ */
+@counter-style arabic-alpha {
+  system: alphabetic;
+  symbols: 'أ' 'ب' 'ت' 'ث' 'ج' 'ح' 'خ' 'د' 'ذ' 'ر' 'ز' 'س' 'ش' 'ص' 'ض' 'ط' 'ظ' 'ع' 'غ' 'ف' 'ق' 'ك' 'ل' 'م' 'ن' 'ه' 'و' 'ي';
+}
+
+/* ---- Base container ------------------------------------------------------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ---- Counter setup for ordered lists -------------------------------------- */
+
+.list--ordered {
+  counter-reset: list-level-one;
+}
+
+.list--ordered .list__item--level-one {
+  counter-increment: list-level-one;
+  counter-reset: list-level-two;
+}
+
+.list--ordered .list__item--level-two {
+  counter-increment: list-level-two;
+}
+
+/* ---- Base list item ------------------------------------------------------- */
+
+.list__item {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--list-item-gap);
+  padding: 0;
+}
+
+/* Ordered and With Icon items align children to center vertically */
+.list--ordered .list__item,
+.list--with-icon .list__item {
+  align-items: center;
+}
+
+/* ---- Item text ------------------------------------------------------------ */
+
+.list__text {
+  font-family: var(--list-item-font-family);
+  font-size: var(--list-item-font-size);
+  font-weight: var(--list-item-font-weight);
+  line-height: var(--list-item-line-height);
+  font-style: normal;
+}
+
+/* ---- Markers via ::before ------------------------------------------------- */
+/*
+ * ::before is the first flex item: LEFT of the text in LTR, RIGHT in RTL.
+ */
+
+.list--ordered .list__item--level-one::before,
+.list--ordered .list__item--level-two::before,
+.list--unordered .list__item--level-one::before,
+.list--unordered .list__item--level-two::before {
+  flex-shrink: 0;
+  font-family: var(--list-item-font-family);
+  font-size: var(--list-item-font-size);
+  font-weight: var(--list-item-font-weight);
+  line-height: var(--list-item-line-height);
+}
+
+/* Ordered — Level One: "1-", "2-", … */
+.list--ordered .list__item--level-one::before {
+  content: counter(list-level-one) "-";
+}
+
+/* Ordered — LTR Level Two: "a-", "b-", … */
+.list--ordered .list__item--level-two::before {
+  content: counter(list-level-two, lower-alpha) "-";
+}
+
+/* Unordered — Level One: "-" */
+.list--unordered .list__item--level-one::before {
+  content: "-";
+}
+
+/* Unordered — Level Two: "•" */
+.list--unordered .list__item--level-two::before {
+  content: "•";
+}
+
+/* ---- RTL markers ---------------------------------------------------------- */
+/*
+ * No position rule is needed: the flex row follows the text direction, so
+ * ::before starts on the RIGHT, as in Figma. The digit and its dash follow the
+ * direction too ("1-" renders with the dash between the digit and the text).
+ * Only the Level Two counter changes, to Arabic letters: "أ-", "ب-", …
+ */
+.list--ordered[dir="rtl"] .list__item--level-two::before,
+[dir="rtl"] .list--ordered .list__item--level-two::before {
+  content: counter(list-level-two, arabic-alpha) "-";
+}
+
+/* ---- Icon (With Icon type) ----------------------------------------------- */
+
+.list__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--list-item-icon-size);
+  height: var(--list-item-icon-size);
+  color: inherit;
+}
+
+.list__icon svg {
+  display: block;
+  width: var(--list-item-icon-size);
+  height: var(--list-item-icon-size);
+}
+
+/* ---- Nesting levels ------------------------------------------------------- */
+
+/* Level One: default state, no indent */
+.list__item--level-one {
+  padding-inline-start: 0;
+}
+
+.list__item--level-two {
+  padding-inline-start: var(--list-item-indent);
+}
+
+/* ---- Style: Primary ------------------------------------------------------- */
+
+.list--primary .list__item::before,
+.list--primary .list__text,
+.list--primary .list__icon {
+  color: var(--list-text-primary);
+}
+
+/* ---- Style: Neutral ------------------------------------------------------- */
+
+.list--neutral .list__item::before,
+.list--neutral .list__text,
+.list--neutral .list__icon {
+  color: var(--list-text-neutral);
+}
+
+/* ---- Style: On-Color ------------------------------------------------------ */
+
+.list--on-color .list__item::before,
+.list--on-color .list__text,
+.list--on-color .list__icon {
+  color: var(--list-text-oncolor);
+}
+
+/*
+ * .list--unordered: no additional CSS required beyond base .list styles.
+ * Exists as a semantic classifier for template authors and audit rules.
+ */

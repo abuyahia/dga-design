@@ -1,0 +1,52 @@
+{
+ "source": "Figma — Components Library, Platforms Code (Community); read through the Figma API",
+ "format": "\"prop ~Axis\": {value: axis values}; ELSE = every other value. lay = direction,gap,paddingTop,Right,Bottom,Left; str = stroke width align; wh = width x height.",
+ "component_sets": {
+  "Button-Close": {
+   "id": "2763:420129",
+   "filter": "",
+   "variants": 32,
+   "axes": [
+    "Size",
+    "State",
+    "On-color"
+   ],
+   "nodes": {
+    "(root)": {
+     "wh ~Size": {
+      "20x20": "x Small",
+      "24x24": "Small",
+      "32x32": "Medium",
+      "40x40": "Large"
+     },
+     "lay": "H,0,0,0,0,0 CENTER/CENTER",
+     "rad": "4",
+     "fill ~State·On-color": {
+      "#f3f4f6|Button/button-background-neutral-hovered": "Hovered·False",
+      "#e5e7eb|Button/button-background-neutral-pressed": "Pressed·False",
+      "#ffffff@0.2|Button/button-background-transparent-hovered": "Hovered·True",
+      "#ffffff@0.4|Button/button-background-transparent-pressed": "Pressed·True",
+      "-": "ELSE"
+     },
+     "str ~State·On-color": {
+      "#161616|Border/border-black 2 I": "Focused·False",
+      "#ffffff|Border/border-white 2 I": "Focused·True",
+      "-": "ELSE"
+     }
+    },
+    "multiplication-sign": {
+     "t": "INSTA",
+     "wh ~Size": {
+      "16x16": "x Small",
+      "24x24": "Large",
+      "20x20": "Small | Medium"
+     },
+     "ico ~On-color": {
+      "multiplication-sign F #161616|Icon/icon-default": "False",
+      "multiplication-sign F #ffffff|Icon/icon-oncolor": "True"
+     }
+    }
+   }
+  }
+ }
+}

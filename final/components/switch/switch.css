@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Switch — native checkbox with role="switch"
+   Figma: Switch (20 variants) + Switch Label (4 variants). See analysis.md.
+   ========================================================================== */
+
+/* ── 1. Control ────────────────────────────────────────────────────────── */
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--switch-width);
+  block-size: var(--switch-height);
+  cursor: pointer;
+}
+
+/* The native input covers the control: it owns pointer, keyboard and form value. */
+.switch__input {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-content);
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* The border is always present and takes the fill colour when on, so the thumb
+   offset (measured from the outer edge in Figma) never changes. */
+.switch__track {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  border: var(--switch-border-width) solid var(--switch-off-color);
+  border-radius: var(--switch-radius);
+  background: transparent;
+  transition: background-color var(--switch-transition), border-color var(--switch-transition);
+}
+
+/* Thumb */
+.switch__track::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--switch-thumb-offset) - var(--switch-border-width));
+  inset-inline-start: calc(var(--switch-thumb-offset) - var(--switch-border-width));
+  inline-size: var(--switch-thumb-size);
+  block-size: var(--switch-thumb-size);
+  border-radius: var(--switch-radius);
+  background: var(--switch-off-color);
+  transition: inset-inline-start var(--switch-transition), background-color var(--switch-transition);
+}
+
+/* Halo (hover, pressed) and focus ring share one layer outside the track */
+.switch__track::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * (var(--switch-halo-width) + var(--switch-border-width)));
+  box-sizing: border-box;
+  border: var(--switch-halo-width) solid var(--switch-halo-color);
+  border-radius: var(--switch-radius);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── 2. On ─────────────────────────────────────────────────────────────── */
+
+.switch__input:checked + .switch__track {
+  border-color: var(--switch-on-color);
+  background: var(--switch-on-color);
+}
+
+.switch__input:checked + .switch__track::before {
+  inset-inline-start: calc(100% - var(--switch-thumb-size) - var(--switch-thumb-offset) + var(--switch-border-width));
+  background: var(--switch-thumb-on-color);
+  box-shadow: var(--switch-thumb-shadow);
+}
+
+/* ── 3. Hovered ────────────────────────────────────────────────────────── */
+
+.switch__input:hover:not(:disabled) + .switch__track {
+  border-color: var(--switch-off-color-hover);
+}
+
+.switch__input:hover:not(:disabled) + .switch__track::before {
+  background: var(--switch-off-color-hover);
+}
+
+.switch__input:checked:hover:not(:disabled) + .switch__track {
+  border-color: var(--switch-on-color-hover);
+  background: var(--switch-on-color-hover);
+}
+
+.switch__input:checked:hover:not(:disabled) + .switch__track::before {
+  background: var(--switch-thumb-on-color);
+}
+
+.switch__input:hover:not(:disabled) + .switch__track::after,
+.switch__input:active:not(:disabled) + .switch__track::after {
+  opacity: 1;
+}
+
+/* ── 4. Pressed ────────────────────────────────────────────────────────── */
+
+.switch__input:active:not(:disabled) + .switch__track {
+  border-color: var(--switch-off-color-pressed);
+}
+
+.switch__input:active:not(:disabled) + .switch__track::before {
+  background: var(--switch-off-color-pressed);
+}
+
+.switch__input:checked:active:not(:disabled) + .switch__track {
+  border-color: var(--switch-on-color-pressed);
+  background: var(--switch-on-color-pressed);
+}
+
+.switch__input:checked:active:not(:disabled) + .switch__track::before {
+  background: var(--switch-thumb-on-color);
+}
+
+/* ── 5. Focused (keyboard) ─────────────────────────────────────────────── */
+
+.switch__input:focus-visible + .switch__track::after {
+  border-width: var(--switch-focus-width);
+  border-color: var(--switch-focus-color-off);
+  border-radius: var(--switch-focus-radius);
+  opacity: 1;
+}
+
+.switch__input:checked:focus-visible + .switch__track::after {
+  border-color: var(--switch-focus-color-on);
+}
+
+/* ── 6. Disabled ───────────────────────────────────────────────────────── */
+
+.switch:has(.switch__input:disabled),
+.switch-field__row:has(.switch__input:disabled) {
+  cursor: not-allowed;
+}
+
+.switch__input:disabled + .switch__track {
+  border-color: var(--switch-off-border-disabled);
+}
+
+.switch__input:disabled + .switch__track::before {
+  background: var(--switch-color-disabled);
+}
+
+.switch__input:checked:disabled + .switch__track {
+  border-color: var(--switch-color-disabled);
+  background: var(--switch-color-disabled);
+}
+
+.switch__input:checked:disabled + .switch__track::before {
+  background: var(--switch-thumb-on-color);
+  box-shadow: none;
+}
+
+/* ── 7. Switch with label ──────────────────────────────────────────────── */
+
+.switch-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--switch-field-gap);
+  inline-size: 100%;
+  max-inline-size: var(--switch-field-width);
+  font-family: var(--switch-field-font-family);
+}
+
+.switch-field__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--switch-field-row-gap);
+  cursor: pointer;
+}
+
+.switch-field__label {
+  flex: 1;
+  min-inline-size: 0;
+  color: var(--switch-field-label-color);
+  font-size: var(--switch-field-label-font-size);
+  font-weight: var(--switch-field-label-font-weight);
+  line-height: var(--switch-field-label-line-height);
+}
+
+.switch-field__helper {
+  margin: 0;
+  padding-inline-start: calc(var(--switch-width) + var(--switch-field-row-gap));
+  color: var(--switch-field-helper-color);
+  font-size: var(--switch-field-helper-font-size);
+  font-weight: var(--switch-field-helper-font-weight);
+  line-height: var(--switch-field-helper-line-height);
+}
+
+/* The icon ends where the switch ends; the message lines up with the label. */
+.switch-field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--switch-field-row-gap);
+  min-block-size: var(--switch-field-error-height);
+  margin: 0;
+  padding-inline-start: calc(var(--switch-width) - var(--switch-field-error-icon-size));
+  color: var(--switch-field-error-color);
+  font-size: var(--switch-field-helper-font-size);
+  font-weight: var(--switch-field-label-font-weight);
+  line-height: var(--switch-field-helper-line-height);
+}
+
+.switch-field__error-icon {
+  flex: none;
+  inline-size: var(--switch-field-error-icon-size);
+  block-size: var(--switch-field-error-icon-size);
+}
+
+.switch-field__error > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Trailing switch: the label comes first in the markup, the switch last. */
+.switch-field--trailing .switch-field__helper {
+  padding-inline: 0 var(--switch-width);
+}
+
+.switch-field--trailing .switch-field__error {
+  gap: var(--switch-field-error-gap-trailing);
+  padding-inline-start: 0;
+}
+
+/* ── 8. User preferences ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .switch__track,
+  .switch__track::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .switch__track { border-color: CanvasText; }
+  .switch__track::before { background: CanvasText; forced-color-adjust: none; }
+  .switch__input:checked + .switch__track { border-color: Highlight; background: Highlight; forced-color-adjust: none; }
+  .switch__input:checked + .switch__track::before { background: HighlightText; }
+  .switch__input:disabled + .switch__track { border-color: GrayText; }
+  .switch__input:disabled + .switch__track::before { background: GrayText; }
+  .switch__input:focus-visible + .switch__track::after { border-color: Highlight; }
+}

@@ -1,0 +1,45 @@
+/* Section frame, form rows and result come from styles/composites/feedback.css. */
+.page-feedback h2 { font-weight: var(--font-weight-body); }
+.page-feedback:not([data-state="open"]) .feedback-close,
+.page-feedback[data-state="open"] .feedback-summary .feedback-statistics { display: none; }
+.page-feedback .feedback-form { margin-block-start: var(--space-32); }
+/* The hint sets the line height, so a wrapped second line keeps its own 20px. */
+.page-feedback .feedback-reasons legend { font: var(--font-body-small); color: var(--gray-500); }
+.page-feedback .feedback-reasons legend strong { font-size: var(--fs-text-md); line-height: var(--lh-text-md); font-weight: var(--font-weight-semibold); color: var(--color-text-strong); }
+.page-feedback .feedback-reasons, .page-feedback .feedback-comment { flex: 1 1 50%; }
+.page-feedback .feedback-reasons { padding-inline-end: var(--space-32); }
+.page-feedback .feedback-reason { display: flex; align-items: center; gap: var(--space-16); color: var(--gray-800); font-weight: var(--font-weight-medium); }
+.page-feedback .feedback-reason:not([hidden]) ~ .feedback-reason { margin-block-start: var(--space-16); }
+/* A floated legend is a normal item of the flex row. */
+.page-feedback .feedback-gender { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); }
+.page-feedback .feedback-gender legend { float: inline-start; margin: 0; }
+.page-feedback .feedback-gender .radio { gap: var(--space-12); padding: var(--space-4); padding-inline-end: 0; color: var(--gray-800); font-weight: var(--font-weight-medium); }
+/* Figma draws the third option on mobile only. */
+.page-feedback .feedback-gender .radio:nth-of-type(3) { display: none; }
+
+@container feedback (max-width: 767px) {
+ .page-feedback:not([data-state="open"]) .feedback-question { display: contents; }
+ .page-feedback:not([data-state="open"]) .feedback-choices { order: 1; gap: var(--space-8); }
+ .page-feedback[data-state="open"] .feedback-summary { align-items: stretch; gap: var(--space-24); }
+ .page-feedback[data-state="open"] .feedback-question { flex-wrap: wrap; row-gap: var(--space-16); }
+ .page-feedback .feedback-close { order: -1; }
+ /* Button Medium. The size changes with the width, so a class cannot set it. */
+ .page-feedback .feedback-choices .btn {
+  height: var(--button-md-height);
+  min-height: var(--button-md-height);
+  max-height: var(--button-md-height);
+  padding-block: calc((var(--button-md-height) - var(--button-md-label-line-height)) / 2 - var(--_btn-border-width));
+  padding-inline: calc(var(--button-md-padding-inline) - var(--_btn-border-width));
+  gap: var(--button-md-gap);
+  font-size: var(--button-md-label-font-size);
+  line-height: var(--button-md-label-line-height);
+ }
+ .page-feedback .feedback-reasons, .page-feedback .feedback-comment { flex: none; }
+ .page-feedback .feedback-reasons { padding-inline-end: 0; }
+ .page-feedback .feedback-gender { flex-direction: column; align-items: flex-start; }
+ .page-feedback .feedback-gender .radio:nth-of-type(3) { display: inline-flex; }
+ /* The Arabic mobile frame lists the options in the opposite order. */
+ .page-feedback .feedback-gender:lang(ar) .radio:nth-of-type(1) { order: 3; }
+ .page-feedback .feedback-gender:lang(ar) .radio:nth-of-type(2) { order: 2; }
+ .page-feedback .feedback-gender:lang(ar) .radio:nth-of-type(3) { order: 1; }
+}
