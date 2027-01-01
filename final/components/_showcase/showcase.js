@@ -63,6 +63,7 @@
     { id: 'life-journeys', folder: 't-components', label: 'Template: Life Journeys' },
     { id: 'about-entity', folder: 't-components', label: 'Template: About Entity' },
     { id: 'e-participation', folder: 't-components', label: 'Template: e-Participation' },
+    { id: 'content-page', folder: 't-components', label: 'Template: Content Page' },
     { id: 'link', label: 'Link' },
     { id: 'list', label: 'List' },
     { id: 'loading', label: 'Loading' },

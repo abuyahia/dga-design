@@ -146,9 +146,10 @@ def write_page(base, name, title, body, *, lang='ar', styles, components=(), com
 
 
 def hero(title, crumbs, text='', lang='ar', name='t'):
-    """Breadcrumb, page title and optional text. crumbs: ((label, href), …) without the current page."""
+    """Breadcrumb, page title and optional text. crumbs: ((label, href), …) without the current page.
+    text: one paragraph or a tuple of paragraphs."""
     trail = [{'label': label, 'href': href} for label, href in crumbs] + [{'label': title, 'current': True}]
-    lead = f'<p>{e(text)}</p>' if text else ''
+    lead = ''.join(f'<p>{e(part)}</p>' for part in ((text,) if isinstance(text, str) else text) if part)
     return f'<div class="{name}-hero"><div class="t-container {name}-hero__content">{render_breadcrumb(trail, render, navigation_label=SITE[lang]["crumbs"])}<h1>{e(title)}</h1>{lead}</div></div>'
 
 

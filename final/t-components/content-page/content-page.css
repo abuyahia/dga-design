@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Content Page: layout of the template only.
+   Every control comes from final/components and final/s-components; the page
+   frame comes from final/t-components/_shared/template.css.
+   Figma: Content Page Template (see reference.json).
+   ========================================================================== */
+
+:root {
+  --cp-contents-width: 222px;
+  --cp-media-height: 379px;
+}
+
+:is(.cp-hero, .cp-sections) :is(h1, h2, h3, p) { margin: 0; }
+/* A word longer than a phone screen breaks instead of widening the page. */
+:is(.cp-hero, .cp-sections) :is(h1, h2, h3) { overflow-wrap: anywhere; }
+
+/* ── 1. Introduction ───────────────────────────────────────────────────── */
+
+.cp-hero { padding-block-start: var(--space-40); }
+.cp-hero__content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-24); }
+.cp h1 { font: var(--font-weight-heading) var(--fs-display-lg) / var(--lh-display-lg) var(--font-sans); letter-spacing: var(--trk-display-lg); }
+.cp-hero h1 + p { font-size: var(--fs-text-lg); font-weight: var(--font-weight-semibold); line-height: var(--lh-text-lg); }
+
+/* ── 2. Sections ───────────────────────────────────────────────────────── */
+
+.cp-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-32); padding-block: var(--space-32) var(--space-40); }
+.cp-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
+.cp-section,
+.cp-subsection { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.cp-subsection { margin-block-start: var(--space-16); }
+.cp-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
+.cp-flow--tight { gap: var(--space-8); }
+
+.cp :is(h2, h3)[id] { scroll-margin-block-start: var(--space-24); }
+.cp-section h2 { font: var(--font-weight-heading) var(--fs-display-sm) / var(--lh-display-sm) var(--font-sans); letter-spacing: var(--trk-display-sm); }
+
+/* The subsections are numbered inside their section. The number is visual only:
+   the second content value keeps it out of the name of the heading. */
+.cp-section { counter-reset: cp-subsection; }
+.cp-section h3 { display: flex; counter-increment: cp-subsection; font: var(--font-weight-heading) var(--fs-display-xs) / var(--lh-display-xs) var(--font-sans); letter-spacing: var(--trk-display-xs); }
+.cp-section h3::before { flex: none; box-sizing: border-box; min-inline-size: var(--space-36); padding-inline-end: var(--space-8); text-align: end; content: counter(cp-subsection) "."; content: counter(cp-subsection) "." / ""; }
+
+.cp-media { block-size: var(--cp-media-height); background: var(--gray-100); }
+.cp-media > :is(img, video) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+/* A video is never cropped: captions and sign language stay whole. */
+.cp-media > video { object-fit: contain; }
+
+/* ── 3. Heavy content: contents beside the sections ────────────────────── */
+
+.cp-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
+.cp-layout > .table-of-contents { max-inline-size: var(--cp-contents-width); }
+
+@media (min-width: 1024px) {
+  .cp-layout { grid-template-columns: var(--cp-contents-width) minmax(0, 1fr); }
+  .cp-layout > .table-of-contents { position: sticky; inset-block-start: var(--space-24); align-self: start; max-block-size: calc(100dvh - var(--space-48)); overflow-y: auto; }
+}
+
+@media print {
+  .cp-section :is(h2, h3) { break-after: avoid; }
+  .cp-media { break-inside: avoid; }
+}
