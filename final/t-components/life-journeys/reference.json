@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "life-journeys",
+    "description": "Life Journeys template of Platforms Code: home, journey listing, journey detail, progress and the two dialogs."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Life Journeys Template - Platform Code (Community)",
+    "file_key": "4fUJsoOwaLPpcmPaT1Is76",
+    "frames": "desktop 1440px only"
+  },
+  "axes": [
+    "screen"
+  ],
+  "axis_values": {
+    "screen": [
+      "home",
+      "journeys",
+      "journeys-member",
+      "journey-detail",
+      "journey-detail-member",
+      "journey-start",
+      "journey-progress",
+      "journey-completed"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "axes_only",
+  "screens": [
+    {
+      "name": "الصفحة الرئيسية",
+      "states": [
+        {
+          "name": "الرئيسية",
+          "page": "home.html",
+          "node": "143:9683"
+        }
+      ]
+    },
+    {
+      "name": "رحلات الحياة: زائر",
+      "states": [
+        {
+          "name": "القائمة",
+          "page": "journeys.html",
+          "node": "143:10706"
+        },
+        {
+          "name": "التعريف 1",
+          "page": "journeys.html#onboarding",
+          "node": "143:9918"
+        },
+        {
+          "name": "التعريف 2",
+          "page": "journeys.html#onboarding-2",
+          "node": "143:9838"
+        },
+        {
+          "name": "التعريف 3",
+          "page": "journeys.html#onboarding-3",
+          "node": "143:9939"
+        }
+      ]
+    },
+    {
+      "name": "رحلات الحياة: مستخدم مسجل",
+      "states": [
+        {
+          "name": "رحلاتي الحالية",
+          "page": "journeys-member.html",
+          "node": "2:35796"
+        },
+        {
+          "name": "جميع الرحلات",
+          "page": "journeys-member.html#all",
+          "node": "2:36068"
+        },
+        {
+          "name": "رحلاتي المكتملة",
+          "page": "journeys-member.html#completed",
+          "node": "2:35933"
+        }
+      ]
+    },
+    {
+      "name": "تفاصيل الرحلة: زائر",
+      "states": [
+        {
+          "name": "الخطوات",
+          "page": "journey-detail.html",
+          "node": "359:38106"
+        },
+        {
+          "name": "المتطلبات الرئيسية",
+          "page": "journey-detail.html#requirements",
+          "node": "359:38265"
+        },
+        {
+          "name": "الخدمات المرتبطة",
+          "page": "journey-detail.html#services",
+          "node": "359:37962"
+        }
+      ]
+    },
+    {
+      "name": "تفاصيل الرحلة: مستخدم مسجل",
+      "states": [
+        {
+          "name": "الخطوات",
+          "page": "journey-detail-member.html",
+          "node": "143:12202"
+        },
+        {
+          "name": "المتطلبات الرئيسية",
+          "page": "journey-detail-member.html#requirements",
+          "node": "374:51118"
+        },
+        {
+          "name": "الخدمات المرتبطة",
+          "page": "journey-detail-member.html#services",
+          "node": "374:50972"
+        }
+      ]
+    },
+    {
+      "name": "بداية الرحلة",
+      "states": [
+        {
+          "name": "0 من 6",
+          "page": "journey-start.html",
+          "node": "382:52879"
+        }
+      ]
+    },
+    {
+      "name": "متابعة الرحلة",
+      "states": [
+        {
+          "name": "1 من 6",
+          "page": "journey-progress.html",
+          "node": "2:35504"
+        }
+      ]
+    },
+    {
+      "name": "اكتمال الرحلة",
+      "states": [
+        {
+          "name": "6 من 6",
+          "page": "journey-completed.html",
+          "node": "143:14033"
+        },
+        {
+          "name": "التقييم",
+          "page": "journey-completed.html#rating",
+          "node": "143:14166"
+        }
+      ]
+    }
+  ]
+}

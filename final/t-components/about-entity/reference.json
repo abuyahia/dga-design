@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "about-entity",
+    "description": "About The Entity template of Platforms Code: a landing page that leads to the topics about the entity."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "About The Entity Template (Community)",
+    "file_key": "GCDz6m5HrTPP19gQgmWThH",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": [
+    "language"
+  ],
+  "axis_values": {
+    "language": [
+      "ar",
+      "en"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {
+      "name": "عن الجهة: عربي",
+      "states": [
+        {
+          "name": "سطح المكتب",
+          "page": "about.html",
+          "node": "2805:7167"
+        },
+        {
+          "name": "الجوال",
+          "page": "about.html",
+          "node": "2805:7238"
+        }
+      ]
+    },
+    {
+      "name": "About The Entity: English",
+      "states": [
+        {
+          "name": "Desktop",
+          "page": "about-en.html",
+          "node": "2805:7260"
+        },
+        {
+          "name": "Mobile",
+          "page": "about-en.html",
+          "node": "2805:7216"
+        }
+      ]
+    }
+  ]
+}

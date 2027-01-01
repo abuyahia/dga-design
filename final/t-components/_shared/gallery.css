@@ -1,0 +1,8 @@
+/* Gallery of the template screens: a 1440px page shown at a reduced scale. */
+.t-gallery__states { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); margin: 0 0 var(--space-16); padding: 0; list-style: none; }
+.t-gallery__states bdi { color: var(--gray-500); font-size: var(--fs-text-xs); }
+.t-gallery__frame { container-type: inline-size; aspect-ratio: 16 / 10; overflow: hidden; border: var(--border-width-thin) solid var(--gray-300); border-radius: var(--radius-md); background: var(--white); direction: ltr; }
+.t-gallery__frame iframe { inline-size: 400%; block-size: 400%; border: 0; transform: scale(.25); transform-origin: 0 0; }
+@media (min-width: 768px) {
+  .t-gallery__frame iframe { inline-size: 160%; block-size: 160%; transform: scale(.625); }
+}
