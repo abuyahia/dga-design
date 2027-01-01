@@ -28,6 +28,7 @@
   cursor: pointer;
   border-radius: var(--pagination-item-radius);
   color: currentColor;
+  text-decoration: none;
   padding: 0;
 }
 
@@ -68,6 +69,7 @@
   font-family: var(--pagination-font-family);
   font-weight: var(--font-weight-body);
   font-style: normal;
+  text-decoration: none;
   padding: 0;
 }
 
@@ -83,9 +85,14 @@
 .pagination--lg .pagination__item {
   padding: var(--pagination-item-lg-padding);
   height: var(--pagination-item-lg-size);
-  min-width: var(--pagination-item-lg-size);
+  min-width: var(--pagination-item-lg-min-width);
   font-size: var(--pagination-item-lg-font-size);
   line-height: var(--pagination-item-lg-line-height);
+}
+
+/* The overflow trigger keeps its square when the numbers are as wide as their digits. */
+.pagination--lg .pagination__item--overflow {
+  min-width: var(--pagination-item-lg-size);
 }
 
 /* ─── Size: Medium ───────────────────────────────────────────── */
@@ -179,8 +186,8 @@
 
 .pagination--lg .pagination__item[aria-current="page"]::after,
 .pagination--lg .pagination__item--current::after {
-  inset-inline-start: var(--pagination-item-lg-padding);
-  width: calc(100% - var(--pagination-item-lg-padding) * 2);
+  /* 8px from each side, and never narrower than the 24px bar of Figma. */
+  inset-inline: min(var(--pagination-item-lg-padding), (100% - var(--space-24)) / 2);
 }
 
 .pagination--md .pagination__item[aria-current="page"]::after,
@@ -280,6 +287,7 @@
   font-weight: var(--font-weight-body);
   font-style: normal;
   text-align: start;
+  text-decoration: none;
 }
 
 .pagination__overflow-option:hover {
@@ -302,6 +310,23 @@
   flex-shrink: 0;
   width: var(--space-20);
   height: var(--space-20);
+}
+
+/* Options made from one list may all hold the icon; only the selected one shows it. */
+.pagination__overflow-option:not(.pagination__overflow-option--selected, [aria-selected="true"], [aria-current="page"]) > .pagination__overflow-check {
+  display: none;
+}
+
+/* ─── User preferences ───────────────────────────────────────── */
+
+/* Without JavaScript the list opens while its button has the focus. */
+@media (scripting: none) {
+  .pagination__overflow-wrapper:focus-within .pagination__overflow-panel { display: flex; }
+}
+
+@media (forced-colors: active) {
+  .pagination__item[aria-current="page"]::after,
+  .pagination__item--current::after { background: Highlight; }
 }
 
 /* ─── RTL support ────────────────────────────────────────────── */

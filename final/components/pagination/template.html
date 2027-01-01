@@ -10,11 +10,12 @@
     Overflow trigger pattern:
       Wrap trigger button + panel in <span class="pagination__overflow-wrapper">.
       The panel MUST be a sibling of the button (not a child) — HTML forbids <button> inside <button>.
-      Toggle aria-expanded="true" on the trigger button via JS to show the panel.
+      pagination.js toggles aria-expanded on the trigger button to show the panel.
 
   Dependencies:
     - token.css (design tokens)
     - pagination.css (this component)
+    - pagination.js (opens the overflow panel)
     - [optional] button.css (for nav button interactive states)
 -->
 

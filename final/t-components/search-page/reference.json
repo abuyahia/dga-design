@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "search-page",
+    "description": "Search Page template of Platforms Code: service results as a list or as a grid of three columns, and general results as links."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Search Page Template - Platforms Code (Community)",
+    "file_key": "yIHhsN87E4xy7t7TEHaPAV",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": ["language"],
+  "axis_values": {"language": ["ar", "en"]},
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {"name": "البحث عن خدمات، قائمة: عربي", "states": [
+      {"name": "سطح المكتب", "page": "search-services.html", "node": "32:3532"},
+      {"name": "الجوال", "page": "search-services.html", "node": "39:45381"}]},
+    {"name": "Services, list: English", "states": [
+      {"name": "Desktop", "page": "search-services-en.html", "node": "1:27970"},
+      {"name": "Mobile", "page": "search-services-en.html", "node": "39:22444"}]},
+    {"name": "البحث عن خدمات، ثلاثة أعمدة: عربي", "states": [
+      {"name": "سطح المكتب", "page": "search-services-grid.html", "node": "32:3578"}]},
+    {"name": "Services, three columns: English", "states": [
+      {"name": "Desktop", "page": "search-services-grid-en.html", "node": "29:1952"}]},
+    {"name": "البحث العام: عربي", "states": [
+      {"name": "سطح المكتب", "page": "search-general.html", "node": "32:3638"},
+      {"name": "الجوال", "page": "search-general.html", "node": "39:22548"}]},
+    {"name": "General results: English", "states": [
+      {"name": "Desktop", "page": "search-general-en.html", "node": "30:16904"},
+      {"name": "Mobile", "page": "search-general-en.html", "node": "39:44008"}]}
+  ]
+}

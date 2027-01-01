@@ -122,6 +122,27 @@ Platform Code Design System — Internal component contract.
 
 ---
 
+## Page links
+
+Pages with their own address use `<a href>` with the same classes instead of `<button>`.
+
+- The current page carries `aria-current="page"`, also inside the overflow panel, where it shows the check icon.
+- The panel is then a plain list: no `listbox` or `option` roles, and no `aria-haspopup` on the trigger. Give the panel an `id` and the trigger `aria-controls`.
+- A switched-off arrow has no `href` and carries `aria-disabled="true"` and `role="link"`.
+
+`--pagination-item-lg-min-width` (40px) may be set to `0` on a parent, so that large numbers are as wide as their digits.
+
+## JavaScript
+
+`pagination.js` opens and closes the overflow panel: press on the trigger, a choice, Escape,
+a press outside, or focus leaving it. After a choice or Escape the focus returns to the
+trigger. It works for panels added later too. It is needed only with an overflow trigger.
+Without JavaScript the panel opens while the trigger has the focus.
+
+`pagination__item--current` on the trigger shows that the current page is inside its panel.
+
+---
+
 ## RTL
 
 Apply `dir="rtl"` directly on the `<nav class="pagination">` element.
@@ -165,6 +186,7 @@ See `analysis.md` — Missing Tokens for mapping details.
 --pagination-item-md-padding
 --pagination-item-sm-padding
 --pagination-item-lg-size
+--pagination-item-lg-min-width
 --pagination-item-md-size
 --pagination-item-sm-size
 --pagination-nav-lg-size
@@ -208,6 +230,7 @@ See `analysis.md` — Missing Tokens for mapping details.
 |------------|----------|-------|
 | `token.css` | Yes | Global design tokens (CSS variables) |
 | `pagination.css` | Yes | This component |
+| `pagination.js` | With an overflow trigger | Opens and closes the page list |
 | `button.css` | Optional | Provides full interactive states for nav buttons |
 
 ---

@@ -67,6 +67,10 @@ try {
   const {runContentPage}=await import('./browser-content-page-cases.mjs');
   results.push(...await runContentPage({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='search-page') {
+  const {runSearchPage}=await import('./browser-search-page-cases.mjs');
+  results.push(...await runSearchPage({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='radio') {
   const {runRadio}=await import('./browser-radio-cases.mjs');
   results.push(...await runRadio({send,evaluate,wait,root}));
