@@ -33,7 +33,7 @@
   /* ── Component registry ──────────────────────────────────────────────── */
   /*
      Add a new entry here whenever a new component gains a showcase.
-     Order determines sidebar order. Composites in final/s-components need folder: 's-components'.
+     Order determines sidebar order. Composites in final/s-components need folder: 's-components', templates in final/t-components folder: 't-components'.
   */
   var COMPONENTS = [
     { id: 'accordion', label: 'Accordion' },
@@ -48,6 +48,7 @@
     { id: 'chip', label: 'Chip' },
     { id: 'code-snippet', folder: 's-components', label: 'Code Snippet' },
     { id: 'content-switcher', label: 'Content Switcher' },
+    { id: 'cookies-banner', folder: 's-components', label: 'Cookies Banner' },
     { id: 'date-picker', folder: 's-components', label: 'Date Picker' },
     { id: 'dga-links', label: 'DGA Links' },
     { id: 'digital-stamp', folder: 's-components', label: 'Digital Stamp' },
@@ -59,6 +60,9 @@
     { id: 'inline-alert', folder: 's-components', label: 'Inline Alert' },
     { id: 'input-affix', label: 'Input Affix' },
     { id: 'label', label: 'Label' },
+    { id: 'life-journeys', folder: 't-components', label: 'Template: Life Journeys' },
+    { id: 'about-entity', folder: 't-components', label: 'Template: About Entity' },
+    { id: 'e-participation', folder: 't-components', label: 'Template: e-Participation' },
     { id: 'link', label: 'Link' },
     { id: 'list', label: 'List' },
     { id: 'loading', label: 'Loading' },

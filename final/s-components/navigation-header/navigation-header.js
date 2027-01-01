@@ -46,9 +46,23 @@ export function initNavigationHeaders(scope = document) {
         else if (panel) panel.trigger.focus();
       }
     });
+    // A new width can hide the focused element, and browsers may drop the focus before the change event.
+    const doc = root.ownerDocument;
+    let last = null;
+    on(doc, 'focusin', event => { last = root.contains(event.target) ? event.target : null; });
+    on(doc, 'pointerdown', () => { last = null; });
+    const focused = () => doc.activeElement && doc.activeElement !== doc.body ? doc.activeElement : last;
     on(mobile, 'change', () => {
-      if (mobile.matches && nav.contains(root.ownerDocument.activeElement)) toggle.focus();
+      const active = focused();
+      if (mobile.matches && nav.contains(active)) toggle.focus();
       closePanels(); setMenu(!mobile.matches);
+      if (!mobile.matches && active === toggle) nav.querySelector('.nav-header__item')?.focus();
+    });
+    // The centred phone header hides its actions in the closed menu: focus must not disappear with them.
+    const phone = matchMedia('(max-width: 599px)');
+    on(phone, 'change', () => {
+      const active = focused();
+      if (phone.matches && root.matches('.nav-header--centered') && root.contains(active) && active.closest('.nav-header__actions')) toggle.focus();
     });
     const dispose = () => {
       if (!mounted.has(root)) return;

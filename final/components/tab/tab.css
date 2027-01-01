@@ -337,6 +337,12 @@
 }
 
 
+/* Without the gray divider: only the selected tab shows its indicator. */
+.tab-list--h.tab-list--no-divider::after {
+  content: none;
+}
+
+
 /* =============================================================
    TAB BAR (.tab-bar) — horizontal list + More Tab
    The More button opens a menu, so it sits next to the tablist, not

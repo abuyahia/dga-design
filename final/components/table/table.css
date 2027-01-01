@@ -2,7 +2,8 @@
    Table  ·  Figma: Platforms Code Components Library, node 5698-36892
    Default variant (RTL-aware via logical properties). Native table
    semantics; the wrapper scrolls horizontally instead of the page.
-   Compact / Alternating rows / Contained: pending full Figma export.
+   Contained, Alternating rows and equal columns: from the statistics page
+   of the e-Participation Template. Compact: pending full Figma export.
    ============================================================= */
 
 .table-wrapper {
@@ -46,7 +47,7 @@
   border-block-end: var(--table-divider-width) solid var(--table-divider);
   font-size: var(--table-header-font-size);
   line-height: var(--table-header-line-height);
-  font-weight: var(--font-weight-body);
+  font-weight: var(--font-weight-medium);
   color: var(--table-header-text);
   white-space: nowrap;
 }
@@ -65,4 +66,47 @@
 /* Row header cells (th scope="row") keep body typography. */
 .table__cell--row-header {
   font-weight: var(--font-weight-body);
+}
+
+/* ---- Contained: border and round corners around the table ---- */
+.table-wrapper--contained {
+  border: var(--table-divider-width) solid var(--table-divider);
+  border-radius: var(--table-radius);
+}
+
+/* Collapsed borders would add half a pixel to the first row. */
+.table-wrapper--contained .table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* A visible caption keeps the distance of the cells from the frame. */
+.table-wrapper--contained .table__caption:not(.sr-only) {
+  padding-block-start: var(--space-12);
+  padding-inline: var(--table-cell-padding-inline);
+}
+
+/* The border is part of the 48px header and of the last 64px row. */
+.table-wrapper--contained .table__header-cell {
+  block-size: calc(var(--table-header-height) - var(--table-divider-width));
+}
+
+.table-wrapper--contained .table__row:last-child > .table__cell {
+  block-size: calc(var(--table-row-height) - var(--table-divider-width));
+  border-block-end: 0;
+}
+
+/* ---- Alternating rows ---- */
+.table--striped .table__body .table__row:nth-child(even) {
+  background: var(--table-row-bg-alternate);
+}
+
+/* ---- Columns of one width; long headings wrap. Set --table-columns on the table ---- */
+.table--equal {
+  min-inline-size: calc(var(--table-columns) * var(--table-cell-min-width));
+  table-layout: fixed;
+}
+
+.table--equal .table__header-cell {
+  white-space: normal;
 }

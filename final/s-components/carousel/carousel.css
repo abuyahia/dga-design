@@ -67,6 +67,23 @@
   border-radius: var(--carousel-track-radius);
 }
 
+/* ---- Peek: fixed cards, the current one in the middle, the others cut at both edges ---- */
+
+.carousel--peek {
+  padding: var(--space-0);
+}
+
+.carousel--peek .carousel__slide {
+  display: flex;
+  flex-basis: min(var(--carousel-peek-width) + 2 * var(--carousel-ring-space), 100%);
+  scroll-snap-align: center;
+  scroll-snap-stop: normal;
+}
+
+.carousel--peek .carousel__track:focus-visible {
+  outline-offset: calc(var(--carousel-ring-space) * -1);
+}
+
 /* ---- Arrows ---- */
 .carousel__arrow {
   display: inline-flex;

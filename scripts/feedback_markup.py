@@ -48,12 +48,13 @@ PAGE = {
 }
 
 
-def render_feedback(kind, subject, render, stats=None, prefix=None, state='default', lang='ar', connected=False, score=None, comment=''):
+def render_feedback(kind, subject, render, stats=None, prefix=None, state='default', lang='ar', connected=False, score=None, comment='', labels=None):
     """Render one feedback section.
 
     `state`, `score` and `comment` draw a section that is already open or submitted; the
     script continues from there. `connected` drops the local preview note, so set it only
-    when a submit handler is attached.
+    when a submit handler is attached. `labels` replaces single texts of the copy, such as
+    the subject of the rating; keys are those of SERVICE and PAGE.
     """
     if kind not in STATES:
         raise ValueError('Unknown feedback kind')
@@ -64,6 +65,9 @@ def render_feedback(kind, subject, render, stats=None, prefix=None, state='defau
     if score is not None and (type(score) is not int or not 1 <= score <= 5):
         raise ValueError('Invalid feedback score')
     copy = {**COMMON[lang], **(SERVICE if kind == 'service' else PAGE)[lang]}
+    if set(labels or ()) - set(copy):
+        raise ValueError('Unknown feedback label')
+    copy.update(labels or {})
     ident = prefix or kind + '-feedback'
     is_open = state.startswith('open')
     values = {**copy, 'id': ident, 'subject': subject, 'state': 'open' if is_open else state, 'comment': comment,

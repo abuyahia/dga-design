@@ -57,6 +57,6 @@ Panel 256px wide: header 72px, then a list with padding 16, 16, 80, 16 and no ga
 - The modal version has a close button (`btn-close` from Button), which Figma does not show. Touch screen readers need it.
 - No scrim is drawn behind the modal version, because Figma has none. The token `--nav-drawer-backdrop` is transparent.
 - The scroll bar layer is switched off in Figma. The browser scroll bar is used with the Figma thumb colour.
-- The external-link icon is switched off in Figma. It is available as a 16px icon after the label.
+- The external-link icon is switched off in Figma, where it is the old `old-link-external-02`. It is available as a 16px icon after the label, drawn with `link-square-02` (Stroke, Rounded), by decision of the owner.
 - The logo is a placeholder in Figma, so the consumer supplies the image. The header divider, also switched off, is not built.
 - There is no open or close motion; Figma has no motion data.

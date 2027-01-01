@@ -5,6 +5,7 @@ variant `RTL=False, Alternating rows=False, Compact=False, Contained=False`.
 The pasted plugin export was truncated at 50,000 characters, so only the
 default variant's header and the first rows were available. Compact,
 Alternating rows and Contained variant values are **not yet received**.
+Alternating rows and Contained were taken later from node 207:21298 of the e-Participation template file; see `table.contract.md`. Compact is still missing.
 
 | Part | Figma value | Token |
 |---|---|---|

@@ -197,6 +197,7 @@ Note: Horizontal and vertical have independent size token sets.
 | Modifier | Description |
 |---|---|
 | `.tab-list--flush` | Shifts the tabs 16px past the start edge (Figma) so the first label lines up with the divider; follows RTL. Horizontal only. Needs 16px of free space before the list. |
+| `.tab-list--no-divider` | Hides the gray divider; only the selected tab shows its indicator. Horizontal only. |
 | `.tab--sm` | Apply to tab list to set Small size context (pair with `.tab--sm` on tabs). |
 | `.tab--lg` | Apply to tab list to set Large size context (pair with `.tab--lg` on tabs). |
 

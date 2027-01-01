@@ -28,11 +28,11 @@ LOCKED_CLASSES = (
 LOCKED_SELECTOR = re.compile(r'\.(?:' + '|'.join(re.escape(x) for x in sorted(LOCKED_CLASSES, key=len, reverse=True)) + r')(?:__[a-z0-9-]+|--[a-z0-9-]+)*(?![a-z0-9_-])')
 RAW_COLOR = re.compile(r'#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(')
 RAW_PX = re.compile(r'(?<![\w-])(?!0px)\d+(?:\.\d+)?px\b')
-FOUNDATION_DIRS = ('final', 'sections', 'styles', 'templates', 'partials', 'scripts')
+FOUNDATION_DIRS = ('final', 'styles', 'scripts', 'archive/sections', 'archive/templates', 'archive/partials')
 LOCKED_SHELL = (
-    'templates/government/page.html', 'partials/site-header', 'partials/site-footer',
+    'archive/templates/government/page.html', 'archive/partials/site-header', 'archive/partials/site-footer',
     'final/s-components/digital-stamp', 'final/s-components/navigation-header', 'final/s-components/footer',
-    'sections/page-intro', 'final/components/breadcrumb',
+    'archive/sections/page-intro', 'final/components/breadcrumb',
 )
 
 
@@ -113,7 +113,7 @@ def main(argv):
     if not argv or argv[0].startswith('-'):
         print(__doc__)
         return 2
-    product_root = ROOT / 'products' / argv[0]
+    product_root = ROOT / 'archive/products' / argv[0]
     if not product_root.is_dir():
         print(f'Unknown product: {argv[0]}')
         return 2

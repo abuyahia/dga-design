@@ -2,10 +2,11 @@
 .radio { display: inline-flex; position: relative; align-items: center; gap: var(--radio-gap); padding: var(--space-8); cursor: pointer; isolation: isolate; color: var(--color-text-strong); font: var(--font-body); }
 .radio__input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: inherit; z-index: var(--z-control); }
 .radio__control { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 var(--radio-size); inline-size: var(--radio-size); block-size: var(--radio-size); border: var(--border-width-thin) solid var(--radio-border); border-radius: var(--radius-full); }
-.radio__control::before { content: ''; inline-size: var(--radio-dot-size); block-size: var(--radio-dot-size); border-radius: var(--radius-full); background: var(--radio-neutral); transform: scale(0); }
+/* 15px inside 22px leaves half pixels: only a transform keeps the dot in the exact centre. */
+.radio__control::before { content: ''; position: absolute; inset: 50% auto auto 50%; inline-size: var(--radio-dot-size); block-size: var(--radio-dot-size); border-radius: var(--radius-full); background: var(--radio-neutral); transform: translate(-50%, -50%) scale(0); }
 .radio__control::after { content: ''; position: absolute; inline-size: var(--radio-halo-size); block-size: var(--radio-halo-size); border-radius: var(--radius-full); background: var(--radio-hover); opacity: 0; z-index: -1; }
 .radio__input:checked + .radio__control { border-color: var(--radio-neutral); }
-.radio__input:checked + .radio__control::before { transform: scale(1); }
+.radio__input:checked + .radio__control::before { transform: translate(-50%, -50%) scale(1); }
 .radio--brand .radio__input:checked + .radio__control { border-color: var(--radio-brand); }
 .radio--brand .radio__input:checked + .radio__control::before { background: var(--radio-brand); }
 .radio--brand .radio__input:checked ~ .radio__label { color: var(--radio-brand); }

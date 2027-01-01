@@ -32,7 +32,7 @@ A pie has one value column, and every row is a slice. Load `table.css`, `charts.
 
 ## Data rules
 
-- Numbers may use Arabic digits, thousands separators and `%`. An empty cell is a gap, not zero.
+- Numbers may use Arabic digits, thousands separators and `%`. An empty cell is a gap, not zero. In a pie it also leaves the legend; the other parts keep their colours.
 - At most six series, or six slices. With more, or without any number, or with a negative slice, the table is shown instead of a drawing.
 - A pie with total zero is an empty grey ring. A single point is a dot.
 - Long category names are skipped or shortened to fit; the table and the tooltip keep the full name.

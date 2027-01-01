@@ -11,7 +11,7 @@
       "properties": {
         "id": {"type": "string", "minLength": 1},
         "semantic_id": {"type": "string", "minLength": 1},
-        "layer": {"enum": ["core", "composite", "partial", "section"]},
+        "layer": {"enum": ["core", "composite", "partial", "section", "template"]},
         "path": {"type": "string"},
         "status": {"enum": ["needs_improvement", "source_only", "planned", "ready"]},
         "selection": {"enum": ["canonical", "legacy", "not_implemented", "planned"]},

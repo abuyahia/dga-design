@@ -5,6 +5,9 @@
 
 :where(html) {
   font-family: var(--font-sans);
+  /* Figma draws text with grayscale smoothing; without this, macOS makes every weight look heavier. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
 }
 

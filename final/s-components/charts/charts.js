@@ -103,11 +103,12 @@
     };
     const line = (name, value) => `${name}: ${value === null ? '–' : format(value)}`;
 
-    function legend(names) {
+    function legend(names, shown = () => true) {
       if (root.dataset.legend === 'false') return;
       const list = document.createElement('ul');
       list.className = 'charts__legend';
       names.forEach((name, i) => {
+        if (!shown(i)) return;
         const item = document.createElement('li');
         item.className = `charts__legend-item charts__series--${i + 1}`;
         const mark = document.createElement('span');
@@ -272,7 +273,7 @@
 
     function draw() {
       view.replaceChildren();
-      if (type === 'pie') { drawPie(); legend(data.categories); }
+      if (type === 'pie') { drawPie(); legend(data.categories, i => data.series[0].values[i] !== null); }
       else { legend(data.series.map(s => s.name)); drawAxes(); }
     }
 

@@ -35,3 +35,16 @@ with an `aria-label`, the same `item.html` steps, `.is-complete` / `.is-current`
 and exactly one `aria-current="step"`. It has no JavaScript and no compact
 radial summary; the full vertical list is visible on every viewport. Use the
 default `nav` variant only for navigable form steps.
+
+## Rich read-only steps
+
+`card-item.html` is an item for `--status` lists whose steps carry more than two
+lines of text. Slots: `current_attribute`, `state_label` (visually hidden state
+text), `action` (one button or link inside `span.progress-indicator__action`; it stands beside the text and moves below it on small screens) and `details` (any disclosure). Add
+`.is-complete`, `.is-current` or `.is-upcoming` to the item. Two layouts, always
+together with `--status`:
+
+- `progress-indicator--cards`: every step is a bordered card without a connector;
+  add `progress-indicator--raised` for a shadow instead of the border.
+- `progress-indicator--linked`: a numbered chain of equal items in the brand
+  colour. Use `.is-current` for the marker colour only and leave out `aria-current`.

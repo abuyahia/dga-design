@@ -194,8 +194,9 @@ def audit(root):
         visited.add(key)
     for key in index:
         visit(key)
-    actual = {str(p.relative_to(root)) for folder in COMPONENT_ROOTS for p in (root / folder).glob('*') if p.is_dir() and p.name != '_showcase'}
-    recorded = {e['path'] for e in entries if e.get('path', '').startswith(tuple(f'{folder}/' for folder in COMPONENT_ROOTS))}
+    packages = (*COMPONENT_ROOTS, 'final/t-components')
+    actual = {str(p.relative_to(root)) for folder in packages for p in (root / folder).glob('*') if p.is_dir() and not p.name.startswith('_')}
+    recorded = {e['path'] for e in entries if e.get('path', '').startswith(tuple(f'{folder}/' for folder in packages))}
     for missing in actual - recorded:
         issue('error', 'inventory_package_missing', inv_path, missing)
 

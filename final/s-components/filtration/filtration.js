@@ -181,6 +181,9 @@
     }
 
     if (trigger && overlay) {
+      /* A press on a label then keeps the focus in the panel. Without this it goes to a
+         focusable ancestor, such as <main tabindex="-1">, and the panel would close. */
+      form.tabIndex = -1;
       document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape' || event.defaultPrevented || !isOpen()) return;
         /* The first Escape in a filled search field only empties that field. */

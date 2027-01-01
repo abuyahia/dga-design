@@ -169,9 +169,7 @@ When disabled:
 ```html
 <button type="button" class="fab" aria-label="Add item">
   <span class="fab__icon" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <svg width="24" height="24" data-icon="plus-sign" data-icon-type="stroke-rounded" viewBox="0 0 24 24" fill="none"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
   </span>
 </button>
 ```
@@ -181,9 +179,7 @@ When disabled:
 ```html
 <button type="button" class="fab fab--primary-brand fab--lg" aria-label="Create">
   <span class="fab__icon" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <svg width="24" height="24" data-icon="plus-sign" data-icon-type="stroke-rounded" viewBox="0 0 24 24" fill="none"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
   </span>
 </button>
 ```
@@ -193,9 +189,7 @@ When disabled:
 ```html
 <button type="button" class="fab fab--secondary-solid">
   <span class="fab__icon" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <svg width="24" height="24" data-icon="plus-sign" data-icon-type="stroke-rounded" viewBox="0 0 24 24" fill="none"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
   </span>
   <span class="fab__label">Add</span>
 </button>
@@ -206,9 +200,7 @@ When disabled:
 ```html
 <button type="button" class="fab fab--on-color" aria-label="Add item">
   <span class="fab__icon" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <svg width="24" height="24" data-icon="plus-sign" data-icon-type="stroke-rounded" viewBox="0 0 24 24" fill="none"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
   </span>
 </button>
 ```
@@ -218,9 +210,7 @@ When disabled:
 ```html
 <button type="button" class="fab" aria-label="Add item" disabled>
   <span class="fab__icon" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <svg width="24" height="24" data-icon="plus-sign" data-icon-type="stroke-rounded" viewBox="0 0 24 24" fill="none"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
   </span>
 </button>
 ```
@@ -230,9 +220,7 @@ When disabled:
 ```html
 <button type="button" class="fab" aria-label="Remove item" aria-pressed="true">
   <span class="fab__icon" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <svg width="24" height="24" data-icon="plus-sign" data-icon-type="stroke-rounded" viewBox="0 0 24 24" fill="none"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
   </span>
 </button>
 ```

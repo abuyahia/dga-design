@@ -80,19 +80,13 @@ Ordered and unordered list markers (numbers, letters, dash, bullet) are produced
 <ul class="list list--with-icon list--primary" role="list">
   <li class="list__item list__item--level-one">
     <span class="list__icon" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-        <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1"/>
-        <path d="M5 8.5L7 10.5L11 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <svg width="16" height="16" aria-hidden="true" focusable="false" data-icon="checkmark-circle-02" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M11.0353 6.33784C11.2219 6.13429 11.2081 5.818 11.0045 5.63141C10.801 5.44481 10.4847 5.45856 10.2981 5.66212L6.9843 9.27717L5.6869 7.97976C5.49163 7.7845 5.17505 7.7845 4.97979 7.97976C4.78453 8.17502 4.78453 8.49161 4.97979 8.68687L6.64646 10.3535C6.74289 10.45 6.87453 10.5028 7.01087 10.4999C7.14722 10.4969 7.27643 10.4384 7.36859 10.3378L11.0353 6.33784Z" fill="currentColor"/><path d="M8.00001 15.1666C4.04197 15.1666 0.833344 11.958 0.833344 7.99998C0.833344 4.04194 4.04197 0.833313 8.00001 0.833313C11.9581 0.833313 15.1667 4.04194 15.1667 7.99998C15.1667 11.958 11.9581 15.1666 8.00001 15.1666ZM1.83334 7.99998C1.83334 11.4057 4.59425 14.1666 8.00001 14.1666C11.4058 14.1666 14.1667 11.4057 14.1667 7.99998C14.1667 4.59422 11.4058 1.83331 8.00001 1.83331C4.59425 1.83331 1.83334 4.59422 1.83334 7.99998Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
     </span>
     <span class="list__text">Item text</span>
   </li>
   <li class="list__item list__item--level-two">
     <span class="list__icon" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-        <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1"/>
-        <path d="M5 8.5L7 10.5L11 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <svg width="16" height="16" aria-hidden="true" focusable="false" data-icon="checkmark-circle-02" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M11.0353 6.33784C11.2219 6.13429 11.2081 5.818 11.0045 5.63141C10.801 5.44481 10.4847 5.45856 10.2981 5.66212L6.9843 9.27717L5.6869 7.97976C5.49163 7.7845 5.17505 7.7845 4.97979 7.97976C4.78453 8.17502 4.78453 8.49161 4.97979 8.68687L6.64646 10.3535C6.74289 10.45 6.87453 10.5028 7.01087 10.4999C7.14722 10.4969 7.27643 10.4384 7.36859 10.3378L11.0353 6.33784Z" fill="currentColor"/><path d="M8.00001 15.1666C4.04197 15.1666 0.833344 11.958 0.833344 7.99998C0.833344 4.04194 4.04197 0.833313 8.00001 0.833313C11.9581 0.833313 15.1667 4.04194 15.1667 7.99998C15.1667 11.958 11.9581 15.1666 8.00001 15.1666ZM1.83334 7.99998C1.83334 11.4057 4.59425 14.1666 8.00001 14.1666C11.4058 14.1666 14.1667 11.4057 14.1667 7.99998C14.1667 4.59422 11.4058 1.83331 8.00001 1.83331C4.59425 1.83331 1.83334 4.59422 1.83334 7.99998Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
     </span>
     <span class="list__text">Nested item text</span>
   </li>

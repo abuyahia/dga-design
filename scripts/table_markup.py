@@ -3,11 +3,12 @@ import html
 import re
 
 ID = re.compile(r'[a-z][a-z0-9-]*')
+OPTIONS = ('row_headers', 'contained', 'striped', 'equal', 'caption_hidden')
 
 
 def validate_table(table):
-    if not isinstance(table, dict) or set(table) - {'id', 'caption', 'columns', 'rows', 'row_headers'}:
-        raise ValueError('Table accepts only id, caption, columns, rows and row_headers')
+    if not isinstance(table, dict) or set(table) - {'id', 'caption', 'columns', 'rows', *OPTIONS}:
+        raise ValueError('Table accepts only id, caption, columns, rows and ' + ', '.join(OPTIONS))
     if not isinstance(table.get('id'), str) or not ID.fullmatch(table['id']):
         raise ValueError('Table id must be a slug')
     if not isinstance(table.get('caption'), str) or not table['caption'].strip():
@@ -21,12 +22,14 @@ def validate_table(table):
     for row in rows:
         if not isinstance(row, list) or len(row) != len(columns) or any(not isinstance(c, str) for c in row):
             raise ValueError('Every table row must have one text cell per column')
-    if not isinstance(table.get('row_headers', False), bool):
-        raise ValueError('Table row_headers must be a boolean')
+    for option in OPTIONS:
+        if not isinstance(table.get(option, False), bool):
+            raise ValueError('Table ' + option + ' must be a boolean')
 
 
 def render_table(table, render):
-    """`row_headers=True` marks the first cell of every row as th[scope=row]."""
+    """row_headers marks the first cell of every row as th[scope=row]. caption_hidden keeps
+    the caption for assistive technology when a heading above the table shows the same name."""
     validate_table(table)
     row_headers = table.get('row_headers', False)
     header_cells = ''.join(
@@ -45,7 +48,10 @@ def render_table(table, render):
     return render('final/components/table/template.html', {
         'caption_id': table['id'] + '-caption',
         'caption': table['caption'],
-        'modifiers': '',
+        'caption_modifiers': ' sr-only' if table.get('caption_hidden') else '',
+        'wrapper_modifiers': ' table-wrapper--contained' if table.get('contained') else '',
+        'modifiers': (' table--striped' if table.get('striped') else '') + (' table--equal' if table.get('equal') else ''),
+        'columns': ' style="--table-columns:{}"'.format(len(table['columns'])) if table.get('equal') else '',
         'header_cells': header_cells,
         'rows': '\n'.join(rows),
-    }, ('header_cells', 'rows', 'modifiers'))
+    }, ('header_cells', 'rows', 'columns'))

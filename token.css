@@ -1373,6 +1373,10 @@
   --table-cell-line-height: var(--lh-text-md);
   --table-divider: var(--gray-300);
   --table-divider-width: var(--border-width-thin);
+  --table-radius: var(--radius-md);
+  --table-row-bg-alternate: var(--gray-50);
+  --table-cell-min-width: 100px;
+  --table-columns: 3;
 }
 
 /* Switch — Figma: Components Library (Platforms Code) */
@@ -1686,6 +1690,7 @@
 
 /* Progress Bar — Figma: Components Library (Platforms Code) */
 :root {
+  --progress-indicator-card-shadow: 0px 4px 8px -2px rgba(var(--shadow-rgb), 0.15), 0px 2px 4px -2px rgba(var(--shadow-rgb), 0.09);
   --progress-bar-font-family: var(--font-sans);
   --progress-bar-gap: var(--space-4);
   --progress-bar-height-sm: var(--space-4);
@@ -2280,6 +2285,7 @@
 /* Carousel — Figma: Components Library (Platforms Code) */
 :root {
   --carousel-gap: var(--space-24);
+  --carousel-peek-width: 320px;
   --carousel-padding-block: var(--space-32);
   --carousel-padding-inline: var(--space-24);
   --carousel-ring-space: var(--space-8);
@@ -2313,4 +2319,19 @@
   --carousel-dot-bg-current: var(--sa-600);
   --carousel-status-size: 1px;
   --carousel-transition: var(--transition-fast);
+
+  /* Cookies Banner */
+  --cookies-banner-padding: var(--space-32);
+  --cookies-banner-padding-mobile: var(--space-16);
+  --cookies-banner-gap: var(--space-16);
+  --cookies-banner-inner-gap: var(--space-8);
+  --cookies-banner-bg: var(--white);
+  --cookies-banner-border-color: var(--gray-300);
+  --cookies-banner-max-width: calc(var(--service-container-width) - 2 * var(--cookies-banner-padding));
+  --cookies-banner-title-color: var(--gray-800);
+  --cookies-banner-text-color: var(--gray-700);
+  --cookies-banner-icon-box-size: var(--space-40);
+  --cookies-banner-icon-size: var(--icon-size-sm);
+  --cookies-banner-icon-bg: var(--sa-50);
+  --cookies-banner-icon-color: var(--success-700);
 }

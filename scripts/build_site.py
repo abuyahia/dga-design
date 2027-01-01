@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import shutil
 try:
-    from scripts.component_paths import component_path, runtime_source
+    from scripts.component_paths import component_path, runtime_source, source_path, ARCHIVED_FOLDERS
     from scripts.breadcrumb_markup import render_two_level
     from scripts.contact_markup import contact_page, validate_contact
     from scripts.feedback_markup import render_feedback
@@ -24,7 +24,7 @@ try:
     from scripts.portfolio_markup import validate_portfolio_records, render_portfolio_listing, render_portfolio_detail
     from scripts.resource_markup import validate_resource_records, render_resource_listing, render_resource_detail
 except ImportError:
-    from component_paths import component_path, runtime_source
+    from component_paths import component_path, runtime_source, source_path, ARCHIVED_FOLDERS
     from breadcrumb_markup import render_two_level
     from contact_markup import contact_page, validate_contact
     from feedback_markup import render_feedback
@@ -42,7 +42,7 @@ except ImportError:
     from resource_markup import validate_resource_records, render_resource_listing, render_resource_detail
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCTS_ROOT = ROOT / 'products'
+PRODUCTS_ROOT = source_path('products')
 PRODUCT_ID_PATTERN = re.compile(r'[a-z][a-z0-9-]*')
 PRODUCT_PAGE_ID_PATTERN = re.compile(r'[a-z][a-z0-9-]*')
 PRODUCT_PAGE_ROUTE_PATTERN = re.compile(r'[a-z][a-z0-9-]*\.html')
@@ -159,6 +159,8 @@ SUPPORT_ASSETS = ['sections/faq/faq.js', 'sections/search-results/search-results
 
 ASSETS.append('final/s-components/inline-alert/inline-alert.css')
 
+# Component showcases must not depend on archived sections or templates.
+SHOWCASE_STYLES = [asset for asset in ASSETS if Path(asset).parts[0] not in ARCHIVED_FOLDERS]
 # Keep the established ordered asset list; select only relevant owned sections/pages.
 # Section-specific styles are selected without cross-template presentation dependencies.
 STYLE_SECTIONS = {
@@ -592,9 +594,9 @@ def _load_product_renderer_handlers(product_id, paths):
     handlers = {}
     template_root = paths['templates'].resolve()
     for renderer_id, specification in PRODUCT_RENDERER_REGISTRY.get(product_id, {}).items():
-        shared_root = (ROOT / 'sections').resolve()
+        shared_root = source_path('sections').resolve()
         if 'shared_module' in specification:
-            module_path = (ROOT / specification['shared_module']).resolve()
+            module_path = source_path(specification['shared_module']).resolve()
             if shared_root not in module_path.parents or not module_path.is_file():
                 raise ValueError(f'Shared renderer module is missing or unsafe: {renderer_id}')
         else:
@@ -623,7 +625,7 @@ def _load_product_renderer_handlers(product_id, paths):
             style_hrefs.append(destination.as_posix())
 
         for relative in specification.get('shared_styles', ()):
-            source = (ROOT / relative).resolve()
+            source = source_path(relative).resolve()
             if ROOT not in source.parents or not source.is_file() or source.suffix != '.css':
                 raise ValueError(f'Shared renderer stylesheet is missing or unsafe: {renderer_id}')
             style_sources.append((source, Path(relative)))
@@ -680,7 +682,7 @@ def render(name, values, slots=()):
     if name == 'final/components/breadcrumb/two-level.html':
         values = {'breadcrumb_markup': render_two_level(values, render)}
         slots = ('breadcrumb_markup',)
-    source = (ROOT / name).read_text()
+    source = source_path(name).read_text()
     def replace(match):
         key = match[1]
         value = str(values[key])
@@ -910,12 +912,12 @@ def build(config, output, product_renderers=None):
                   'scripts': '\n'.join(f'<script src="{asset}" defer></script>' for asset in page_scripts(page, product_renderers))}
         pages[page['path']] = render('templates/government/page.html', values, ('head_metadata', 'digital_stamp', 'header', 'footer', 'content', 'styles', 'scripts'))
     output.mkdir(parents=True, exist_ok=True)
-    for asset in dict.fromkeys(ASSETS + SUPPORT_ASSETS + [str(p.relative_to(ROOT)) for component in ('navigation-header', 'footer', 'digital-stamp', 'service-card', 'service-rating', 'page-feedback', 'select') for p in (ROOT / component_path(component) / 'assets').glob('*.svg')] + [str(p.relative_to(ROOT)) for folder in ('service', 'contact', 'error') for p in (ROOT / 'templates' / folder / 'assets').glob('*') if p.suffix in ('.svg', '.png')]):
+    for asset in dict.fromkeys(ASSETS + SUPPORT_ASSETS + [str(p.relative_to(ROOT)) for component in ('navigation-header', 'footer', 'digital-stamp', 'service-card', 'service-rating', 'page-feedback', 'select') for p in (ROOT / component_path(component) / 'assets').glob('*.svg')] + [f'templates/{folder}/assets/{p.name}' for folder in ('service', 'contact', 'error') for p in source_path(f'templates/{folder}/assets').glob('*') if p.suffix in ('.svg', '.png')]):
         target = output / asset
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / asset, target)
+        shutil.copyfile(source_path(asset), target)
     core = (ROOT / 'scripts/core/index.js').read_text().replace('export function initCore', 'function initCore')
-    (output / 'sections/faq/faq.runtime.js').write_text('(function () {\n' + core + '\n' + (ROOT / 'sections/faq/faq.js').read_text() + '\n})();\n')
+    (output / 'sections/faq/faq.runtime.js').write_text('(function () {\n' + core + '\n' + source_path('sections/faq/faq.js').read_text() + '\n})();\n')
     # ES module source remains canonical; this generated IIFE supports file:// previews.
     for component, initializer in [('navigation-header', 'initNavigationHeaders'), ('digital-stamp', 'initDigitalStamps')]:
         (output / component_path(component) / (component + '.runtime.js')).write_text(runtime_source(component, initializer))

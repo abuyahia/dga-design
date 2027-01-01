@@ -22,6 +22,7 @@ To show several cards at once, put them together in one slide.
 | none | Slides with dots |
 | `.carousel--arrows` | Arrows beside the slides |
 | `.carousel--dots-only` | Only dots, for a row that stands elsewhere: `data-track` is the id of that row |
+| `.carousel--peek` | Fixed 320px cards (`--carousel-peek-width`) in a full-width row: one in the middle, the others cut at both edges. Use more cards than fit in the row, so both edges stay filled |
 | `.carousel__controls--lg`, `--sm` | 16 or 8px dots; default 12px |
 | `.carousel__arrow--subtle` | Arrow without a fill |
 | `.carousel__arrow--md`, `--sm` | 40 or 32px arrow; default 48px |
@@ -29,6 +30,7 @@ To show several cards at once, put them together in one slide.
 | Attribute | Use |
 |---|---|
 | `data-dot-label` | Name of a dot, such as `Go to slide {n}` |
+| `data-stops` | With `--peek`: number of dots, spread over the row. Default: one per slide |
 | `data-status-label` | Announcement after a change, such as `Slide {n} of {total}` |
 
 Write both in the language of the page.

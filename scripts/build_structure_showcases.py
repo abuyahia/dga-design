@@ -33,12 +33,13 @@ def table_page():
     rows = [['الربع الأول', '1,240', '82%'], ['الربع الثاني', '1,385', '85%'], ['الربع الثالث', '1,410', '88%']]
     columns = ['الفترة', 'عدد الطلبات', 'نسبة الإنجاز']
     months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
-    def table(name, caption, columns, rows, row_headers=False):
-        return render_table({'id': name, 'caption': caption, 'columns': columns, 'rows': rows, 'row_headers': row_headers}, render)
+    def table(name, caption, columns, rows, row_headers=False, **options):
+        return render_table({'id': name, 'caption': caption, 'columns': columns, 'rows': rows, 'row_headers': row_headers, **options}, render)
     return ''.join([
         variant('Default', 'جميع الأرقام في هذه الصفحة بيانات توضيحية فقط.', preview(table('default', 'مؤشرات الطلبات', columns, rows))),
         variant('Row headers', 'الخلية الأولى في كل صف عنوان للصف.', preview(table('row-headers', 'مؤشرات الطلبات بعناوين صفوف', columns, rows, True))),
         variant('Horizontal scroll', 'الجدول العريض يتمرر داخل إطاره، ويمكن التركيز عليه وتمريره بلوحة المفاتيح.', preview(table('scroll', 'الطلبات الشهرية', ['القناة', *(month+' (عدد الطلبات)' for month in months)], [['البوابة', *(str(100+index*7) for index in range(12))], ['التطبيق', *(str(80+index*9) for index in range(12))]], True))),
+        variant('Contained, striped, equal columns', 'إطار حول الجدول، وصفوف متناوبة، وأعمدة متساوية. يمكن استخدام كل خيار وحده.', preview(table('contained', 'مؤشرات الطلبات في إطار', columns, rows, True, contained=True, striped=True, equal=True))),
         variant('LTR', 'القالب نفسه داخل سياق من اليسار إلى اليمين.', preview(table('ltr', 'Request indicators', ['Period', 'Requests', 'Completion'], [['Q1', '1,240', '82%'], ['Q2', '1,385', '85%']]), 'ltr')),
     ])
 
