@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-PRODUCT=ROOT/'products/authority'
+PRODUCT=ROOT/'archive/products/authority'
 SPEC=importlib.util.spec_from_file_location('authority_v1_builder',ROOT/'scripts/build_site.py')
 BUILDER=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(BUILDER)
 

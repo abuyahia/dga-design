@@ -34,6 +34,14 @@ class TableComponentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render_table({**TABLE, 'rows': [['one']]}, render)
 
+    def test_figma_variants_are_optional(self):
+        self.assertNotIn('table--', render_table(TABLE, render))
+        out = render_table({**TABLE, 'contained': True, 'striped': True, 'equal': True, 'caption_hidden': True}, render)
+        for part in ('class="table-wrapper table-wrapper--contained"', 'class="table table--striped table--equal" style="--table-columns:2"', 'class="table__caption sr-only"'):
+            self.assertIn(part, out)
+        with self.assertRaises(ValueError):
+            render_table({**TABLE, 'striped': 'yes'}, render)
+
     def test_css_uses_only_logical_properties(self):
         css = (ROOT / 'final/components/table/table.css').read_text()
         for physical in ('margin-left', 'margin-right', 'padding-left', 'padding-right', 'border-left', 'border-right', 'text-align: left', 'text-align: right'):

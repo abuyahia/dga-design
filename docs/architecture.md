@@ -21,22 +21,23 @@ Global Partials تأتي مبكرًا في تخطيط المنتج، لكنها 
 
 ## المسارات
 
-نحافظ على `token.css` و`REFERENCE.md` و`standards/`. حزم المكونات في `final/`: المكوّن المفرد في `final/components/`، والمكوّن الذي يحتوي مكونات أخرى في `final/s-components/`، وأداة العرض في `final/components/_showcase/`. لا توجد نسخة أخرى خارج `final/`، والمواقع المبنية تستخدم المسارات نفسها. `docs/inventory.json` يحدد الطبقة المنطقية؛ ليس كل ما داخل `final/components/` من نوع Core: Rating وPagination وFile Upload وProgress Indicator وTable of Contents مصنفة Composite في السجل، ومكانها `final/components/` لأنها لا تحتوي مكونات أخرى. Card وAlert وToast وFile Upload وCode Snippet وRating وPagination مصنفة Composites حسب عقودها أو مراجعها الحالية.
+نحافظ على `token.css` و`REFERENCE.md` و`standards/`. حزم المكونات في `final/`: المكوّن المفرد في `final/components/`، والمكوّن الذي يحتوي مكونات أخرى في `final/s-components/`، والقالب الكامل المحوّل من ملف Figma رسمي في `final/t-components/`، وأداة العرض في `final/components/_showcase/`. لا توجد نسخة أخرى خارج `final/`، والمواقع المبنية تستخدم المسارات نفسها. `docs/inventory.json` يحدد الطبقة المنطقية؛ ليس كل ما داخل `final/components/` من نوع Core: Rating وPagination وFile Upload وProgress Indicator وTable of Contents مصنفة Composite في السجل، ومكانها `final/components/` لأنها لا تحتوي مكونات أخرى. Card وAlert وToast وFile Upload وCode Snippet وRating وPagination مصنفة Composites حسب عقودها أو مراجعها الحالية.
 
 المجلدات القادمة لا تنشأ فارغة:
 
 ```text
 styles/base/       global.css + layout.css + accessibility.css
 composites/        التركيبات الجديدة؛ القائمة تبقى في مساراتها
-partials/          shell الموقع
-sections/          كتل محتوى عامة
+archive/partials/          shell الموقع
+archive/sections/          كتل محتوى عامة
 archetypes/        عقود slots وأمثلة assembly
-templates/         core ثم university/ministry/authority/municipality/healthcare
+archive/icons-library/     تصدير ملف أيقونات DGA؛ أرشيف فقط، رسومه ليست Stroke Rounded
+archive/templates/         core ثم university/ministry/authority/municipality/healthcare
 sector-kits/       تكوين القطاعات وامتداداتها الوظيفية
 assets/            fonts/icons/images عند إضافة أصول فعلية
 scripts/           أدوات المطور والتدقيق
 tests/             اختبارات الأدوات والمكونات عند الحاجة
-docs/              القرارات والجرد وخطة التنفيذ
+docs/              القرارات والجرد وخطة التنفيذ؛ قاعدة الأيقونات في icons.md
 ```
 
 كل حزمة جديدة تحتفظ بـ`reference.json` و`[name].css` و`template.html` و`[name].contract.md` و`audit-rules.json` و`compliance.json` و`showcases/index.html`. يضاف `[name].js` فقط لسلوك يحتاج JavaScript، كـES module دون inline handlers أو global namespace. `template.html` داخل حزمة مكوّن مثال عقد محلي وليس Template موقع كاملًا.

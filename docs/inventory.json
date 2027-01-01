@@ -834,7 +834,7 @@
         "compliance": null,
         "showcase": "final/components/table/showcases/index.html"
       },
-      "notes": "Default variant from Figma node 5698-36892 (spec in final/components/table/_figma/default-spec.md); rendered by scripts/table_markup.py. Compact/Alternating/Contained, selection, sorting and row actions pending a complete export."
+      "notes": "Default variant from Figma node 5698-36892 (spec in final/components/table/_figma/default-spec.md); rendered by scripts/table_markup.py. Contained, Alternating rows and equal columns from the e-Participation Template. Compact, selection, sorting and row actions pending a complete export."
     },
     {
       "id": "definition-list",
@@ -1176,7 +1176,7 @@
       "id": "site-header",
       "semantic_id": "site-header",
       "layer": "partial",
-      "path": "partials/site-header",
+      "path": "archive/partials/site-header",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1187,7 +1187,7 @@
         "button"
       ],
       "files": {
-        "template": "partials/site-header/template.html"
+        "template": "archive/partials/site-header/template.html"
       },
       "notes": "Implemented shared government shell partial composing the canonical Navigation Header. Search dialog content is currently service-specific; production qualification remains pending."
     },
@@ -1235,7 +1235,7 @@
       "id": "skip-link",
       "semantic_id": "skip-link",
       "layer": "partial",
-      "path": "templates/government",
+      "path": "archive/templates/government",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1245,7 +1245,7 @@
       ],
       "files": {
         "css": "styles/base/accessibility.css",
-        "template": "templates/government/page.html"
+        "template": "archive/templates/government/page.html"
       },
       "notes": "Implemented as the first focusable navigation link in the shared government shell; it targets the shared main-content landmark."
     },
@@ -1253,14 +1253,14 @@
       "id": "main-content",
       "semantic_id": "main-content",
       "layer": "partial",
-      "path": "templates/government",
+      "path": "archive/templates/government",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
       "production_ready": false,
       "dependencies": [],
       "files": {
-        "template": "templates/government/page.html"
+        "template": "archive/templates/government/page.html"
       },
       "notes": "Implemented as the shared main landmark with id='main-content' and tabindex='-1' for skip-link focus."
     },
@@ -1268,7 +1268,7 @@
       "id": "page-header",
       "semantic_id": "page-header",
       "layer": "partial",
-      "path": "sections/page-intro",
+      "path": "archive/sections/page-intro",
       "status": "needs_improvement",
       "selection": "legacy",
       "replacement": "page-intro",
@@ -1277,8 +1277,8 @@
         "breadcrumb"
       ],
       "files": {
-        "css": "sections/page-intro/page-intro.css",
-        "template": "sections/page-intro/template.html"
+        "css": "archive/sections/page-intro/page-intro.css",
+        "template": "archive/sections/page-intro/template.html"
       },
       "notes": "Internal-page header capability is fulfilled by the canonical Page Intro section. Do not create a parallel page-header package for compatible heading areas."
     },
@@ -1424,7 +1424,7 @@
       "id": "hero",
       "semantic_id": "hero",
       "layer": "section",
-      "path": "sections/hero",
+      "path": "archive/sections/hero",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1433,7 +1433,7 @@
         "button"
       ],
       "files": {
-        "template": "sections/hero/template.html"
+        "template": "archive/sections/hero/template.html"
       },
       "notes": "Implemented for the current government home composition. Its carousel dots and route/content configuration remain composition-owned; it is not qualified as a universal Hero family."
     },
@@ -1441,7 +1441,7 @@
       "id": "page-intro",
       "semantic_id": "page-intro",
       "layer": "section",
-      "path": "sections/page-intro",
+      "path": "archive/sections/page-intro",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1450,9 +1450,9 @@
         "breadcrumb"
       ],
       "files": {
-        "css": "sections/page-intro/page-intro.css",
-        "template": "sections/page-intro/template.html",
-        "documentation": "sections/page-intro/README.md"
+        "css": "archive/sections/page-intro/page-intro.css",
+        "template": "archive/sections/page-intro/template.html",
+        "documentation": "archive/sections/page-intro/README.md"
       },
       "notes": "Canonical internal-page heading section with default, compact, description, featured and decorative variants. Used by About, News, FAQ, Services, Form, Contact, Heavy Content and Service Detail; production_ready remains false because section-wide certification is not claimed."
     },
@@ -1460,7 +1460,7 @@
       "id": "services-grid",
       "semantic_id": "services-grid",
       "layer": "section",
-      "path": "sections/services",
+      "path": "archive/sections/services",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1469,15 +1469,15 @@
         "service-card"
       ],
       "files": {
-        "template": "sections/services/template.html"
+        "template": "archive/sections/services/template.html"
       },
-      "notes": "Implemented static services grid; the home carousel composition remains in sections/home-services. Full section qualification remains pending."
+      "notes": "Implemented static services grid; the home carousel composition remains in archive/sections/home-services. Full section qualification remains pending."
     },
     {
       "id": "news-grid",
       "semantic_id": "news-grid",
       "layer": "section",
-      "path": "sections/news",
+      "path": "archive/sections/news",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1486,7 +1486,7 @@
         "card"
       ],
       "files": {
-        "template": "sections/news/template.html"
+        "template": "archive/sections/news/template.html"
       },
       "notes": "Implemented current home news-card grid composition. It is not a general paginated news product and remains unqualified for production as a standalone section package."
     },
@@ -1574,7 +1574,7 @@
       "id": "contact-information",
       "semantic_id": "contact-information",
       "layer": "section",
-      "path": "sections/contact",
+      "path": "archive/sections/contact",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1586,7 +1586,7 @@
         "file-upload"
       ],
       "files": {
-        "template": "sections/contact/template.html"
+        "template": "archive/sections/contact/template.html"
       },
       "notes": "Implemented Contact composition with Page Intro, form preview and contact-information sidebar. Submission remains an explicit preview/integration concern."
     },
@@ -1594,7 +1594,7 @@
       "id": "cta",
       "semantic_id": "cta",
       "layer": "section",
-      "path": "sections/contact-cta",
+      "path": "archive/sections/contact-cta",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1604,8 +1604,8 @@
         "button"
       ],
       "files": {
-        "css": "sections/contact-cta/contact-cta.css",
-        "template": "sections/contact-cta/template.html"
+        "css": "archive/sections/contact-cta/contact-cta.css",
+        "template": "archive/sections/contact-cta/template.html"
       },
       "notes": "Implemented reusable Contact CTA composition. This record does not claim a universal CTA variant family."
     },
@@ -1613,7 +1613,7 @@
       "id": "faq",
       "semantic_id": "faq",
       "layer": "section",
-      "path": "sections/faq",
+      "path": "archive/sections/faq",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1622,9 +1622,9 @@
         "accordion-new"
       ],
       "files": {
-        "css": "sections/faq/faq.css",
-        "javascript": "sections/faq/faq.js",
-        "template": "sections/faq/template.html"
+        "css": "archive/sections/faq/faq.css",
+        "javascript": "archive/sections/faq/faq.js",
+        "template": "archive/sections/faq/template.html"
       },
       "notes": "Implemented reusable FAQ section and bootstrap around the canonical Accordion. F06 heading flexibility remains deferred."
     },
@@ -1651,7 +1651,7 @@
       "id": "feedback",
       "semantic_id": "feedback",
       "layer": "section",
-      "path": "sections/feedback",
+      "path": "archive/sections/feedback",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1660,7 +1660,7 @@
         "page-feedback"
       ],
       "files": {
-        "template": "sections/feedback/template.html"
+        "template": "archive/sections/feedback/template.html"
       },
       "notes": "Implemented shared section wrapper around Page Feedback and the updated-content timestamp. Backend submission remains adapter-owned."
     },
@@ -1716,7 +1716,7 @@
       "id": "partners",
       "semantic_id": "partners",
       "layer": "section",
-      "path": "sections/partners",
+      "path": "archive/sections/partners",
       "status": "needs_improvement",
       "selection": "canonical",
       "replacement": null,
@@ -1726,7 +1726,7 @@
         "button"
       ],
       "files": {
-        "template": "sections/partners/template.html"
+        "template": "archive/sections/partners/template.html"
       },
       "notes": "Implemented for the current government home carousel. It remains a bounded composition rather than a production-qualified partner directory."
     },
@@ -2169,6 +2169,144 @@
         "showcase": "final/s-components/carousel/showcases/index.html"
       },
       "notes": "Slides in a scroll-snap row with dots or arrows; swiping and scrolling work without JavaScript and there is no autoplay."
+    },
+    {
+      "id": "cookies-banner",
+      "semantic_id": "cookies-banner",
+      "layer": "composite",
+      "path": "final/s-components/cookies-banner",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "button",
+        "link",
+        "switch"
+      ],
+      "files": {
+        "css": "final/s-components/cookies-banner/cookies-banner.css",
+        "js": "final/s-components/cookies-banner/cookies-banner.js",
+        "reference": "final/s-components/cookies-banner/reference.json",
+        "template": "final/s-components/cookies-banner/template.html",
+        "contract": "final/s-components/cookies-banner/cookies-banner.contract.md",
+        "audit": "final/s-components/cookies-banner/audit-rules.json",
+        "compliance": "final/s-components/cookies-banner/compliance.json",
+        "showcase": "final/s-components/cookies-banner/showcases/index.html"
+      },
+      "notes": "Official Cookies Banner from Figma: default, manage and message views. Reports the choice; sets no cookies itself."
+    },
+    {
+      "id": "life-journeys",
+      "semantic_id": "life-journeys",
+      "layer": "template",
+      "path": "final/t-components/life-journeys",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "breadcrumb",
+        "button",
+        "link",
+        "list",
+        "progress-indicator",
+        "radial-stepper",
+        "rating",
+        "tab",
+        "tag",
+        "text-input",
+        "textarea",
+        "card",
+        "carousel",
+        "digital-stamp",
+        "footer",
+        "inline-alert",
+        "modal",
+        "navigation-header",
+        "page-feedback",
+        "second-nav-header",
+        "service-card",
+        "service-rating"
+      ],
+      "files": {
+        "css": "final/t-components/life-journeys/life-journeys.css",
+        "js": "final/t-components/life-journeys/life-journeys.js",
+        "reference": "final/t-components/life-journeys/reference.json",
+        "template": "final/t-components/life-journeys/pages/home.html",
+        "contract": "final/t-components/life-journeys/life-journeys.contract.md",
+        "showcase": "final/t-components/life-journeys/showcases/index.html"
+      },
+      "notes": "Literal conversion of the official Life Journeys Figma template. Pages are generated by scripts/build_life_journeys.py. Waiting for approval."
+    },
+    {
+      "id": "about-entity",
+      "semantic_id": "about-entity",
+      "layer": "template",
+      "path": "final/t-components/about-entity",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "breadcrumb",
+        "button",
+        "link",
+        "card",
+        "digital-stamp",
+        "footer",
+        "navigation-header",
+        "page-feedback",
+        "second-nav-header",
+        "service-card"
+      ],
+      "files": {
+        "css": "final/t-components/about-entity/about-entity.css",
+        "reference": "final/t-components/about-entity/reference.json",
+        "template": "final/t-components/about-entity/pages/about.html",
+        "contract": "final/t-components/about-entity/about-entity.contract.md",
+        "showcase": "final/t-components/about-entity/showcases/index.html"
+      },
+      "notes": "Literal conversion of the official About The Entity Figma template, in Arabic and English. Pages are generated by scripts/build_about_entity.py. Waiting for approval."
+    },
+    {
+      "id": "e-participation",
+      "semantic_id": "e-participation",
+      "layer": "template",
+      "path": "final/t-components/e-participation",
+      "status": "needs_improvement",
+      "selection": "canonical",
+      "replacement": null,
+      "production_ready": false,
+      "dependencies": [
+        "breadcrumb",
+        "button",
+        "link",
+        "list",
+        "tab",
+        "table",
+        "chip",
+        "label",
+        "checkbox",
+        "card",
+        "charts",
+        "digital-stamp",
+        "filtration",
+        "footer",
+        "navigation-header",
+        "page-feedback",
+        "second-nav-header",
+        "service-card"
+      ],
+      "files": {
+        "css": "final/t-components/e-participation/e-participation.css",
+        "javascript": "final/t-components/e-participation/e-participation.js",
+        "reference": "final/t-components/e-participation/reference.json",
+        "template": "final/t-components/e-participation/pages/e-participation.html",
+        "contract": "final/t-components/e-participation/e-participation.contract.md",
+        "showcase": "final/t-components/e-participation/showcases/index.html"
+      },
+      "notes": "Literal conversion of the official e-Participation Figma template: nine pages in Arabic and English. Pages are generated by scripts/build_e_participation.py. Waiting for approval."
     }
   ]
 }

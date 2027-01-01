@@ -8,8 +8,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTENT = ROOT / 'products' / 'municipality' / 'content' / 'demo'
-SPEC = importlib.util.spec_from_file_location('municipality_validator', ROOT / 'products' / 'municipality' / 'templates' / 'validator.py')
+CONTENT = ROOT / 'archive/products' / 'municipality' / 'content' / 'demo'
+SPEC = importlib.util.spec_from_file_location('municipality_validator', ROOT / 'archive/products' / 'municipality' / 'templates' / 'validator.py')
 validator = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(validator)
 

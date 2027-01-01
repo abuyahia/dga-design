@@ -59,6 +59,10 @@ try {
   const {runContact}=await import('./browser-contact-cases.mjs');
   results.push(...await runContact({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='e-participation') {
+  const {runEParticipation}=await import('./browser-e-participation-cases.mjs');
+  results.push(...await runEParticipation({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='radio') {
   const {runRadio}=await import('./browser-radio-cases.mjs');
   results.push(...await runRadio({send,evaluate,wait,root}));
@@ -82,6 +86,10 @@ try {
  } else if(mode==='digital-stamp') {
   const {runDigitalStamp}=await import('./browser-digital-stamp-cases.mjs');
   results.push(...await runDigitalStamp({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='cookies-banner') {
+  const {runCookiesBanner}=await import('./browser-cookies-banner-cases.mjs');
+  results.push(...await runCookiesBanner({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='footer') {
   const {runFooter}=await import('./browser-footer-cases.mjs');

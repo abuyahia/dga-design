@@ -36,7 +36,7 @@ class ProductBoundaryTests(unittest.TestCase):
 
     def test_ministry_manifest_and_configuration_resolve(self):
         product = BUILDER.load_product('ministry')
-        product_root = ROOT / 'products/ministry'
+        product_root = ROOT / 'archive/products/ministry'
         navigation = json.loads((product_root / 'navigation.json').read_text())
         footer = json.loads((product_root / 'footer.json').read_text())
 
@@ -67,7 +67,7 @@ class ProductBoundaryTests(unittest.TestCase):
             page for page in product['data']['pages'] if page['path'] in remaining_paths
         ]
 
-        self.assertEqual(product['paths']['pages'], ROOT / 'products/ministry/pages/index.json')
+        self.assertEqual(product['paths']['pages'], ROOT / 'archive/products/ministry/pages/index.json')
         self.assertIn('about.html', registered_paths)
         self.assertEqual(product_remaining, transitional_remaining)
 
@@ -207,12 +207,12 @@ class ProductBoundaryTests(unittest.TestCase):
             self.assertTrue(set(legacy_pages).issubset(product_pages))
             self.assertTrue((root / 'product/token.css').is_file())
             self.assertTrue((root / 'product/final/s-components/navigation-header/navigation-header.css').is_file())
-            self.assertFalse((ROOT / 'products/ministry/token.css').exists())
-            self.assertFalse((ROOT / 'products/ministry/components').exists())
-            self.assertFalse((ROOT / 'products/ministry/sections').exists())
-            self.assertFalse((ROOT / 'products/ministry/partials').exists())
-            self.assertFalse((ROOT / 'products/ministry/styles').exists())
-            self.assertFalse((ROOT / 'products/ministry/scripts').exists())
+            self.assertFalse((ROOT / 'archive/products/ministry/token.css').exists())
+            self.assertFalse((ROOT / 'archive/products/ministry/components').exists())
+            self.assertFalse((ROOT / 'archive/products/ministry/sections').exists())
+            self.assertFalse((ROOT / 'archive/products/ministry/partials').exists())
+            self.assertFalse((ROOT / 'archive/products/ministry/styles').exists())
+            self.assertFalse((ROOT / 'archive/products/ministry/scripts').exists())
 
     def test_invalid_product_id_fails_clearly(self):
         for product_id in ('../ministry', 'Ministry', 'ministry/example'):
@@ -274,7 +274,7 @@ class ProductBoundaryTests(unittest.TestCase):
 
     def test_authority_manifest_applies_owned_overlay_without_ministry_dependency(self):
         product = BUILDER.load_product('authority')
-        authority_root = ROOT / 'products/authority'
+        authority_root = ROOT / 'archive/products/authority'
 
         self.assertEqual(product['root'], authority_root)
         self.assertEqual(product['source_config'], ROOT / 'site/government.json')
@@ -284,7 +284,7 @@ class ProductBoundaryTests(unittest.TestCase):
             authority_root / 'content/demo/product-overlay.json',
         )
         self.assertEqual(product['paths']['assets'], authority_root / 'assets')
-        self.assertNotEqual(product['paths']['assets'], ROOT / 'products/ministry/assets')
+        self.assertNotEqual(product['paths']['assets'], ROOT / 'archive/products/ministry/assets')
         self.assertEqual(product['data']['site_name'], 'الهيئة الوطنية لتنمية المنظومات والخدمات')
         self.assertEqual(product['data']['brand_initial'], 'ن')
         self.assertEqual(product['data']['services'][0]['id'], 'journey-readiness')
@@ -323,7 +323,7 @@ class ProductBoundaryTests(unittest.TestCase):
 
     def test_product_overlay_rejects_unknown_and_execution_fields(self):
         source = json.loads(
-            (ROOT / 'products/authority/content/demo/product-overlay.json').read_text()
+            (ROOT / 'archive/products/authority/content/demo/product-overlay.json').read_text()
         )
         for field, value in (
             ('renderer', 'authority'),

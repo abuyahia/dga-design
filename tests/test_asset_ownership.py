@@ -52,9 +52,9 @@ class OwnershipTests(unittest.TestCase):
             self.assertTrue((output / 'sections/contact-cta/assets/contact.svg').is_file())
 
     def test_old_files_no_longer_own_contracts(self):
-        self.assertNotIn('.page-intro', Path('templates/government/composition.css').read_text())
-        self.assertNotIn('.heavy-content__blocks', Path('templates/content/content.css').read_text())
-        self.assertFalse(Path('templates/content/content.js').exists())
-        self.assertFalse(Path('templates/faq/faq.css').exists())
-        self.assertNotIn("addEventListener('keydown'", Path('templates/service/service.js').read_text())
-        self.assertNotIn("file.addEventListener('change'", Path('templates/contact/contact.js').read_text())
+        self.assertNotIn('.page-intro', Path('archive/templates/government/composition.css').read_text())
+        self.assertNotIn('.heavy-content__blocks', Path('archive/templates/content/content.css').read_text())
+        self.assertFalse(Path('archive/templates/content/content.js').exists())
+        self.assertFalse(Path('archive/templates/faq/faq.css').exists())
+        self.assertNotIn("addEventListener('keydown'", Path('archive/templates/service/service.js').read_text())
+        self.assertNotIn("file.addEventListener('change'", Path('archive/templates/contact/contact.js').read_text())

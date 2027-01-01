@@ -45,12 +45,12 @@ class SiteTests(unittest.TestCase):
                     if asset == 'sections/faq/faq.runtime.js':
                         runtime = (folder / 'out' / asset).read_text()
                         self.assertIn((ROOT / 'scripts/core/index.js').read_text().replace('export function initCore', 'function initCore'), runtime)
-                        self.assertIn((ROOT / 'sections/faq/faq.js').read_text(), runtime)
+                        self.assertIn((ROOT / 'archive/sections/faq/faq.js').read_text(), runtime)
                     elif asset.endswith('.runtime.js'):
                         self.assertNotIn('export function', (folder / 'out' / asset).read_text())
                         self.assertIn('initDigitalStamps();' if 'digital-stamp' in asset else 'initNavigationHeaders();', (folder / 'out' / asset).read_text())
                     else:
-                        self.assertEqual((folder / 'out' / asset).read_bytes(), (ROOT / asset).read_bytes())
+                        self.assertEqual((folder / 'out' / asset).read_bytes(), builder.source_path(asset).read_bytes())
                 for href in page.links:
                     if href.startswith(('https://', 'mailto:', 'tel:')):
                         continue
@@ -68,8 +68,8 @@ class SiteTests(unittest.TestCase):
             with self.assertRaises(ValueError): builder.validate(candidate)
 
     def test_composition_token_references_resolve(self):
-        definitions = set(re.findall(r'(--[\w-]+)\s*:', (ROOT / 'token.css').read_text() + (ROOT / 'templates/government/tokens.css').read_text()))
-        references = set(re.findall(r'var\((--[\w-]+)', (ROOT / 'templates/government/composition.css').read_text() + (ROOT / 'templates/content/content.css').read_text() + (ROOT / 'final/components/table-of-contents/table-of-contents.css').read_text() + (ROOT / 'templates/form/form.css').read_text() + (ROOT / 'final/components/progress-indicator/progress-indicator.css').read_text() + (ROOT / 'templates/error/error.css').read_text()))
+        definitions = set(re.findall(r'(--[\w-]+)\s*:', (ROOT / 'token.css').read_text() + (ROOT / 'archive/templates/government/tokens.css').read_text()))
+        references = set(re.findall(r'var\((--[\w-]+)', (ROOT / 'archive/templates/government/composition.css').read_text() + (ROOT / 'archive/templates/content/content.css').read_text() + (ROOT / 'final/components/table-of-contents/table-of-contents.css').read_text() + (ROOT / 'archive/templates/form/form.css').read_text() + (ROOT / 'final/components/progress-indicator/progress-indicator.css').read_text() + (ROOT / 'archive/templates/error/error.css').read_text()))
         self.assertFalse(references - definitions)
 
     def test_page_intro_variants_optional_content_and_existing_faq(self):

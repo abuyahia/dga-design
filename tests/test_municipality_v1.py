@@ -58,7 +58,7 @@ class MunicipalityV1Tests(unittest.TestCase):
 
     def test_pages_that_can_show_an_inline_alert_load_its_stylesheet(self):
         stylesheet = 'final/s-components/inline-alert/inline-alert.css'
-        templates = ROOT / 'products' / 'municipality' / 'templates'
+        templates = ROOT / 'archive/products' / 'municipality' / 'templates'
         registered = BUILDER.STYLE_SECTIONS[stylesheet]
         for renderer_id, spec in BUILDER.PRODUCT_RENDERER_REGISTRY['municipality'].items():
             if 'module' in spec and 'inline_alert(' in (templates / spec['module']).read_text():
@@ -146,7 +146,7 @@ class MunicipalityV1Tests(unittest.TestCase):
         self.assertIn('final/components/table/table.css', page)
         csv = self.out / 'assets/products/municipality/downloads/indicators.csv'
         self.assertTrue(csv.is_file())
-        indicators = json.loads((ROOT / 'products/municipality/content/demo/transparency.json').read_text())['indicators']
+        indicators = json.loads((ROOT / 'archive/products/municipality/content/demo/transparency.json').read_text())['indicators']
         self.assertEqual(len(csv.read_text().strip().splitlines()) - 1, len(indicators))
 
     def test_city_profile_reuses_the_same_renderer(self):
@@ -214,8 +214,8 @@ def _load_module(name, relative):
 class ProductionModeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.mc = _load_module('municipality_common_test', 'products/municipality/templates/municipality_common.py')
-        cls.adapter = _load_module('municipality_adapter_test', 'products/municipality/templates/adapter.py')
+        cls.mc = _load_module('municipality_common_test', 'archive/products/municipality/templates/municipality_common.py')
+        cls.adapter = _load_module('municipality_adapter_test', 'archive/products/municipality/templates/adapter.py')
         cls.validator = cls.adapter.validator
 
     def test_handoff_is_disabled_without_url_and_live_with_url(self):
@@ -246,7 +246,7 @@ class ProductionModeTests(unittest.TestCase):
         import shutil
         directory = tempfile.TemporaryDirectory()
         target = Path(directory.name)
-        shutil.copytree(ROOT / 'products/municipality/content/demo', target, dirs_exist_ok=True)
+        shutil.copytree(ROOT / 'archive/products/municipality/content/demo', target, dirs_exist_ok=True)
         settings = json.loads((target / 'settings.json').read_text())
         change(settings)
         (target / 'settings.json').write_text(json.dumps(settings, ensure_ascii=False))

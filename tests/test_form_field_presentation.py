@@ -62,8 +62,8 @@ class FormFieldPresentationTests(unittest.TestCase):
         text_input = Path('final/components/text-input/text-input.css').read_text()
         affix = Path('final/components/input-affix/input-affix.css').read_text()
         upload = Path('final/components/file-upload/file-upload.css').read_text()
-        contact = Path('templates/contact/contact.css').read_text()
-        form = Path('templates/form/form.css').read_text()
+        contact = Path('archive/templates/contact/contact.css').read_text()
+        form = Path('archive/templates/form/form.css').read_text()
 
         self.assertIn('.label__required', Path('final/components/label/label.css').read_text())
         self.assertIn('.text-input--label-semibold .text-input__label', text_input)
