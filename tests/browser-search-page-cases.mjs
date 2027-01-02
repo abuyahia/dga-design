@@ -82,7 +82,7 @@ export async function runSearchPage({send,evaluate,wait,root}) {
   await press('[data-sp-page="999"]');
   await check(`${file}: no next page on the last one`,`${current}==='999'&&!document.querySelector('${next}').hasAttribute('href')`);
  }
- const mark=(html,query)=>`(()=>{const n=document.querySelector('[data-sp-text]'),f=document.querySelector('${field}');n.innerHTML=${JSON.stringify(html)};f.value=${JSON.stringify(query)};f.dispatchEvent(new Event('input',{bubbles:true}));return n.innerHTML.replaceAll(' class="sp-mark"','')})()`;
+ const mark=(html,query)=>`(()=>{const n=document.querySelector('[data-sp-text]'),f=document.querySelector('${field}');n.innerHTML=${JSON.stringify(html)};f.value=${JSON.stringify(query)};f.dispatchEvent(new Event('input',{bubbles:true}));return n.innerHTML.replaceAll(' class="t-mark"','')})()`;
  await open('search-general.html',1440);
  for(const [name,html,query,expected] of [
   ['tashkeel','الحَجْزُ &lt;b&gt; حجز','حجز','ال<mark>حَجْزُ</mark> &lt;b&gt; <mark>حجز</mark>'],

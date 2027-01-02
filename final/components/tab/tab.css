@@ -372,6 +372,14 @@
   block-size: var(--tab-more-height);
 }
 
+/* Tabs without room move to the menu (tab.js). The slot gives up its side space first. */
+.tab-bar--fit > .tab-more {
+  flex: 0 1 var(--tab-more-width);
+  min-inline-size: var(--tab-more-height);
+}
+
+.tab-bar--fit > .tab-list--h > .tab { flex: none; }
+
 
 /* =============================================================
    VERTICAL TAB LIST (.tab-list--v)

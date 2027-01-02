@@ -58,10 +58,6 @@
 .sp-result__date { color: var(--gray-500); font-size: var(--fs-text-xs); line-height: var(--lh-text-xs); }
 .sp-empty { color: var(--gray-500); font-size: var(--fs-text-md); line-height: var(--lh-text-md); text-align: center; }
 
-/* Green text on the yellow needs a darker green to stay readable. */
-.sp-mark { background: var(--color-highlight); color: inherit; }
-.link .sp-mark { color: var(--sa-700); }
-
 /* The template draws the page numbers as wide as their digits. */
 .sp-results .pagination { --pagination-item-lg-min-width: 0; justify-self: center; }
 .sp-results .pagination[hidden] { display: none; }

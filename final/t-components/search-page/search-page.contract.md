@@ -22,7 +22,7 @@ appear as links. Names, logos and texts are the samples of the Figma file.
 | `pages/search-services-grid.html`, `pages/search-services-grid-en.html` | Services in three columns |
 | `pages/search-general.html`, `pages/search-general-en.html` | Results of any kind, as links |
 | `search-page.css` | Layout of the template only (`sp-` classes). Every control keeps its component class |
-| `search-page.js` | Marks the searched words, and runs the sample |
+| `search-page.js` | Marks the searched words through `../_shared/highlight.js`, and runs the sample |
 | `../_shared/` | Page frame of all templates: `template.css`, header and footer icons, classic scripts |
 | `reference.json` | The ten Figma frames: desktop and mobile of the pages in each language |
 

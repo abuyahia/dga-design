@@ -354,3 +354,8 @@ Use it when not all tabs fit. Values: `more-tab.json`.
 - The More button opens a menu of the remaining sections. It is not a tab, so it stays outside `role="tablist"`.
 - Give it `aria-label`, `aria-haspopup="menu"` and a current `aria-expanded`. Put `menu-anchor` and `data-menu` on `.tab-more` and a `.menu` after the button; `menu.js` opens it and handles the keyboard. Load `menu.css` before `tab.css`. The page decides what each item opens.
 - Figma draws the same picture for Closed and Open, so there is no separate open style.
+- `.tab-bar--fit` fills the menu by itself. `tab.js` moves the tabs without room to it, and a tab chosen there takes the last place in the row. `--tab-bar-slots` limits the places, "…" included; set it in a media query for phones. Write the menu with an empty `.menu__group`, put `hidden` on `.tab-more`, and load `menu.js`. The slot shrinks from 64px to 44px before a tab moves. Example: `final/t-components/faq-page/pages/faq-categories.html`.
+
+## 13. One Panel for Several Tabs
+
+Tabs that filter one list may point to the same panel: give every button the same `data-panel`. The panel stays visible, takes its name from the selected tab, and `onSelect` updates the list.

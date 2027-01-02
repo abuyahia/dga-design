@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "faq-page",
+    "description": "FAQ template of Platforms Code: a simple list of questions, and a list with search, filter and categories."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "FAQ Template - Platforms Code (Community)",
+    "file_key": "pLCaO4JQi29oi0G8GOfJqc",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": ["language"],
+  "axis_values": {"language": ["ar", "en"]},
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {"name": "الأسئلة الشائعة: عربي", "states": [
+      {"name": "سطح المكتب", "page": "faq.html", "node": "2114:4411"},
+      {"name": "الجوال", "page": "faq.html", "node": "2325:12045"}]},
+    {"name": "FAQs: English", "states": [
+      {"name": "Desktop", "page": "faq-en.html", "node": "2114:5247"},
+      {"name": "Mobile", "page": "faq-en.html", "node": "2116:6069"}]},
+    {"name": "الأسئلة الشائعة بالبحث والتصنيفات: عربي", "states": [
+      {"name": "سطح المكتب", "page": "faq-categories.html", "node": "3:10424"},
+      {"name": "الجوال", "page": "faq-categories.html", "node": "2325:12385"}]},
+    {"name": "FAQs with search and categories: English", "states": [
+      {"name": "Desktop", "page": "faq-categories-en.html", "node": "2316:17256"},
+      {"name": "Mobile", "page": "faq-categories-en.html", "node": "2062:21299"}]}
+  ]
+}

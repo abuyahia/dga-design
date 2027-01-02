@@ -150,11 +150,11 @@ def write_page(base, name, title, body, *, lang='ar', styles, components=(), com
 
 
 def hero(title, crumbs, text='', lang='ar', name='t'):
-    """Breadcrumb, page title and optional text. crumbs: ((label, href), …) without the current page.
+    """Breadcrumb, page title and optional text. crumbs: ((label, href), …) without the current page, or None for no breadcrumb.
     text: one paragraph or a tuple of paragraphs."""
-    trail = [{'label': label, 'href': href} for label, href in crumbs] + [{'label': title, 'current': True}]
+    trail = '' if crumbs is None else render_breadcrumb([{'label': label, 'href': href} for label, href in crumbs] + [{'label': title, 'current': True}], render, navigation_label=SITE[lang]["crumbs"])
     lead = ''.join(f'<p>{e(part)}</p>' for part in ((text,) if isinstance(text, str) else text) if part)
-    return f'<div class="{name}-hero"><div class="t-container {name}-hero__content">{render_breadcrumb(trail, render, navigation_label=SITE[lang]["crumbs"])}<h1>{e(title)}</h1>{lead}</div></div>'
+    return f'<div class="{name}-hero"><div class="t-container {name}-hero__content">{trail}<h1>{e(title)}</h1>{lead}</div></div>'
 
 
 def topic_card(title, href='#main', *, icon='', action='', level=2, modifier=''):
@@ -185,6 +185,8 @@ def write_runtime():
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'navigation-header.js').write_text(runtime_source('navigation-header', 'initNavigationHeaders'))
     (folder / 'digital-stamp.js').write_text(runtime_source('digital-stamp', 'initDigitalStamps'))
+    core = (ROOT / 'scripts/core/index.js').read_text().replace('export function initCore', 'function initCore')
+    (folder / 'core.js').write_text('(function () {\n' + core + '\ninitCore();\n})();\n')
 
 
 def write_gallery(base, title):

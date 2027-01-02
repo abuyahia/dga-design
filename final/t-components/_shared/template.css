@@ -29,6 +29,10 @@
 .t-updated p { margin: 0; }
 .t-updated--end { text-align: end; }
 
+/* Searched words (highlight.js). Green text on the yellow needs a darker green to stay readable. */
+.t-mark { background: var(--color-highlight); color: inherit; }
+.link .t-mark { color: var(--sa-700); }
+
 .t-footer { --footer-logo-opacity: 1; }
 .t-footer__date { margin-block-start: var(--space-8); }
 

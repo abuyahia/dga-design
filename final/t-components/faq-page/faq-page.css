@@ -1,0 +1,70 @@
+/* ==========================================================================
+   FAQ: layout of the template only.
+   Every control comes from final/components and final/s-components; the page
+   frame comes from final/t-components/_shared/template.css.
+   Figma: FAQ Template (see reference.json).
+   ========================================================================== */
+
+:is(.faq-hero, .faq-body) :is(h1, p) { margin: 0; overflow-wrap: anywhere; }
+
+/* ── 1. Title band ─────────────────────────────────────────────────────── */
+
+.faq-hero { padding-block: var(--space-40); background: var(--sa-25); }
+.faq-hero__content { display: grid; gap: var(--space-16); }
+.faq-hero h1 { font: var(--font-weight-semibold) var(--fs-display-lg) / var(--lh-display-lg) var(--font-sans); letter-spacing: var(--trk-display-lg); }
+.faq-hero p { max-inline-size: 720px; font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+
+/* ── 2. Search and filter ──────────────────────────────────────────────── */
+
+.faq-body { padding-block: var(--space-40); }
+
+/* One row: field and filter button. The applied filters take the row under it, and the
+   panel floats under the first two columns, up to the outer edge of the button. */
+.faq-tools { --faq-filter-width: 300px; position: relative; display: grid; grid-template-columns: minmax(0, var(--search-box-max-width)) auto minmax(0, 1fr); gap: var(--space-16); margin-block-end: var(--space-64); }
+.faq-filter { display: contents; }
+.faq-filter .filtration__results { grid-column: 1 / -1; justify-content: flex-start; }
+.faq-filter .filtration__panel { grid-area: 1 / 1 / auto / 3; inline-size: var(--faq-filter-width); max-inline-size: 100%; }
+.faq-filter .filtration__trigger[hidden] ~ .filtration__panel { grid-area: 2 / 1 / auto / -1; }
+.faq-filter .filtration__trigger:not([hidden]) ~ .filtration__panel { inset-inline: auto 0; }
+.faq-filter__empty { align-self: center; }
+
+/* One row of applied filters fits above the tabs without moving them. */
+.faq-tools:has(.filtration__results:not([hidden])) { margin-block-end: var(--space-16); }
+
+/* ── 3. Categories and questions ───────────────────────────────────────── */
+
+.faq-tabs { margin-block-end: var(--space-32); }
+
+/* Figma draws the last line inside the list, and no line above the first question. */
+.faq-list { margin-block-end: calc(-1 * var(--border-width-thin)); border-block-end: var(--border-width-thin) solid var(--accordion-border-color); }
+.faq-list > .accordion:first-child { border-block-start-color: transparent; }
+.faq-empty { color: var(--gray-500); font-size: var(--fs-text-md); line-height: var(--lh-text-md); text-align: center; }
+
+.faq-rate { margin-block-start: var(--space-32); color: var(--color-text-strong); }
+.faq-rate__ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16) var(--space-24); }
+.faq-rate__choices { display: flex; gap: var(--space-16); }
+.faq-rate__done:focus-visible { outline: var(--border-width-thick) solid var(--sa-600); outline-offset: var(--space-4); }
+
+/* ── 4. Contact ────────────────────────────────────────────────────────── */
+
+.faq-contact { padding-block: var(--space-40); }
+.faq-contact .service-card__icon { color: var(--sa-600); }
+
+/* ── 5. Screens ────────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .faq-hero h1 { font-size: var(--fs-display-md); line-height: var(--lh-display-md); letter-spacing: var(--trk-display-md); }
+  .faq-hero p { padding-inline-end: var(--space-32); }
+  .faq-tools { --search-box-max-width: none; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12); }
+  .faq-tools,
+  .faq-tools:has(.filtration__results:not([hidden])) { margin-block-end: var(--space-32); }
+  /* Figma: at most five places on a phone, "…" included, in the medium size. */
+  .faq-tabs { --tab-bar-slots: 5; margin-block-end: var(--space-16); }
+  .faq-tabs .tab--lg { padding-block: var(--tab-h-md-v-padding); }
+  .faq-rate__done { gap: var(--space-8); }
+}
+
+@media print {
+  .faq-tools, .faq-tabs, .faq-rate { display: none; }
+  .faq-list > .accordion { break-inside: avoid; }
+}

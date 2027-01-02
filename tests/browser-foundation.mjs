@@ -1,5 +1,5 @@
 // Browser verification through Chrome DevTools; Node 22+, no npm dependencies.
-// Launch a dedicated headless Chrome with --remote-debugging-port=9337 first.
+// Launch a dedicated headless Chrome with --remote-debugging-port=9337 first (CHROME_PORT for another one).
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -7,7 +7,7 @@ const args = process.argv.slice(2);
 const mode = args[0] || 'foundation';
 const root = path.resolve(args[1] || '.');
 const output = args[2] || '/tmp/ds-browser.json';
-const target = await (await fetch('http://127.0.0.1:9337/json/new?about:blank', {method:'PUT'})).json();
+const target = await (await fetch(`http://127.0.0.1:${process.env.CHROME_PORT||9337}/json/new?about:blank`, {method:'PUT'})).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((resolve, reject) => { ws.onopen=resolve; ws.onerror=reject; });
 let sequence=0;
@@ -31,6 +31,8 @@ async function send(method,params={}) {
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
 await send('Page.enable');
+// A tab behind another one stops drawing: no frames, scroll events or ResizeObserver. Keeps suites that share a Chrome visible.
+await send('Emulation.setFocusEmulationEnabled',{enabled:true});
 await send('Page.setLifecycleEventsEnabled',{enabled:true});
 await send('Network.enable');
 await send('Network.setBlockedURLs',{urls:['core','link'].includes(mode)?['https://*']:['http://*','https://*']});
@@ -78,6 +80,10 @@ try {
  } else if(mode==='site-map') {
   const {runSiteMap}=await import('./browser-site-map-cases.mjs');
   results.push(...await runSiteMap({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='faq-page') {
+  const {runFaqPage}=await import('./browser-faq-page-cases.mjs');
+  results.push(...await runFaqPage({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='radio') {
   const {runRadio}=await import('./browser-radio-cases.mjs');
@@ -183,4 +189,4 @@ try {
    const failed=results.filter(x=>x.checks && (x.checks.overflow||!x.checks.containerCentered||!x.checks.hiddenTextClipped||!x.checks.formFits||!x.checks.skipFocused||!x.checks.skipTarget||!x.checks.rangeFillCorrect||(x.width>=768&&!x.checks.firstCardAtStart)||x.checks.columns!==(x.width>=1280?3:x.width>=768?2:1)))
    if(failed.length||!results.at(-1).reducedMotion){console.error(JSON.stringify(failed,null,2));process.exitCode=1;}
  }
-} finally {ws.close();await fetch(`http://127.0.0.1:9337/json/close/${target.id}`);}
+} finally {ws.close();await fetch(`http://127.0.0.1:${process.env.CHROME_PORT||9337}/json/close/${target.id}`);}

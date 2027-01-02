@@ -2,52 +2,13 @@
    A real page searches on its server: the search, filter, sort and pages are GET
    forms and links that work without this file. Remove data-sp-sample there: the
    marking stays, with the "search-page:input" event and SearchPage.update for
-   results while typing. */
+   results while typing. Load after _shared/highlight.js. */
 (() => {
-  /* Same folding as the option search of Filtration: no tashkeel, no hamza, no capitals. */
-  const fold = text => text.normalize('NFKD').replace(/[\u0300-\u036f\u0640\u064b-\u0655]/g, '').toLowerCase();
+  const {fold, wordsOf, mark: markWords} = window.TemplateHighlight;
   const all = (root, selector) => [...root.querySelectorAll(selector)];
 
-  const wordsOf = query => fold(query).split(/\s+/).filter(Boolean);
-
-  /* Marks the words of `query` in a text. The letters never change, and tashkeel
-     belongs to the letter before it. */
-  function markText(node, words) {
-    const letters = [];
-    const signs = [];
-    for (const sign of node.data) {
-      const folded = fold(sign);
-      if (!folded && letters.length) letters.at(-1).text += sign;
-      else letters.push({ text: sign });
-      for (let i = 0; i < folded.length; i += 1) signs.push(letters.at(-1));
-    }
-    const folded = fold(node.data);
-    words.forEach(word => {
-      for (let at = folded.indexOf(word); at >= 0; at = folded.indexOf(word, at + 1)) signs.slice(at, at + word.length).forEach(letter => { letter.marked = true; });
-    });
-    if (!letters.some(letter => letter.marked)) return;
-    const parts = [];
-    letters.forEach((letter, index) => {
-      if (!index || Boolean(letter.marked) !== Boolean(letters[index - 1].marked)) {
-        parts.push(letter.marked ? Object.assign(document.createElement('mark'), { className: 'sp-mark' }) : new Text());
-      }
-      parts.at(-1).textContent += letter.text;
-    });
-    node.replaceWith(...parts);
-  }
-
   /* Marks the words of the field in the results. An icon inside a text stays. */
-  function mark(root) {
-    const words = wordsOf(root.querySelector('[data-sp-search]').elements.q.value);
-    all(root, '[data-sp-list] [data-sp-text]').forEach(node => {
-      all(node, '.sp-mark').forEach(old => old.replaceWith(...old.childNodes));
-      node.normalize();
-      const texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-      const list = [];
-      while (texts.nextNode()) list.push(texts.currentNode);
-      if (words.length) list.forEach(text => markText(text, words));
-    });
-  }
+  const mark = root => markWords(all(root, '[data-sp-list] [data-sp-text]'), wordsOf(root.querySelector('[data-sp-search]').elements.q.value));
 
   /* After new results: the title, the number, the filter, the links and the marks follow the query. */
   function update(root, query, count) {

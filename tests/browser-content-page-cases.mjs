@@ -2,6 +2,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 export async function runContentPage({send,evaluate,wait,root}) {
  const results=[];
+ // CONTENT_PAGE=<name> checks one page, so the four can run side by side.
+ const chosen=files=>files.filter(f=>!process.env.CONTENT_PAGE||f===process.env.CONTENT_PAGE+'.html');
  const check=async(name,code)=>results.push({name,pass:await evaluate(code)});
  const open=async(file,width,height=900,hash='')=>{await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:'about:blank'});await send('Page.navigate',{url:pathToFileURL(path.join(root,'final/t-components/content-page/pages',file)).href+hash});await wait(150);};
  const toEnd=async()=>{await evaluate(`scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})`);await wait(150);};
@@ -12,7 +14,7 @@ export async function runContentPage({send,evaluate,wait,root}) {
   await wait(150);
  };
  const toc=`document.querySelector('.table-of-contents')`,current=`[...document.querySelectorAll('.table-of-contents__link[aria-current=location]')].map(a=>a.hash).join()`;
- for(const file of ['content-page.html','content-page-en.html','heavy-content-page.html','heavy-content-page-en.html'])
+ for(const file of chosen(['content-page.html','content-page-en.html','heavy-content-page.html','heavy-content-page-en.html']))
   for(const width of [320,430,768,1024,1440]) {
    await open(file,width);
    await check(`${file} ${width}: no horizontal scrolling`,`document.documentElement.scrollWidth<=innerWidth`);
@@ -20,7 +22,7 @@ export async function runContentPage({send,evaluate,wait,root}) {
    if(!file.startsWith('heavy'))continue;
    await check(`${file} ${width}: contents ${width<1024?'above':'beside'} the text`,`(()=>{const a=${toc}.getBoundingClientRect(),b=document.querySelector('.cp-sections').getBoundingClientRect();return ${width<1024?'a.bottom<=b.top':'Math.abs(a.top-b.top)<1&&(a.right<=b.left||a.left>=b.right)'}})()`);
   }
- for(const file of ['heavy-content-page.html','heavy-content-page-en.html']) {
+ for(const file of chosen(['heavy-content-page.html','heavy-content-page-en.html'])) {
   await open(file,1440);
   await check(`${file}: starts at the first section`,`${current}==='#section-1'`);
   await evaluate(`scrollTo({top:document.getElementById('section-3').getBoundingClientRect().top+scrollY-100,behavior:'instant'})`);await wait(150);
@@ -31,7 +33,7 @@ export async function runContentPage({send,evaluate,wait,root}) {
    await check(`${file}: an entry opens ${id} and marks it`,`location.hash==='#${id}'&&${current}==='#${id}'&&(()=>{const t=document.getElementById('${id}').getBoundingClientRect().top;return t>=0&&t<innerHeight/2})()`);
   }
  }
- for(const file of ['heavy-content-page.html','heavy-content-page-en.html']) {
+ for(const file of chosen(['heavy-content-page.html','heavy-content-page-en.html'])) {
   for(const [width,height] of [[1440,900],[1080,1750],[1920,1600]]) {
    const at=`${file} ${width}x${height}`;
    await open(file,width,height);
