@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "feedback-section",
+    "description": "Feedback Section template of Platforms Code: the last-modified line and the question about the page, at the end of a content page, in four states."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Feedback Section Template - Platforms Code (Community)",
+    "file_key": "ZXo6d9TbBGRz9jRhXJ7pd9",
+    "frames": "desktop 1440px, mobile 430px (page) and 362px (section), Arabic and English"
+  },
+  "axes": ["language", "state"],
+  "axis_values": {"language": ["ar", "en"], "state": ["default", "open-yes", "open-no", "submitted"]},
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {"name": "الحالة الافتراضية: عربي", "states": [
+      {"name": "الصفحة، سطح المكتب", "page": "feedback-section.html", "node": "5:14167"},
+      {"name": "الصفحة، الجوال", "page": "feedback-section.html", "node": "5:18022"},
+      {"name": "القسم، سطح المكتب", "page": "feedback-section.html#feedback", "node": "4:8260"},
+      {"name": "القسم، الجوال", "page": "feedback-section.html#feedback", "node": "9:6567"}]},
+    {"name": "بعد «نعم»: عربي", "states": [
+      {"name": "سطح المكتب", "page": "feedback-section-yes.html#feedback", "node": "4:8310"},
+      {"name": "الجوال", "page": "feedback-section-yes.html#feedback", "node": "10:5073"}]},
+    {"name": "بعد «لا»: عربي", "states": [
+      {"name": "سطح المكتب", "page": "feedback-section-no.html#feedback", "node": "4:8364"},
+      {"name": "الجوال", "page": "feedback-section-no.html#feedback", "node": "11:7240"}]},
+    {"name": "بعد الإرسال: عربي", "states": [
+      {"name": "سطح المكتب", "page": "feedback-section-submitted.html#feedback", "node": "4:8276"},
+      {"name": "الجوال", "page": "feedback-section-submitted.html#feedback", "node": "14:9283"}]},
+    {"name": "Default: English", "states": [
+      {"name": "Page, desktop", "page": "feedback-section-en.html", "node": "5:13666"},
+      {"name": "Page, mobile", "page": "feedback-section-en.html", "node": "5:15360"},
+      {"name": "Section, desktop", "page": "feedback-section-en.html#feedback", "node": "4:8251"},
+      {"name": "Section, mobile", "page": "feedback-section-en.html#feedback", "node": "10:4995"}]},
+    {"name": "After \"Yes\": English", "states": [
+      {"name": "Desktop", "page": "feedback-section-yes-en.html#feedback", "node": "4:8283"},
+      {"name": "Mobile", "page": "feedback-section-yes-en.html#feedback", "node": "10:5003"}]},
+    {"name": "After \"No\": English", "states": [
+      {"name": "Desktop", "page": "feedback-section-no-en.html#feedback", "node": "4:8337"},
+      {"name": "Mobile", "page": "feedback-section-no-en.html#feedback", "node": "10:6228"}]},
+    {"name": "Submitted: English", "states": [
+      {"name": "Desktop", "page": "feedback-section-submitted-en.html#feedback", "node": "4:8269"},
+      {"name": "Mobile", "page": "feedback-section-submitted-en.html#feedback", "node": "10:5057"}]}
+  ]
+}

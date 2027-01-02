@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Feedback Section: the sample page around the section only.
+   The section has no style of its own here: it comes from
+   final/s-components/page-feedback, styles/composites/feedback.css and the
+   last-modified line of final/t-components/_shared/template.css.
+   Figma: Feedback Section Template (see reference.json).
+   ========================================================================== */
+
+/* The sample has no breadcrumb above the title. */
+.feedback-section-page .contact-us-intro h1 { margin-block-start: 0; }
+
+.feedback-section-badge { inline-size: auto; block-size: 42px; }
+
+/* Short footer: the tools stand in the phone frames only. */
+@media (min-width: 600px) {
+  .feedback-section-page .ds-footer__navigation { display: none; }
+}
+@media (max-width: 599px) {
+  .feedback-section-page .ds-footer__navigation { padding-block: 0; }
+  .feedback-section-page .ds-footer__tools { margin-block-start: 0; }
+}
+
+/* The phone frames shorten the sample form to four fields, without the card. */
+@media (max-width: 767px) {
+  .feedback-section-page .contact-us-fields > :nth-child(n + 5),
+  .feedback-section-page .contact-us-card { display: none; }
+}

@@ -71,6 +71,7 @@
     { id: 'form-page', folder: 't-components', label: 'Template: Form' },
     { id: 'help-support', folder: 't-components', label: 'Template: Help & Support' },
     { id: 'contact-us', folder: 't-components', label: 'Template: Contact Us' },
+    { id: 'feedback-section', folder: 't-components', label: 'Template: Feedback Section' },
     { id: 'link', label: 'Link' },
     { id: 'list', label: 'List' },
     { id: 'loading', label: 'Loading' },

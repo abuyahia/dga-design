@@ -97,6 +97,10 @@ try {
   const {runContactUs}=await import('./browser-contact-us-cases.mjs');
   results.push(...await runContactUs({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='feedback-section') {
+  const {runFeedbackSection}=await import('./browser-feedback-section-cases.mjs');
+  results.push(...await runFeedbackSection({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='radio') {
   const {runRadio}=await import('./browser-radio-cases.mjs');
   results.push(...await runRadio({send,evaluate,wait,root}));
