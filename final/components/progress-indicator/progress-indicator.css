@@ -78,6 +78,9 @@
   line-height: var(--lh-text-md);
 }
 
+/* Steps of a form: only the name of the current one is medium. */
+.progress-indicator:not(.progress-indicator--status) .progress-indicator__item:not(.is-current) .progress-indicator__copy strong { font-weight: var(--font-weight-body); }
+
 .progress-indicator__copy span {
   color: var(--gray-700);
   font-size: var(--fs-text-sm);

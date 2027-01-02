@@ -68,6 +68,7 @@
     { id: 'page-not-found', folder: 't-components', label: 'Template: Page Not Found' },
     { id: 'site-map', folder: 't-components', label: 'Template: Site Map' },
     { id: 'faq-page', folder: 't-components', label: 'Template: FAQ' },
+    { id: 'form-page', folder: 't-components', label: 'Template: Form' },
     { id: 'link', label: 'Link' },
     { id: 'list', label: 'List' },
     { id: 'loading', label: 'Loading' },

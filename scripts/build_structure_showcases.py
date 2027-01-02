@@ -63,13 +63,33 @@ def progress(current):
     }, ('items',)).replace('aria-label="تقدم النموذج"', 'aria-label="تقدم النموذج — الخطوة '+str(current)+'"')
 
 
+def rich_steps(modifier):
+    """card-item.html in the three states. Linked steps are equal: all current, without a state text or a button."""
+    linked = modifier.endswith('--linked')
+    items = ''.join(render('final/components/progress-indicator/card-item.html', {
+        'state_class': 'is-current' if linked else state, 'index': index, 'title': 'عنوان الخطوة '+name, 'description': 'وصف الخطوة في سطر أو سطرين.', 'details': '',
+        'current_attribute': ' aria-current="step"' if state == 'is-current' and not linked else '',
+        'state_label': '' if linked else '<span class="sr-only"> ('+label+')</span>',
+        'action': '<span class="progress-indicator__action"><button class="btn btn--primary btn--md" type="button">بدء الخطوة</button></span>' if state == 'is-current' and not linked else '',
+    }, ('current_attribute', 'state_label', 'action', 'details')) for index, (name, state, label) in enumerate([
+        ('الأولى', 'is-complete', 'مكتملة'), ('الثانية', 'is-current', 'الخطوة الحالية'), ('الثالثة', 'is-upcoming', 'لم تبدأ بعد')], 1))
+    return '<div class="progress-indicator progress-indicator--status '+modifier+'" role="group" aria-label="مراحل المسار"><ol class="progress-indicator__steps" role="list">\n'+items+'</ol></div>'
+
+
 def progress_page():
     parts = [variant('Step '+str(current)+' of '+str(len(STEPS)), note, preview(progress(current))) for current, note in [
         (1, 'بداية المسار. تحت عرض 768px يتحول المكوّن تلقائيًا إلى الملخص الدائري.'),
         (2, 'خطوة مكتملة ثم الخطوة الحالية.'),
         (3, 'الخطوة الأخيرة.')]]
     status = render('final/components/progress-indicator/status.html', {'label': 'مراحل المشروع', 'items': progress_items(2)}, ('items',))
+    summary = render('final/components/progress-indicator/radial.html', {
+        'label': 'خطوات الطلب', 'items': progress_items(2), 'current_index': 2, 'total': len(STEPS), 'count': '2 من 3',
+        'current_title': STEPS[1]['title'], 'current_description': STEPS[1]['description'], 'next': '<p class="radial-stepper__next">التالي: '+STEPS[2]['title']+'</p>'}, ('items', 'next'))
+    parts.append(variant('Radial Stepper on small screens', 'القائمة نفسها، وتحت عرض 768px يظهر مكوّن Radial Stepper كما في قالب النموذج الرسمي.', preview(summary)))
     parts.append(variant('Status', 'عرض مراحل للقراءة فقط؛ تبقى القائمة كاملة على كل الشاشات.', preview(status)))
+    parts.append(variant('Cards', 'خطوات للقراءة داخل بطاقات، مع زر اختياري للخطوة الحالية.', preview(rich_steps('progress-indicator--cards'))))
+    parts.append(variant('Cards raised', 'البطاقات نفسها بظل بدل الحد.', preview(rich_steps('progress-indicator--cards progress-indicator--raised'))))
+    parts.append(variant('Linked', 'سلسلة مرقمة متساوية بلون الهوية.', preview(rich_steps('progress-indicator--linked'))))
     return ''.join(parts)
 
 
@@ -130,7 +150,7 @@ def page(component, title, content, head='', script=''):
 def build():
     for component, title, content, head, script in [
         ('table', 'Table', table_page(), '', ''),
-        ('progress-indicator', 'Progress Indicator', progress_page(), '', ''),
+        ('progress-indicator', 'Progress Indicator', progress_page(), ''.join('<link rel="stylesheet" href="../../../../'+style+'">' for style in ('styles/base/accessibility.css', 'final/components/button/button.css', 'final/components/radial-stepper/radial-stepper.css')), ''),
         ('table-of-contents', 'Table of Contents', toc_page(), TOC_LAYOUT, '<script src="../table-of-contents.js"></script>'),
     ]:
         folder = ROOT/component_path(component)/'showcases'

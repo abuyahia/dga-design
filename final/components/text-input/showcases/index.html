@@ -6,6 +6,7 @@
     <title>Text Input — Platform Code Design System</title>
 
     <link rel="stylesheet" href="../../../../token.css" />
+    <link rel="stylesheet" href="../../label/label.css" />
     <link rel="stylesheet" href="../text-input.css" />
     <link rel="stylesheet" href="../../_showcase/showcase.css" />
     <script src="../../_showcase/showcase.js" defer></script>
@@ -487,6 +488,52 @@
             </div>
           </section>
 
+
+          <!-- ── Section: Helper text ───────────────────────────────────── -->
+          <section class="variant">
+            <h2 class="variant__title">Helper Text</h2>
+            <div class="showcase">
+              <div class="showcase__row">
+                <div class="showcase__items">
+                  <div class="showcase__item">
+                    <div class="text-input">
+                      <label class="text-input__label" for="sc-help"><span class="label__required" aria-hidden="true">*</span> Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-help" placeholder="Placeholder text" aria-describedby="sc-help-help" />
+                        </div>
+                      </div>
+                      <p class="text-input__helper" id="sc-help-help"><svg class="text-input__helper-icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke" viewBox="0 0 16 16" fill="none"><path d="M6.06 6C6.21674 5.55444 6.5261 5.17874 6.9333 4.93942C7.3405 4.70011 7.81926 4.61263 8.28478 4.69247C8.7503 4.77232 9.17254 5.01435 9.47672 5.37569C9.78089 5.73702 9.94737 6.19435 9.94667 6.66667C9.94667 8 7.94667 8.66667 7.94667 8.66667M8 11.3333H8.00667M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Helper text</p>
+                    </div>
+                    <span class="showcase__item-label">Helper text</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--error">
+                      <label class="text-input__label" for="sc-help-err"><span class="label__required" aria-hidden="true">*</span> Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-help-err" placeholder="Placeholder text" aria-invalid="true" aria-describedby="sc-help-err-help" />
+                        </div>
+                      </div>
+                      <p class="text-input__helper" id="sc-help-err-help"><svg class="text-input__helper-icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke" viewBox="0 0 16 16" fill="none"><path d="M6.06 6C6.21674 5.55444 6.5261 5.17874 6.9333 4.93942C7.3405 4.70011 7.81926 4.61263 8.28478 4.69247C8.7503 4.77232 9.17254 5.01435 9.47672 5.37569C9.78089 5.73702 9.94737 6.19435 9.94667 6.66667C9.94667 8 7.94667 8.66667 7.94667 8.66667M8 11.3333H8.00667M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Error message</p>
+                    </div>
+                    <span class="showcase__item-label">Error</span>
+                  </div>
+                  <div class="showcase__item">
+                    <div class="text-input text-input--disabled">
+                      <label class="text-input__label" for="sc-help-dis"><span class="label__required" aria-hidden="true">*</span> Label</label>
+                      <div class="text-input__field">
+                        <div class="text-input__inner">
+                          <input class="text-input__input" type="text" id="sc-help-dis" placeholder="Placeholder text" disabled />
+                        </div>
+                      </div>
+                    </div>
+                    <span class="showcase__item-label">Required and disabled</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
 
           <!-- ── Section: RTL ────────────────────────────────────────────── -->
           <section class="variant">

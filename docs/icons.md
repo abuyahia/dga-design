@@ -49,6 +49,7 @@
 | notification-toast | `information-circle`, `alert-02`, `alert-circle`, `checkmark-circle-02`, `multiplication-sign` |
 | pagination | `arrow-left-01`, `arrow-right-01`, `tick-02` |
 | progress-indicator | `tick-02` |
+| text-input | `help-circle`, `search-01` |
 | search-box, slider | `feedback-neutral-question-icon-only` |
 | switch | `feedback-error-exclamation-icon-only` |
 | tab | `home-05` |
@@ -178,6 +179,15 @@
 | الأيقونة | Style | Type | المقاس |
 |---|---|---|---|
 | `mail-02` | Stroke | Rounded | 24 |
+
+### النموذج (`form-page`)
+
+لا ملفات أيقونات خاصة بالقالب. أيقونتا الحقل صُدّرتا من ملف القالب إلى `final/icons/`، وبقية الأيقونات من المكوّنات. `search-01` تُعرض بمقاس 20 من `final/icons/search-01-24.svg`:
+
+| الأيقونة | Style | Type | المقاس |
+|---|---|---|---|
+| `search-01` | Stroke | Rounded | 24 |
+| `help-circle` | Stroke | غير مذكور | 16 |
 
 ### الإطار المشترك (`_shared`)
 

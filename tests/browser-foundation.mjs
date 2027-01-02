@@ -85,6 +85,10 @@ try {
   const {runFaqPage}=await import('./browser-faq-page-cases.mjs');
   results.push(...await runFaqPage({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='form-page') {
+  const {runFormPage}=await import('./browser-form-page-cases.mjs');
+  results.push(...await runFormPage({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='radio') {
   const {runRadio}=await import('./browser-radio-cases.mjs');
   results.push(...await runRadio({send,evaluate,wait,root}));

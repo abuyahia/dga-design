@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "form-page",
+    "description": "Form template of Platforms Code: one step of a form, with its fields in every state beside the list of steps."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Form Template - Platforms Code (Community)",
+    "file_key": "nB0HhTloX0IezwDZvMiPtR",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": ["language"],
+  "axis_values": {"language": ["ar", "en"]},
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {"name": "صفحة النموذج: عربي", "states": [
+      {"name": "سطح المكتب", "page": "form.html", "node": "2:17874"},
+      {"name": "الجوال", "page": "form.html", "node": "7:3658"}]},
+    {"name": "Form: English", "states": [
+      {"name": "Desktop", "page": "form-en.html", "node": "2:17277"},
+      {"name": "Mobile", "page": "form-en.html", "node": "2:17584"}]}
+  ]
+}

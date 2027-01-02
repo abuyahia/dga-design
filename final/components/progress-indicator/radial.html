@@ -1,0 +1,18 @@
+<nav class="progress-indicator" aria-label="{{label}}">
+  <ol class="progress-indicator__steps">
+{{items}}
+  </ol>
+  <div class="progress-indicator__compact">
+    <div class="radial-stepper" role="group" aria-label="{{label}}" style="--radial-stepper-value: {{current_index}}; --radial-stepper-total: {{total}}">
+      <span class="radial-stepper__circle">
+        <svg class="radial-stepper__ring" aria-hidden="true" focusable="false"><circle class="radial-stepper__track"/><circle class="radial-stepper__arc"/></svg>
+        <span class="radial-stepper__count">{{count}}</span>
+      </span>
+      <div class="radial-stepper__text">
+        <p class="radial-stepper__name">{{current_title}}</p>
+        <p class="radial-stepper__description">{{current_description}}</p>
+        {{next}}
+      </div>
+    </div>
+  </div>
+</nav>

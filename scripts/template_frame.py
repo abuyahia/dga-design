@@ -166,16 +166,17 @@ def topic_card(title, href='#main', *, icon='', action='', level=2, modifier='')
             f'<div class="card__actions t-card__actions"><a class="btn btn--secondary-solid" href="{e(href)}" aria-label="{e(name)}">{face}</a></div></li>')
 
 
-def write_site_page(base, name, title, body, lang, other, *, updated_end, **options):
+def write_site_page(base, name, title, body, lang, other, *, updated_end=False, modified=True, **options):
     """write_page with the sample header and footer. other: the same page in the other language.
     updated_end: the last-modified line stands at the end edge; the Figma templates differ.
-    None: the page has no last-modified line and no page feedback."""
+    None: the page has no last-modified line and no page feedback.
+    modified=False: only the page feedback, without the line above it."""
     copy = SITE[lang]
     switch = ' lang="en" hreflang="en"' if lang == 'ar' else ' lang="ar" hreflang="ar"'
     actions = ((copy['search'], 'header-search', '#main', ''), (copy['other'], 'header-translate', other, switch), (copy['login'], 'header-user', '#main', ''))
     write_page(base, name, title, body, lang=lang, before=second_nav(('2024-09-03', copy['date']), lang),
                head=header([(copy['menu'].format(i), '#main', False) for i in range(1, 8)], actions, lang=lang),
-               updates='' if updated_end is None else last_modified(copy['modified'], end=updated_end) + page_feedback(name.removesuffix('-en'), lang),
+               updates='' if updated_end is None else (last_modified(copy['modified'], end=updated_end) if modified else '') + page_feedback(name.removesuffix('-en'), lang),
                foot=footer(copy['groups'], copy['tools'], copy['legal'], copy['rights'], copy['developed'], copy['updated'], logo(lang) * 2, lang), **options)
 
 

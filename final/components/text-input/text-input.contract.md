@@ -46,6 +46,7 @@ It is NOT for:
     .text-input__inner          ← inner padding container (inline padding + flex)
       .text-input__input        ← native <input> element
       .text-input__icon [optional] ← decorative input icon
+  .text-input__helper [optional] ← helper text or error message (icon + text, 14px)
 ```
 
 **Slot rules:**
@@ -57,11 +58,12 @@ It is NOT for:
 | `.text-input__inner` | Required | Do not remove — provides padding |
 | `.text-input__input` | Required | Must be a native `<input>` element |
 | `.text-input__icon` | Optional | Decorative SVG inside `.text-input__inner`; use `aria-hidden="true"` |
+| `.text-input__helper` | Optional | `<p>` after the field with an `id`; the input names it in `aria-describedby`. Starts with `.text-input__helper-icon` (`help-circle`, 16px, `aria-hidden="true"`). Red with `.text-input--error` |
 
 Use `.text-input--label-semibold` on the root when a semibold field label is
 required. Required markers reuse `.label__required` from the Label component;
 do not introduce consumer-specific marker classes. The marker comes before the
-text, as in the Label component.
+text, as in the Label component. In a disabled field it is gray.
 
 ---
 
@@ -107,9 +109,24 @@ text, as in the Label component.
 </div>
 ```
 
+### Helper text
+```html
+<div class="text-input">
+  <label class="text-input__label" for="field-id">Label</label>
+  <div class="text-input__field">
+    <div class="text-input__inner">
+      <input class="text-input__input" type="text" id="field-id"
+        placeholder="Placeholder text" aria-describedby="field-help" />
+    </div>
+  </div>
+  <p class="text-input__helper" id="field-help"><svg class="text-input__helper-icon" aria-hidden="true">…</svg>Helper text</p>
+</div>
+```
+Add `.text-input--error` and `aria-invalid="true"`, and the same line is the error message, as in Figma.
+
 ### Error state
 ```html
-<!-- Consumer provides error message element and aria-describedby linkage -->
+<!-- Message outside the component: consumer provides the element and aria-describedby linkage -->
 <div class="text-input text-input--error">
   <label class="text-input__label" for="field-id">Label</label>
   <div class="text-input__field">
@@ -231,7 +248,7 @@ text, as in the Label component.
 | RTL | `dir="rtl"` on `.text-input` or ancestor |
 
 ### Error message responsibility
-The text-input component provides only the visual error state (`.text-input--error`). The error message text element and its `id` are the responsibility of the consuming assembly (form-field, form).
+The component provides the visual error state (`.text-input--error`) and the line for the message (`.text-input__helper`). The text of the message, its `id` and the check itself belong to the form.
 
 ### Focus indicator
 The focus underline (2px, `#0D121C` on white) provides a WCAG 2.4.11 compliant focus indicator (~21:1 contrast). Do not suppress the `::after` indicator. The field shows no outer ring, as in Figma; only a read-only field shows the shared 2px ring, because it has no underline.
@@ -275,7 +292,7 @@ text-input
   ↓ composes with form (multiple form-fields + submit button)
 ```
 
-Do not embed error message text inside `.text-input`. That belongs in the `form-field` assembly layer.
+The only message inside `.text-input` is `.text-input__helper`. Messages that cover several fields belong to the form.
 
 ---
 

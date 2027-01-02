@@ -31,6 +31,10 @@
   cursor: not-allowed;
 }
 
+.text-input--disabled .label__required {
+  color: var(--label-required-color-disabled);
+}
+
 
 /* ── Field (border box) ────────────────────────────────────────────────────── */
 
@@ -270,8 +274,32 @@
   inline-size: var(--space-20);
   block-size: var(--space-20);
   flex: 0 0 auto;
-  color: var(--gray-900);
+  color: var(--color-text-strong);
 }
+
+/* Optional line under the field: an icon and a text. It turns red with the error state. */
+.text-input__helper {
+  display: flex;
+  gap: var(--space-8);
+  max-inline-size: 100%;
+  margin: 0;
+  padding-block: var(--space-4);
+  color: var(--gray-700);
+  font-family: var(--text-input-font-family);
+  font-size: var(--text-input-md-font-size);
+  font-weight: var(--font-weight-body);
+  line-height: var(--text-input-md-line-height);
+  overflow-wrap: anywhere;
+}
+
+.text-input__helper-icon {
+  flex: none;
+  inline-size: var(--space-16);
+  block-size: var(--space-16);
+  margin-block-start: var(--space-2);
+}
+
+.text-input--error .text-input__helper { color: var(--text-input-border-error); }
 
 /* Reusable validation message for fields composed from Text Input. */
 .form-field-error { color: var(--error-700); font-size: var(--fs-text-sm); margin: 0; }

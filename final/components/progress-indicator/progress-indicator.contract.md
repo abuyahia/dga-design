@@ -18,6 +18,15 @@ Shows a user's position in a short, ordered process. The desktop form presents t
 - Apply `.is-complete` to finished steps and `.is-current` plus `aria-current="step"` to exactly one current step.
 - Keep step titles and descriptions concise. The order in the DOM is the process order in both RTL and LTR.
 - The compact view repeats the current title and description because the full list is visually hidden on small screens.
+- Only the name of the current step is medium, as in the official Form template. The `--status` lists keep all names medium.
+
+## Radial Stepper on small screens
+
+`radial.html` is the same list with the Radial Stepper component as its compact view: "2 of 3",
+the current step and the next one. It is what the official Form template shows on phones, so use it
+for new pages and load `radial-stepper.css` with it. Slots: `label`, `items`, `current_index`,
+`total`, `count`, `current_title`, `current_description` and `next` (a `p.radial-stepper__next`, empty on the
+last step). Each step is rendered as its own page; `progress-indicator.js` serves `template.html` only.
 
 ## Behavior
 

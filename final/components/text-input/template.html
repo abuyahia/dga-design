@@ -60,6 +60,44 @@
 </div>
 
 
+<!-- ── Helper text, and the same line as an error ──────────── -->
+<!-- icon: final/icons/help-circle-16.svg; aria-describedby connects the line to the field -->
+<div class="text-input">
+  <label class="text-input__label" for="ti-helper">Label</label>
+  <div class="text-input__field">
+    <div class="text-input__inner">
+      <input
+        class="text-input__input"
+        type="text"
+        id="ti-helper"
+        name="ti-helper"
+        placeholder="Placeholder text"
+        aria-describedby="ti-helper-help"
+      />
+    </div>
+  </div>
+  <p class="text-input__helper" id="ti-helper-help"><svg class="text-input__helper-icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke" viewBox="0 0 16 16" fill="none"><path d="M6.06 6C6.21674 5.55444 6.5261 5.17874 6.9333 4.93942C7.3405 4.70011 7.81926 4.61263 8.28478 4.69247C8.7503 4.77232 9.17254 5.01435 9.47672 5.37569C9.78089 5.73702 9.94737 6.19435 9.94667 6.66667C9.94667 8 7.94667 8.66667 7.94667 8.66667M8 11.3333H8.00667M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Helper text</p>
+</div>
+
+<div class="text-input text-input--error">
+  <label class="text-input__label" for="ti-helper-error">Label</label>
+  <div class="text-input__field">
+    <div class="text-input__inner">
+      <input
+        class="text-input__input"
+        type="text"
+        id="ti-helper-error"
+        name="ti-helper-error"
+        placeholder="Placeholder text"
+        aria-describedby="ti-helper-error-help"
+        aria-invalid="true"
+      />
+    </div>
+  </div>
+  <p class="text-input__helper" id="ti-helper-error-help"><svg class="text-input__helper-icon" aria-hidden="true" focusable="false" data-icon="help-circle" data-icon-type="stroke" viewBox="0 0 16 16" fill="none"><path d="M6.06 6C6.21674 5.55444 6.5261 5.17874 6.9333 4.93942C7.3405 4.70011 7.81926 4.61263 8.28478 4.69247C8.7503 4.77232 9.17254 5.01435 9.47672 5.37569C9.78089 5.73702 9.94737 6.19435 9.94667 6.66667C9.94667 8 7.94667 8.66667 7.94667 8.66667M8 11.3333H8.00667M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Error message</p>
+</div>
+
+
 <!-- ── Error state ─────────────────────────────────────────── -->
 <!--
   aria-describedby points to the error message element.
