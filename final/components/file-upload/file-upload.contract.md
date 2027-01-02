@@ -134,6 +134,31 @@ name and remove control without a consumer-specific width repair.
 </div>
 ```
 
+**Working field: `single.html` with `file-upload.js`**
+
+`single.html` is the same component with the shared buttons and the hooks of the script
+(`scripts/template_fields.py` writes it with `upload()`). Load `button.css`, `file-upload.css`
+and `file-upload.js`, then start it with the rules of your page:
+
+```js
+const upload = PlatformFileUpload.mount(document.querySelector('.file-upload'), {
+  validate: file => file.size > 2 * 1024 * 1024 ? 'The file is larger than 2MB.' : '',
+});
+// upload.error: the message of the chosen file, or ''. upload.clear(): removes the file.
+```
+
+| Hook | Role |
+|---|---|
+| `[data-file-browse]` | Opens the file list of the browser |
+| `[data-file-name]` | The name of the chosen file |
+| `[data-file-remove]` | Removes the file; the focus returns to the browse button |
+| `[data-file-error]` | Optional: the message inside the file row |
+| `[data-file-status]` | Optional, with `role="status"`: tells the name and the message to screen readers |
+| `.file-item__icon--success`, `.file-item__icon--error` | Optional pair of icons; the row shows the one of its state |
+
+`.file-upload--label-semibold` gives the semibold label of the official templates. The script
+checks only what `validate` checks. The server must check the file again.
+
 ---
 
 ### `.file-upload--multiple` — Multiple File Upload

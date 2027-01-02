@@ -76,6 +76,23 @@ It is NOT a standalone component. It is a **subcomponent** that participates in:
 </button>
 ```
 
+### Dropdown affix with the list of the browser
+
+Use it where the list is simple, such as country codes. The browser owns the list and the
+keyboard, so no script is needed. `country_code()` of `scripts/template_fields.py` writes it.
+
+```html
+<div class="input-affix input-affix--dropdown input-affix--solid input-affix--native">
+  <select class="input-affix__select" name="phone-code" aria-label="رمز الدولة" autocomplete="tel-country-code">
+    <option value="+966">&lrm;+966</option>
+  </select>
+  <span class="input-affix__arrow" aria-hidden="true"><!-- arrow SVG --></span>
+</div>
+```
+
+Start each code with `&lrm;`, so that the plus sign stays at its left in Arabic. Disable it with
+`disabled` on the `<select>`.
+
 ### Medium size
 
 Add `.input-affix--md` to the root element:
@@ -130,6 +147,7 @@ Replace `.input-affix--solid` with `.input-affix--subtle`:
 | `.input-affix--dropdown` | Root | Dropdown type — interactive, renders as button |
 | `.input-affix--solid` | Root | Solid style — filled background on Default state |
 | `.input-affix--subtle` | Root | Subtle style — transparent on Default state |
+| `.input-affix--native` | Root | The `<select>` of the browser inside a Dropdown affix; renders as div |
 | `.input-affix--md` | Root | Medium size (32px height, 12px inline padding, 14px font) |
 
 **Default state (no modifier)** = Large size.
@@ -194,7 +212,8 @@ All visual values use `--input-affix-*` CSS custom properties. See `reference.js
 
 | Rule | Detail |
 |---|---|
-| Dropdown root element | `<button type="button">` |
+| Dropdown root element | `<button type="button">`; `<div>` around a `<select>` for `.input-affix--native` |
+| Name of a native list | `aria-label` on the `<select>`; the label of the field names the input only |
 | Text root element | `<div>` |
 | Dropdown accessible name | Visible text in `.input-affix__text` |
 | Expanded state | `aria-expanded="true"/"false"` on Dropdown root when controlling a panel |

@@ -6,6 +6,8 @@
     <title>File Upload — Platform Code Design System</title>
 
     <link rel="stylesheet" href="../../../../token.css" />
+    <link rel="stylesheet" href="../../../../styles/base/accessibility.css" />
+    <link rel="stylesheet" href="../../button/button.css" />
     <link rel="stylesheet" href="../file-upload.css" />
     <link rel="stylesheet" href="../../_showcase/showcase.css" />
     <script src="../../_showcase/showcase.js" defer></script>
@@ -665,9 +667,63 @@
             </div>
           </section>
 
+          <section class="variant">
+            <h2 class="variant__title">File Upload / Single — Working Field (single.html)</h2>
+
+            <div class="showcase">
+              <div class="showcase__row">
+                <span class="showcase__label">Choose a file: over 2MB shows the error</span>
+                <div class="demo-upload-host" data-live data-error="The file is larger than 2MB. Choose a smaller file.">
+                  <div class="file-upload file-upload--label-semibold" data-field="live-en">
+                    <div class="file-upload__header">
+                      <div class="file-upload__label-row"><label class="file-upload__label" id="live-en-label" for="live-en">Upload files</label></div>
+                      <p class="file-upload__helper" id="live-en-help">Maximum file size allowed is 2MB, supported file formats include .jpg, .png, and .pdf.</p>
+                    </div>
+                    <input type="file" id="live-en" name="live-en" accept=".jpg,.png,.pdf" hidden>
+                    <button class="btn btn--secondary-outline btn--md" type="button" data-file-browse aria-describedby="live-en-label live-en-help live-en-name live-en-error"><span class="btn__text">Browse Files</span></button>
+                    <div class="file-upload__file"><div class="file-item">
+                      <div class="file-item__row">
+                        <div class="file-item__lead"><span class="file-item__icon file-item__icon--success" aria-hidden="true"><svg focusable="false" data-icon="feedback-success-check-container" viewBox="0 0 20 20" fill="none"><path d="M10.0002 19.1667C15.0628 19.1667 19.1668 15.0626 19.1668 10C19.1668 4.93743 15.0628 0.833374 10.0002 0.833374C4.93755 0.833374 0.833496 4.93743 0.833496 10C0.833496 15.0626 4.93755 19.1667 10.0002 19.1667Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path d="M10.0002 19.1667C15.0628 19.1667 19.1668 15.0626 19.1668 10C19.1668 4.93743 15.0628 0.833374 10.0002 0.833374C4.93755 0.833374 0.833496 4.93743 0.833496 10C0.833496 15.0626 4.93755 19.1667 10.0002 19.1667ZM5.87534 9.26781C5.54991 9.59324 5.54991 10.1209 5.87534 10.4463L8.23237 12.8033C8.5578 13.1288 9.08544 13.1288 9.41088 12.8033L14.1249 8.0893C14.4504 7.76386 14.4504 7.23622 14.1249 6.91078C13.7995 6.58535 13.2718 6.58535 12.9464 6.91078L8.82162 11.0356L7.05385 9.26781C6.72842 8.94237 6.20078 8.94237 5.87534 9.26781Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></span><span class="file-item__icon file-item__icon--error" aria-hidden="true"><svg focusable="false" data-icon="feedback-error-exclamation-container" viewBox="0 0 20 20" fill="none"><path d="M10.0002 19.1666C15.0628 19.1666 19.1668 15.0626 19.1668 9.99998C19.1668 4.93737 15.0628 0.833313 10.0002 0.833313C4.93755 0.833313 0.833496 4.93737 0.833496 9.99998C0.833496 15.0626 4.93755 19.1666 10.0002 19.1666Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path d="M10.0002 19.1666C15.0628 19.1666 19.1668 15.0626 19.1668 9.99998C19.1668 4.93737 15.0628 0.833313 10.0002 0.833313C4.93755 0.833313 0.833496 4.93737 0.833496 9.99998C0.833496 15.0626 4.93755 19.1666 10.0002 19.1666ZM10.0002 5.83331C9.53992 5.83331 9.16683 6.20641 9.16683 6.66665V9.99998C9.16683 10.4602 9.53992 10.8333 10.0002 10.8333C10.4604 10.8333 10.8335 10.4602 10.8335 9.99998V6.66665C10.8335 6.20641 10.4604 5.83331 10.0002 5.83331ZM10.0002 12.5C9.53992 12.5 9.16683 12.8731 9.16683 13.3333C9.16683 13.7935 9.53992 14.1666 10.0002 14.1666C10.4604 14.1666 10.8335 13.7935 10.8335 13.3333C10.8335 12.8731 10.4604 12.5 10.0002 12.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></span><bdi class="file-item__name" id="live-en-name" data-file-name></bdi></div>
+                        <div class="file-item__trail"><button class="file-item__remove" type="button" aria-label="Remove file" aria-describedby="live-en-name" data-file-remove><svg aria-hidden="true" focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M3.64645 3.64645C3.84171 3.45118 4.15829 3.45118 4.35355 3.64645L8 7.29289L11.6464 3.64645C11.8417 3.45118 12.1583 3.45118 12.3536 3.64645C12.5488 3.84171 12.5488 4.15829 12.3536 4.35355L8.70711 8L12.3536 11.6464C12.5488 11.8417 12.5488 12.1583 12.3536 12.3536C12.1583 12.5488 11.8417 12.5488 11.6464 12.3536L8 8.70711L4.35355 12.3536C4.15829 12.5488 3.84171 12.5488 3.64645 12.3536C3.45118 12.1583 3.45118 11.8417 3.64645 11.6464L7.29289 8L3.64645 4.35355C3.45118 4.15829 3.45118 3.84171 3.64645 3.64645Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></button></div>
+                      </div>
+                      <div class="file-item__error-row"><div class="file-item__error-text" id="live-en-error" data-file-error></div></div>
+                    </div></div>
+                    <p class="sr-only" role="status" data-file-status></p>
+                  </div>
+                </div>
+              </div>
+              <div class="showcase__row">
+                <span class="showcase__label">RTL</span>
+                <div class="demo-upload-host" dir="rtl" data-live data-error="حجم الملف أكبر من 2 ميجابايت. اختر ملفًا أصغر.">
+                  <div class="file-upload file-upload--label-semibold" data-field="live-ar">
+                    <div class="file-upload__header">
+                      <div class="file-upload__label-row"><label class="file-upload__label" id="live-ar-label" for="live-ar">رفع المرفقات</label></div>
+                      <p class="file-upload__helper" id="live-ar-help">الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وصيغ الملفات المدعومة تشمل .jpg و .png و .pdf.</p>
+                    </div>
+                    <input type="file" id="live-ar" name="live-ar" accept=".jpg,.png,.pdf" hidden>
+                    <button class="btn btn--secondary-outline btn--md" type="button" data-file-browse aria-describedby="live-ar-label live-ar-help live-ar-name live-ar-error"><span class="btn__text">تصفح الملفات</span></button>
+                    <div class="file-upload__file"><div class="file-item">
+                      <div class="file-item__row">
+                        <div class="file-item__lead"><span class="file-item__icon file-item__icon--success" aria-hidden="true"><svg focusable="false" data-icon="feedback-success-check-container" viewBox="0 0 20 20" fill="none"><path d="M10.0002 19.1667C15.0628 19.1667 19.1668 15.0626 19.1668 10C19.1668 4.93743 15.0628 0.833374 10.0002 0.833374C4.93755 0.833374 0.833496 4.93743 0.833496 10C0.833496 15.0626 4.93755 19.1667 10.0002 19.1667Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path d="M10.0002 19.1667C15.0628 19.1667 19.1668 15.0626 19.1668 10C19.1668 4.93743 15.0628 0.833374 10.0002 0.833374C4.93755 0.833374 0.833496 4.93743 0.833496 10C0.833496 15.0626 4.93755 19.1667 10.0002 19.1667ZM5.87534 9.26781C5.54991 9.59324 5.54991 10.1209 5.87534 10.4463L8.23237 12.8033C8.5578 13.1288 9.08544 13.1288 9.41088 12.8033L14.1249 8.0893C14.4504 7.76386 14.4504 7.23622 14.1249 6.91078C13.7995 6.58535 13.2718 6.58535 12.9464 6.91078L8.82162 11.0356L7.05385 9.26781C6.72842 8.94237 6.20078 8.94237 5.87534 9.26781Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></span><span class="file-item__icon file-item__icon--error" aria-hidden="true"><svg focusable="false" data-icon="feedback-error-exclamation-container" viewBox="0 0 20 20" fill="none"><path d="M10.0002 19.1666C15.0628 19.1666 19.1668 15.0626 19.1668 9.99998C19.1668 4.93737 15.0628 0.833313 10.0002 0.833313C4.93755 0.833313 0.833496 4.93737 0.833496 9.99998C0.833496 15.0626 4.93755 19.1666 10.0002 19.1666Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path d="M10.0002 19.1666C15.0628 19.1666 19.1668 15.0626 19.1668 9.99998C19.1668 4.93737 15.0628 0.833313 10.0002 0.833313C4.93755 0.833313 0.833496 4.93737 0.833496 9.99998C0.833496 15.0626 4.93755 19.1666 10.0002 19.1666ZM10.0002 5.83331C9.53992 5.83331 9.16683 6.20641 9.16683 6.66665V9.99998C9.16683 10.4602 9.53992 10.8333 10.0002 10.8333C10.4604 10.8333 10.8335 10.4602 10.8335 9.99998V6.66665C10.8335 6.20641 10.4604 5.83331 10.0002 5.83331ZM10.0002 12.5C9.53992 12.5 9.16683 12.8731 9.16683 13.3333C9.16683 13.7935 9.53992 14.1666 10.0002 14.1666C10.4604 14.1666 10.8335 13.7935 10.8335 13.3333C10.8335 12.8731 10.4604 12.5 10.0002 12.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></span><bdi class="file-item__name" id="live-ar-name" data-file-name></bdi></div>
+                        <div class="file-item__trail"><button class="file-item__remove" type="button" aria-label="حذف الملف" aria-describedby="live-ar-name" data-file-remove><svg aria-hidden="true" focusable="false" data-icon="multiplication-sign" data-icon-type="stroke-rounded" viewBox="0 0 16 16" fill="none"><path d="M3.64645 3.64645C3.84171 3.45118 4.15829 3.45118 4.35355 3.64645L8 7.29289L11.6464 3.64645C11.8417 3.45118 12.1583 3.45118 12.3536 3.64645C12.5488 3.84171 12.5488 4.15829 12.3536 4.35355L8.70711 8L12.3536 11.6464C12.5488 11.8417 12.5488 12.1583 12.3536 12.3536C12.1583 12.5488 11.8417 12.5488 11.6464 12.3536L8 8.70711L4.35355 12.3536C4.15829 12.5488 3.84171 12.5488 3.64645 12.3536C3.45118 12.1583 3.45118 11.8417 3.64645 11.6464L7.29289 8L3.64645 4.35355C3.45118 4.15829 3.45118 3.84171 3.64645 3.64645Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></button></div>
+                      </div>
+                      <div class="file-item__error-row"><div class="file-item__error-text" id="live-ar-error" data-file-error></div></div>
+                    </div></div>
+                    <p class="sr-only" role="status" data-file-status></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
 
         </div><!-- /.page -->
       </main>
     </div>
+    <script src="../file-upload.js"></script>
+    <script>
+      for (const host of document.querySelectorAll('[data-live]')) {
+        PlatformFileUpload.mount(host.querySelector('.file-upload'), {validate: file => file.size > 2 * 1024 * 1024 ? host.dataset.error : ''});
+      }
+    </script>
   </body>
 </html>

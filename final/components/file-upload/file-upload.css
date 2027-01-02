@@ -63,6 +63,21 @@
   align-items: center;
   justify-content: center;
   position: relative;
+  color: var(--success-700);
+}
+
+.file-item--error .file-item__icon {
+  color: var(--error-700);
+}
+
+/* A file row filled by file-upload.js holds both icons and shows the one of its state. */
+.file-item__icon--error,
+.file-item--error .file-item__icon--success {
+  display: none;
+}
+
+.file-item--error .file-item__icon--error {
+  display: flex;
 }
 
 /* Loading spinner — CSS border animation */
@@ -316,6 +331,10 @@
   line-height: var(--lh-text-md);
   margin: 0;
   cursor: pointer;
+}
+
+.file-upload--label-semibold .file-upload__label {
+  font-weight: var(--font-weight-semibold);
 }
 
 .file-upload__helper {

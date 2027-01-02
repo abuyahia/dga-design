@@ -7,11 +7,11 @@ Run: python3 scripts/build_form_page.py
 try:
     from scripts import template_frame as frame
     from scripts.breadcrumb_markup import render_breadcrumb
-    from scripts.icons import icon
+    from scripts.template_fields import field
 except ImportError:
     import template_frame as frame
     from breadcrumb_markup import render_breadcrumb
-    from icons import icon
+    from template_fields import field
 
 BASE = frame.TEMPLATES / 'form-page'
 render = frame.render
@@ -19,8 +19,6 @@ e = frame.e
 # The rows of the sample: one state of Text Input in each, first as a required field, then as an optional one.
 STATES = ('default', 'icon', 'prefix', 'suffix', 'helper', 'error', 'disabled')
 CURRENT = 2
-SEARCH = icon('search-01', 24, 'class="text-input__icon" aria-hidden="true" focusable="false"')
-HELP = icon('help-circle', 16, 'class="text-input__helper-icon" aria-hidden="true" focusable="false"', 'stroke')
 COPY = {
     'ar': {
         'title': 'حقول النص',
@@ -39,23 +37,6 @@ COPY = {
         'steps': (('Step One', 'this is step description'), ('Step Two', 'this is step description'), ('Step Three', 'this is step description')),
     },
 }
-
-
-def field(name, label, placeholder, *, required=False, search=False, prefix='', suffix='', helper='', error=False, disabled=False):
-    """One Text Input. prefix, suffix and helper are texts; each is connected to the input for screen readers."""
-    described = [f'{name}-{part}' for part, text in (('prefix', prefix), ('suffix', suffix), ('help', helper)) if text]
-    attributes = ''.join((
-        ' required aria-required="true"' if required else '', f' aria-describedby="{" ".join(described)}"' if described else '',
-        ' aria-invalid="true"' if error else '', ' disabled' if disabled else ''))
-    affix = lambda part, text: f'<div class="input-affix input-affix--text input-affix--solid" id="{name}-{part}" aria-hidden="true"><span class="input-affix__text">{e(text)}</span></div>' if text else ''
-    mark = '<span class="label__required" aria-hidden="true">*</span> ' if required else ''
-    return (f'<div class="text-input text-input--label-semibold{" text-input--error" if error else ""}{" text-input--disabled" if disabled else ""}">'
-            f'<label class="text-input__label" for="{name}">{mark}{e(label)}</label>'
-            f'<div class="text-input__field">{affix("prefix", prefix)}<div class="text-input__inner">'
-            + (SEARCH if search else '')
-            + f'<input class="text-input__input" type="text" id="{name}" name="{name}" placeholder="{e(placeholder)}"{attributes}></div>{affix("suffix", suffix)}</div>'
-            + (f'<p class="text-input__helper" id="{name}-help">{HELP}{e(helper)}</p>' if helper else '')
-            + '</div>')
 
 
 def sample_row(state, copy):

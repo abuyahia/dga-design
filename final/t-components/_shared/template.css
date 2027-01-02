@@ -28,6 +28,16 @@
 .t-card__fact strong { color: var(--sa-800); font-weight: var(--font-weight-semibold); }
 .t-arrow:dir(rtl) { transform: scaleX(-1); }
 
+/* Copies the value before it (copy.js). 24px to press around the 20px icon of Figma; the two extra pixels take no room. */
+.t-copy { margin-inline: calc(-1 * var(--space-2)); color: var(--sa-600); }
+.t-copy .btn__icon { inline-size: var(--space-20); block-size: var(--space-20); }
+.t-copy .t-copy__done,
+.t-copy.is-copied .btn__icon { display: none; }
+.t-copy.is-copied .t-copy__done { display: inline-flex; }
+
+/* Numbers and addresses keep their direction in a right-to-left form, at the side of the other fields. */
+.t-page:dir(rtl) .text-input__input[dir="ltr"] { text-align: right; }
+
 .t-updated { padding-block: var(--space-16); color: var(--color-text-strong); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
 .t-updated p { margin: 0; }
 .t-updated--end { text-align: end; }

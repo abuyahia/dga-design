@@ -198,6 +198,25 @@
 | `mail-02` | Stroke | Rounded | 24 |
 | `message-question` | Stroke | Rounded | 24 |
 
+### تواصل معنا (`contact-us`)
+
+لا ملفات أيقونات خاصة بالقالب. الأيقونات السبع الأولى صُدّرت من ملف القالب إلى `final/icons/`، والبقية موجودة من قبل. الفاكس يستخدم أيقونة البريد كما في Figma:
+
+| الأيقونة | Style | Type | المقاس |
+|---|---|---|---|
+| `call` | Stroke | Rounded | 24 |
+| `message-02` | Stroke | Rounded | 24 |
+| `mail-01` | Stroke | Rounded | 24 |
+| `location-01` | Stroke | Rounded | 24 |
+| `new-twitter` | Stroke | Rounded | 20 |
+| `linkedin-02` | Stroke | Rounded | 20 |
+| `instagram` | Stroke | Rounded | 20 |
+| `copy-01` | Stroke | Rounded | 20 |
+| `link-04` | Stroke | Rounded | 20 |
+| `arrow-down-01` | Stroke | Rounded | 20 |
+
+`tick-02` ‏(20) ليست في القالب: تظهر ثانيتين بعد النسخ، وهي إضافة منا.
+
 ### الإطار المشترك (`_shared`)
 
 | الملف | الاسم في Figma | Style | Type | المقاس |

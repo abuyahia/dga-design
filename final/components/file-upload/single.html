@@ -1,0 +1,16 @@
+<div class="file-upload file-upload--label-semibold" data-field="{{name}}"{{attributes}}>
+  <div class="file-upload__header">
+    <div class="file-upload__label-row"><label class="file-upload__label" id="{{id}}-label" for="{{id}}">{{label}}</label></div>
+    <p class="file-upload__helper" id="{{id}}-help">{{helper}}</p>
+  </div>
+  <input type="file" id="{{id}}" name="{{name}}" accept="{{accept}}" hidden>
+  <button class="btn btn--secondary-outline btn--md" type="button" data-file-browse aria-describedby="{{id}}-label {{id}}-help {{id}}-name {{id}}-error"><span class="btn__text">{{browse}}</span></button>
+  <div class="file-upload__file"><div class="file-item">
+    <div class="file-item__row">
+      <div class="file-item__lead"><span class="file-item__icon file-item__icon--success" aria-hidden="true">{{success_icon}}</span><span class="file-item__icon file-item__icon--error" aria-hidden="true">{{error_icon}}</span><bdi class="file-item__name" id="{{id}}-name" data-file-name></bdi></div>
+      <div class="file-item__trail"><button class="file-item__remove" type="button" aria-label="{{remove}}" aria-describedby="{{id}}-name" data-file-remove>{{remove_icon}}</button></div>
+    </div>
+    <div class="file-item__error-row"><div class="file-item__error-text" id="{{id}}-error" data-file-error></div></div>
+  </div></div>
+  <p class="sr-only" role="status" data-file-status></p>
+</div>

@@ -1357,7 +1357,13 @@
   --radio-focus: var(--color-text-strong);
 }
 
-:root { --select-chevron-width: 14px; }
+/* Select — Figma: Contact Us Template, node 2:27684. The arrow fills 11.25 by 6.25px of a 20px box. */
+:root {
+  --select-padding-inline: var(--space-16);
+  --select-arrow-box: var(--space-20);
+  --select-chevron-width: 11.25px;
+  --select-chevron-height: 6.25px;
+}
 
 /* Table — Figma: Components Library (Platforms Code), node 5698-36892, default variant */
 :root {

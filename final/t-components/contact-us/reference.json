@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "contact-us",
+    "description": "Contact Us template of Platforms Code: a contact form beside the contact channels, the social accounts and the emergency numbers."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Contact Us Template - Platforms Code (Community)",
+    "file_key": "W85RwOyuvnlDCxXpljBdSM",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": ["language"],
+  "axis_values": {"language": ["ar", "en"]},
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {"name": "صفحة تواصل معنا: عربي", "states": [
+      {"name": "سطح المكتب", "page": "contact-us.html", "node": "2:28034"},
+      {"name": "الجوال", "page": "contact-us.html", "node": "16:7752"}]},
+    {"name": "Contact Us: English", "states": [
+      {"name": "Desktop", "page": "contact-us-en.html", "node": "2:27684"},
+      {"name": "Mobile", "page": "contact-us-en.html", "node": "2:41912"}]}
+  ]
+}

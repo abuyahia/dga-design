@@ -169,6 +169,17 @@ def topic_card(title, href='#main', *, icon='', action='', level=2, modifier='',
             f'<div class="card__actions t-card__actions"><a class="btn btn--secondary-solid" href="{e(href)}" aria-label="{e(name)}">{face}</a></div></li>')
 
 
+COPY_WORDS = {'ar': ('نسخ {}: {}', 'تم النسخ', 'تعذّر النسخ'), 'en': ('Copy {}: {}', 'Copied', 'Could not copy')}
+
+
+def copy_button(label, value, lang='ar'):
+    """Button that copies value; label says what it is. The page needs SHARED + 'copy.js' in own_scripts."""
+    name, copied, failed = COPY_WORDS[lang]
+    drawing = lambda file, extra='': f'<span class="btn__icon{extra}" aria-hidden="true">' + icon(file, 20, 'focusable="false"') + '</span>'
+    return (f'<button class="btn btn--subtle btn--sm btn--icon-only t-copy" type="button" aria-label="{e(name.format(label, value))}" data-copy="{e(value)}" data-copied="{copied}" data-failed="{failed}" hidden>'
+            f'{drawing("copy-01")}{drawing("tick-02", " t-copy__done")}</button>')
+
+
 def write_site_page(base, name, title, body, lang, other, *, updated_end=False, modified=True, **options):
     """write_page with the sample header and footer. other: the same page in the other language.
     updated_end: the last-modified line stands at the end edge; the Figma templates differ.

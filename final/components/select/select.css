@@ -1,6 +1,10 @@
 /* Native select behavior; core Text Input owns hover, active, error and disabled states. */
-.select-input__control { appearance: none; min-block-size: var(--space-40); cursor: pointer; padding-inline-end: var(--space-32); }
-.select-input__chevron { position: absolute; inset-inline-end: calc(var(--space-16) + var(--border-width-thin)); inline-size: var(--select-chevron-width); block-size: var(--space-8); pointer-events: none; }
+/* 16px before the text on either side; the select itself keeps the arrow free: 16px, the box of the arrow and 4px. */
+.text-input.select-input .text-input__inner { padding-inline: var(--select-padding-inline) var(--space-8); }
+.select-input__control { appearance: none; min-block-size: var(--space-40); cursor: pointer; padding-inline-end: var(--space-32); text-overflow: ellipsis; }
+.select-input__chevron { position: absolute; inset-inline-end: calc(var(--select-padding-inline) + (var(--select-arrow-box) - var(--select-chevron-width)) / 2); inline-size: var(--select-chevron-width); block-size: var(--select-chevron-height); pointer-events: none; }
 .select-input__control:disabled { cursor: not-allowed; }
 .select-input:has(select:disabled) .select-input__chevron { opacity: var(--opacity-disabled); }
 .select-input select option { background: var(--white); color: var(--color-text-strong); }
+/* A first option with hidden is the placeholder: gray until the user chooses. */
+.select-input select.select-input__control:has(:where(option[hidden]:checked)) { color: var(--text-input-text-placeholder); }

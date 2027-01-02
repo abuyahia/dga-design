@@ -220,6 +220,76 @@
 }
 
 /* =============================================================
+   Native list  ·  .input-affix--native
+   The <select> of the browser inside a Dropdown affix, with the same look.
+   Renders as <div>; the select covers it, the arrow lies over the select.
+   ============================================================= */
+
+.input-affix--native {
+  position: relative;
+  padding: 0;
+}
+
+.input-affix__select {
+  appearance: none;
+  block-size: 100%;
+  field-sizing: content; /* as wide as the chosen text; other browsers take the widest option */
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--input-affix-lg-padding-inline) calc(var(--input-affix-lg-padding-inline) + var(--input-affix-lg-arrow-size) + var(--input-affix-lg-gap));
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--input-affix-text-default);
+  font: inherit;
+  cursor: pointer;
+}
+
+.input-affix__select option {
+  background: var(--white);
+  color: var(--color-text-strong);
+}
+
+.input-affix--native .input-affix__arrow {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--input-affix-lg-padding-inline);
+  margin-block: auto;
+  pointer-events: none;
+}
+
+.input-affix--md .input-affix__select {
+  padding-inline: var(--input-affix-md-padding-inline) calc(var(--input-affix-md-padding-inline) + var(--input-affix-md-arrow-size) + var(--input-affix-md-gap));
+}
+
+.input-affix--md.input-affix--native .input-affix__arrow {
+  inset-inline-end: var(--input-affix-md-padding-inline);
+}
+
+/* Inside the affix, because the field cuts what passes its edge. */
+.input-affix--native:has(.input-affix__select:focus-visible) {
+  outline: var(--input-affix-focus-ring-width) solid var(--input-affix-focus-ring-color);
+  outline-offset: calc(-1 * var(--input-affix-focus-ring-width));
+}
+
+.input-affix--native:has(.input-affix__select:disabled) {
+  background: var(--input-affix-bg-disabled);
+  color: var(--input-affix-text-disabled);
+  pointer-events: none;
+}
+
+.input-affix--subtle.input-affix--native:has(.input-affix__select:disabled) {
+  background: transparent;
+}
+
+.input-affix__select:disabled {
+  color: inherit;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* =============================================================
    RTL support
    Child order reversal is handled by flex-direction via [dir="rtl"]
    on the page ancestor. No additional class modifier needed.
