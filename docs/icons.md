@@ -223,6 +223,25 @@
 
 شعار، وليس أيقونة: `dga-registered` (شارة التسجيل في فوتر صفحة المثال).
 
+### صفحة الخدمة (`service-page`)
+
+لا ملفات أيقونات خاصة بالقالب. `clock-01` و`computer-phone-sync` و`riyal-circular` و`checkmark-circle-02` و`play` صُدّرت من ملف القالب إلى `final/icons/`، والبقية موجودة من قبل. الملف لا يذكر نوع `play`، ورسمها مصمت بزوايا حادة:
+
+| الأيقونة | Style | Type | المقاس |
+|---|---|---|---|
+| `user` | Stroke | Rounded | 24 |
+| `clock-01` | Stroke | Rounded | 24 |
+| `computer-phone-sync` | Stroke | Rounded | 24 |
+| `riyal-circular` | Stroke | Rounded | 24 |
+| `call` | Stroke | Rounded | 24 |
+| `mail-01` | Stroke | Rounded | 24 |
+| `checkmark-circle-02` | Stroke | Rounded | 24 |
+| `link-04` | Stroke | Rounded | 20 |
+| `link-square-02` | Stroke | Rounded | 20 |
+| `play` | Solid | Sharp | 24 |
+
+شعارات، وليست أيقونات: شعارات الدفع والمتاجر من `life-journeys/assets`.
+
 ### الإطار المشترك (`_shared`)
 
 | الملف | الاسم في Figma | Style | Type | المقاس |

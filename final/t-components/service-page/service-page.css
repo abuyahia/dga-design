@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Service Page: what differs from the journey page of the Life Journeys
+   template, whose layout (lj- classes) this page uses, and the video box.
+   Every control comes from final/components and final/s-components.
+   Figma: Service Page Template (see reference.json).
+   ========================================================================== */
+
+.service-page {
+  --service-video-height: 344px;
+  --service-video-button: var(--space-48);
+  /* The pale band ends where the link of the agreement starts. */
+  --lj-detail-band-end: calc(-1 * var(--space-24));
+}
+
+.service-page .t-icon svg { display: block; inline-size: 100%; block-size: 100%; }
+.service-page .lj-fact > .t-icon { color: var(--sa-600); }
+.service-page .service-card__icon { color: var(--success-700); }
+.service-page .service-card__icon svg { display: block; inline-size: var(--space-24); block-size: var(--space-24); }
+
+/* ── Steps ─────────────────────────────────────────────────────────────── */
+
+.service-page .lj-panel:not([hidden]) { display: flex; flex-direction: column; gap: var(--space-24); }
+.service-page-list { gap: var(--space-16); }
+.service-page-list .list__item { align-items: flex-start; }
+
+/* ── Video ─────────────────────────────────────────────────────────────── */
+
+.service-video { position: relative; overflow: hidden; block-size: var(--service-video-height); border-radius: var(--radius-lg); background: var(--gray-50); }
+.service-video__player { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; border-radius: inherit; }
+.service-video__player:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
+.service-video__play { position: absolute; inset: 0; display: grid; place-items: center; inline-size: var(--service-video-button); block-size: var(--service-video-button); margin: auto; padding: 0; border: 0; border-radius: var(--radius-full); background: var(--success-600); color: var(--white); cursor: pointer; transition: background-color var(--transition-fast) var(--ease-in-out); }
+.service-video__play[hidden] { display: none; }
+.service-video__play:hover { background: var(--success-700); }
+.service-video__note { position: absolute; inset-block-end: var(--space-16); inset-inline: var(--space-16); margin: 0; color: var(--gray-700); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); text-align: center; pointer-events: none; }
+
+/* ── Related services ──────────────────────────────────────────────────── */
+
+.service-page-head { display: flex; flex-direction: column; gap: var(--space-16); }
+.service-page .lj-section__title { align-items: flex-start; }
+
+/* ── Phones: the frames keep the spacing of the desktop ────────────────── */
+
+@media (max-width: 767px) {
+  .service-page { --lj-detail-band-end: calc(-1 * var(--space-36)); }
+  .service-page .lj-journey,
+  .service-page .lj-section { padding-block: var(--space-40); }
+  .service-page .lj-journey__main { gap: var(--space-64); }
+  /* The label of the first tab starts with the text of the page. */
+  .service-page .lj-journey .lj-tabs > .tab-list { padding-inline-start: var(--t-gutter); }
+  .service-page .lj-intro__row { flex-direction: row; align-items: flex-end; gap: var(--space-32); }
+  .service-page .lj-sidebar { padding-block: calc(var(--space-40) - var(--border-width-thin)); }
+  .service-page .t-updated:dir(rtl) { text-align: start; }
+}

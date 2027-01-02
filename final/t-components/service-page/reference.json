@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "service-page",
+    "description": "Service Page template of Platforms Code: description of a service, its steps with a video, a card of facts and contacts, related services, and the service and page feedback."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Service Page Template - Platforms Code (Community)",
+    "file_key": "AnNH4ZjJNQQHEm1YZdy1ra",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": ["language"],
+  "axis_values": {"language": ["ar", "en"]},
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {"name": "صفحة الخدمة: عربي", "states": [
+      {"name": "سطح المكتب", "page": "service-page.html", "node": "1:22148"},
+      {"name": "الجوال", "page": "service-page.html", "node": "27:4851"}]},
+    {"name": "Service Page: English", "states": [
+      {"name": "Desktop", "page": "service-page-en.html", "node": "1:21371"},
+      {"name": "Mobile", "page": "service-page-en.html", "node": "1:21768"}]}
+  ]
+}

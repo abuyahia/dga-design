@@ -101,6 +101,10 @@ try {
   const {runFeedbackSection}=await import('./browser-feedback-section-cases.mjs');
   results.push(...await runFeedbackSection({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='service-page') {
+  const {runServicePage}=await import('./browser-service-page-cases.mjs');
+  results.push(...await runServicePage({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='radio') {
   const {runRadio}=await import('./browser-radio-cases.mjs');
   results.push(...await runRadio({send,evaluate,wait,root}));
