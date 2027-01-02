@@ -74,6 +74,7 @@
     { id: 'feedback-section', folder: 't-components', label: 'Template: Feedback Section' },
     { id: 'service-page', folder: 't-components', label: 'Template: Service Page' },
     { id: 'home-page', folder: 't-components', label: 'Template: Home Page' },
+    { id: 'foundations', folder: 't-components', label: 'Foundations' },
     { id: 'link', label: 'Link' },
     { id: 'list', label: 'List' },
     { id: 'loading', label: 'Loading' },

@@ -1,0 +1,90 @@
+{
+  "about": "Where token.css differs from the official values on purpose, or until someone decides. Each token holds our value, null when we do not have it. scripts/check_foundations.py fails when this list and the tokens no longer agree.",
+  "differences": [
+    {
+      "state": "open",
+      "reason": "The base black of Platforms Code is #161616; --color-text-strong holds it. --black stays #000000 because focus rings and a few lines use it. Changing it needs a decision.",
+      "tokens": {
+        "--black": "#000000"
+      }
+    },
+    {
+      "state": "open",
+      "reason": "One step larger than the same names in Figma. Components use the numbered names (--space-12), so nothing looks wrong. Renaming touches the floating button, the chip and the published plugin.",
+      "tokens": {
+        "--spacing-sm": "8px",
+        "--spacing-md": "12px",
+        "--spacing-lg": "16px",
+        "--spacing-xl": "20px",
+        "--spacing-2xl": "24px",
+        "--spacing-3xl": "32px",
+        "--spacing-4xl": "40px",
+        "--spacing-5xl": "48px",
+        "--spacing-6xl": "64px",
+        "--spacing-7xl": "80px",
+        "--spacing-8xl": "96px",
+        "--spacing-9xl": "128px",
+        "--spacing-10xl": "160px",
+        "--spacing-11xl": "192px"
+      }
+    },
+    {
+      "state": "open",
+      "reason": "No component needs them yet. Add one together with the first component that uses it.",
+      "tokens": {
+        "--color-white-alpha-50": null,
+        "--color-black-alpha-10": null,
+        "--color-black-alpha-20": null,
+        "--color-black-alpha-30": null,
+        "--color-black-alpha-40": null,
+        "--color-black-alpha-50": null,
+        "--color-black-alpha-60": null,
+        "--color-black-alpha-70": null,
+        "--color-black-alpha-80": null,
+        "--color-black-alpha-90": null,
+        "--color-white-alpha-0": null,
+        "--color-black-alpha-0": null,
+        "--sa-600-alpha-90": null,
+        "--sa-600-alpha-80": null,
+        "--sa-600-alpha-70": null,
+        "--sa-600-alpha-60": null,
+        "--sa-600-alpha-50": null,
+        "--sa-600-alpha-40": null,
+        "--sa-600-alpha-30": null,
+        "--sa-600-alpha-20": null,
+        "--sa-600-alpha-10": null,
+        "--warning-600-alpha-10": null,
+        "--warning-600-alpha-20": null,
+        "--error-600-alpha-10": null,
+        "--error-600-alpha-20": null,
+        "--info-600-alpha-10": null,
+        "--info-600-alpha-20": null,
+        "--success-600-alpha-10": null,
+        "--success-600-alpha-20": null
+      }
+    },
+    {
+      "state": "open",
+      "reason": "Extra small tags, chips, avatars and stepper details use 10px through their own tokens. Running text should not: 10px is hard to read. A shared token needs a decision.",
+      "tokens": {
+        "--fs-text-2xs": null,
+        "--lh-text-2xs": null,
+        "--trk-text-2xs": null
+      }
+    },
+    {
+      "state": "kept",
+      "reason": "The Figma style says 5% and 5%. The table written in the same file and the stylesheet of design.dga.gov.sa say 6% and 10%: we follow those two.",
+      "tokens": {
+        "--shadow-sm": "0/1/2/0 #101828 6% + 0/1/3/0 #101828 10%"
+      }
+    },
+    {
+      "state": "kept",
+      "reason": "Figma draws 6 columns. The grid guide of design.dga.gov.sa names 8 for tablets, and the page grids are built on 4, 8 and 12.",
+      "tokens": {
+        "--grid-tablet-cols": "8"
+      }
+    }
+  ]
+}

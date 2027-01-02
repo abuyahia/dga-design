@@ -1,0 +1,103 @@
+/* Layout of the Foundations reference. A site does not load this file: it only shows the values of token.css. */
+
+.fd-page { --_fd-pad: var(--space-16); margin: 0; background: var(--white); color: var(--color-text-strong); font-family: var(--font-sans); }
+.fd-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-24); padding: var(--space-16) var(--_fd-pad); border-block-end: var(--border-width-thin) solid var(--gray-200); }
+.fd-top__name { margin: 0; font-size: var(--fs-text-lg); font-weight: var(--font-weight-heading); line-height: var(--lh-text-lg); }
+.fd-top__pages { flex: 1 0 100%; }
+.fd-top__pages ul, .fd-index ul { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); margin: 0; padding: 0; list-style: none; }
+.fd-top__pages [aria-current] { font-weight: var(--font-weight-heading); }
+.fd-page main { display: block; box-sizing: border-box; max-inline-size: var(--container-max-width); margin-inline: auto; padding: var(--space-32) var(--_fd-pad) var(--space-80); }
+.fd-title { margin: 0 0 var(--space-12); font-size: var(--fs-display-md); font-weight: var(--font-weight-heading); line-height: var(--lh-display-md); }
+.fd-lead, .fd-text { max-inline-size: var(--paragraph-max-width); margin: 0; }
+.fd-lead { font-size: var(--fs-text-lg); line-height: var(--lh-text-lg); }
+.fd-text { margin-block: var(--space-16); color: var(--gray-700); font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+.fd-index { margin-block-start: var(--space-24); }
+.fd-part { margin-block-start: var(--space-64); scroll-margin-block-start: var(--space-16); }
+.fd-part__title { margin: 0 0 var(--space-16); font-size: var(--fs-display-sm); font-weight: var(--font-weight-heading); line-height: var(--lh-display-sm); }
+.fd-sub { margin: var(--space-32) 0 var(--space-12); font-size: var(--fs-text-xl); font-weight: var(--font-weight-semibold); line-height: var(--lh-text-xl); }
+.fd-code { overflow-wrap: anywhere; color: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: var(--fs-text-xs); line-height: var(--lh-text-xs); }
+/* A name is read from left to right, and it still starts where the text around it starts. */
+.fd-gradient .fd-code, .fd-ink .fd-code, .fd-weight .fd-code, .fd-blur .fd-code, .fd-corner .fd-code { align-self: flex-start; }
+.fd-page main ul { margin: 0; padding: 0; list-style: none; }
+
+/* Colours. The samples keep their paint when the system forces its own colours. */
+.fd-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.fd-swatch { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); box-sizing: border-box; min-block-size: var(--space-96); padding: var(--space-12) var(--space-8); border: var(--border-width-thin) solid transparent; border-radius: var(--radius-md); text-align: center; forced-color-adjust: none; }
+.fd-swatch--dark { border-color: var(--gray-200); color: var(--color-text-strong); }
+.fd-swatch--light { color: var(--white); }
+.fd-swatch__name { font-size: var(--fs-text-sm); font-weight: var(--font-weight-semibold); line-height: var(--lh-text-sm); }
+.fd-swatch__value { font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.fd-gradients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24) var(--space-16); }
+.fd-gradient { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.fd-gradient__box { block-size: var(--space-96); margin-block-end: var(--space-4); border-radius: var(--radius-md); forced-color-adjust: none; }
+.fd-inks { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.fd-ink { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-24); border: var(--border-width-thin) solid var(--gray-200); border-radius: var(--radius-md); forced-color-adjust: none; }
+.fd-ink__sample { font-size: var(--fs-display-xs); font-weight: var(--font-weight-semibold); line-height: var(--lh-display-xs); }
+.fd-ink__note { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.fd-ink__note--dark { color: var(--gray-700); }
+.fd-ink__note--light { color: var(--gray-200); }
+.fd-clear { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); padding: var(--space-16); border-radius: var(--radius-md); background: var(--sa-800); forced-color-adjust: none; }
+.fd-page main .fd-clear { padding: var(--space-16); }
+.fd-clear__item { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-16) var(--space-4); border-radius: var(--radius-sm); color: var(--color-text-strong); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); text-align: center; }
+.fd-clear__item--light { color: var(--white); }
+
+/* Type */
+.fd-font { padding: var(--space-24); border-radius: var(--radius-lg); background: var(--sa-50); overflow-wrap: anywhere; }
+.fd-font p { margin: 0; font-size: var(--fs-text-xl); line-height: var(--lh-text-xl); text-align: start; }
+.fd-font .fd-font__name { margin-block-end: var(--space-12); font-size: var(--fs-display-sm); font-weight: var(--font-weight-heading); line-height: var(--lh-display-sm); }
+.fd-weights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+.fd-weight { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-16); border: var(--border-width-thin) solid var(--gray-200); border-radius: var(--radius-md); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.fd-weight__sample { font-size: var(--fs-display-lg); line-height: var(--lh-display-lg); }
+.fd-scale { padding-block: var(--space-24); border-block-end: var(--border-width-thin) solid var(--gray-200); }
+.fd-scale .fd-sub { margin-block-start: 0; }
+.fd-scale__samples { margin-block-start: var(--space-16); overflow-wrap: anywhere; }
+.fd-scale__samples p { margin: 0; }
+.fd-facts { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-32); margin: 0; font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.fd-facts dt { color: var(--gray-600); }
+.fd-facts dd { margin: 0; }
+
+/* Shadows and blur */
+.fd-terms { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16) var(--space-32); margin: var(--space-24) 0 0; font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+.fd-terms dt { font-weight: var(--font-weight-semibold); }
+.fd-terms dd { margin: 0; color: var(--gray-700); }
+.fd-layers { display: flex; flex-direction: column; gap: var(--space-4); white-space: nowrap; }
+.fd-table { margin-block-start: var(--space-24); }
+.fd-table .fd-code { white-space: nowrap; }
+.fd-shadow { display: block; inline-size: var(--space-128); block-size: var(--space-64); margin: var(--space-24) var(--space-16) var(--space-32); border-radius: var(--radius-md); background: var(--white); }
+.fd-blurs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24) var(--space-16); }
+.fd-blur { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.fd-blur__stage { position: relative; display: block; overflow: hidden; block-size: var(--space-160); margin-block-end: var(--space-4); border-radius: var(--radius-md); background: repeating-linear-gradient(45deg, var(--sa-800) 0 var(--space-16), var(--gold-400) var(--space-16) var(--space-32), var(--sa-300) var(--space-32) var(--space-48)); forced-color-adjust: none; }
+.fd-blur__glass { position: absolute; inset: var(--space-24); border: var(--border-width-thin) solid var(--color-white-alpha-60); border-radius: var(--radius-md); background: var(--color-white-alpha-20); }
+.fd-tips { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); margin-block-start: var(--space-32); }
+.fd-tip { padding: var(--space-16) var(--space-24); border-radius: var(--radius-md); border-block-start: var(--border-width-heavy) solid var(--success-600); background: var(--gray-50); }
+.fd-tip--avoid { border-block-start-color: var(--error-600); }
+.fd-tip .fd-sub { margin: 0 0 var(--space-4); }
+.fd-tip p { margin: 0; color: var(--gray-700); font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+
+/* Spacing, radius and grids */
+.fd-table--bars .table__cell:last-child { inline-size: 50%; min-inline-size: var(--space-160); }
+.fd-bar { display: block; block-size: var(--space-12); background: var(--sa-600); forced-color-adjust: none; }
+.fd-corners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24) var(--space-16); }
+.fd-corner { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.fd-corner__box { block-size: var(--space-96); margin-block-end: var(--space-4); border-block-start: var(--border-width-thick) solid var(--sa-600); border-inline-start: var(--border-width-thick) solid var(--sa-600); background: var(--sa-50); }
+/* Shares of the screen: the margin is a part of .fd-screen, the gutter a part of what is left between the margins. */
+.fd-screen { box-sizing: border-box; margin-block-start: var(--space-16); border: var(--border-width-thin) solid var(--gray-300); background: var(--gray-50); }
+.fd-screen--tablet { max-inline-size: 60%; }
+.fd-screen--mobile { max-inline-size: 30%; }
+.fd-grid { display: flex; block-size: var(--space-160); }
+.fd-grid > span { flex: 1 1 0; background: var(--sa-200); forced-color-adjust: none; }
+
+/* --bp-tablet */
+@media (min-width: 768px) {
+  .fd-page { --_fd-pad: var(--space-32); }
+  .fd-top__pages { flex: 0 1 auto; order: -1; margin-inline-end: auto; }
+  .fd-top__name { order: -2; }
+  .fd-swatches, .fd-weights, .fd-clear, .fd-blurs, .fd-corners { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fd-gradients, .fd-inks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fd-terms, .fd-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* --bp-desktop */
+@media (min-width: 1280px) {
+  .fd-gradients { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

@@ -109,6 +109,10 @@ try {
   const {runHomePage}=await import('./browser-home-page-cases.mjs');
   results.push(...await runHomePage({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='foundations') {
+  const {runFoundations}=await import('./browser-foundations-cases.mjs');
+  results.push(...await runFoundations({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='radio') {
   const {runRadio}=await import('./browser-radio-cases.mjs');
   results.push(...await runRadio({send,evaluate,wait,root}));
