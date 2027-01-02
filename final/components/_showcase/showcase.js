@@ -73,6 +73,7 @@
     { id: 'contact-us', folder: 't-components', label: 'Template: Contact Us' },
     { id: 'feedback-section', folder: 't-components', label: 'Template: Feedback Section' },
     { id: 'service-page', folder: 't-components', label: 'Template: Service Page' },
+    { id: 'home-page', folder: 't-components', label: 'Template: Home Page' },
     { id: 'link', label: 'Link' },
     { id: 'list', label: 'List' },
     { id: 'loading', label: 'Loading' },

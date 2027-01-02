@@ -1,0 +1,144 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "home-page",
+    "description": "Home Page template of Platforms Code: first section with a photo, a gradient or an illustration, about us, services, news and partners, a search panel under the header, and a compact or a long footer."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Home Page Template - Platforms Code (Community)",
+    "file_key": "K8vSNrbw84lbRiVEdQMqtt",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": [
+    "hero",
+    "language"
+  ],
+  "axis_values": {
+    "hero": [
+      "photo",
+      "gradient",
+      "illustration"
+    ],
+    "language": [
+      "ar",
+      "en"
+    ]
+  },
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {
+      "name": "واجهة بصورة: عربي",
+      "states": [
+        {
+          "name": "سطح المكتب",
+          "page": "home-page.html",
+          "node": "4:43884"
+        },
+        {
+          "name": "البحث مفتوح",
+          "page": "home-page.html#search",
+          "node": "176:9378"
+        }
+      ]
+    },
+    {
+      "name": "Photo: English",
+      "states": [
+        {
+          "name": "Desktop",
+          "page": "home-page-en.html",
+          "node": "4:42975"
+        },
+        {
+          "name": "Search open",
+          "page": "home-page-en.html#search",
+          "node": "4:43415"
+        }
+      ]
+    },
+    {
+      "name": "واجهة بتدرج أخضر: عربي",
+      "states": [
+        {
+          "name": "سطح المكتب",
+          "page": "home-page-gradient.html",
+          "node": "4:41658"
+        },
+        {
+          "name": "الجوال",
+          "page": "home-page-gradient.html",
+          "node": "72:46744"
+        }
+      ]
+    },
+    {
+      "name": "Gradient: English",
+      "states": [
+        {
+          "name": "Desktop",
+          "page": "home-page-gradient-en.html",
+          "node": "4:41211"
+        },
+        {
+          "name": "Mobile",
+          "page": "home-page-gradient-en.html",
+          "node": "4:44676"
+        }
+      ]
+    },
+    {
+      "name": "واجهة برسم توضيحي: عربي",
+      "states": [
+        {
+          "name": "سطح المكتب",
+          "page": "home-page-illustration.html",
+          "node": "4:42534"
+        }
+      ]
+    },
+    {
+      "name": "Illustration: English",
+      "states": [
+        {
+          "name": "Desktop",
+          "page": "home-page-illustration-en.html",
+          "node": "4:42099"
+        }
+      ]
+    },
+    {
+      "name": "الفوتر الطويل: عربي",
+      "states": [
+        {
+          "name": "سطح المكتب",
+          "page": "home-page-long-footer.html",
+          "node": "110:11439"
+        },
+        {
+          "name": "الجوال",
+          "page": "home-page-long-footer.html",
+          "node": "72:46924"
+        }
+      ]
+    },
+    {
+      "name": "Long footer: English",
+      "states": [
+        {
+          "name": "Desktop",
+          "page": "home-page-long-footer-en.html",
+          "node": "49:36415"
+        },
+        {
+          "name": "Mobile",
+          "page": "home-page-long-footer-en.html",
+          "node": "27:15940"
+        }
+      ]
+    }
+  ]
+}

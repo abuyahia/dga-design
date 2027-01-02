@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Home Page: what differs from the home page of the Life Journeys template,
+   whose sections (lj- classes) this page uses; the two other first sections,
+   the search panel under the header, the news row of phones and the footers.
+   Every control comes from final/components and final/s-components.
+   Figma: Home Page Template (see reference.json).
+   ========================================================================== */
+
+.home-page {
+  --home-art-width: 828px;
+  --home-translate-icon: 25.5px;
+  --home-partner-edge: 15px;
+  --home-about-text: 964px;
+  --home-partner-start: 53px;
+  --home-year-height: 42px;
+}
+
+.home-page .home-translate { inset: auto; inline-size: var(--home-translate-icon); block-size: var(--home-translate-icon); max-inline-size: none; }
+.home-page .service-card__icon { color: var(--success-700); }
+.home-page .service-card__icon svg { display: block; inline-size: var(--space-24); block-size: var(--space-24); }
+
+.home-page .home-about__text { max-inline-size: var(--home-about-text); }
+
+/* ── First section ─────────────────────────────────────────────────────── */
+
+.home-hero { overflow: hidden; }
+.home-hero--gradient { background: linear-gradient(to top right, var(--sa-800), var(--sa-600)); }
+.home-hero--illustration { background: var(--gray-100); color: var(--color-text-strong); --carousel-dot-bg: var(--gray-200); --carousel-ring-color: var(--color-text-strong); }
+.home-hero__art { position: absolute; z-index: -1; inset-block-start: 0; inset-inline-start: 50%; inline-size: var(--home-art-width); block-size: auto; max-inline-size: none; pointer-events: none; }
+
+/* ── Search panel ──────────────────────────────────────────────────────── */
+
+.home-search { position: absolute; z-index: var(--z-dropdown); inset-block-start: 100%; inset-inline: 0; overflow: hidden; border-end-start-radius: var(--radius-lg); border-end-end-radius: var(--radius-lg); background: var(--white); color: var(--color-text-strong); box-shadow: var(--shadow-lg); scroll-margin-block-start: 100vh; }
+/* Without JavaScript the link of the header opens it. */
+.home-search:not([data-ready], :target),
+.home-search[hidden] { display: none; }
+.home-search__content { display: flex; flex-direction: column; gap: var(--space-40); padding-block: var(--space-32); }
+.home-search__close { align-self: flex-end; }
+.home-search__close[hidden] { display: none; }
+.home-search__form { --search-box-max-width: none; display: flex; gap: var(--space-16); }
+.home-search__form > .btn { flex: none; }
+.home-search__suggestions { display: grid; gap: var(--space-16); }
+.home-search h2 { margin: 0; color: var(--sa-600); font-size: var(--fs-text-lg); font-weight: var(--font-weight-semibold); line-height: var(--lh-text-lg); }
+.home-search ul { display: flex; flex-wrap: wrap; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+.home-search__plus { display: grid; place-items: center; inline-size: 18px; block-size: 18px; }
+
+/* ── News and partners ─────────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+  /* Cards side by side. The last ones are there for the row of phones. */
+  .home-news { max-inline-size: var(--service-container-width); margin-inline: auto; padding-inline: var(--t-gutter); }
+  .home-news .carousel__track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16); margin: 0; overflow: visible; }
+  .home-news .carousel__slide { padding: 0; }
+  .home-news .carousel__slide > * { inline-size: 100%; }
+  .home-news .carousel__slide:nth-child(n + 4),
+  .home-news .carousel__controls { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .home-news .carousel__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-news .carousel__slide:nth-child(4) { display: flex; }
+}
+
+.home-page:lang(en) { --lj-partner-width: 117px; --home-partner-start: 91px; }
+.home-partners:lang(en) { gap: var(--home-partner-edge); }
+.home-partners:lang(en) ul { justify-content: space-between; gap: var(--space-12); }
+
+/* ── Footers ───────────────────────────────────────────────────────────── */
+
+/* Taller icons stay inside their 20px box. */
+.home-footer .ds-footer__control-icon { grid-template: 100% / 100%; }
+.home-year { display: block; flex: none; }
+.home-year img { display: block; block-size: var(--home-year-height); }
+.home-year:focus-visible { outline: var(--focus-ring-width) solid var(--white); outline-offset: var(--focus-ring-offset); }
+
+/* The gray footer of the illustration. */
+.home-footer--light { --footer-logo-opacity: 0.7; }
+.home-footer--light .home-year:focus-visible { outline-color: var(--color-text-strong); }
+
+/* Two rows of three groups, then one row with the contact, the tools and the social media. */
+.home-footer--long { --home-footer-gap: var(--space-32); --home-footer-line: var(--border-width-thin) solid var(--color-white-alpha-30); }
+.home-footer--long:dir(ltr) { --home-footer-gap: var(--space-24); }
+.home-footer--long .ds-footer__navigation { gap: var(--home-footer-gap) var(--space-24); }
+.home-footer--long .ds-footer__group:not(.ds-footer__tools) { flex-basis: calc((100% - 2 * var(--space-24)) / 3); }
+.home-footer--long .ds-footer__tools { flex: 1 0 100%; flex-direction: row; justify-content: space-between; padding-block-start: calc(var(--home-footer-gap) - var(--border-width-thin)); border-block-start: var(--home-footer-line); }
+.home-footer--long .ds-footer__controls .link { font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }
+.home-footer--long:dir(rtl) .ds-footer__content { gap: 0; }
+.home-footer--long:dir(rtl) .ds-footer__legal { padding-block: var(--space-40); }
+.home-footer--long:dir(rtl) .t-footer__date { margin-block-start: 0; }
+
+@media (max-width: 599px) {
+  .home-footer--light.home-footer--light .ds-footer__legal-content::before { content: none; }
+  .home-footer--light.home-footer--light .ds-footer__legal-info { min-block-size: 0; }
+
+  /* One column: the links, the contact and the tools, the logos, then the centred rights. */
+  .home-footer--long { padding-inline: var(--space-16); }
+  .home-footer--long.home-footer--long .ds-footer__content { gap: 0; }
+  .home-footer--long .ds-footer__navigation { gap: var(--space-24); padding-block-end: 0; }
+  .home-footer--long .ds-footer__tools.ds-footer__tools { flex-direction: column; justify-content: flex-start; gap: var(--space-48); margin: 0; padding: 0; border: 0; }
+  .home-footer--long .ds-footer__legal.ds-footer__legal { align-items: center; gap: 0; padding: 0; }
+  .home-footer--long .ds-footer__legal-content,
+  .home-footer--long .ds-footer__legal-info { display: contents; }
+  .home-footer--long .ds-footer__logos { order: 1; justify-content: space-between; margin-block: calc(2 * var(--space-48)); }
+  .home-footer--long .ds-footer__copyright { order: 2; inline-size: 100%; padding-block-start: var(--space-24); border-block-start: var(--home-footer-line); text-align: center; }
+  .home-footer--long .ds-footer__updated { order: 3; margin-block-start: var(--space-24); text-align: center; }
+  .home-footer--long .ds-footer__legal-links { order: 4; gap: var(--space-24); margin-block-start: var(--space-24); }
+  .home-footer--long .ds-footer__legal-links .link { font-size: var(--fs-text-xs); line-height: var(--space-24); text-decoration: none; }
+  .home-footer--long .t-footer__date.t-footer__date { order: 5; margin-block-start: var(--space-24); }
+}
+
+/* ── Phones ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  /* The frames keep the spacing and the title of the desktop. */
+  .home-page .lj-section { padding-block: var(--space-40); }
+  .home-page .lj-hero__title { font-size: var(--fs-display-xl); line-height: var(--lh-display-xl); }
+  .home-page .lj-hero p { font-size: var(--fs-text-xl); line-height: var(--lh-text-xl); }
+  .home-page .lj-section__title { min-block-size: 0; }
+  .home-page .lj-section__title > .btn { --button-lg-height: var(--button-md-height); --button-lg-padding-inline: var(--button-md-padding-inline); --button-label-font-size: var(--button-md-label-font-size); --button-label-line-height: var(--button-md-label-line-height); }
+  .home-page .lj-stats { grid-template-columns: repeat(2, auto); justify-content: center; gap: var(--space-32); }
+  .home-news { --carousel-peek-width: 360px; }
+  .home-news .lj-news__image { --lj-news-image: 328 / 250; }
+
+  /* The partners pass both edges of the screen, under the arrows. */
+  .home-partners.home-partners { position: relative; gap: 0; }
+  .home-partners.home-partners ul { justify-content: flex-start; gap: var(--space-16); margin-inline: calc(-1 * var(--t-gutter)); padding-inline: var(--space-48); }
+  .home-partners > .btn { --button-lg-height: var(--button-md-height); --button-icon-size: var(--button-md-icon-size); position: absolute; z-index: 1; inset-block: 0; margin-block: auto; }
+  .home-partners > [data-lj-scroll="previous"] { inset-inline-start: 0; }
+  .home-partners > [data-lj-scroll="next"] { inset-inline-end: 0; }
+
+  /* Ours: the file has no phone frame for the search panel and the illustration. */
+  .home-search__content { gap: var(--space-24); padding-block: var(--space-16) var(--space-24); }
+  .home-hero__art { position: static; display: block; inline-size: 100%; }
+  .home-hero--illustration .lj-hero__slide { min-block-size: 0; padding-block-start: 0; }
+}
+
+/* Ours: between the two frames the illustration keeps to its half. */
+@media (min-width: 768px) and (max-width: 1365px) {
+  .home-hero__art { inset-block: 0; inline-size: 55%; margin-block: auto; }
+  .home-hero--illustration .lj-hero__content > div { max-inline-size: 46%; }
+}

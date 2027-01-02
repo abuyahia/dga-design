@@ -242,6 +242,30 @@
 
 شعارات، وليست أيقونات: شعارات الدفع والمتاجر من `life-journeys/assets`.
 
+### الصفحة الرئيسية (`home-page`)
+
+صُدّرت كلها من ملف القالب. ما ينتهي بـ`-dark` هو الأيقونة نفسها للفوتر الرمادي، وما ينتهي بـ`-white` للزر المحدد:
+
+| الملف | الاسم في Figma | Style | Type | المقاس |
+|---|---|---|---|---|
+| `header-search`, `header-search-white` | `search-01` | Stroke | غير مذكور | 24 |
+| `header-user` | `user` | Stroke | غير مذكور | 24 |
+| `header-translate` | غير مذكور | Stroke | غير مذكور | 24 |
+| `header-chevron` | `arrow-down-01` | Stroke | غير مذكور | 20 |
+| `close` | `multiplication-sign` | Stroke | غير مذكور | 20 |
+| `plus` | `plus-sign` | Stroke | غير مذكور | 18 |
+| `footer-x`, `footer-x-dark` | `new-twitter` | Stroke | غير مذكور | 20 |
+| `footer-linkedin`, `footer-linkedin-dark` | غير مذكور | Stroke | غير مذكور | 20 |
+| `footer-instagram`, `footer-instagram-dark` | غير مذكور | Stroke | غير مذكور | 20 |
+| `footer-sign`, `footer-sign-dark` | غير مذكور | Stroke | غير مذكور | 20 |
+| `footer-search-add`, `footer-search-add-dark` | `search-add` | Stroke | غير مذكور | 20 |
+| `footer-view`, `footer-view-dark` | `view` | Stroke | غير مذكور | 20 |
+| `footer-megaphone` | `megaphone-02` | Stroke | غير مذكور | 20 |
+
+الأسماء غير المذكورة لها نظائر في الإطار المشترك (`_shared`)، فتُؤخذ منها عند التحويل إلى Hugeicons.
+
+شعار، وليس أيقونة: `ai-year`, `ai-year-color` (عام الذكاء الاصطناعي، أبيض وملون).
+
 ### الإطار المشترك (`_shared`)
 
 | الملف | الاسم في Figma | Style | Type | المقاس |
