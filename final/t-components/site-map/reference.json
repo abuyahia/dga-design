@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "site-map",
+    "description": "Site Map template of Platforms Code: the title of the page and a tree of links to every page of the platform, in four levels."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Site Map Template - Platforms Code (Community)",
+    "file_key": "L5uN9QhQEgOBvJBR4y3kKp",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": ["language"],
+  "axis_values": {"language": ["ar", "en"]},
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {"name": "خريطة الموقع: عربي", "states": [
+      {"name": "سطح المكتب", "page": "site-map.html", "node": "217:7323"},
+      {"name": "الجوال", "page": "site-map.html", "node": "2:11399"}]},
+    {"name": "Sitemap: English", "states": [
+      {"name": "Desktop", "page": "site-map-en.html", "node": "206:6465"},
+      {"name": "Mobile", "page": "site-map-en.html", "node": "2:11173"}]}
+  ]
+}

@@ -167,6 +167,10 @@
 | `search-remove` | Stroke | Rounded | 16، 24 |
 | `unavailable` | Stroke | Rounded | 16، 24 |
 
+### خريطة الموقع (`site-map`)
+
+لا ملفات أيقونات خاصة بالقالب. النقاط أمام الروابط علامات قائمة وليست أيقونات. دليل القالب في Figma يطلب `link-square-02` ‏(Stroke، Rounded) بعد كل رابط خارجي، وتُعرض بمقاس 16 من `final/icons/link-square-02-20.svg`.
+
 ### الإطار المشترك (`_shared`)
 
 | الملف | الاسم في Figma | Style | Type | المقاس |

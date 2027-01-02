@@ -75,6 +75,10 @@ try {
   const {runPageNotFound}=await import('./browser-page-not-found-cases.mjs');
   results.push(...await runPageNotFound({send,evaluate,wait,root}));
   if(results.some(r=>!r.pass)) process.exitCode=1;
+ } else if(mode==='site-map') {
+  const {runSiteMap}=await import('./browser-site-map-cases.mjs');
+  results.push(...await runSiteMap({send,evaluate,wait,root}));
+  if(results.some(r=>!r.pass)) process.exitCode=1;
  } else if(mode==='radio') {
   const {runRadio}=await import('./browser-radio-cases.mjs');
   results.push(...await runRadio({send,evaluate,wait,root}));

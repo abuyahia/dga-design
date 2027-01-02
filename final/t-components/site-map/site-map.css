@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Site Map: layout of the template only.
+   Every control comes from final/components and final/s-components; the page
+   frame comes from final/t-components/_shared/template.css.
+   Figma: Site Map Template (see reference.json).
+   ========================================================================== */
+
+:root {
+  --site-map-band-end: 25px; /* under the title, inside the band; the tree always starts 64px below the title */
+  --site-map-mark: 7px;
+  --site-map-mark-nested: 6px;
+  --site-map-ring: 5px;
+}
+
+/* ── 1. Title band ─────────────────────────────────────────────────────── */
+
+.site-map-hero { padding-block: var(--space-40) var(--site-map-band-end); background: var(--sa-25); }
+.site-map-hero__content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
+.site-map-hero h1 { margin: 0; font: var(--font-weight-heading) var(--fs-display-sm) / var(--lh-display-sm) var(--font-sans); letter-spacing: var(--trk-display-sm); overflow-wrap: anywhere; }
+
+/* ── 2. Tree of links ──────────────────────────────────────────────────── */
+
+.site-map-body { padding-block: calc(var(--space-64) - var(--site-map-band-end)) var(--space-40); }
+
+.site-map-tree,
+.site-map-tree ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+
+/* Mark and link on one line, then the pages under it, one step further in. */
+.site-map-tree li { display: grid; grid-template-columns: var(--site-map-mark) minmax(0, 1fr); gap: var(--space-16) var(--space-4); }
+.site-map-tree ul > li { grid-template-columns: var(--site-map-mark-nested) minmax(0, 1fr); }
+.site-map-tree li > ul { grid-column: 1 / -1; padding-inline-start: var(--space-16); }
+
+/* The second content value keeps the dot out of what screen readers say. */
+.site-map-tree li::before { content: "•"; content: "•" / ""; color: var(--sa-600); font: var(--font-weight-body) var(--fs-text-md) / var(--lh-text-md) var(--font-sans); }
+/* The ring is drawn: the font of the project has no "◦", and each system would show its own. */
+.site-map-tree ul > li::before { content: ""; justify-self: center; box-sizing: border-box; inline-size: var(--site-map-ring); block-size: var(--site-map-ring); margin-block-start: 8.5px; border: .5px solid; border-radius: var(--radius-full); }
+
+/* The small link is 20px high in a row of 24px. */
+.site-map-tree ul .link { margin-block: var(--space-2); }
+.site-map-external { flex: none; }
+
+@media (max-width: 767px) {
+  :root { --site-map-band-end: 35px; }
+  /* Figma: the Arabic phone frame starts the date at the right edge. */
+  .site-map .t-updated--end:dir(rtl) { text-align: start; }
+}
