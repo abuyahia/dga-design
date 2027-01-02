@@ -153,6 +153,20 @@
 
 أيقونة الترتيب التنازلي `sort-by-up-02` موجودة في ملف القالب داخل صورة فقط ولا يمكن تصديرها. يُعرض بدلًا منها `sort-by-down-02` مقلوبة عموديًا في CSS (اعتُمد 2027-01-02) إلى أن تُستخدم مكتبة الموقع.
 
+### صفحة الخطأ (`page-not-found`)
+
+لا ملفات أيقونات خاصة بالقالب. الأيقونات الزخرفية حول الرقم 404 صُدّرت من ملف القالب إلى `final/icons/`. لون المقاس 24 هو `--gray-400` ولون المقاس 16 هو `--gray-300`:
+
+| الأيقونة | Style | Type | المقاس |
+|---|---|---|---|
+| `alert-02` | Stroke | Rounded | 16 |
+| `cancel-01` | Stroke | Rounded | 16، 24 |
+| `cancel-02` | Stroke | Rounded | 16، 24 |
+| `cancel-circle` | Stroke | Rounded | 16، 24 |
+| `cancel-square` | Stroke | Rounded | 24 |
+| `search-remove` | Stroke | Rounded | 16، 24 |
+| `unavailable` | Stroke | Rounded | 16، 24 |
+
 ### الإطار المشترك (`_shared`)
 
 | الملف | الاسم في Figma | Style | Type | المقاس |

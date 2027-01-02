@@ -40,6 +40,7 @@ of the Figma file.
 | Header actions on phones | Not drawn | Inside the opened menu |
 | "Developed and Maintained by" on phones | Runs past the page margin | Wraps to a second line |
 | Line under "الاتصال والدعم" on phones | 256px, shorter than the other two | Full width like the others |
+| Logo in the phone header | 20px from the middle of the screen | In the middle, as in the phone frames of the Content, Search and Page Not Found templates |
 | Clock of the Arabic second header | Another clock drawing than in the English frame | The icon of the Second Nav Header component in both |
 | "Item  1" | Two spaces | One space |
 | Menu items | Arrow without any menu content | Plain links that keep the arrow |

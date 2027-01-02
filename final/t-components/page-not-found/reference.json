@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "page-not-found",
+    "description": "Page Not Found template of Platforms Code: the 404 drawing, a short message and the way back to the home page."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Page Not Found Template - Platforms Code (Community)",
+    "file_key": "t0YsXhFwpwZhFZI2ronZ3A",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": ["language"],
+  "axis_values": {"language": ["ar", "en"]},
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {"name": "صفحة الخطأ: عربي", "states": [
+      {"name": "سطح المكتب", "page": "page-not-found.html", "node": "8:20187"},
+      {"name": "الجوال", "page": "page-not-found.html", "node": "8:20360"}]},
+    {"name": "Page Not Found: English", "states": [
+      {"name": "Desktop", "page": "page-not-found-en.html", "node": "28:4599"},
+      {"name": "Mobile", "page": "page-not-found-en.html", "node": "8:20034"}]}
+  ]
+}

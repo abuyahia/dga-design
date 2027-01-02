@@ -128,6 +128,7 @@
   /* Mobile frames of the DGA templates: menu button first, logo in the middle, actions inside the menu. */
   .nav-header--centered .nav-header__toggle { order: -1; }
   .nav-header--centered .nav-header__brand { justify-content: center; }
+  .nav-header--centered[data-enhanced] .nav-header__brand { margin-inline-end: var(--space-40); } /* width of the menu button, so the logo is in the middle of the screen */
   .nav-header--centered .nav-header__actions { order: 5; flex-basis: 100%; flex-direction: column; align-items: stretch; padding-block-end: var(--space-16); }
   .nav-header--centered .nav-header__actions .nav-header__action { inline-size: 100%; justify-content: flex-start; }
   .nav-header--centered .nav-header__actions .nav-header__action > .nav-header__label { display: block; }

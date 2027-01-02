@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Page Not Found: layout of the template only.
+   The button comes from final/components; the page frame comes from
+   final/t-components/_shared/template.css.
+   Figma: Page Not Found Template (see reference.json).
+   ========================================================================== */
+
+:root {
+  --nf-art-width: 458px;
+  --nf-art-width-sm: 332px;
+  --nf-code-size: 43.67cqi; /* 200px at the full width of the drawing */
+  --nf-code-size-sm: 38.55cqi; /* 128px */
+}
+
+.nf { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-64); padding-block: var(--space-80); text-align: center; }
+.nf :is(h1, p) { margin: 0; }
+
+/* ── 1. Drawing ────────────────────────────────────────────────────────── */
+
+/* Everything is a share of the width, so the drawing keeps its shape on any screen.
+   It is the same in both languages: the places are physical on purpose. */
+.nf-art { container-type: inline-size; position: relative; inline-size: min(100%, var(--nf-art-width)); aspect-ratio: 458 / 324; }
+/* The space on the right undoes the letter spacing after the last digit, so the number is centred. */
+.nf-art__code { display: grid; place-items: center; block-size: 100%; padding-block-start: 1.75%; padding-right: 0.02em; color: var(--gray-700); font: var(--font-weight-heading) var(--nf-code-size) / 1 var(--font-sans); letter-spacing: var(--trk-display-2xl); }
+.nf-art__icon { position: absolute; top: var(--y); left: var(--x); inline-size: 5.24%; block-size: auto; color: var(--gray-400); }
+.nf-art__icon--sm { inline-size: 3.49%; color: var(--gray-300); }
+
+/* Places in the desktop frame (--x, --y) and in the phone frame (--x-sm, --y-sm) */
+.nf-art__icon:nth-of-type(1) { --x: 94.76%; --y: 8.95%; --x-sm: 94.61%; --y-sm: 8.95%; }
+.nf-art__icon:nth-of-type(2) { --x: 69%; --y: 81.79%; --x-sm: 68.4%; --y-sm: 81.72%; }
+.nf-art__icon:nth-of-type(3) { --x: 17.69%; --y: 85.8%; --x-sm: 16.23%; --y-sm: 85.73%; }
+.nf-art__icon:nth-of-type(4) { --x: 3.49%; --y: 40.43%; --x-sm: 1.81%; --y-sm: 40.42%; }
+.nf-art__icon:nth-of-type(5) { --x: 44.76%; --y: 8.95%; --x-sm: 43.77%; --y-sm: 8.95%; }
+.nf-art__icon:nth-of-type(6) { --x: 31.66%; --y: 95.06%; --x-sm: 30.45%; --y-sm: 94.98%; }
+.nf-art__icon:nth-of-type(7) { --x: 94.76%; --y: 36.11%; --x-sm: 94.61%; --y-sm: 36.07%; }
+.nf-art__icon:nth-of-type(8) { --x: 86.14%; --y: 83.02%; --x-sm: 85.84%; --y-sm: 82.97%; }
+.nf-art__icon:nth-of-type(9) { --x: 61.35%; --y: 0%; --x-sm: 60.63%; --y-sm: 0%; }
+.nf-art__icon:nth-of-type(10) { --x: 12.45%; --y: 20.68%; --x-sm: 10.9%; --y-sm: 20.67%; }
+.nf-art__icon:nth-of-type(11) { --x: 56.11%; --y: 91.67%; --x-sm: 55.3%; --y-sm: 91.59%; }
+.nf-art__icon:nth-of-type(12) { --x: 76.64%; --y: 7.72%; --x-sm: 76.17%; --y-sm: 7.7%; }
+.nf-art__icon:nth-of-type(13) { --x: 96.51%; --y: 61.11%; --x-sm: 96.39%; --y-sm: 61.05%; }
+.nf-art__icon:nth-of-type(14) { --x: 0.11%; --y: 66.05%; --x-sm: 0%; --y-sm: 66.11%; }
+.nf-art__icon:nth-of-type(15) { --x: 22.93%; --y: 6.48%; --x-sm: 21.57%; --y-sm: 6.49%; }
+
+/* ── 2. Message ────────────────────────────────────────────────────────── */
+
+.nf-content { display: grid; justify-items: center; gap: var(--space-32); }
+.nf-message { display: grid; gap: var(--space-16); color: var(--color-text-strong); }
+.nf-message h1 { font: var(--font-weight-semibold) var(--fs-display-xs) / var(--lh-display-xs) var(--font-sans); letter-spacing: var(--trk-display-xs); }
+.nf-message p { font-size: var(--fs-text-lg); line-height: var(--lh-text-lg); }
+.nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-16); }
+
+@media (max-width: 767px) {
+  .nf { padding-block: var(--space-40) var(--space-96); }
+  .nf-art { inline-size: min(100%, var(--nf-art-width-sm)); aspect-ratio: 332 / 239; }
+  .nf-art__code { padding-block-start: 0; font-size: var(--nf-code-size-sm); }
+  .nf-art__icon { top: var(--y-sm); left: var(--x-sm); inline-size: 5.34%; }
+  .nf-art__icon--sm { inline-size: 3.56%; }
+  .nf-message h1 { font-weight: var(--font-weight-medium); }
+}

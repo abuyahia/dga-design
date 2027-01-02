@@ -65,6 +65,7 @@
     { id: 'e-participation', folder: 't-components', label: 'Template: e-Participation' },
     { id: 'content-page', folder: 't-components', label: 'Template: Content Page' },
     { id: 'search-page', folder: 't-components', label: 'Template: Search Page' },
+    { id: 'page-not-found', folder: 't-components', label: 'Template: Page Not Found' },
     { id: 'link', label: 'Link' },
     { id: 'list', label: 'List' },
     { id: 'loading', label: 'Loading' },

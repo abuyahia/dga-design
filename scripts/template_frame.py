@@ -32,6 +32,8 @@ ARROW = '<span class="btn__icon t-arrow" aria-hidden="true">' + icon('arrow-righ
 
 # Always loaded; a template adds the components of its own content.
 FRAME_COMPONENTS = ('breadcrumb', 'button', 'link', 'radio', 'text-input', 'textarea')
+# The page feedback and the breadcrumb need these. A page without updates leaves them out, unless it names them.
+UPDATES_ONLY = {'breadcrumb', 'radio', 'text-input', 'textarea', 'page-feedback'}
 FRAME_COMPOSITES = ('digital-stamp', 'footer', 'navigation-header', 'page-feedback', 'second-nav-header')
 COPY = {
     'ar': {'skip': 'تخطي إلى المحتوى الرئيسي', 'brand': 'شعار المنصة', 'menu': 'القائمة', 'navigation': 'التنقل الرئيسي', 'footer': 'روابط التذييل'},
@@ -131,14 +133,16 @@ def page_feedback(subject, lang='ar'):
 def write_page(base, name, title, body, *, lang='ar', styles, components=(), composites=(), scripts=(), own_scripts=(), body_class='', before='', head='', updates='', foot='', dialogs=''):
     """Write base/pages/<name>.html. styles and own_scripts belong to the template; scripts to components."""
     direction = 'rtl' if lang == 'ar' else 'ltr'
+    left_out = set() if updates else UPDATES_ONLY
+    form = ('final/components/checkbox/checkbox-2.css', 'styles/composites/feedback.css') if updates else ()
     paths = ['token.css', 'styles/base/global.css', 'styles/base/accessibility.css', 'assets/fonts/fonts.css',
-             *(f'final/components/{n}/{n}.css' for n in sorted({*FRAME_COMPONENTS, *components})), 'final/components/checkbox/checkbox-2.css', 'styles/composites/feedback.css',
-             *(f'final/s-components/{n}/{n}.css' for n in sorted({*FRAME_COMPOSITES, *composites})), SHARED + 'template.css', *styles]
+             *(f'final/components/{n}/{n}.css' for n in sorted({*FRAME_COMPONENTS, *components} - left_out.difference(components))), *form,
+             *(f'final/s-components/{n}/{n}.css' for n in sorted({*FRAME_COMPOSITES, *composites} - left_out.difference(composites))), SHARED + 'template.css', *styles]
     stamp = render_stamp({}, render, direction, reference=True).replace('href="#reference-registration"', 'href="#main"')
     document = (f'<!doctype html>\n<html lang="{lang}" dir="{direction}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                 f'<title>{e(title)}</title>\n' + ''.join(f'<link rel="stylesheet" href="{path}">\n' for path in paths) + f'</head>\n<body class="t-page{" " + body_class if body_class else ""}">\n'
                 f'<a class="skip-link" href="#main">{COPY[lang]["skip"]}</a>\n{stamp}\n{before}{head}\n<main id="main" tabindex="-1">\n{body}\n</main>\n{updates}\n{foot}\n{dialogs}\n'
-                + ''.join(f'<script src="{path}" defer></script>\n' for path in (*scripts, 'styles/composites/feedback.js', SHARED + 'runtime/navigation-header.js', SHARED + 'runtime/digital-stamp.js', *own_scripts)) + '</body>\n</html>\n')
+                + ''.join(f'<script src="{path}" defer></script>\n' for path in (*scripts, *(('styles/composites/feedback.js',) if updates else ()), SHARED + 'runtime/navigation-header.js', SHARED + 'runtime/digital-stamp.js', *own_scripts)) + '</body>\n</html>\n')
     for folder in ('token.css', 'styles/', 'assets/fonts/', 'final/'):
         document = document.replace(f'="{folder}', f'="{UP}{folder}')
     (base / 'pages').mkdir(parents=True, exist_ok=True)
@@ -164,13 +168,14 @@ def topic_card(title, href='#main', *, icon='', action='', level=2, modifier='')
 
 def write_site_page(base, name, title, body, lang, other, *, updated_end, **options):
     """write_page with the sample header and footer. other: the same page in the other language.
-    updated_end: the last-modified line stands at the end edge; the Figma templates differ."""
+    updated_end: the last-modified line stands at the end edge; the Figma templates differ.
+    None: the page has no last-modified line and no page feedback."""
     copy = SITE[lang]
     switch = ' lang="en" hreflang="en"' if lang == 'ar' else ' lang="ar" hreflang="ar"'
     actions = ((copy['search'], 'header-search', '#main', ''), (copy['other'], 'header-translate', other, switch), (copy['login'], 'header-user', '#main', ''))
     write_page(base, name, title, body, lang=lang, before=second_nav(('2024-09-03', copy['date']), lang),
                head=header([(copy['menu'].format(i), '#main', False) for i in range(1, 8)], actions, lang=lang),
-               updates=last_modified(copy['modified'], end=updated_end) + page_feedback(name.removesuffix('-en'), lang),
+               updates='' if updated_end is None else last_modified(copy['modified'], end=updated_end) + page_feedback(name.removesuffix('-en'), lang),
                foot=footer(copy['groups'], copy['tools'], copy['legal'], copy['rights'], copy['developed'], copy['updated'], logo(lang) * 2, lang), **options)
 
 
