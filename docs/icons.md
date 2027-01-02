@@ -189,6 +189,15 @@
 | `search-01` | Stroke | Rounded | 24 |
 | `help-circle` | Stroke | غير مذكور | 16 |
 
+### المساعدة والدعم (`help-support`)
+
+لا ملفات أيقونات خاصة بالقالب. أيقونات البطاقات من `final/icons/`؛ `message-question` صُدّرت من ملف القالب، و`mail-02` فيه هي نفسها الموجودة:
+
+| الأيقونة | Style | Type | المقاس |
+|---|---|---|---|
+| `mail-02` | Stroke | Rounded | 24 |
+| `message-question` | Stroke | Rounded | 24 |
+
 ### الإطار المشترك (`_shared`)
 
 | الملف | الاسم في Figma | Style | Type | المقاس |

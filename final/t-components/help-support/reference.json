@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../standards/schemas/component-reference.schema.json",
+  "schema_version": "2.1.0",
+  "component": {
+    "name": "help-support",
+    "description": "Help & Support template of Platforms Code: the support channels as cards, each with its availability and response time."
+  },
+  "source": {
+    "type": "figma",
+    "publisher": "@sdga",
+    "library": "Help & Support Template - Platforms Code (Community)",
+    "file_key": "qNsS86SnVwbpC6HKFdq4EK",
+    "frames": "desktop 1440px and mobile 430px, Arabic and English"
+  },
+  "axes": ["language"],
+  "axis_values": {"language": ["ar", "en"]},
+  "variants": [],
+  "variant_coverage": "complete",
+  "screens": [
+    {"name": "صفحة المساعدة والدعم: عربي", "states": [
+      {"name": "سطح المكتب", "page": "help-support.html", "node": "1:16714"},
+      {"name": "الجوال", "page": "help-support.html", "node": "7:54130"}]},
+    {"name": "Help & Support: English", "states": [
+      {"name": "Desktop", "page": "help-support-en.html", "node": "1:16152"},
+      {"name": "Mobile", "page": "help-support-en.html", "node": "1:16442"}]}
+  ]
+}

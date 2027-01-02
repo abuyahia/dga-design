@@ -157,12 +157,15 @@ def hero(title, crumbs, text='', lang='ar', name='t'):
     return f'<div class="{name}-hero"><div class="t-container {name}-hero__content">{trail}<h1>{e(title)}</h1>{lead}</div></div>'
 
 
-def topic_card(title, href='#main', *, icon='', action='', level=2, modifier=''):
-    """Service Card with one action: an arrow, or the text of action. The title names both."""
-    picture = f'<span class="service-card__icon" aria-hidden="true"><img src="{icon}" alt=""></span>' if icon else ''
+def topic_card(title, href='#main', *, icon='', action='', level=2, modifier='', text='', facts=()):
+    """Service Card with one action: an arrow, or the text of action. The title names both.
+    icon: address of an image, or the inline icon itself. facts: ((label, value), …) under the text."""
+    drawing = icon if icon.startswith('<svg') else f'<img src="{icon}" alt="">'
+    picture = f'<span class="service-card__icon" aria-hidden="true">{drawing}</span>' if icon else ''
+    body = (f'<p class="card__body">{e(text)}</p>' if text else '') + ''.join(f'<p class="card__body t-card__fact"><strong>{e(label)}:</strong> {e(value)}</p>' for label, value in facts)
     name = f'{action}: {title}' if action else title
     face = f'<span class="btn__text">{e(action)}</span>' if action else ARROW
-    return (f'<li class="card service-card{" " + modifier if modifier else ""}">{picture}<div class="card__content"><h{level} class="card__title">{e(title)}</h{level}></div>'
+    return (f'<li class="card service-card{" " + modifier if modifier else ""}">{picture}<div class="card__content"><h{level} class="card__title">{e(title)}</h{level}>{body}</div>'
             f'<div class="card__actions t-card__actions"><a class="btn btn--secondary-solid" href="{e(href)}" aria-label="{e(name)}">{face}</a></div></li>')
 
 

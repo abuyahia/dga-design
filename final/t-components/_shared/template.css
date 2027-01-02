@@ -23,6 +23,9 @@
 .t-brand { gap: var(--space-8); padding: var(--space-4); color: var(--gray-500); font-size: var(--fs-text-sm); font-weight: var(--font-weight-medium); line-height: var(--lh-text-sm); text-decoration: none; white-space: nowrap; }
 
 .t-card__actions { justify-content: flex-end; }
+/* "Label: value" line under the text of a card: 16px apart, 8px of them from the card itself. */
+.t-card__fact { margin-block-start: var(--space-8); }
+.t-card__fact strong { color: var(--sa-800); font-weight: var(--font-weight-semibold); }
 .t-arrow:dir(rtl) { transform: scaleX(-1); }
 
 .t-updated { padding-block: var(--space-16); color: var(--color-text-strong); font-size: var(--fs-text-sm); line-height: var(--lh-text-sm); }

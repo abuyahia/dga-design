@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Help & Support: layout of the template only.
+   Every control comes from final/components and final/s-components; the page
+   frame comes from final/t-components/_shared/template.css.
+   Figma: Help & Support Template (see reference.json).
+   ========================================================================== */
+
+/* ── 1. Title ──────────────────────────────────────────────────────────── */
+
+.help-support-hero { padding-block: var(--space-40) var(--space-32); }
+.help-support-hero__content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); }
+.help-support-hero :is(h1, p) { margin: 0; overflow-wrap: anywhere; }
+.help-support-hero h1 { margin-block-start: var(--space-8); font: var(--font-weight-heading) var(--fs-display-sm) / var(--lh-display-sm) var(--font-sans); letter-spacing: var(--trk-display-sm); }
+.help-support-hero p { font-size: var(--fs-text-md); line-height: var(--lh-text-md); }
+
+/* ── 2. Support channels ───────────────────────────────────────────────── */
+
+.help-support-body { padding-block-end: var(--space-40); }
+
+/* Figma guide, slide 4: every card takes the size of the largest one. */
+.help-support-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--space-24); margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
+
+/* ── 3. Smaller screens: Figma has no frame between 430px and 1440px ───── */
+
+@media (max-width: 1023px) {
+  .help-support-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .help-support-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .help-support-cards { grid-auto-rows: auto; }
+  .help-support-cards > .card { break-inside: avoid; }
+}
